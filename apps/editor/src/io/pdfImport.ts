@@ -1,3 +1,4 @@
+import type { Converted } from '../taki/ocr/recognize';
 import { createDesign } from './designs';
 import { newId } from '../doc/design';
 import { makeImage, makeText } from '../doc/factory';
@@ -42,7 +43,9 @@ interface Line extends Run {
   color: string;
 }
 
-export async function importPdf(file: File, opts: { editable?: boolean; onProgress?: (done: number, total: number) => void } = {}): Promise<string> {
+export async function importPdf(file: File, opts: { editable?: boolean; onProgress?: (done: number, total: number) => void;
+  scan?: (canvas: HTMLCanvasElement, w:number, h:number, page:number, total:number) => Promise<Converted|null>;
+  signal?:AbortSignal; onCommit?:()=>void } = {}): Promise<string> {
   const editable = opts.editable !== false;
   const pdfjs = await import('pdfjs-dist');
   const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
@@ -66,6 +69,7 @@ export async function importPdf(file: File, opts: { editable?: boolean; onProgre
     const count = pdf.numPages;
 
     for (let i = 1; i <= count; i++) {
+      opts.signal?.throwIfAborted();
       const p = await pdf.getPage(i);
       const vp = p.getViewport({ scale: PX * SHARP });
       if (vp.width * vp.height > 45000000 || Math.max(vp.width, vp.height) > 14000) throw Error('Tệp PDF có trang quá lớn để xử lý. Hãy giảm kích thước trang.');
@@ -73,9 +77,11 @@ export async function importPdf(file: File, opts: { editable?: boolean; onProgre
       const ids: string[] = [];
       let background = full;
       let lines: Line[] = [];
+      let hasTextLayer = false;
       if (editable) {
         const bare = await draw(p, vp, false);
         const text = await p.getTextContent();
+        hasTextLayer = text.items.some(it => 'str' in it && !!it.str.trim());
         const styles = text.styles as Record<string, { fontFamily: string }>;
         const runs: Run[] = [];
         for (const it of text.items as { str: string; transform: number[]; width: number; fontName: string }[]) {
@@ -93,19 +99,28 @@ export async function importPdf(file: File, opts: { editable?: boolean; onProgre
           return { ...r, ...classify(name), color: inkOf(full, bare, r) };
         });
         // Only use the text-free drawing when there was text to rebuild.
-        if (lines.length) background = bare;
+        // Searchable scans can have invisible text over a flat image. If hiding
+        // PDF text changes no pixels, rebuild the visible lettering through OCR.
+        if (opts.scan && hasTextLayer && identicalDrawings(full, bare)) {
+          hasTextLayer = false;
+          lines = [];
+        }
+        if (lines.length) background = bare; else bare.width = 0;
       }
-      const blob = await new Promise<Blob>((r) => background.toBlob((b) => r(b!), 'image/jpeg', 0.9));
-      const asset: Asset = { id: newId(), mime: 'image/jpeg', width: background.width, height: background.height, name: `${file.name} page ${i}`, bytes: new Uint8Array(await blob.arrayBuffer()) };
-      assets.push(asset);
       const pw = Math.round(vp.width / SHARP);
       const ph = Math.round(vp.height / SHARP);
       const k = Math.min(W / pw, H / ph);
+      const scan = opts.scan && !hasTextLayer ? await opts.scan(full,pw*k,ph*k,i,count) : null;
+      opts.signal?.throwIfAborted();
+      const blob = scan?.background ?? await new Promise<Blob>((resolve,reject) =>
+        background.toBlob(b=>b?resolve(b):reject(Error('Không đọc được ảnh trang PDF.')), 'image/jpeg', 0.9));
+      const asset: Asset = { id: newId(), mime: blob.type, width: scan?.width ?? background.width, height: scan?.height ?? background.height,
+        name: `${file.name} page ${i}`, bytes: new Uint8Array(await blob.arrayBuffer()) };
+      assets.push(asset);
       const img = makeImage({ assetId: asset.id, x: 0, y: 0, w: pw * k, h: ph * k, locked: true, name: `PDF page ${i}` });
       elements[img.id] = img;
       ids.push(img.id);
-      for (const box of toBoxes(lines)) {
-        const t = scaleText(box, k);
+      for (const t of scan?.texts ?? toBoxes(lines).map(box => scaleText(box, k))) {
         elements[t.id] = t;
         ids.push(t.id);
       }
@@ -124,12 +139,25 @@ export async function importPdf(file: File, opts: { editable?: boolean; onProgre
       pages,
       elements,
     };
+    opts.signal?.throwIfAborted();
+    opts.onCommit?.();
     return await createDesign({ snapshot, assets });
   } finally { await task.destroy() }
 }
 
 type PdfPage = Awaited<ReturnType<Awaited<ReturnType<typeof import('pdfjs-dist').getDocument>['promise']>['getPage']>>;
 type Viewport = ReturnType<PdfPage['getViewport']>;
+
+function identicalDrawings(a: HTMLCanvasElement, b: HTMLCanvasElement) {
+  const ctxA=a.getContext('2d')!, ctxB=b.getContext('2d')!;
+  for (let y=0; y<a.height; y+=64) {
+    const h=Math.min(64,a.height-y);
+    const left=new Uint32Array(ctxA.getImageData(0,y,a.width,h).data.buffer);
+    const right=new Uint32Array(ctxB.getImageData(0,y,a.width,h).data.buffer);
+    if (left.some((pixel,i)=>pixel!==right[i])) return false;
+  }
+  return true;
+}
 
 // Draw a page; without text, upright glyphs are skipped (rotated ones stay,
 // because they are not rebuilt as text boxes).

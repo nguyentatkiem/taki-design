@@ -23,3 +23,6 @@ apps/site/public/
 qa-output/
 
 apps/editor/pilot-public/pdf-resources/
+
+# Copied from locked OCR dependencies during editor setup
+apps/editor/pilot-public/ocr/

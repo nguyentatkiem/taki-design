@@ -31,3 +31,5 @@ console.log('Đã kiểm tra và giải nén',files.length,'gói tài nguyên.')
 for (const part of ['standard_fonts','cmaps','wasm','iccs']) {
   await cp(resolve(root,'node_modules/pdfjs-dist',part), resolve(root,'apps/editor/pilot-public/pdf-resources',part), {recursive:true})
 }
+
+await import('./ocr-resources.mjs')

@@ -12,6 +12,10 @@ Mốc đối chiếu là bản 1.1 trên GitHub tại `85391e5`. Giai đoạn 1 
 
 Điểm nhập liệu là DesignDoc của TAKI. Chức năng cần máy chủ chạy theo cấu hình riêng. Quyết định về giấy phép HyCanvas áp dụng trước khi lấy mã hoặc nội dung từ nguồn này. Bản 1.2 sử dụng các nguồn đã duyệt của phương án A.
 
+## Bàn giao 1.6 cho phần OCR ở bước 3 và 4
+
+Poster và các trang PDF scan được đọc ngay trên máy bằng Tesseract với mô hình tiếng Việt và tiếng Anh. Bản này dùng lại thuật toán lấy màu chữ, phục hồi nền và dựng lớp chữ của OpenTempl, cùng ngưỡng đánh dấu vùng cần soát của Canvix. Người dùng có thể sửa, bỏ chọn và khoanh bổ sung vùng trước khi áp dụng, sau đó lưu thành mẫu. Trang PDF có lớp chữ đi qua bộ nhập PDF hiện có. Các phần xóa vật thể tổng quát, dịch thiết kế, Agent/MCP và xác minh quyền dùng kho mẫu HyCanvas còn mở.
+
 ## Bàn giao 1.5 cho phần PowerPoint của giai đoạn 3
 
 Bộ nhập OpenTempl, các lớp bảng và biểu đồ, cùng bộ xuất PptxGenJS của dự án xử lý bảng và sáu kiểu biểu đồ hai chiều. Bản này giữ chữ Việt và số âm, số thập phân qua hai chiều và xuất sổ Excel nhúng. Các kiểu chưa biểu diễn được có thông báo theo trang. Đối chiếu bằng `qa/pptx-data-browser.py`. Phần OCR tiếng Việt và việc xác minh quyền dùng kho mẫu HyCanvas còn mở.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { Element, ShapeElement, TextElement, Stroke } from '../doc/types'
 import { TEXT_PRESETS } from '../doc/factory'
 import { useEditor } from '../editor/Editor'
@@ -11,6 +11,8 @@ import { importPhoto } from '../io/upload'
 import {CutoutButton} from './CutoutDialog'
 import AdjustPanel from '../panels/AdjustPanel'
 import { shapeNames } from './shape-names'
+
+const OcrDialog=lazy(()=>import('./ocr/ImportDialog'))
 
 type Props = { active: Element[], current?: Element }
 
@@ -228,13 +230,16 @@ export function PhotoPanel(props: Props) {
 
 export function PhotoAdjust({el}: {el: Element}) {
   const editor = useEditor()
+  const [ocr,setOcr]=useState(false)
   return <>
     <div className="studio-options">
       <button onClick={()=>editor.ui.set({cropId:el.id})}><Icon name="crop" size={15}/>Cắt ảnh</button>
       <button onClick={()=>editor.flip('x')}>Lật ngang</button>
       <button onClick={()=>editor.flip('y')}>Lật dọc</button>
     </div>
-    {el.type==='image' && <CutoutButton photo={el}/>}
+    {el.type==='image' && <><CutoutButton photo={el}/>
+      <button className="btn btn-outline" onClick={()=>setOcr(true)}>Tách chữ từ ảnh</button>
+      {ocr&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><OcrDialog source={{editor,photo:el}} close={()=>setOcr(false)}/></Suspense>}</>}
     <Opacity el={el}/>
     <AdjustPanel/>
   </>

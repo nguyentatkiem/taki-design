@@ -1,4 +1,5 @@
 import {lazy,Suspense} from 'react'
+const OcrDialog=lazy(()=>import('./ocr/ImportDialog'))
 const CampaignKitDialog=lazy(()=>import('./CampaignKitDialog'))
 const BriefDialog=lazy(()=>import('./BriefDialog').then(m=>({default:m.BriefDialog})))
 import {PersonalTemplates} from './PersonalTemplates'
@@ -42,7 +43,7 @@ export function Gallery({hash}:{hash:string}){
   const route=browseHash(state)
   const selectedId=new URLSearchParams(hash.split('?')[1]).get('m')
   const selected=catalog.find(c=>c.key===selectedId)
-  const [panel,setPanel]=useState<''|'create'|'custom'|'brief'|'campaign'|'filters'|'updates'|'keys'>('')
+  const [panel,setPanel]=useState<''|'create'|'custom'|'brief'|'campaign'|'filters'|'updates'|'keys'|'ocr'>('')
   const [favorites,setFavorites]=useState<string[]>([]),[read,setRead]=useState<string[]>([])
   const [projects,setProjects]=useState<DesignEntry[]>([]),[problem,setProblem]=useState(''),[busy,setBusy]=useState(false)
   const [homeQuery,setHomeQuery]=useState(''),[,refreshSize]=useState(0)
@@ -118,6 +119,7 @@ export function Gallery({hash}:{hash:string}){
     <button className="tk-primary" onClick={()=>showPanel('create')}>＋ Tạo thiết kế</button><nav>{nav.map(([id,icon,title])=><a href={'#/'+id} aria-current={section===id?'page':undefined} key={id}><Icon name={icon} size={18}/>{title}</a>)}</nav>
     <button className="tk-import" disabled={busy} onClick={()=>pickFile(false)}><Icon name="upload" size={17}/> Mở tệp dự án</button>
     <button className="tk-import" disabled={busy} onClick={()=>pickFile(true)}><Icon name="present" size={17}/> Nhập PowerPoint / PDF</button>
+    <button className="tk-import" disabled={busy} onClick={()=>showPanel('ocr')}><Icon name="text" size={17}/> Tách chữ từ ảnh và PDF</button>
     <input ref={input} hidden type="file" aria-label="Tệp cần mở" accept=".takidesign,.opentempl,.tavla,.json,.pptx,.pdf" onChange={e=>{
       const file=e.target.files?.[0];e.target.value=''
       if(file){setImportStatus('Đang đọc '+file.name+'…');void open(()=>openProjectFile(file,(n,total)=>setImportStatus('Đang nhập trang '+n+' / '+total)))}
@@ -128,7 +130,7 @@ export function Gallery({hash}:{hash:string}){
     <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
       <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
     {problem&&!panel&&<p role="alert">{problem}</p>}
-    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 1.5</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showPanel('campaign')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div>
+    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 1.6</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showPanel('campaign')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div>
         <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 312 mẫu Việt">
           {['class-1','menu-2','offer-1'].map(id=><img key={id} src={'./covers/vn-viet-'+id+'-base.webp'} alt=""/>)}
         </a></section>
@@ -172,6 +174,7 @@ export function Gallery({hash}:{hash:string}){
   </main>
   {selected&&<TemplateDetail key={selected.key} card={selected} onClose={closeDetail} onRelated={showDetail} onCreate={enter}/>}
   {(panel==='create'||panel==='custom')&&<CreatePanel custom={panel==='custom'} busy={busy} error={problem} onClose={()=>{if(!busy)setPanel('')}} onCreate={(title,width,height,formatId)=>void open(()=>createDesign({meta:{title,width,height,formatId}}))}/>}
+  {panel==='ocr'&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><OcrDialog close={()=>setPanel('')} open={enter}/></Suspense>}
   {panel==='campaign'&&<Suspense fallback={<p role="status">Đang mở…</p>}><CampaignKitDialog close={()=>setPanel('')} open={enter}/></Suspense>}
   {panel==='brief'&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><BriefDialog close={()=>setPanel('')} open={enter}/></Suspense>}
   {panel==='filters'&&<FilterPanel current={filters} count={f=>findCards(q,group,f,allowed).length} onClose={()=>setPanel('')} onApply={f=>{setPanel('');update({filters:f})}}/>}

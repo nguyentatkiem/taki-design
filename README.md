@@ -1,6 +1,14 @@
-# TAKI DESIGN · Phiên bản nội bộ 1.5
+# TAKI DESIGN · Phiên bản nội bộ 1.6
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## OCR tiếng Việt trên thiết bị trong bản 1.6
+
+- Chọn **Tách chữ từ ảnh và PDF** trên trang chủ, chọn PNG, JPEG, WebP hoặc PDF rồi bấm **Nhận dạng chữ**. Với một ảnh đang dùng trong thiết kế, chọn ảnh, mở **Chỉnh ảnh → Tách chữ từ ảnh**.
+- Đối chiếu từng dòng với ảnh gốc. Các dòng độ tin cậy dưới 60% được đánh dấu để soát lại. Sửa chữ, chọn vùng cần tách hoặc bấm **Khoanh thêm vùng chữ** rồi kéo khung quanh dòng bị sót. Chọn **Giữ nguyên ảnh** để bỏ qua trang. Chỉ những vùng đã duyệt được phục hồi nền và chuyển thành lớp chữ.
+- PDF có lớp chữ dùng bộ nhập PDF của OpenTempl. Trang scan không có lớp chữ được nhận dạng từng trang. Trên trang hỗn hợp có chữ PDF và ảnh, có thể mở khóa lớp ảnh trong trình sửa để tách thêm. Muốn dùng lại bản đã sửa, chọn **Lưu dự án → Lưu thành mẫu riêng**.
+- Ảnh gốc dùng để quét được lấy mẫu tối đa 3.200 px mỗi cạnh và 4,5 triệu điểm ảnh. Chữ viết tay, chữ nghiêng nhiều, phông trang trí hoặc ảnh mờ có thể cần sửa. Phông chữ và nền phục hồi là xấp xỉ. Với gói localhost, mô hình tiếng Việt, tiếng Anh và bộ xử lý đã có trên máy. Bản web có thể dùng **Cài dùng ngoại tuyến** trước khi ngắt mạng.
+- Chạy `python qa/ocr-browser.py` trên bản build để kiểm tra bộ OCR thật với poster, PDF có cả chữ và ảnh scan, sửa vùng và lưu dự án.
 
 ## PowerPoint và số liệu trong bản 1.5
 

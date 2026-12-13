@@ -27,7 +27,8 @@
       "src/lib/templates/variants.test.ts": "192e4bc62bc8e44bdb9ae72754b717b63ba2469227adb405ff9b10e4decb3bb0",
       "src/lib/templates/variants.ts": "2c29d6b4e4ce530e2c3f5096b85e19631af3d065f9eff244f2ae0d41a2fa9f75",
       "src/lib/types.ts": "d3be649dd434921f170225a756e5f1c47236a4f539449c50b42b1a256c28fc6c",
-      "src/lib/agent/brief.ts": "66181cbe9aa839f90c35a181aa6938a5976addd71ee288a0c31d08b885f9ed6c"
+      "src/lib/agent/brief.ts": "66181cbe9aa839f90c35a181aa6938a5976addd71ee288a0c31d08b885f9ed6c",
+      "src/lib/magic-layers/types.ts": "45c06c9210ff188d91f03d920f5e06cfb8cf880e3364fbcaa1f2ea2ebe6d098d"
     },
     "adaptations": [
       {
@@ -41,5 +42,19 @@
         ]
       }
     ]
+  },
+  "ocr": {
+    "repository": "https://github.com/tesseract-ocr/tessdata_fast",
+    "license": "Apache-2.0",
+    "data": {
+      "vie": {
+        "upstreamBlob": "e54a5912fb634c581c4a45ae9f37cbc021ec7140",
+        "sha256": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1"
+      },
+      "eng": {
+        "upstreamBlob": "bbef4675053b5b468cdb477053e28b1c698ba08e",
+        "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+      }
+    }
   }
 }
