@@ -1,0 +1,144 @@
+import {Projects,ProjectCard} from './Projects'
+import {BrandsPanel} from './Brands'
+import {Settings} from './Settings'
+import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
+import {createDesign,listDesigns,onDesignsChange,type DesignEntry} from '../io/designs'
+import {db,changeSettingList} from '../io/db'
+import {Icon} from '../ui/icons'
+import {catalog,type Card} from './catalog'
+import {industries,browseHash,coverUrl,emptyFilters,facetKeys,facets,findCards,groups,normalize,readBrowse,type BrowseState} from './browse'
+import {CreatePanel,FilterPanel,KeysPanel,Updates,presets,updates} from './BrowsePanels'
+import {BrowseSearch} from './BrowseSearch'
+import {TemplateDetail} from './TemplateDetail'
+import {OfflineButton} from './OfflineButton'
+import {openProjectFile} from './files'
+import {viewOf,rememberView} from './browse-viewport'
+import {rememberGallery} from './return-to-gallery'
+
+const nav = [['home','home','Trang chủ'],['templates','nav-templates','Kho mẫu'],['projects','folder','Dự án'],['favorites','heart','Yêu thích'],['brand','nav-brand','Bộ nhận diện'],['trash','trash','Thùng rác'],['settings','adjust','Cài đặt']] as const
+
+const featuredIds = ['ot:magazine-gloss-portrait','ot:food-menu-noodle-bar','ot:sports-run-club-poster','cv:certificate-completion-dark','ot:riso-cutflower-show']
+const featured = featuredIds.map(key=>catalog.find(c=>c.key===key)!)
+const topics=['Chứng nhận','Thực đơn','Danh thiếp','Trình chiếu']
+function go(hash:string, replace=false){
+  if(location.hash===hash)return
+  if(replace){history.replaceState(history.state,'',hash);window.dispatchEvent(new Event('hashchange'))}
+  else location.hash=hash
+}
+function CatalogCard({card,favorite,onOpen,onToggle}:{card:Card;favorite:boolean;onOpen:()=>void;onToggle:()=>void}){
+  return <article className="tk-card" data-key={card.key}><button className="tk-card-main" onClick={onOpen}>
+    <div className="tk-cover"><img src={coverUrl(card)} alt="" loading="lazy" decoding="async"/>
+      {card.pages>1&&<small>{card.pages} trang</small>}</div><strong>{card.name}</strong><span className="card-group">{card.group}</span></button>
+    <button className="tk-heart" aria-label={'Yêu thích '+card.name} aria-pressed={favorite} onClick={onToggle}><Icon name="heart" size={14}/></button></article>
+}
+export function Gallery({hash}:{hash:string}){
+  const state=useMemo(()=>readBrowse(hash),[hash]), {section,q,group,filters}=state
+  const route=browseHash(state)
+  const selectedId=new URLSearchParams(hash.split('?')[1]).get('m')
+  const selected=catalog.find(c=>c.key===selectedId)
+  const [panel,setPanel]=useState<''|'create'|'custom'|'filters'|'updates'|'keys'>('')
+  const [favorites,setFavorites]=useState<string[]>([]),[read,setRead]=useState<string[]>([])
+  const [projects,setProjects]=useState<DesignEntry[]>([]),[problem,setProblem]=useState(''),[busy,setBusy]=useState(false)
+  const [homeQuery,setHomeQuery]=useState(''),[,refreshSize]=useState(0)
+  const main=useRef<HTMLElement>(null), input=useRef<HTMLInputElement>(null), pending=useRef(false)
+  const detailOrigin=useRef(''), home=section==='home', isProjects=section==='projects'||section==='trash'
+  const allowed=useMemo(()=>section==='favorites'?new Set(favorites):undefined,[section,favorites])
+  const matches=useMemo(()=>findCards(q,group,filters,allowed),[q,group,filters,allowed])
+  const size=viewOf(route).size
+  const visibleProjects=projects.filter(p=>normalize(q).split(' ').every(v=>normalize(p.title).includes(v)))
+  const typed=home?homeQuery:q
+  const suggestions=useMemo(()=>typed.trim()?findCards(typed,home?'':group,home?emptyFilters():filters,home?undefined:allowed).slice(0,5).map(c=>c.name):topics,[typed,home,group,filters,allowed])
+  useEffect(()=>{
+    let live=true
+    const sync=()=>Promise.all([db.get<string[]>('settings','taki:favorites'),db.get<string[]>('settings','taki:news-read'),listDesigns(section==='trash')])
+      .then(([f,r,p])=>{if(live){setFavorites(f??[]);setRead(r??[]);setProjects(p)}})
+      .catch(()=>{if(live)setProblem('Không đọc được dữ liệu đã lưu trên thiết bị.')})
+    void sync();const stop=onDesignsChange(sync);window.addEventListener('focus',sync)
+    return()=>{live=false;stop();window.removeEventListener('focus',sync)}
+  },[section])
+  useEffect(()=>{document.title='TAKI DESIGN · '+(selected?.name??nav.find(([id])=>id===section)?.[2])},[section,selected])
+  useLayoutEffect(()=>{
+    const el=main.current
+    if(!el)return
+    el.scrollTop=viewOf(route).top
+    let top=el.scrollTop
+    const record=()=>{top=el.scrollTop}
+    const save=()=>rememberView(route,{top})
+    el.addEventListener('scroll',record)
+    window.addEventListener('pagehide',save)
+    return()=>{el.removeEventListener('scroll',record);window.removeEventListener('pagehide',save);save()}
+  },[route])
+  function update(patch:Partial<BrowseState>,replace=false){go(browseHash({...state,...patch}),replace)}
+  function reset(){update({q:'',group:'',filters:emptyFilters()})}
+  function showDetail(c:Card){
+    const params=new URLSearchParams(route.split('?')[1]);params.set('m',c.key)
+    if(!selected)detailOrigin.current=route
+    go(route.split('?')[0]+'?'+params.toString(),!!selected)
+  }
+  function closeDetail(){
+    if(detailOrigin.current===route){detailOrigin.current='';history.back()}else go(route,true)
+  }
+  function enter(id:string){rememberGallery(route);location.hash='/d/'+id}
+  async function open(action:()=>Promise<string|null>){
+    if(pending.current)return
+    pending.current=true;setBusy(true);setProblem('')
+    try {const id=await action();if(!id)throw Error('Tệp dự án không hợp lệ.');enter(id)}
+    catch(e){setProblem(e instanceof Error?e.message:'Không thể mở dự án.')}
+    finally{pending.current=false;setBusy(false)}
+  }
+  async function toggle(card:Card){
+    try{setFavorites(await changeSettingList('taki:favorites',[card.key],true))}
+    catch{setProblem('Không lưu được lựa chọn yêu thích.')}
+  }
+  async function markRead(ids:string[]){
+    try{setRead(await changeSettingList('taki:news-read',ids,false))}
+    catch{setProblem('Không lưu được trạng thái thông báo.')}
+  }
+  function showPanel(next:typeof panel){setProblem('');setPanel(next)}
+  function cardGrid(list:Card[]){
+    return <div className="tk-grid">{list.map(c=><CatalogCard key={c.key} card={c} favorite={favorites.includes(c.key)} onOpen={()=>showDetail(c)} onToggle={()=>void toggle(c)}/>)}</div>
+  }
+  const search=<BrowseSearch key={section} value={typed} projects={isProjects} hero={home} suggestions={suggestions}
+    onChange={v=>home?setHomeQuery(v):update({q:v},true)}
+    onSubmit={v=>home?go(browseHash({section:'templates',q:v,group:'',filters:emptyFilters()})):update({q:v},true)}/>
+  const facetCount=facetKeys.reduce((n,k)=>n+filters[k].length,0)
+  return <div className="tk-home"><aside className="tk-nav"><div className="tk-logo"><b>T</b> TAKI DESIGN</div>
+    <button className="tk-primary" onClick={()=>showPanel('create')}>＋ Tạo thiết kế</button><nav>{nav.map(([id,icon,title])=><a href={'#/'+id} aria-current={section===id?'page':undefined} key={id}><Icon name={icon} size={18}/>{title}</a>)}</nav>
+    <button className="tk-import" disabled={busy} onClick={()=>input.current?.click()}><Icon name="upload" size={17}/> Mở tệp dự án</button>
+    <input ref={input} type="file" hidden accept=".takidesign,.opentempl,.tavla,.json" onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)void open(()=>openProjectFile(f))}}/>
+    <div className="tk-source"><OfflineButton/><a href="./credits.html" target="_blank" rel="noreferrer">Nguồn và ghi công ↗</a></div>
+  </aside><main ref={main}><header className="browse-bar">{home||section==='brand'||section==='settings'?<strong>Không gian của tôi</strong>:search}
+    <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
+      <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
+    {problem&&!panel&&<p role="alert">{problem}</p>}
+    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}</section>
+      <div className="format-bar">{presets.map(p=><button key={p.id} disabled={busy} onClick={()=>void open(()=>createDesign({meta:{title:p.label,width:p.w,height:p.h,formatId:p.id}}))}>
+        <span><Icon name={p.icon} size={22}/></span>{p.label}</button>)}<button onClick={()=>showPanel('custom')}><span><Icon name="resize" size={21}/></span>Tùy chỉnh</button></div>
+      {projects.length>0&&<section className="home-section"><header><h2>Thiết kế gần đây</h2><a href="#/projects">Xem dự án →</a></header>
+        <div className="tk-grid">{projects.slice(0,5).map(p=><ProjectCard key={p.id} entry={p}/>)}</div></section>}
+      <section className="home-section"><header><h2>Mẫu nổi bật</h2><a href="#/templates">Xem toàn bộ {catalog.length} mẫu →</a></header>{cardGrid(featured)}</section>
+    </>:<><div className="tk-heading"><h1>{nav.find(([id])=>id===section)?.[2]}</h1>{section!=='brand'&&section!=='settings'&&<small aria-live="polite">{isProjects?visibleProjects.length+' dự án':matches.length+' mẫu'}</small>}</div>
+      {section==='brand'?<BrandsPanel/>:section==='settings'?<Settings/>:isProjects?<Projects key={section} query={q} trash={section==='trash'}/>:<>
+        <div className="browse-controls"><div className="group-scroll tk-chips"><button aria-pressed={!group&&!filters.content.includes('fields')} onClick={()=>update({group:'',filters:{...filters,content:[]}})}>Tất cả</button>
+        <button aria-pressed={filters.content.includes('fields')} onClick={()=>update({group:'',filters:{...filters,content:filters.content.includes('fields')?[]:['fields']}})}>Điền nhanh</button>
+        {groups.map(g=><button key={g} aria-pressed={group===g} onClick={()=>update({group:group===g?'':g})}>{g}</button>)}</div>
+        <select className="tk-industry" aria-label="Ngành nghề" value={filters.industry.length>1?'selected':filters.industry[0]??''}
+          onChange={e=>update({filters:{...filters,industry:e.target.value?[e.target.value]:[]}})}>
+          <option value="">Tất cả ngành nghề</option>
+          {filters.industry.length>1&&<option disabled value="selected">{filters.industry.length} ngành đã chọn</option>}
+          {Object.entries(industries).map(([value,label])=><option key={value} value={value}>{label}</option>)}
+        </select>
+        <button className="filter-toggle"  onClick={()=>showPanel('filters')}><Icon name="adjust"/> Bộ lọc{facetCount>0?' ('+facetCount+')':''}</button></div>
+        {facetCount>0&&<div className="active-filters">{facetKeys.flatMap(k=>filters[k].map(v=><button key={k+v} onClick={()=>update({filters:{...filters,[k]:filters[k].filter(x=>x!==v)}})}>{Object.entries(facets[k].choices).find(([id])=>id===v)?.[1]} ×</button>))}</div>}
+        {matches.length>0?cardGrid(matches.slice(0,size)):<div className="browse-empty"><Icon name={section==='favorites'?'heart':'search'} size={26}/><h3>{section==='favorites'&&!favorites.length?'Chưa có mẫu yêu thích':'Chưa có mẫu phù hợp'}</h3>
+          {section==='favorites'&&!favorites.length?<a href="#/templates">Chọn mẫu trong kho →</a>:<button onClick={reset}>Xóa từ khóa và bộ lọc</button>}</div>}
+        {matches.length>size&&<button className="more-cards" onClick={()=>{rememberView(route,{size:size+20});refreshSize(i=>i+1)}}>Xem thêm {Math.min(20,matches.length-size)} mẫu</button>}
+      </>}</>}
+  </main>
+  {selected&&<TemplateDetail key={selected.key} card={selected} onClose={closeDetail} onRelated={showDetail} onCreate={enter}/>}
+  {(panel==='create'||panel==='custom')&&<CreatePanel custom={panel==='custom'} busy={busy} error={problem} onClose={()=>{if(!busy)setPanel('')}} onCreate={(title,width,height,formatId)=>void open(()=>createDesign({meta:{title,width,height,formatId}}))}/>}
+  {panel==='filters'&&<FilterPanel current={filters} count={f=>findCards(q,group,f,allowed).length} onClose={()=>setPanel('')} onApply={f=>{setPanel('');update({filters:f})}}/>}
+  {panel==='keys'&&<KeysPanel onClose={()=>setPanel('')}/>}
+  {panel==='updates'&&<Updates read={read} onRead={ids=>void markRead(ids)} onClose={()=>setPanel('')}/>}
+  </div>
+}

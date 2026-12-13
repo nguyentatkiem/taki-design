@@ -1,0 +1,30 @@
+import { importDesign } from '../io/designs'
+import { readTavlaFile } from '../export/tavlaFile'
+import { DesignDoc } from '../doc/design'
+import * as Y from 'yjs'
+
+export async function openProjectFile(file:File){
+ if(!file.size||file.size>200*1024*1024)throw Error('Tệp phải nhỏ hơn 200 MiB và có dữ liệu.')
+ if(/\.json$/i.test(file.name))return (await import('./import-a02')).importA02(file)
+ const bytes=new Uint8Array(await file.arrayBuffer())
+ let parsed:ReturnType<typeof readTavlaFile>
+ try{parsed=readTavlaFile(bytes)}catch{throw Error('Cấu trúc tệp dự án bị hỏng.')}
+ if(!parsed?.update.length)throw Error('Hãy chọn tệp .takidesign, .opentempl hoặc .taki.json.')
+ const doc=new DesignDoc()
+ try{
+  Y.applyUpdate(doc.ydoc,parsed.update)
+  const {meta,pageOrder,pages,elements}=doc.snapshot
+  if(!Number.isFinite(meta.width)||!Number.isFinite(meta.height)||meta.width<=0||meta.height<=0||meta.width>15000||meta.height>15000||!pageOrder.length||pageOrder.length>250||Object.keys(elements).length>100000)throw Error()
+  if(new Set(pageOrder).size!==pageOrder.length)throw Error()
+  for(const id of pageOrder){
+    const page=pages[id]
+    if(typeof id!=='string'||!page||!Array.isArray(page.elementIds)||new Set(page.elementIds).size!==page.elementIds.length)throw Error()
+    for(const key of page.elementIds){
+      const el=elements[key]
+      if(!el||![el.x,el.y,el.w,el.h].every(Number.isFinite))throw Error()
+      if(el.type==='image'&&el.assetId&&!doc.assets.has(el.assetId))throw Error()
+    }
+  }
+ }catch{throw Error('Không thể đọc các trang trong dự án này.')}finally{doc.destroy()}
+ return importDesign(file)
+}

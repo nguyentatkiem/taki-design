@@ -1,0 +1,64 @@
+"""Rebuild gallery previews with the application's renderer and validate round trips."""
+import json, os, subprocess, time, urllib.request, base64, socket, asyncio
+from pathlib import Path
+from playwright.async_api import async_playwright
+
+root = Path(__file__).resolve().parents[1]
+editor = root/'apps/editor'
+out = Path(os.environ.get('TAKI_QA_DIR', 'qa-output/library'))
+out.mkdir(parents=True, exist_ok=True)
+covers = out/'covers'
+covers.mkdir(exist_ok=True)
+cards = json.loads((editor/'src/taki/catalog.vi.json').read_text())
+queue = asyncio.Queue()
+for index, card in enumerate(cards):
+    for style in (['base','ink','aurora'] if card['key'].startswith('cv:') else ['base']):
+        queue.put_nowait((index, style))
+
+async def run(url):
+    results, errors = [], []
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch(executable_path=os.getenv('PLAYWRIGHT_CHROMIUM_EXECUTABLE'),args=['--no-sandbox','--disable-dev-shm-usage'])
+        async def worker():
+            page = await browser.new_page()
+            await page.goto(url)
+            await page.wait_for_selector('.tk-card-main',timeout=45000)
+            while not queue.empty():
+                index, style = queue.get_nowait()
+                try:
+                    row = await page.evaluate("""async ([index,style]) => {
+                      const audit = await import('/test/render-library.ts')
+                      return audit.render(index,style)
+                    }""", [index, style])
+                    name = row['key'].replace(':','-') + '-' + style + '.webp'
+                    (covers/name).write_bytes(base64.b64decode(row.pop('cover')))
+                    results.append(row)
+                    if len(results) % 50 == 0:
+                        print(len(results), 'styles checked',flush=True)
+                except Exception as e:
+                    errors.append([cards[index]['key'],style,str(e)[:300]])
+                    if len(errors) < 6: print(errors[-1], flush=True)
+                    if len(errors) > 15: break
+        await asyncio.gather(*(worker() for _ in range(3)))
+        await browser.close()
+        (out/'renders.json').write_text(json.dumps(dict(results=results,errors=errors),indent=2))
+        print(len(results),sum(row['pages'] for row in results),sum(row['layers'] for row in results),len(errors),flush=True)
+        assert not errors and len(results)==749 and sum(row['pages'] for row in results)==1167
+
+with socket.socket() as listener:
+    listener.bind(('127.0.0.1',0))
+    port = listener.getsockname()[1]
+url = 'http://127.0.0.1:'+str(port)+'/'
+with (out/'vite.log').open('w') as log:
+    server = subprocess.Popen(['node',str(root/'node_modules/vite/bin/vite.js'),'--host','127.0.0.1','--port',str(port),'--strictPort'],cwd=editor,stdout=log,stderr=log)
+    try:
+        for _ in range(140):
+            if server.poll() is not None: raise RuntimeError('Check vite.log')
+            try:
+                urllib.request.urlopen(url,timeout=1).close()
+                break
+            except OSError: time.sleep(.1)
+        asyncio.run(run(url))
+    finally:
+        server.terminate()
+        server.wait(timeout=10)

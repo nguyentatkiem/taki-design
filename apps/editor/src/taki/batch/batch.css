@@ -1,0 +1,105 @@
+.tk-modal.wide:has(.batch-workspace) {
+  width: min(1140px, 96vw);
+  max-height: 95dvh;
+  color: #122642;
+  font-size: 14px;
+}
+.tk-modal:has(.batch-workspace) > section { padding: 0 }
+.tk-modal:has(.batch-workspace) header { margin: 0; padding: 16px 24px; border-bottom: 1px solid var(--tk-line) }
+.tk-modal:has(.batch-workspace) h2 { font-size: 20px }
+.tk-modal .batch-open, .tk-editor-header .batch-open {
+  display: inline-flex; justify-content: center; align-items: center; gap: 7px;
+  color: #174dc8; background: #edf3ff; font-weight: 600; white-space: nowrap;
+  border: 1px solid #dce7ff; border-radius: 9px; padding: 9px 13px;
+}
+.tk-modal .batch-open:hover, .tk-editor-header .batch-open:hover { background: #dce8ff }
+.tk-modal .batch-open { width: 100%; font-size: 14px }
+.batch-workspace {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 39%);
+  height: clamp(370px, calc(93dvh - 154px), 645px);
+}
+.batch-stage {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 22px 26px 17px; gap: 22px; min-width: 0; background: #f1f4f9;
+}
+.batch-caption, .batch-links, .batch-summary, .batch-column-title, .batch-footer, .batch-pager, .batch-result {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.batch-caption strong, .batch-field label span, .batch-mapping > p:not([role]), .batch-value {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.batch-caption span, .batch-pager span, .batch-input p, .batch-mapping > p, .batch-value, .batch-column-title, .batch-result {
+  color: #566880; font-size: 13px; line-height: 1.55;
+}
+.batch-caption span { flex-shrink: 0 }
+.batch-paper { min-height: 0; display: flex; justify-content: center; align-items: center; color: #687991 }
+.batch-paper img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 7px 25px #26395a21 }
+.batch-pager { justify-content: center; font-size: 13px; gap: 7px; flex-wrap: wrap }
+.batch-workspace button, .batch-footer button { color: #1351d3; background: transparent; border: 0; padding: 0; font-weight: 600 }
+.batch-workspace button:hover, .batch-footer button:hover { color: #073594 }
+.batch-workspace button:disabled, .batch-footer button:disabled { opacity: .53; cursor: default }
+.batch-workspace .tk-primary, .batch-footer .tk-primary { padding: 11px 18px; font-size: 14px }
+.batch-workspace label, .batch-field label, .batch-column-title {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: 12px; font-size: 13px;
+}
+.batch-workspace label { font-weight: 550 }
+.batch-pager button { font-size: 21px; width: 34px; height: 34px; color: #223954; background: #fff; border-radius: 8px; border: 1px solid #dce3ef }
+.batch-input, .tk-modal .batch-mapping { min-width: 0; overflow-y: auto; padding: 25px; background: white; scrollbar-width: thin }
+.batch-input { display: flex; flex-direction: column; gap: 15px }
+.batch-input h3, .batch-summary strong { font-size: 17px; letter-spacing: -.03em }
+.batch-input p { margin: -4px 0 0 }
+.batch-switch { display: flex; gap: 4px; padding: 4px; background: #f0f3f8; border-radius: 10px }
+.batch-switch button { color: #5b6d82; padding: 9px 4px; flex: 1; font-size: 13px; border-radius: 7px }
+.batch-switch button[aria-pressed=true] { color: #104acb; background: white; box-shadow: 0 2px 5px #20346312 }
+.batch-input .batch-upload {
+  min-height: 132px; display: flex; align-items: center; justify-content: center; flex-direction: column;
+  gap: 9px; background: #f5f8ff; border: 1.5px dashed #a4bdf4; border-radius: 13px;
+}
+.batch-input .batch-upload:hover { background: #ecf3ff; border-color: #2461fa }
+.batch-upload span { color: #64738a; font-size: 12px; font-weight: 450 }
+.batch-links, .batch-summary button { font-size: 13px }
+.batch-input textarea {
+  resize: vertical; min-height: 104px; padding: 11px; font: 13px/1.6 Inter, sans-serif;
+  color: var(--tk-ink); border: 1px solid #d0d9e6; border-radius: 9px;
+}
+.batch-mapping > p { margin: 5px 0 16px }
+.batch-workspace select, .batch-footer select, .batch-workspace input { padding: 9px; font-size: 13px; font-weight: 450 }
+.batch-column-title { margin: 18px 0 2px; padding-top: 16px; border-top: 1px solid var(--tk-line); font-size: 12px }
+.batch-field { padding: 7px 0 }
+.batch-value { display: block; margin-top: 4px; font-size: 12px; color: #365c92; text-align: right }
+.batch-field input { margin-top: 8px; width: 100%; box-sizing: border-box }
+.batch-mapping details { margin: 10px 0; border-top: 1px solid var(--tk-line); padding: 13px 0 0; font-size: 13px }
+.batch-mapping summary { cursor: pointer; color: #3b5271 }
+.batch-mapping .batch-blank { display: flex; gap: 7px; margin: 16px 0 6px }
+.batch-mapping .batch-note, .batch-mapping .batch-warning { font-size: 13px; padding: 10px 0; text-align: left }
+.batch-workspace [role=alert], .batch-footer [role=alert], .batch-mapping .batch-warning { color: #ab3915; line-height: 1.5 }
+.batch-footer { padding: 15px 24px; border-top: 1px solid var(--tk-line); font-size: 13px; flex-wrap: wrap }
+.batch-result { flex: 1; flex-wrap: wrap; justify-content: flex-start; color: #235a4a }
+.batch-footer progress { flex: 1; accent-color: var(--tk-blue) }
+.batch-footer progress + span { padding: 10px }
+@media (max-width: 1120px) {
+  .tk-editor-header .tk-dim { display: none }
+  .tk-editor-header .tk-title { max-width: 18vw }
+}
+@media (max-width: 890px) {
+  .tk-editor-header .batch-open svg { display: none }
+  .tk-editor-header .tk-undo, .tk-editor-header .tk-back { display: none }
+  .tk-editor-header .tk-title { margin-right: auto }
+  .batch-workspace { grid-template-columns: minmax(0, 1fr) 370px }
+  .batch-input, .tk-modal .batch-mapping, .batch-stage { padding: 15px }
+}
+@media (max-width: 720px) {
+  .batch-workspace { display: flex; height: auto; flex-direction: column }
+  .batch-stage { height: 42dvh; gap: 10px }
+  .batch-input, .tk-modal .batch-mapping { overflow: visible }
+  .batch-footer { position: sticky; bottom: 0; padding: 12px; background: #fff; gap: 6px }
+  .batch-footer .batch-result { flex-basis: 100%; font-size: 12px }
+  .batch-footer select { flex: 1 }
+  .tk-editor-header { gap: 4px !important; padding: 0 5px !important }
+  .tk-editor-header button, .tk-editor-header .batch-open, .tk-editor-header button.tk-primary { padding: 8px 6px; font-size: 12px }
+  .tk-editor-header .save-status { display: none }
+}
+@media (max-width: 480px) {
+  .tk-editor-header .tk-title, .tk-editor-header .tk-divider { display: none }
+  .batch-caption span { display: none }
+}

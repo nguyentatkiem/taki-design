@@ -1,0 +1,7945 @@
+[
+  {
+    "key": "ot:magazine-gloss-portrait",
+    "name": "Bìa tạp chí NORD",
+    "group": "Bìa tạp chí",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 25,
+    "slug": "magazine-gloss-portrait",
+    "fields": [],
+    "industries": [
+      "beauty",
+      "creative"
+    ],
+    "original": "Glossy portrait cover"
+  },
+  {
+    "key": "ot:pop-sale-burst",
+    "name": "Giảm giá giày",
+    "group": "Kinh doanh",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 10,
+    "slug": "pop-sale-burst",
+    "fields": [],
+    "industries": [
+      "beauty",
+      "retail"
+    ],
+    "original": "Sale burst flyer"
+  },
+  {
+    "key": "ot:sports-run-club-poster",
+    "name": "Câu lạc bộ chạy",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 11,
+    "slug": "sports-run-club-poster",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "events"
+    ],
+    "original": "Run club poster"
+  },
+  {
+    "key": "ot:food-menu-noodle-bar",
+    "name": "Thực đơn mì kéo tay",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 56,
+    "slug": "food-menu-noodle-bar",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Noodle bar menu, two pages"
+  },
+  {
+    "key": "ot:lux-perfume-story",
+    "name": "Nước hoa N°4",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 5,
+    "slug": "lux-perfume-story",
+    "fields": [],
+    "industries": [
+      "beauty"
+    ],
+    "original": "Fragrance story, aquatint"
+  },
+  {
+    "key": "ot:riso-cutflower-show",
+    "name": "Triển lãm hoa",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 32,
+    "slug": "riso-cutflower-show",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Cut paper flowers carousel"
+  },
+  {
+    "key": "cv:certificate-completion-dark",
+    "name": "Chứng nhận hoàn thành",
+    "group": "Chứng nhận",
+    "w": 1754,
+    "h": 1240,
+    "pages": 1,
+    "layers": 10,
+    "slug": "certificate-completion-dark",
+    "fields": [
+      "recipient_name",
+      "program",
+      "hours",
+      "date"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "Dark Premium Certificate"
+  },
+  {
+    "key": "ot:deck-swiss-grid-report",
+    "name": "Báo cáo thường niên",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 14,
+    "layers": 405,
+    "slug": "deck-swiss-grid-report",
+    "fields": [],
+    "industries": [
+      "education",
+      "business"
+    ],
+    "original": "Annual report deck"
+  },
+  {
+    "key": "cv:business-card-pro",
+    "name": "Danh thiếp chuyên nghiệp",
+    "group": "Nhận diện",
+    "w": 1050,
+    "h": 600,
+    "pages": 1,
+    "layers": 8,
+    "slug": "business-card-pro",
+    "fields": [
+      "full_name",
+      "job_title",
+      "company",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "Professional Business Card"
+  },
+  {
+    "key": "ot:sneaker-drop",
+    "name": "Giày phiên bản mới",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 5,
+    "slug": "sneaker-drop",
+    "fields": [],
+    "industries": [
+      "beauty"
+    ],
+    "original": "Sneaker drop"
+  },
+  {
+    "key": "cv:event-flyer-modern",
+    "name": "Thiệp mời sự kiện",
+    "group": "Sự kiện & poster",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 9,
+    "slug": "event-flyer-modern",
+    "fields": [
+      "event_name",
+      "date",
+      "venue",
+      "ticket_price"
+    ],
+    "industries": [
+      "events"
+    ],
+    "original": "Modern Event Flyer"
+  },
+  {
+    "key": "ot:deck-corporate-clean-pitch",
+    "name": "Giới thiệu công ty",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 15,
+    "layers": 525,
+    "slug": "deck-corporate-clean-pitch",
+    "fields": [],
+    "industries": [
+      "tech",
+      "business"
+    ],
+    "original": "Startup pitch deck"
+  },
+  {
+    "key": "ot:tech-release-og",
+    "name": "Ra mắt sản phẩm",
+    "group": "Mạng xã hội",
+    "w": 1200,
+    "h": 630,
+    "pages": 1,
+    "layers": 30,
+    "slug": "tech-release-og",
+    "fields": [],
+    "industries": [
+      "tech",
+      "retail"
+    ],
+    "original": "Release card"
+  },
+  {
+    "key": "ot:pop-thumb-shout",
+    "name": "Ảnh bìa video",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 9,
+    "slug": "pop-thumb-shout",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Video thumbnail"
+  },
+  {
+    "key": "ot:corporate-product-sheet",
+    "name": "Giới thiệu sản phẩm",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 47,
+    "slug": "corporate-product-sheet",
+    "fields": [],
+    "industries": [
+      "retail",
+      "business"
+    ],
+    "original": "Product one pager"
+  },
+  {
+    "key": "ot:quarter-deck",
+    "name": "Báo cáo quý",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 17,
+    "slug": "quarter-deck",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Quarter in review"
+  },
+  {
+    "key": "ot:business-card",
+    "name": "Danh thiếp hai mặt",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 5,
+    "slug": "business-card",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Business card"
+  },
+  {
+    "key": "ot:certificate",
+    "name": "Bằng chứng nhận",
+    "group": "Chứng nhận",
+    "w": 1123,
+    "h": 794,
+    "pages": 1,
+    "layers": 10,
+    "slug": "certificate",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Certificate"
+  },
+  {
+    "key": "ot:sale-story",
+    "name": "Ưu đãi hôm nay",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 4,
+    "slug": "sale-story",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Sale story"
+  },
+  {
+    "key": "ot:weekly-planner",
+    "name": "Kế hoạch tuần",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 13,
+    "slug": "weekly-planner",
+    "fields": [],
+    "industries": [
+      "business",
+      "community"
+    ],
+    "original": "Weekly planner"
+  },
+  {
+    "key": "ot:quote-carousel",
+    "name": "Bộ ba trích dẫn",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 12,
+    "slug": "quote-carousel",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Carousel: three quotes"
+  },
+  {
+    "key": "cv:certificate-excellence",
+    "name": "Chứng nhận xuất sắc",
+    "group": "Chứng nhận",
+    "w": 1754,
+    "h": 1240,
+    "pages": 1,
+    "layers": 15,
+    "slug": "certificate-excellence",
+    "fields": [
+      "recipient_name",
+      "course_name",
+      "date",
+      "presenter_name"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "Certificate of Excellence"
+  },
+  {
+    "key": "cv:certificate-achievement-modern",
+    "name": "Chứng nhận thành tích",
+    "group": "Chứng nhận",
+    "w": 1754,
+    "h": 1240,
+    "pages": 1,
+    "layers": 10,
+    "slug": "certificate-achievement-modern",
+    "fields": [
+      "recipient_name",
+      "achievement",
+      "date",
+      "organisation"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "Modern Achievement Certificate"
+  },
+  {
+    "key": "cv:certificate-appreciation",
+    "name": "Giấy ghi nhận",
+    "group": "Chứng nhận",
+    "w": 1754,
+    "h": 1240,
+    "pages": 1,
+    "layers": 11,
+    "slug": "certificate-appreciation",
+    "fields": [
+      "recipient_name",
+      "reason",
+      "date",
+      "from"
+    ],
+    "industries": [
+      "education",
+      "creative"
+    ],
+    "original": "Appreciation Certificate"
+  },
+  {
+    "key": "cv:business-card-creative",
+    "name": "Danh thiếp sáng tạo",
+    "group": "Nhận diện",
+    "w": 1050,
+    "h": 600,
+    "pages": 1,
+    "layers": 8,
+    "slug": "business-card-creative",
+    "fields": [
+      "full_name",
+      "role",
+      "handle",
+      "website"
+    ],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Creative Business Card"
+  },
+  {
+    "key": "cv:business-card-minimal",
+    "name": "Danh thiếp tối giản",
+    "group": "Nhận diện",
+    "w": 1050,
+    "h": 600,
+    "pages": 1,
+    "layers": 6,
+    "slug": "business-card-minimal",
+    "fields": [
+      "full_name",
+      "title",
+      "email",
+      "phone"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "Minimal Business Card"
+  },
+  {
+    "key": "cv:quote-post-elegant",
+    "name": "Trích dẫn thanh lịch",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 5,
+    "slug": "quote-post-elegant",
+    "fields": [
+      "quote",
+      "author"
+    ],
+    "industries": [
+      "community"
+    ],
+    "original": "Elegant Quote Post"
+  },
+  {
+    "key": "cv:quote-post-bold",
+    "name": "Trích dẫn nổi bật",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 5,
+    "slug": "quote-post-bold",
+    "fields": [
+      "quote",
+      "author",
+      "handle"
+    ],
+    "industries": [
+      "community"
+    ],
+    "original": "Bold Quote Post"
+  },
+  {
+    "key": "cv:event-story-festive",
+    "name": "Sự kiện lễ hội",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 9,
+    "slug": "event-story-festive",
+    "fields": [
+      "event_name",
+      "date",
+      "location"
+    ],
+    "industries": [
+      "events"
+    ],
+    "original": "Festive Event Story"
+  },
+  {
+    "key": "cv:invoice-smart",
+    "name": "Hóa đơn dịch vụ",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 16,
+    "slug": "invoice-smart",
+    "fields": [
+      "invoice_no",
+      "client_name",
+      "due_date",
+      "amount"
+    ],
+    "industries": [
+      "retail",
+      "business"
+    ],
+    "original": "Smart Invoice"
+  },
+  {
+    "key": "ot:riso-img-fish-fair",
+    "name": "Hội chợ cá",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 14,
+    "slug": "riso-img-fish-fair",
+    "fields": [],
+    "industries": [
+      "food",
+      "retail",
+      "events"
+    ],
+    "original": "Fish fair poster"
+  },
+  {
+    "key": "ot:magazine-hand-lettered",
+    "name": "Gốm thủ công",
+    "group": "Bìa tạp chí",
+    "w": 1000,
+    "h": 1500,
+    "pages": 1,
+    "layers": 7,
+    "slug": "magazine-hand-lettered",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Hand lettered cover"
+  },
+  {
+    "key": "ot:riso-img-golden-hour",
+    "name": "Dạo phố lúc hoàng hôn",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 6,
+    "slug": "riso-img-golden-hour",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Evening walks poster"
+  },
+  {
+    "key": "ot:magazine-issue-set",
+    "name": "Âm nhạc LOUD",
+    "group": "Bìa tạp chí",
+    "w": 794,
+    "h": 1123,
+    "pages": 3,
+    "layers": 33,
+    "slug": "magazine-issue-set",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Issue pages set"
+  },
+  {
+    "key": "ot:deck-tech-mono-talk",
+    "name": "Hội thảo công nghệ",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 14,
+    "layers": 632,
+    "slug": "deck-tech-mono-talk",
+    "fields": [],
+    "industries": [
+      "education",
+      "tech"
+    ],
+    "original": "Technical talk deck"
+  },
+  {
+    "key": "ot:pop-bento-fest",
+    "name": "Lễ hội bento",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 34,
+    "slug": "pop-bento-fest",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Bento festival poster"
+  },
+  {
+    "key": "ot:asia-ramen-crawl",
+    "name": "Hành trình ẩm thực",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 42,
+    "slug": "asia-ramen-crawl",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Ramen crawl carousel"
+  },
+  {
+    "key": "ot:tech-ring-lime",
+    "name": "Vòng kết nối",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 142,
+    "slug": "tech-ring-lime",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events"
+    ],
+    "original": "Ring diagram poster"
+  },
+  {
+    "key": "ot:brutalist-lookbook",
+    "name": "Bộ sưu tập thời trang",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 28,
+    "slug": "brutalist-lookbook",
+    "fields": [],
+    "industries": [
+      "beauty",
+      "retail",
+      "creative"
+    ],
+    "original": "Lookbook carousel"
+  },
+  {
+    "key": "ot:deck-swiss-grid-talk",
+    "name": "Hội nghị chuyên đề",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 14,
+    "layers": 199,
+    "slug": "deck-swiss-grid-talk",
+    "fields": [],
+    "industries": [
+      "education",
+      "events"
+    ],
+    "original": "Conference talk deck"
+  },
+  {
+    "key": "ot:deck-swiss-grid-portfolio",
+    "name": "Hồ sơ năng lực studio dạng lưới",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 14,
+    "layers": 230,
+    "slug": "deck-swiss-grid-portfolio",
+    "fields": [],
+    "industries": [
+      "education",
+      "business",
+      "creative"
+    ],
+    "original": "Studio portfolio deck"
+  },
+  {
+    "key": "ot:swiss-lecture-poster",
+    "name": "Áp phích bài giảng",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 10,
+    "slug": "swiss-lecture-poster",
+    "fields": [],
+    "industries": [
+      "education",
+      "events",
+      "creative"
+    ],
+    "original": "Lecture poster"
+  },
+  {
+    "key": "ot:swiss-repeat-headline",
+    "name": "Tiêu đề lặp nhịp",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 43,
+    "slug": "swiss-repeat-headline",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Repeat headline poster"
+  },
+  {
+    "key": "ot:swiss-giant-ampersand",
+    "name": "Dấu và khổ lớn",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 9,
+    "slug": "swiss-giant-ampersand",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Giant ampersand poster"
+  },
+  {
+    "key": "ot:swiss-ribbons",
+    "name": "Dải màu giao nhau",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 9,
+    "slug": "swiss-ribbons",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Crossing ribbons poster"
+  },
+  {
+    "key": "ot:swiss-overprint-cross",
+    "name": "Dấu cộng in chồng",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 14,
+    "slug": "swiss-overprint-cross",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Overprint cross"
+  },
+  {
+    "key": "ot:swiss-outline-numerals",
+    "name": "Chữ số nét viền",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 8,
+    "slug": "swiss-outline-numerals",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Outline numerals poster"
+  },
+  {
+    "key": "ot:swiss-calendar-month",
+    "name": "Lịch tháng tối giản",
+    "group": "Tài liệu & in ấn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 50,
+    "slug": "swiss-calendar-month",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Month calendar"
+  },
+  {
+    "key": "ot:swiss-planes",
+    "name": "Mảng màu hình học",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 8,
+    "slug": "swiss-planes",
+    "fields": [],
+    "industries": [
+      "education",
+      "events",
+      "creative"
+    ],
+    "original": "Colour planes poster"
+  },
+  {
+    "key": "ot:swiss-two-circles",
+    "name": "Hai vòng tròn",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 6,
+    "slug": "swiss-two-circles",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Two circles poster"
+  },
+  {
+    "key": "ot:swiss-block-programme",
+    "name": "Chương trình sự kiện theo khối",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 37,
+    "slug": "swiss-block-programme",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Block programme"
+  },
+  {
+    "key": "ot:swiss-cropped-word",
+    "name": "Tiêu đề tràn lề",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 6,
+    "slug": "swiss-cropped-word",
+    "fields": [],
+    "industries": [
+      "food",
+      "events",
+      "creative"
+    ],
+    "original": "Cropped word poster"
+  },
+  {
+    "key": "ot:swiss-circle-grid",
+    "name": "Lưới chấm tròn",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 13,
+    "slug": "swiss-circle-grid",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Circle grid poster"
+  },
+  {
+    "key": "ot:swiss-pixel-dissolve",
+    "name": "Hiệu ứng điểm ảnh tan biến",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 195,
+    "slug": "swiss-pixel-dissolve",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events",
+      "creative"
+    ],
+    "original": "Pixel dissolve poster"
+  },
+  {
+    "key": "ot:swiss-halftone-circle",
+    "name": "Khối cầu bán sắc",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 837,
+    "slug": "swiss-halftone-circle",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Halftone sphere poster"
+  },
+  {
+    "key": "ot:swiss-lineup-story",
+    "name": "Lịch diễn xanh lam",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 16,
+    "slug": "swiss-lineup-story",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Blue lineup story"
+  },
+  {
+    "key": "ot:swiss-hairline-index",
+    "name": "Mục lục nét mảnh",
+    "group": "Sự kiện & poster",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 39,
+    "slug": "swiss-hairline-index",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Hairline index sheet"
+  },
+  {
+    "key": "ot:swiss-name-card",
+    "name": "Danh thiếp kẻ ô",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 10,
+    "slug": "swiss-name-card",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Grid business card"
+  },
+  {
+    "key": "ot:swiss-stripe-banner",
+    "name": "Băng rôn sọc màu",
+    "group": "Sự kiện & poster",
+    "w": 1200,
+    "h": 400,
+    "pages": 1,
+    "layers": 18,
+    "slug": "swiss-stripe-banner",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Stripe event banner"
+  },
+  {
+    "key": "ot:swiss-thumb-numerals",
+    "name": "Bìa video với số lớn",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 6,
+    "slug": "swiss-thumb-numerals",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Numerals video thumbnail"
+  },
+  {
+    "key": "ot:swiss-save-the-date",
+    "name": "Thiệp báo ngày hẹn",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 1,
+    "layers": 7,
+    "slug": "swiss-save-the-date",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Save the date invite"
+  },
+  {
+    "key": "ot:swiss-exhibition-photos",
+    "name": "Triển lãm nhiếp ảnh",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 12,
+    "slug": "swiss-exhibition-photos",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Exhibition poster with photos"
+  },
+  {
+    "key": "ot:swiss-lecture-deck",
+    "name": "Bài giảng trên lớp",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 5,
+    "layers": 67,
+    "slug": "swiss-lecture-deck",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Lecture deck"
+  },
+  {
+    "key": "ot:swiss-portfolio-deck",
+    "name": "Hồ sơ studio điểm ảnh",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 5,
+    "layers": 61,
+    "slug": "swiss-portfolio-deck",
+    "fields": [],
+    "industries": [
+      "education",
+      "business",
+      "creative"
+    ],
+    "original": "Studio portfolio deck"
+  },
+  {
+    "key": "ot:swiss-annual-numbers",
+    "name": "Báo cáo số liệu năm",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 5,
+    "layers": 73,
+    "slug": "swiss-annual-numbers",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Annual numbers deck"
+  },
+  {
+    "key": "ot:swiss-carousel-rules",
+    "name": "Bộ ảnh các nguyên tắc",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 5,
+    "layers": 52,
+    "slug": "swiss-carousel-rules",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Rules carousel"
+  },
+  {
+    "key": "ot:pixel-ticket-bird",
+    "name": "Vé sự kiện điểm ảnh",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 57,
+    "slug": "pixel-ticket-bird",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events",
+      "creative"
+    ],
+    "original": "Pixel ticket"
+  },
+  {
+    "key": "ot:pixel-maze-poster",
+    "name": "Mê cung",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 108,
+    "slug": "pixel-maze-poster",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events"
+    ],
+    "original": "Maze poster"
+  },
+  {
+    "key": "ot:pixel-face-poster",
+    "name": "Chân dung điểm ảnh",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 25,
+    "slug": "pixel-face-poster",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events",
+      "creative"
+    ],
+    "original": "Face poster"
+  },
+  {
+    "key": "ot:pixel-eye-mosaic",
+    "name": "Đôi mắt khảm màu",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 123,
+    "slug": "pixel-eye-mosaic",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events",
+      "creative"
+    ],
+    "original": "Eye mosaic"
+  },
+  {
+    "key": "ot:pixel-hourglass-story",
+    "name": "Đồng hồ cát",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 85,
+    "slug": "pixel-hourglass-story",
+    "fields": [],
+    "industries": [
+      "tech",
+      "business"
+    ],
+    "original": "Hourglass story"
+  },
+  {
+    "key": "ot:pixel-mask-portrait",
+    "name": "Bìa mặt nạ điểm ảnh",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 21,
+    "slug": "pixel-mask-portrait",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events",
+      "creative"
+    ],
+    "original": "Pixel mask cover"
+  },
+  {
+    "key": "ot:pixel-focus-pull",
+    "name": "Điểm lấy nét",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 667,
+    "slug": "pixel-focus-pull",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events",
+      "creative"
+    ],
+    "original": "Focus pull poster"
+  },
+  {
+    "key": "ot:pixel-bitmap-word",
+    "name": "Chữ dạng điểm ảnh",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 242,
+    "slug": "pixel-bitmap-word",
+    "fields": [],
+    "industries": [
+      "tech",
+      "retail",
+      "creative"
+    ],
+    "original": "Bitmap word"
+  },
+  {
+    "key": "ot:pixel-dissolve-block",
+    "name": "Khối tan biến",
+    "group": "Kinh doanh",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 69,
+    "slug": "pixel-dissolve-block",
+    "fields": [],
+    "industries": [
+      "tech",
+      "creative"
+    ],
+    "original": "Dissolving block"
+  },
+  {
+    "key": "ot:pixel-ribbon-poster",
+    "name": "Dải ruy băng",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 201,
+    "slug": "pixel-ribbon-poster",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events",
+      "creative"
+    ],
+    "original": "Ribbon poster"
+  },
+  {
+    "key": "ot:pixel-numeral-carousel",
+    "name": "Bộ ảnh chữ số",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 270,
+    "slug": "pixel-numeral-carousel",
+    "fields": [],
+    "industries": [
+      "tech",
+      "creative"
+    ],
+    "original": "Numeral carousel"
+  },
+  {
+    "key": "ot:pixel-game-night",
+    "name": "Đêm trò chơi điểm ảnh",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 607,
+    "slug": "pixel-game-night",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events"
+    ],
+    "original": "Game night poster"
+  },
+  {
+    "key": "ot:pixel-falling-blocks",
+    "name": "Khối màu rơi",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 36,
+    "slug": "pixel-falling-blocks",
+    "fields": [],
+    "industries": [
+      "tech",
+      "creative"
+    ],
+    "original": "Falling blocks story"
+  },
+  {
+    "key": "ot:pixel-annual-numerals",
+    "name": "Áp phích báo cáo năm",
+    "group": "Tài liệu & in ấn",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 37,
+    "slug": "pixel-annual-numerals",
+    "fields": [],
+    "industries": [
+      "tech",
+      "business",
+      "events",
+      "creative"
+    ],
+    "original": "Annual report poster"
+  },
+  {
+    "key": "ot:pixel-wizard-poster",
+    "name": "Nhấn để bắt đầu",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 42,
+    "slug": "pixel-wizard-poster",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events",
+      "creative"
+    ],
+    "original": "Press start poster"
+  },
+  {
+    "key": "ot:pixel-dot-pear",
+    "name": "Ma trận chấm màu",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 383,
+    "slug": "pixel-dot-pear",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events",
+      "creative"
+    ],
+    "original": "Dot matrix colour poster"
+  },
+  {
+    "key": "ot:pixel-led-strips",
+    "name": "Dải đèn LED",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 727,
+    "slug": "pixel-led-strips",
+    "fields": [],
+    "industries": [
+      "tech",
+      "retail",
+      "events"
+    ],
+    "original": "LED strips poster"
+  },
+  {
+    "key": "ot:pixel-green-frame",
+    "name": "Khung bậc thang",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 21,
+    "slug": "pixel-green-frame",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events"
+    ],
+    "original": "Stepped frame poster"
+  },
+  {
+    "key": "ot:pixel-cursor-card",
+    "name": "Danh thiếp con trỏ",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 56,
+    "slug": "pixel-cursor-card",
+    "fields": [],
+    "industries": [
+      "tech",
+      "business"
+    ],
+    "original": "Cursor business card"
+  },
+  {
+    "key": "ot:pixel-review-deck",
+    "name": "Tổng kết quý dạng điểm ảnh",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 5,
+    "layers": 576,
+    "slug": "pixel-review-deck",
+    "fields": [],
+    "industries": [
+      "tech",
+      "business",
+      "creative"
+    ],
+    "original": "Quarterly review deck"
+  },
+  {
+    "key": "ot:pixel-cafe-menu",
+    "name": "Thực đơn cà phê điểm ảnh",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 100,
+    "slug": "pixel-cafe-menu",
+    "fields": [],
+    "industries": [
+      "food",
+      "tech",
+      "creative"
+    ],
+    "original": "Cafe menu"
+  },
+  {
+    "key": "ot:pixel-question-quiz",
+    "name": "Dấu hỏi lớn",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 24,
+    "slug": "pixel-question-quiz",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events"
+    ],
+    "original": "Question mark poster"
+  },
+  {
+    "key": "ot:deck-tech-mono-roadmap",
+    "name": "Lộ trình phát triển sản phẩm",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 15,
+    "layers": 709,
+    "slug": "deck-tech-mono-roadmap",
+    "fields": [],
+    "industries": [
+      "tech",
+      "retail",
+      "business"
+    ],
+    "original": "Product roadmap deck"
+  },
+  {
+    "key": "ot:deck-tech-mono-research",
+    "name": "Kết quả nghiên cứu",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 15,
+    "layers": 704,
+    "slug": "deck-tech-mono-research",
+    "fields": [],
+    "industries": [
+      "education",
+      "tech",
+      "business"
+    ],
+    "original": "Research findings deck"
+  },
+  {
+    "key": "ot:tech-stepped-blocks",
+    "name": "Khối bậc thang",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 32,
+    "slug": "tech-stepped-blocks",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events"
+    ],
+    "original": "Stepped blocks poster"
+  },
+  {
+    "key": "ot:tech-blueprint-spec",
+    "name": "Thông số bản vẽ kỹ thuật",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 125,
+    "slug": "tech-blueprint-spec",
+    "fields": [],
+    "industries": [
+      "tech",
+      "retail",
+      "events"
+    ],
+    "original": "Blueprint spec poster"
+  },
+  {
+    "key": "ot:tech-lime-log",
+    "name": "Nhật ký xanh chanh",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 11,
+    "slug": "tech-lime-log",
+    "fields": [],
+    "industries": [
+      "tech"
+    ],
+    "original": "Lime log post"
+  },
+  {
+    "key": "ot:tech-assembly-04",
+    "name": "Hướng dẫn lắp ráp",
+    "group": "Sự kiện & poster",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 26,
+    "slug": "tech-assembly-04",
+    "fields": [],
+    "industries": [
+      "education",
+      "tech"
+    ],
+    "original": "Assembly manual page"
+  },
+  {
+    "key": "ot:tech-dot-matrix",
+    "name": "Ma trận chấm",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 297,
+    "slug": "tech-dot-matrix",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events"
+    ],
+    "original": "Dot matrix poster"
+  },
+  {
+    "key": "ot:tech-systems-deck",
+    "name": "Đánh giá hệ thống",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 82,
+    "slug": "tech-systems-deck",
+    "fields": [],
+    "industries": [
+      "tech",
+      "business"
+    ],
+    "original": "Systems review deck"
+  },
+  {
+    "key": "ot:tech-node-story",
+    "name": "Mạng lưới kết nối",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 12,
+    "slug": "tech-node-story",
+    "fields": [],
+    "industries": [
+      "tech"
+    ],
+    "original": "Node story"
+  },
+  {
+    "key": "ot:tech-card",
+    "name": "Danh thiếp chữ đơn cách",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 20,
+    "slug": "tech-card",
+    "fields": [],
+    "industries": [
+      "tech",
+      "business",
+      "creative"
+    ],
+    "original": "Mono business card"
+  },
+  {
+    "key": "ot:asia-night-market",
+    "name": "Chợ đêm",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 6,
+    "slug": "asia-night-market",
+    "fields": [],
+    "industries": [
+      "retail",
+      "events"
+    ],
+    "original": "Night market poster"
+  },
+  {
+    "key": "ot:asia-kanji-museum",
+    "name": "Triển lãm nghệ thuật giấy",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 10,
+    "slug": "asia-kanji-museum",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Paper exhibition poster"
+  },
+  {
+    "key": "ot:asia-red-dots",
+    "name": "Hội chợ gốm sứ",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 17,
+    "slug": "asia-red-dots",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Ceramics fair poster"
+  },
+  {
+    "key": "ot:asia-club-lineup",
+    "name": "Đêm nhạc câu lạc bộ",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 29,
+    "slug": "asia-club-lineup",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Club night story"
+  },
+  {
+    "key": "ot:asia-onigiri-label",
+    "name": "Thực đơn cơm nắm",
+    "group": "Ẩm thực",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "asia-onigiri-label",
+    "fields": [],
+    "industries": [
+      "food",
+      "creative"
+    ],
+    "original": "Rice ball menu card"
+  },
+  {
+    "key": "ot:asia-pixel-city",
+    "name": "Đài phát thanh City Pop",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 6,
+    "slug": "asia-pixel-city",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events"
+    ],
+    "original": "City pop radio post"
+  },
+  {
+    "key": "ot:asia-long-summer",
+    "name": "Lớp học hè",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 8,
+    "slug": "asia-long-summer",
+    "fields": [],
+    "industries": [
+      "education",
+      "events"
+    ],
+    "original": "Summer school poster"
+  },
+  {
+    "key": "ot:asia-izakaya-menu",
+    "name": "Thực đơn quán Nhật",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 70,
+    "slug": "asia-izakaya-menu",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Izakaya menu"
+  },
+  {
+    "key": "ot:asia-design-week-deck",
+    "name": "Tuần lễ thiết kế",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 24,
+    "slug": "asia-design-week-deck",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Design week deck"
+  },
+  {
+    "key": "ot:asia-season-end-burst",
+    "name": "Tờ rơi giảm giá cuối mùa",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 6,
+    "slug": "asia-season-end-burst",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Season end sale flyer"
+  },
+  {
+    "key": "ot:asia-open-call-banner",
+    "name": "Băng rôn mời tham gia",
+    "group": "Kinh doanh",
+    "w": 1200,
+    "h": 400,
+    "pages": 1,
+    "layers": 5,
+    "slug": "asia-open-call-banner",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Open call banner"
+  },
+  {
+    "key": "ot:riso-plant-swap",
+    "name": "Ngày hội trao đổi cây",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 8,
+    "slug": "riso-plant-swap",
+    "fields": [],
+    "industries": [
+      "retail",
+      "events",
+      "community"
+    ],
+    "original": "Plant swap poster"
+  },
+  {
+    "key": "ot:riso-three-inks-deck",
+    "name": "Lớp in ba màu",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 38,
+    "slug": "riso-three-inks-deck",
+    "fields": [],
+    "industries": [
+      "education",
+      "creative"
+    ],
+    "original": "Three inks workshop deck"
+  },
+  {
+    "key": "ot:riso-tomato-zine",
+    "name": "Sổ công thức cà chua",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 21,
+    "slug": "riso-tomato-zine",
+    "fields": [],
+    "industries": [
+      "food",
+      "creative"
+    ],
+    "original": "Recipe zine, tomatoes"
+  },
+  {
+    "key": "ot:riso-night-swim",
+    "name": "Lịch bơi đêm",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "slug": "riso-night-swim",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "events"
+    ],
+    "original": "Night swim lineup story"
+  },
+  {
+    "key": "ot:riso-open-studio-cover",
+    "name": "Bìa ngày mở cửa studio",
+    "group": "Mạng xã hội",
+    "w": 1640,
+    "h": 624,
+    "pages": 1,
+    "layers": 5,
+    "slug": "riso-open-studio-cover",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Open studio cover"
+  },
+  {
+    "key": "ot:riso-low-tide-issue",
+    "name": "Bìa tạp chí hai màu",
+    "group": "Tài liệu & in ấn",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 8,
+    "slug": "riso-low-tide-issue",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Zine cover, duotone"
+  },
+  {
+    "key": "ot:riso-studio-card",
+    "name": "Danh thiếp xưởng in",
+    "group": "Kinh doanh",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 16,
+    "slug": "riso-studio-card",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Print studio card"
+  },
+  {
+    "key": "ot:riso-img-field-flowers",
+    "name": "Chợ hoa anh túc",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 3,
+    "slug": "riso-img-field-flowers",
+    "fields": [],
+    "industries": [
+      "retail",
+      "events"
+    ],
+    "original": "Flower market, printed poppies"
+  },
+  {
+    "key": "ot:riso-img-poppy-carousel",
+    "name": "Bộ ảnh hoa anh túc",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 10,
+    "slug": "riso-img-poppy-carousel",
+    "fields": [],
+    "industries": [
+      "retail",
+      "creative"
+    ],
+    "original": "Poppy print carousel"
+  },
+  {
+    "key": "ot:riso-img-fish-menu",
+    "name": "Thực đơn cá hai trang",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 19,
+    "slug": "riso-img-fish-menu",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Fish menu, two pages"
+  },
+  {
+    "key": "ot:riso-img-pool-slides",
+    "name": "Câu lạc bộ bơi lội",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 26,
+    "slug": "riso-img-pool-slides",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "events"
+    ],
+    "original": "Pool club slides"
+  },
+  {
+    "key": "ot:riso-img-pool-story",
+    "name": "Khoảnh khắc bên hồ bơi",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 4,
+    "slug": "riso-img-pool-story",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "events"
+    ],
+    "original": "Pool story"
+  },
+  {
+    "key": "ot:deck-brutalist-brand",
+    "name": "Bài thuyết trình ra mắt sản phẩm",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 14,
+    "layers": 325,
+    "slug": "deck-brutalist-brand",
+    "fields": [],
+    "industries": [
+      "tech",
+      "retail",
+      "business",
+      "creative"
+    ],
+    "original": "Product launch deck"
+  },
+  {
+    "key": "ot:deck-brutalist-agency",
+    "name": "Giới thiệu năng lực studio",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 15,
+    "layers": 318,
+    "slug": "deck-brutalist-agency",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Studio credentials deck"
+  },
+  {
+    "key": "ot:deck-brutalist-recap",
+    "name": "Tổng kết sự kiện",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 14,
+    "layers": 315,
+    "slug": "deck-brutalist-recap",
+    "fields": [],
+    "industries": [
+      "business",
+      "events"
+    ],
+    "original": "Event recap deck"
+  },
+  {
+    "key": "ot:brutalist-giant-numeral",
+    "name": "Chữ số khổ lớn",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 11,
+    "slug": "brutalist-giant-numeral",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Giant numeral poster"
+  },
+  {
+    "key": "ot:brutalist-letter-block",
+    "name": "Khối bốn chữ cái",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 8,
+    "slug": "brutalist-letter-block",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Four letter block"
+  },
+  {
+    "key": "ot:brutalist-redacted",
+    "name": "Tuyên ngôn gạch đen",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 17,
+    "slug": "brutalist-redacted",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Redacted statement"
+  },
+  {
+    "key": "ot:brutalist-staircase",
+    "name": "Bậc thang chữ",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 14,
+    "slug": "brutalist-staircase",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Staircase poster"
+  },
+  {
+    "key": "ot:brutalist-schedule",
+    "name": "Lịch bài giảng",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 29,
+    "slug": "brutalist-schedule",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Lecture schedule"
+  },
+  {
+    "key": "ot:brutalist-red-arrow",
+    "name": "Mũi tên đỏ",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 8,
+    "slug": "brutalist-red-arrow",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Red arrow story"
+  },
+  {
+    "key": "ot:brutalist-split-slab",
+    "name": "Tờ rơi chia đôi",
+    "group": "Tài liệu & in ấn",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 12,
+    "slug": "brutalist-split-slab",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Split slab flyer"
+  },
+  {
+    "key": "ot:brutalist-report-slides",
+    "name": "Báo cáo theo khối",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 37,
+    "slug": "brutalist-report-slides",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Report slides"
+  },
+  {
+    "key": "ot:brutalist-concrete-photo",
+    "name": "Bê tông và sắc đỏ",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "brutalist-concrete-photo",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Concrete and red"
+  },
+  {
+    "key": "ot:brutalist-price-list",
+    "name": "Bảng giá",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 46,
+    "slug": "brutalist-price-list",
+    "fields": [],
+    "industries": [
+      "food",
+      "retail"
+    ],
+    "original": "Price list"
+  },
+  {
+    "key": "ot:brutalist-cover-banner",
+    "name": "Ảnh bìa chữ tràn khung",
+    "group": "Mạng xã hội",
+    "w": 1640,
+    "h": 624,
+    "pages": 1,
+    "layers": 6,
+    "slug": "brutalist-cover-banner",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Cropped word cover"
+  },
+  {
+    "key": "ot:bauhaus-room-for-light",
+    "name": "Ô chữ hình học",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 16,
+    "slug": "bauhaus-room-for-light",
+    "fields": [],
+    "industries": [
+      "education",
+      "events",
+      "creative"
+    ],
+    "original": "Letter grid poster"
+  },
+  {
+    "key": "ot:bauhaus-checker-warp",
+    "name": "Bàn cờ biến dạng",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 8,
+    "slug": "bauhaus-checker-warp",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Checker warp poster"
+  },
+  {
+    "key": "ot:bauhaus-sun-blocks",
+    "name": "Mặt trời và khối màu",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 4,
+    "slug": "bauhaus-sun-blocks",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Sun and blocks poster"
+  },
+  {
+    "key": "ot:bauhaus-dot-grid",
+    "name": "Ngày mở cửa studio",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 4,
+    "slug": "bauhaus-dot-grid",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Open studio dot grid"
+  },
+  {
+    "key": "ot:bauhaus-tube-lines-story",
+    "name": "Đường ống sắc màu",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 6,
+    "slug": "bauhaus-tube-lines-story",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Tube lines story"
+  },
+  {
+    "key": "ot:bauhaus-shapes-carousel",
+    "name": "Bộ ảnh thiết kế cơ bản",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 20,
+    "slug": "bauhaus-shapes-carousel",
+    "fields": [],
+    "industries": [
+      "education",
+      "creative"
+    ],
+    "original": "Design basics carousel"
+  },
+  {
+    "key": "ot:bauhaus-workshop-deck",
+    "name": "Bài trình chiếu hội thảo",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 32,
+    "slug": "bauhaus-workshop-deck",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Workshop deck"
+  },
+  {
+    "key": "ot:bauhaus-trio-flyer",
+    "name": "Tờ rơi chuỗi bài giảng",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 6,
+    "slug": "bauhaus-trio-flyer",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Lecture series flyer"
+  },
+  {
+    "key": "ot:seventies-city-arches",
+    "name": "Vòm cửa thành phố",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 9,
+    "slug": "seventies-city-arches",
+    "fields": [],
+    "industries": [
+      "travel",
+      "events"
+    ],
+    "original": "City arches poster"
+  },
+  {
+    "key": "ot:seventies-stacked-hello",
+    "name": "Thông báo chào mừng",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "seventies-stacked-hello",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Hello announcement"
+  },
+  {
+    "key": "ot:seventies-sun-reflection",
+    "name": "Chuỗi sự kiện mùa hè",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 4,
+    "slug": "seventies-sun-reflection",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Summer sessions square"
+  },
+  {
+    "key": "ot:seventies-sun-festival-story",
+    "name": "Lễ hội mặt trời",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 6,
+    "slug": "seventies-sun-festival-story",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Sun festival story"
+  },
+  {
+    "key": "ot:seventies-ribbon-thumb",
+    "name": "Bìa video ruy băng",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 5,
+    "slug": "seventies-ribbon-thumb",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Ribbon thumbnail"
+  },
+  {
+    "key": "ot:seventies-radial-sleeve",
+    "name": "Bìa đĩa nhạc tia tròn",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 7,
+    "slug": "seventies-radial-sleeve",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Radial record sleeve"
+  },
+  {
+    "key": "ot:seventies-diner-menu",
+    "name": "Thực đơn quán ăn",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 56,
+    "slug": "seventies-diner-menu",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Diner menu"
+  },
+  {
+    "key": "ot:seventies-carousel-fern",
+    "name": "Bộ ảnh mẹo hay",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 22,
+    "slug": "seventies-carousel-fern",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Tips carousel"
+  },
+  {
+    "key": "ot:seventies-update-deck",
+    "name": "Cập nhật hoạt động năm",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 32,
+    "slug": "seventies-update-deck",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Annual update deck"
+  },
+  {
+    "key": "ot:seventies-block-party-flyer",
+    "name": "Tiệc đường phố",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 9,
+    "slug": "seventies-block-party-flyer",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Block party flyer"
+  },
+  {
+    "key": "ot:rave-smiley-flyer",
+    "name": "Tờ rơi mặt cười",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 20,
+    "slug": "rave-smiley-flyer",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Smiley flyer"
+  },
+  {
+    "key": "ot:rave-warp-lime",
+    "name": "Chữ uốn lượn",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 10,
+    "slug": "rave-warp-lime",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Warped word poster"
+  },
+  {
+    "key": "ot:rave-lineup-story",
+    "name": "Danh sách nghệ sĩ",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 16,
+    "slug": "rave-lineup-story",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Lineup story"
+  },
+  {
+    "key": "ot:rave-xerox-boxed",
+    "name": "Tờ rơi chia ô thông tin",
+    "group": "Sự kiện & poster",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 19,
+    "slug": "rave-xerox-boxed",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Boxed info flyer"
+  },
+  {
+    "key": "ot:rave-pixel-glitch",
+    "name": "Bài đăng nhiễu điểm ảnh",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 16,
+    "slug": "rave-pixel-glitch",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events",
+      "creative"
+    ],
+    "original": "Pixel glitch post"
+  },
+  {
+    "key": "ot:rave-hot-number",
+    "name": "Tờ rơi số nổi bật",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 11,
+    "slug": "rave-hot-number",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Hot number flyer"
+  },
+  {
+    "key": "ot:rave-carousel-night",
+    "name": "Bộ ảnh lịch diễn đêm",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 39,
+    "slug": "rave-carousel-night",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Night schedule carousel"
+  },
+  {
+    "key": "ot:rave-ticket-og",
+    "name": "Ảnh bìa bán vé",
+    "group": "Sự kiện & poster",
+    "w": 1200,
+    "h": 630,
+    "pages": 1,
+    "layers": 35,
+    "slug": "rave-ticket-og",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Ticket header"
+  },
+  {
+    "key": "ot:rave-thumb-mix",
+    "name": "Bìa video nhạc phối",
+    "group": "Mạng xã hội",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 11,
+    "slug": "rave-thumb-mix",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Mix video cover"
+  },
+  {
+    "key": "ot:xerox-gig-flyer",
+    "name": "Tờ rơi đêm diễn",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 21,
+    "slug": "xerox-gig-flyer",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Gig flyer"
+  },
+  {
+    "key": "ot:xerox-zine-cover",
+    "name": "Bìa tạp chí độc lập",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 31,
+    "slug": "xerox-zine-cover",
+    "fields": [],
+    "industries": [
+      "community",
+      "creative"
+    ],
+    "original": "Zine cover"
+  },
+  {
+    "key": "ot:xerox-pink-poster",
+    "name": "Áp phích in hai màu",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 9,
+    "slug": "xerox-pink-poster",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Two ink poster"
+  },
+  {
+    "key": "ot:xerox-manifesto",
+    "name": "Tuyên ngôn viết tay",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 14,
+    "slug": "xerox-manifesto",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Marked up manifesto"
+  },
+  {
+    "key": "ot:xerox-tear-off-tabs",
+    "name": "Tờ rơi có phiếu xé",
+    "group": "Tài liệu & in ấn",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 39,
+    "slug": "xerox-tear-off-tabs",
+    "fields": [],
+    "industries": [
+      "property"
+    ],
+    "original": "Tear off tab flyer"
+  },
+  {
+    "key": "ot:xerox-press-kit",
+    "name": "Hồ sơ truyền thông",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 61,
+    "slug": "xerox-press-kit",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Press kit slides"
+  },
+  {
+    "key": "ot:xerox-demo-tape",
+    "name": "Bìa băng thu thử",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 28,
+    "slug": "xerox-demo-tape",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Demo tape cover"
+  },
+  {
+    "key": "ot:xerox-copy-of-a-copy",
+    "name": "Hiệu ứng bản sao",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 16,
+    "slug": "xerox-copy-of-a-copy",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Generation loss poster"
+  },
+  {
+    "key": "ot:xerox-swap-meet-banner",
+    "name": "Băng rôn chợ đồ cũ",
+    "group": "Sự kiện & poster",
+    "w": 1200,
+    "h": 400,
+    "pages": 1,
+    "layers": 16,
+    "slug": "xerox-swap-meet-banner",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Swap meet banner"
+  },
+  {
+    "key": "ot:xerox-how-to-carousel",
+    "name": "Bộ ảnh hướng dẫn",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 50,
+    "slug": "xerox-how-to-carousel",
+    "fields": [],
+    "industries": [
+      "education",
+      "creative"
+    ],
+    "original": "How to carousel"
+  },
+  {
+    "key": "ot:xerox-video-thumb",
+    "name": "Bìa video cắt dán",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 11,
+    "slug": "xerox-video-thumb",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Video thumbnail"
+  },
+  {
+    "key": "ot:xerox-business-card",
+    "name": "Danh thiếp cắt dán",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 17,
+    "slug": "xerox-business-card",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Cut and paste card"
+  },
+  {
+    "key": "ot:magazine-giant-letter",
+    "name": "Tạp chí chữ lớn",
+    "group": "Bìa tạp chí",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 7,
+    "slug": "magazine-giant-letter",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Giant letter cover"
+  },
+  {
+    "key": "ot:magazine-sliced-portrait",
+    "name": "Chân dung ghép",
+    "group": "Bìa tạp chí",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 9,
+    "slug": "magazine-sliced-portrait",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Sliced portrait cover"
+  },
+  {
+    "key": "ot:magazine-science-journal",
+    "name": "Tạp chí khoa học",
+    "group": "Bìa tạp chí",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 18,
+    "slug": "magazine-science-journal",
+    "fields": [],
+    "industries": [
+      "education",
+      "creative"
+    ],
+    "original": "Science journal cover"
+  },
+  {
+    "key": "ot:magazine-verb-wall",
+    "name": "Bức tường chữ",
+    "group": "Bìa tạp chí",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 8,
+    "slug": "magazine-verb-wall",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Type only cover"
+  },
+  {
+    "key": "ot:magazine-market-quarterly",
+    "name": "Bản tin thị trường",
+    "group": "Bìa tạp chí",
+    "w": 1000,
+    "h": 1500,
+    "pages": 1,
+    "layers": 9,
+    "slug": "magazine-market-quarterly",
+    "fields": [],
+    "industries": [
+      "food",
+      "education",
+      "retail",
+      "community",
+      "creative"
+    ],
+    "original": "Food quarterly cover"
+  },
+  {
+    "key": "ot:lux-giant-letter-poster",
+    "name": "Nhà mốt chữ khổ lớn",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 11,
+    "slug": "lux-giant-letter-poster",
+    "fields": [],
+    "industries": [
+      "beauty",
+      "events",
+      "creative"
+    ],
+    "original": "Fashion house poster, giant letter"
+  },
+  {
+    "key": "ot:lux-private-viewing-invite",
+    "name": "Thiệp mời xem riêng",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 1,
+    "layers": 10,
+    "slug": "lux-private-viewing-invite",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Private viewing invitation"
+  },
+  {
+    "key": "ot:lux-black-card",
+    "name": "Danh thiếp dập nổi",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 22,
+    "slug": "lux-black-card",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Business card, embossed cotton"
+  },
+  {
+    "key": "ot:lux-atelier-notes",
+    "name": "Nhật ký xưởng sáng tạo",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 33,
+    "slug": "lux-atelier-notes",
+    "fields": [],
+    "industries": [
+      "beauty",
+      "creative"
+    ],
+    "original": "Atelier notes, three posts"
+  },
+  {
+    "key": "ot:jp-tide-poster",
+    "name": "Triển lãm đĩa đỏ",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 17,
+    "slug": "jp-tide-poster",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Exhibition poster, red disc"
+  },
+  {
+    "key": "ot:jp-enso-a4",
+    "name": "Vòng tròn mực",
+    "group": "Sự kiện & poster",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 15,
+    "slug": "jp-enso-a4",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Practice poster, ink circle"
+  },
+  {
+    "key": "ot:jp-halftone-hills",
+    "name": "Đồi trong sương",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 16,
+    "slug": "jp-halftone-hills",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Mist and hills poster"
+  },
+  {
+    "key": "ot:jp-tea-menu",
+    "name": "Thực đơn trà quán hai trang",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 49,
+    "slug": "jp-tea-menu",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Tea house menu, two pages"
+  },
+  {
+    "key": "ot:jp-ma-deck",
+    "name": "Khoảng giữa hai không gian",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 54,
+    "slug": "jp-ma-deck",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Studio deck, the space between"
+  },
+  {
+    "key": "ot:jp-moon-phases-square",
+    "name": "Đêm ngắm trăng",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 19,
+    "slug": "jp-moon-phases-square",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Moon viewing post"
+  },
+  {
+    "key": "ot:nordic-evening-light-post",
+    "name": "Sản phẩm với tiêu đề tách đôi",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 52,
+    "slug": "nordic-evening-light-post",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Product post, split title"
+  },
+  {
+    "key": "ot:nordic-object-tiles",
+    "name": "Bốn vật thể",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 24,
+    "slug": "nordic-object-tiles",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Four objects poster"
+  },
+  {
+    "key": "ot:nordic-open-sky-a4",
+    "name": "Triển lãm chữ thường khổ lớn",
+    "group": "Sự kiện & poster",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 10,
+    "slug": "nordic-open-sky-a4",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Exhibition poster, big lowercase"
+  },
+  {
+    "key": "ot:nordic-sauna-hours",
+    "name": "Thông báo giờ mở cửa",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 35,
+    "slug": "nordic-sauna-hours",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Opening hours flyer"
+  },
+  {
+    "key": "ot:nordic-annual-deck",
+    "name": "Báo cáo năm phong cách tối giản",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 136,
+    "slug": "nordic-annual-deck",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Annual report deck"
+  },
+  {
+    "key": "ot:nordic-calendar-square",
+    "name": "Lịch tháng đăng mạng xã hội",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 43,
+    "slug": "nordic-calendar-square",
+    "fields": [],
+    "industries": [
+      "events",
+      "community"
+    ],
+    "original": "Month calendar post"
+  },
+  {
+    "key": "ot:mid-century-coast-poster",
+    "name": "Du lịch miền biển",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 8,
+    "slug": "mid-century-coast-poster",
+    "fields": [],
+    "industries": [
+      "travel",
+      "events"
+    ],
+    "original": "Seaside travel poster"
+  },
+  {
+    "key": "ot:mid-century-atomic-home",
+    "name": "Triển lãm nội thất",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 13,
+    "slug": "mid-century-atomic-home",
+    "fields": [],
+    "industries": [
+      "property",
+      "events",
+      "creative"
+    ],
+    "original": "Atomic home exhibition"
+  },
+  {
+    "key": "ot:mid-century-lamps-poster",
+    "name": "Đèn khi đêm xuống",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 6,
+    "slug": "mid-century-lamps-poster",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Lamps after dark poster"
+  },
+  {
+    "key": "ot:mid-century-jazz-sleeve",
+    "name": "Bìa đĩa tứ tấu",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 5,
+    "slug": "mid-century-jazz-sleeve",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Quartet record sleeve"
+  },
+  {
+    "key": "ot:mid-century-chair-exhibition",
+    "name": "Triển lãm ghế",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 10,
+    "slug": "mid-century-chair-exhibition",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Chair exhibition poster"
+  },
+  {
+    "key": "ot:mid-century-slow-train-story",
+    "name": "Chuyến tàu chậm",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 7,
+    "slug": "mid-century-slow-train-story",
+    "fields": [],
+    "industries": [
+      "travel"
+    ],
+    "original": "Slow train story"
+  },
+  {
+    "key": "ot:mid-century-city-guide-carousel",
+    "name": "Cẩm nang thành phố",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 33,
+    "slug": "mid-century-city-guide-carousel",
+    "fields": [],
+    "industries": [
+      "travel"
+    ],
+    "original": "City guide carousel"
+  },
+  {
+    "key": "ot:mid-century-cafe-menu",
+    "name": "Thực đơn quầy cà phê",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 73,
+    "slug": "mid-century-cafe-menu",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Coffee bar menu"
+  },
+  {
+    "key": "ot:mid-century-garden-party-invite",
+    "name": "Thiệp mời tiệc vườn",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 2,
+    "layers": 12,
+    "slug": "mid-century-garden-party-invite",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Garden party invitation"
+  },
+  {
+    "key": "ot:botanical-market-poster",
+    "name": "Chợ nông sản",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 16,
+    "slug": "botanical-market-poster",
+    "fields": [],
+    "industries": [
+      "food",
+      "retail",
+      "events"
+    ],
+    "original": "Farmers market woodtype poster"
+  },
+  {
+    "key": "ot:botanical-specimen-label",
+    "name": "Thẻ nhãn tiêu bản",
+    "group": "Sự kiện & poster",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 32,
+    "slug": "botanical-specimen-label",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Specimen label card"
+  },
+  {
+    "key": "ot:botanical-seed-packet",
+    "name": "Bao hạt giống hai mặt",
+    "group": "Tài liệu & in ấn",
+    "w": 559,
+    "h": 794,
+    "pages": 2,
+    "layers": 33,
+    "slug": "botanical-seed-packet",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Seed packet, front and back"
+  },
+  {
+    "key": "ot:botanical-museum-blue",
+    "name": "Triển lãm thực vật mực xanh",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 11,
+    "slug": "botanical-museum-blue",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Herbarium exhibition, blue ink"
+  },
+  {
+    "key": "ot:botanical-plant-sale",
+    "name": "Thẻ giá cây cảnh",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 35,
+    "slug": "botanical-plant-sale",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Plant sale price cards"
+  },
+  {
+    "key": "ot:botanical-cyanotype-set",
+    "name": "Nhật ký thực vật in xanh",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 49,
+    "slug": "botanical-cyanotype-set",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Cyanotype field notes, 3 posts"
+  },
+  {
+    "key": "ot:folk-cross-stitch-poster",
+    "name": "Tranh thêu chữ thập",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 127,
+    "slug": "folk-cross-stitch-poster",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Cross stitch poster"
+  },
+  {
+    "key": "ot:folk-tile-grid",
+    "name": "Gạch hoa dân gian",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 23,
+    "slug": "folk-tile-grid",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Folk tiles with vertical title"
+  },
+  {
+    "key": "ot:folk-bird-invitation",
+    "name": "Thiệp mời chim dân gian",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 2,
+    "layers": 22,
+    "slug": "folk-bird-invitation",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Folk birds invitation, two sides"
+  },
+  {
+    "key": "ot:folk-night-market-story",
+    "name": "Chợ đêm dân gian",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 7,
+    "slug": "folk-night-market-story",
+    "fields": [],
+    "industries": [
+      "retail",
+      "events"
+    ],
+    "original": "Folk night market story"
+  },
+  {
+    "key": "ot:folk-holiday-postcard",
+    "name": "Bưu thiếp ngày lễ",
+    "group": "Mạng xã hội",
+    "w": 559,
+    "h": 397,
+    "pages": 2,
+    "layers": 13,
+    "slug": "folk-holiday-postcard",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Folk holiday postcard"
+  },
+  {
+    "key": "ot:hand-slow-sunday",
+    "name": "Chủ nhật thảnh thơi",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 10,
+    "slug": "hand-slow-sunday",
+    "fields": [],
+    "industries": [
+      "food",
+      "events",
+      "community"
+    ],
+    "original": "Slow Sunday poster"
+  },
+  {
+    "key": "ot:hand-winelist-menu",
+    "name": "Danh sách rượu viết tay",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 44,
+    "slug": "hand-winelist-menu",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Scribbled wine list"
+  },
+  {
+    "key": "ot:hand-playground-club",
+    "name": "Câu lạc bộ vui chơi",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 8,
+    "slug": "hand-playground-club",
+    "fields": [],
+    "industries": [
+      "education",
+      "events",
+      "community"
+    ],
+    "original": "Playground club poster"
+  },
+  {
+    "key": "ot:hand-last-friday",
+    "name": "Sân khấu mở vòng đỏ",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 8,
+    "slug": "hand-last-friday",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Open mic with red loop"
+  },
+  {
+    "key": "ot:hand-supper-faces",
+    "name": "Bộ ảnh chân dung nét vẽ",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 19,
+    "slug": "hand-supper-faces",
+    "fields": [],
+    "industries": [
+      "food",
+      "community",
+      "creative"
+    ],
+    "original": "Doodle faces carousel"
+  },
+  {
+    "key": "ot:hand-long-way-round",
+    "name": "Lộ trình đi bộ",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 6,
+    "slug": "hand-long-way-round",
+    "fields": [],
+    "industries": [
+      "travel",
+      "events"
+    ],
+    "original": "Walk route poster"
+  },
+  {
+    "key": "ot:hand-ink-supper-invite",
+    "name": "Thiệp mời hoa mực",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 2,
+    "layers": 10,
+    "slug": "hand-ink-supper-invite",
+    "fields": [],
+    "industries": [
+      "food",
+      "events"
+    ],
+    "original": "Ink flowers invite"
+  },
+  {
+    "key": "ot:hand-sketchbook-deck",
+    "name": "Thuyết trình sổ phác thảo",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 31,
+    "slug": "hand-sketchbook-deck",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Sketchbook pitch deck"
+  },
+  {
+    "key": "ot:collage-plant-swap",
+    "name": "Nghệ thuật cắt giấy",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 12,
+    "slug": "collage-plant-swap",
+    "fields": [],
+    "industries": [
+      "education",
+      "retail",
+      "events",
+      "creative"
+    ],
+    "original": "Cut paper poster"
+  },
+  {
+    "key": "ot:collage-polaroid-spread",
+    "name": "Bộ ảnh lấy liền",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 20,
+    "slug": "collage-polaroid-spread",
+    "fields": [],
+    "industries": [
+      "travel",
+      "creative"
+    ],
+    "original": "Polaroid spread"
+  },
+  {
+    "key": "ot:collage-portrait-night",
+    "name": "Chân dung nhiều lớp giấy",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 12,
+    "slug": "collage-portrait-night",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Paper layers portrait"
+  },
+  {
+    "key": "ot:collage-cut-letters",
+    "name": "Ghi chú cắt chữ",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 20,
+    "slug": "collage-cut-letters",
+    "fields": [],
+    "industries": [
+      "community",
+      "creative"
+    ],
+    "original": "Cut word note"
+  },
+  {
+    "key": "ot:collage-things-i-kept",
+    "name": "Bộ sưu tập vật nhỏ",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 31,
+    "slug": "collage-things-i-kept",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Index of small things"
+  },
+  {
+    "key": "ot:collage-house-rules",
+    "name": "Bảng giấy ghi chú",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 25,
+    "slug": "collage-house-rules",
+    "fields": [],
+    "industries": [
+      "community",
+      "creative"
+    ],
+    "original": "Sticky note wall"
+  },
+  {
+    "key": "ot:collage-flea-story",
+    "name": "Nhật ký giấy xé",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 19,
+    "slug": "collage-flea-story",
+    "fields": [],
+    "industries": [
+      "retail",
+      "events",
+      "creative"
+    ],
+    "original": "Torn paper story"
+  },
+  {
+    "key": "ot:collage-card",
+    "name": "Danh thiếp cắt giấy",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 16,
+    "slug": "collage-card",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Cut paper card"
+  },
+  {
+    "key": "ot:collage-travel-journal",
+    "name": "Nhật ký du lịch",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 60,
+    "slug": "collage-travel-journal",
+    "fields": [],
+    "industries": [
+      "travel",
+      "creative"
+    ],
+    "original": "Travel journal carousel"
+  },
+  {
+    "key": "ot:kids-two-is-fun",
+    "name": "Thiệp mời sinh nhật hai tuổi",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 1,
+    "layers": 7,
+    "slug": "kids-two-is-fun",
+    "fields": [],
+    "industries": [
+      "events",
+      "community"
+    ],
+    "original": "Second birthday invite"
+  },
+  {
+    "key": "ot:kids-fruit-party",
+    "name": "Tiệc trái cây",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 2,
+    "layers": 15,
+    "slug": "kids-fruit-party",
+    "fields": [],
+    "industries": [
+      "food",
+      "events"
+    ],
+    "original": "Fruit party invite"
+  },
+  {
+    "key": "ot:kids-build-day",
+    "name": "Ngày hội xếp hình",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 28,
+    "slug": "kids-build-day",
+    "fields": [],
+    "industries": [
+      "education",
+      "events"
+    ],
+    "original": "Building blocks day poster"
+  },
+  {
+    "key": "ot:kids-double-fun",
+    "name": "Sinh nhật cặp song sinh",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "slug": "kids-double-fun",
+    "fields": [],
+    "industries": [
+      "events",
+      "community"
+    ],
+    "original": "Twin birthday post"
+  },
+  {
+    "key": "ot:kids-sports-day",
+    "name": "Ngày hội thể thao",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 9,
+    "slug": "kids-sports-day",
+    "fields": [],
+    "industries": [
+      "education",
+      "wellness"
+    ],
+    "original": "Sports day story"
+  },
+  {
+    "key": "ot:kids-big-one",
+    "name": "Sinh nhật đầu đời",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 6,
+    "slug": "kids-big-one",
+    "fields": [],
+    "industries": [
+      "events",
+      "community"
+    ],
+    "original": "First birthday post"
+  },
+  {
+    "key": "ot:mascot-meet-the-crew",
+    "name": "Ra mắt đội ngũ",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 34,
+    "slug": "mascot-meet-the-crew",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Meet the crew slides"
+  },
+  {
+    "key": "ot:mascot-grumble-cold-brew",
+    "name": "Linh vật cá tính",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 7,
+    "slug": "mascot-grumble-cold-brew",
+    "fields": [],
+    "industries": [
+      "food",
+      "retail",
+      "business",
+      "events",
+      "creative"
+    ],
+    "original": "Grumpy mascot product poster"
+  },
+  {
+    "key": "ot:mascot-cup-hiring",
+    "name": "Băng rôn tuyển dụng",
+    "group": "Kinh doanh",
+    "w": 1200,
+    "h": 630,
+    "pages": 1,
+    "layers": 5,
+    "slug": "mascot-cup-hiring",
+    "fields": [],
+    "industries": [
+      "food",
+      "business"
+    ],
+    "original": "Hiring banner with cup"
+  },
+  {
+    "key": "ot:mascot-beet-letter",
+    "name": "Bản tin củ dền",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 18,
+    "slug": "mascot-beet-letter",
+    "fields": [],
+    "industries": [
+      "food",
+      "community"
+    ],
+    "original": "Newsletter with beet"
+  },
+  {
+    "key": "ot:mascot-late-opening",
+    "name": "Thông báo hình khối",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 5,
+    "slug": "mascot-late-opening",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Announcement story with blob"
+  },
+  {
+    "key": "ot:pastel-cafe-menu",
+    "name": "Thực đơn cà phê hai trang",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 43,
+    "slug": "pastel-cafe-menu",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Cafe menu, two pages"
+  },
+  {
+    "key": "ot:pastel-soap-carousel",
+    "name": "Bộ ảnh ra mắt sản phẩm",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1080,
+    "pages": 3,
+    "layers": 30,
+    "slug": "pastel-soap-carousel",
+    "fields": [],
+    "industries": [
+      "retail",
+      "creative"
+    ],
+    "original": "Product launch, three squares"
+  },
+  {
+    "key": "ot:pastel-open-studio",
+    "name": "Ngày mở cửa xưởng",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 6,
+    "slug": "pastel-open-studio",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Open studio post, soft field"
+  },
+  {
+    "key": "ot:pastel-seven-in-ten-story",
+    "name": "Con số nổi bật",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 15,
+    "slug": "pastel-seven-in-ten-story",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Big number story"
+  },
+  {
+    "key": "ot:pastel-clay-flyer",
+    "name": "Lớp học làm gốm",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 10,
+    "slug": "pastel-clay-flyer",
+    "fields": [],
+    "industries": [
+      "education",
+      "creative"
+    ],
+    "original": "Workshop flyer, hands in clay"
+  },
+  {
+    "key": "ot:aura-festival-poster",
+    "name": "Lễ hội hai đĩa màu",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 14,
+    "slug": "aura-festival-poster",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Festival poster, two discs"
+  },
+  {
+    "key": "ot:aura-slow-hours-carousel",
+    "name": "Bộ ảnh toàn cảnh",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 47,
+    "slug": "aura-slow-hours-carousel",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "creative"
+    ],
+    "original": "Panorama carousel, four posts"
+  },
+  {
+    "key": "ot:aura-orb-invite",
+    "name": "Thiệp mời sắc ấm",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 1,
+    "layers": 15,
+    "slug": "aura-orb-invite",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Invitation, warm orb"
+  },
+  {
+    "key": "ot:aura-first-light-story",
+    "name": "Bình minh trên chân trời",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "aura-first-light-story",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Horizon story, first light"
+  },
+  {
+    "key": "ot:aura-lagoon-thumb",
+    "name": "Bìa video đầm phá",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 13,
+    "slug": "aura-lagoon-thumb",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Video thumbnail, lagoon glow"
+  },
+  {
+    "key": "ot:aura-duo-card",
+    "name": "Danh thiếp nền hạt",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 24,
+    "slug": "aura-duo-card",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Business card, grain field"
+  },
+  {
+    "key": "ot:aura-block-flyer",
+    "name": "Tờ rơi hội nghị chuyển sắc",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 48,
+    "slug": "aura-block-flyer",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Symposium flyer, gradient blocks"
+  },
+  {
+    "key": "ot:y2k-chrome-star-poster",
+    "name": "Ngôi sao ánh kim",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 15,
+    "slug": "y2k-chrome-star-poster",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Chrome star poster"
+  },
+  {
+    "key": "ot:y2k-holo-heart-post",
+    "name": "Trái tim ánh cầu vồng",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 7,
+    "slug": "y2k-holo-heart-post",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Holo heart post"
+  },
+  {
+    "key": "ot:y2k-holo-card",
+    "name": "Danh thiếp ánh ngọc",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 16,
+    "slug": "y2k-holo-card",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Holo business card"
+  },
+  {
+    "key": "ot:y2k-desktop-deck",
+    "name": "Bản trình chiếu cửa sổ máy tính",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 45,
+    "slug": "y2k-desktop-deck",
+    "fields": [],
+    "industries": [
+      "tech"
+    ],
+    "original": "Desktop window deck"
+  },
+  {
+    "key": "ot:y2k-story-night",
+    "name": "Đêm ánh kim",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "slug": "y2k-story-night",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Chrome night story"
+  },
+  {
+    "key": "ot:y2k-banner-liquid",
+    "name": "Ảnh đầu thư hiệu ứng chất lỏng",
+    "group": "Kinh doanh",
+    "w": 1200,
+    "h": 400,
+    "pages": 1,
+    "layers": 10,
+    "slug": "y2k-banner-liquid",
+    "fields": [],
+    "industries": [
+      "community",
+      "creative"
+    ],
+    "original": "Liquid email header"
+  },
+  {
+    "key": "ot:y2k-flyer-orb",
+    "name": "Tờ rơi khối cầu",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 10,
+    "slug": "y2k-flyer-orb",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Orb flyer"
+  },
+  {
+    "key": "ot:y2k-pin-window",
+    "name": "Ghim thông báo",
+    "group": "Mạng xã hội",
+    "w": 1000,
+    "h": 1500,
+    "pages": 1,
+    "layers": 15,
+    "slug": "y2k-pin-window",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Window notice pin"
+  },
+  {
+    "key": "ot:dark-summit-poster",
+    "name": "Hội nghị thượng đỉnh",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 28,
+    "slug": "dark-summit-poster",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events"
+    ],
+    "original": "Summit poster"
+  },
+  {
+    "key": "ot:dark-launch-story",
+    "name": "Tin ra mắt",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 439,
+    "slug": "dark-launch-story",
+    "fields": [],
+    "industries": [
+      "tech",
+      "retail"
+    ],
+    "original": "Launch story"
+  },
+  {
+    "key": "ot:dark-speaker-post",
+    "name": "Giới thiệu diễn giả",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 160,
+    "slug": "dark-speaker-post",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Speaker announcement"
+  },
+  {
+    "key": "ot:dark-event-ticket",
+    "name": "Vé sự kiện",
+    "group": "Sự kiện & poster",
+    "w": 1004,
+    "h": 650,
+    "pages": 1,
+    "layers": 92,
+    "slug": "dark-event-ticket",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Event ticket"
+  },
+  {
+    "key": "ot:dark-roadmap-deck",
+    "name": "Lộ trình dự án",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 36,
+    "slug": "dark-roadmap-deck",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Roadmap deck"
+  },
+  {
+    "key": "ot:dark-numbered-carousel",
+    "name": "Bộ ảnh đánh số",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 123,
+    "slug": "dark-numbered-carousel",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Numbered carousel"
+  },
+  {
+    "key": "ot:dark-spec-sheet",
+    "name": "Bảng thông số kỹ thuật",
+    "group": "Kinh doanh",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 48,
+    "slug": "dark-spec-sheet",
+    "fields": [],
+    "industries": [
+      "tech",
+      "retail"
+    ],
+    "original": "Spec sheet"
+  },
+  {
+    "key": "ot:dark-ring-stats",
+    "name": "Thống kê vòng tròn",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 17,
+    "slug": "dark-ring-stats",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Ring stats post"
+  },
+  {
+    "key": "ot:dark-grid-cover",
+    "name": "Bìa đường chân trời",
+    "group": "Mạng xã hội",
+    "w": 1640,
+    "h": 624,
+    "pages": 1,
+    "layers": 96,
+    "slug": "dark-grid-cover",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Horizon cover"
+  },
+  {
+    "key": "ot:dark-blog-card",
+    "name": "Thẻ chia sẻ bài viết",
+    "group": "Mạng xã hội",
+    "w": 1200,
+    "h": 630,
+    "pages": 1,
+    "layers": 12,
+    "slug": "dark-blog-card",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Blog share card"
+  },
+  {
+    "key": "ot:dark-video-thumb",
+    "name": "Bìa video công nghệ",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 7,
+    "slug": "dark-video-thumb",
+    "fields": [],
+    "industries": [
+      "education",
+      "tech"
+    ],
+    "original": "Tech video thumbnail"
+  },
+  {
+    "key": "ot:dark-dither-statement",
+    "name": "Tuyên ngôn chấm hạt",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 364,
+    "slug": "dark-dither-statement",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Dither statement"
+  },
+  {
+    "key": "ot:pop-lineup-bars",
+    "name": "Lịch diễn dạng thanh",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 27,
+    "slug": "pop-lineup-bars",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Lineup bars post"
+  },
+  {
+    "key": "ot:pop-giant-loud",
+    "name": "Bài vuông chữ lớn",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 23,
+    "slug": "pop-giant-loud",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Giant word square"
+  },
+  {
+    "key": "ot:pop-stair-chips",
+    "name": "Thẻ bậc thang",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 31,
+    "slug": "pop-stair-chips",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Stair chips poster"
+  },
+  {
+    "key": "ot:pop-blob-wall",
+    "name": "Bài đăng nhãn dán",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 22,
+    "slug": "pop-blob-wall",
+    "fields": [],
+    "industries": [
+      "retail",
+      "community"
+    ],
+    "original": "Blob sticker post"
+  },
+  {
+    "key": "ot:pop-tile-mosaic",
+    "name": "Khảm ô vuông",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 122,
+    "slug": "pop-tile-mosaic",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Tile mosaic poster"
+  },
+  {
+    "key": "ot:pop-carousel-five",
+    "name": "Bộ ảnh năm mẹo hay",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 6,
+    "layers": 41,
+    "slug": "pop-carousel-five",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Five tips carousel"
+  },
+  {
+    "key": "ot:pop-deck-studio",
+    "name": "Tổng kết năm của studio",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 5,
+    "layers": 56,
+    "slug": "pop-deck-studio",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Studio year deck"
+  },
+  {
+    "key": "ot:pop-menu-bun",
+    "name": "Thực đơn tiệm bánh",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 53,
+    "slug": "pop-menu-bun",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Bakery menu"
+  },
+  {
+    "key": "ot:pop-card-bento",
+    "name": "Danh thiếp Bento",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 23,
+    "slug": "pop-card-bento",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Bento business card"
+  },
+  {
+    "key": "ot:pop-story-supper",
+    "name": "Câu lạc bộ ẩm thực",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 3,
+    "layers": 35,
+    "slug": "pop-story-supper",
+    "fields": [],
+    "industries": [
+      "food",
+      "events"
+    ],
+    "original": "Supper club stories"
+  },
+  {
+    "key": "ot:pop-invite-thirty",
+    "name": "Thiệp mời sinh nhật",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 1,
+    "layers": 9,
+    "slug": "pop-invite-thirty",
+    "fields": [],
+    "industries": [
+      "events",
+      "community"
+    ],
+    "original": "Birthday invite"
+  },
+  {
+    "key": "ot:pop-pin-seven",
+    "name": "Bảy ý tưởng",
+    "group": "Mạng xã hội",
+    "w": 1000,
+    "h": 1500,
+    "pages": 1,
+    "layers": 24,
+    "slug": "pop-pin-seven",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Seven ideas pin"
+  },
+  {
+    "key": "ot:pop-cover-tiles",
+    "name": "Bìa trang ghép ô",
+    "group": "Mạng xã hội",
+    "w": 1640,
+    "h": 624,
+    "pages": 1,
+    "layers": 15,
+    "slug": "pop-cover-tiles",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Tile page cover"
+  },
+  {
+    "key": "ot:sports-matchday-pitch",
+    "name": "Áp phích ngày thi đấu",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 21,
+    "slug": "sports-matchday-pitch",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "business",
+      "events",
+      "creative"
+    ],
+    "original": "Matchday pitch poster"
+  },
+  {
+    "key": "ot:sports-fixtures-week",
+    "name": "Lịch thi đấu tuần",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 45,
+    "slug": "sports-fixtures-week",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "events"
+    ],
+    "original": "Fixtures of the week"
+  },
+  {
+    "key": "ot:sports-final-score",
+    "name": "Tỷ số chung cuộc",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 8,
+    "slug": "sports-final-score",
+    "fields": [],
+    "industries": [
+      "wellness"
+    ],
+    "original": "Final score"
+  },
+  {
+    "key": "ot:sports-player-of-month",
+    "name": "Cầu thủ của tháng",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 13,
+    "slug": "sports-player-of-month",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "creative"
+    ],
+    "original": "Player of the month"
+  },
+  {
+    "key": "ot:sports-club-membership",
+    "name": "Tờ rơi tuyển hội viên",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 35,
+    "slug": "sports-club-membership",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "business",
+      "events"
+    ],
+    "original": "Club membership flyer"
+  },
+  {
+    "key": "ot:sports-results-carousel",
+    "name": "Tổng hợp kết quả vòng đấu",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 86,
+    "slug": "sports-results-carousel",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Round results carousel"
+  },
+  {
+    "key": "ot:sports-lineup-story",
+    "name": "Đội hình xuất phát",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 52,
+    "slug": "sports-lineup-story",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "business",
+      "events"
+    ],
+    "original": "Starting eleven story"
+  },
+  {
+    "key": "ot:sports-race-bib",
+    "name": "Số đeo ngày chạy",
+    "group": "Sự kiện & poster",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 24,
+    "slug": "sports-race-bib",
+    "fields": [],
+    "industries": [
+      "wellness"
+    ],
+    "original": "Race day bib"
+  },
+  {
+    "key": "ot:sports-tryouts-story",
+    "name": "Thông báo tuyển vận động viên",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "slug": "sports-tryouts-story",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Open tryouts story"
+  },
+  {
+    "key": "ot:sports-match-ticket",
+    "name": "Vé xem trận đấu",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 397,
+    "pages": 1,
+    "layers": 24,
+    "slug": "sports-match-ticket",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "events"
+    ],
+    "original": "Match ticket"
+  },
+  {
+    "key": "ot:sports-season-cover",
+    "name": "Ảnh bìa khai mạc mùa giải",
+    "group": "Kinh doanh",
+    "w": 1640,
+    "h": 624,
+    "pages": 1,
+    "layers": 11,
+    "slug": "sports-season-cover",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Season launch cover"
+  },
+  {
+    "key": "ot:photo-run-club-carousel",
+    "name": "Bộ ảnh câu lạc bộ chạy",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 20,
+    "slug": "photo-run-club-carousel",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "events",
+      "creative"
+    ],
+    "original": "Run club carousel"
+  },
+  {
+    "key": "ot:photo-blue-signal",
+    "name": "Áp phích hai sắc xanh",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 7,
+    "slug": "photo-blue-signal",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Blue duotone poster"
+  },
+  {
+    "key": "ot:photo-lake-serif",
+    "name": "Phong cảnh chữ có chân",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 5,
+    "slug": "photo-lake-serif",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Landscape serif poster"
+  },
+  {
+    "key": "ot:photo-arch-window",
+    "name": "Chân dung bên cửa sổ",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 7,
+    "slug": "photo-arch-window",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Window portrait poster"
+  },
+  {
+    "key": "ot:photo-rotated-dates",
+    "name": "Lịch sự kiện chữ xoay",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 7,
+    "slug": "photo-rotated-dates",
+    "fields": [],
+    "industries": [
+      "food",
+      "events",
+      "creative"
+    ],
+    "original": "Rotated dates story"
+  },
+  {
+    "key": "ot:photo-red-slab-film",
+    "name": "Đêm chiếu phim",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 7,
+    "slug": "photo-red-slab-film",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Film night poster"
+  },
+  {
+    "key": "ot:photo-field-notes-collage",
+    "name": "Ghi chép thực địa",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 18,
+    "slug": "photo-field-notes-collage",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Field notes collage"
+  },
+  {
+    "key": "ot:photo-skate-thumb",
+    "name": "Bìa video trượt ván",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 5,
+    "slug": "photo-skate-thumb",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "creative"
+    ],
+    "original": "Skate video thumbnail"
+  },
+  {
+    "key": "ot:academic-orbit-lecture",
+    "name": "Bài giảng quỹ đạo",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 33,
+    "slug": "academic-orbit-lecture",
+    "fields": [],
+    "industries": [
+      "education",
+      "events"
+    ],
+    "original": "Lecture poster, orbits"
+  },
+  {
+    "key": "ot:academic-systems-map",
+    "name": "Sơ đồ khái niệm",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 59,
+    "slug": "academic-systems-map",
+    "fields": [],
+    "industries": [
+      "education",
+      "events"
+    ],
+    "original": "Concept map poster"
+  },
+  {
+    "key": "ot:academic-cell-conference",
+    "name": "Hội thảo nghiên cứu tế bào",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 69,
+    "slug": "academic-cell-conference",
+    "fields": [],
+    "industries": [
+      "education",
+      "events"
+    ],
+    "original": "Conference poster, cells"
+  },
+  {
+    "key": "ot:academic-research-deck",
+    "name": "Trình bày đề tài nghiên cứu",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 55,
+    "slug": "academic-research-deck",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Research talk deck"
+  },
+  {
+    "key": "ot:academic-syllabus",
+    "name": "Đề cương môn học",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 60,
+    "slug": "academic-syllabus",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Course syllabus"
+  },
+  {
+    "key": "ot:academic-museum-plate",
+    "name": "Tiêu bản bảo tàng",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 26,
+    "slug": "academic-museum-plate",
+    "fields": [],
+    "industries": [
+      "education",
+      "events",
+      "creative"
+    ],
+    "original": "Museum plate poster"
+  },
+  {
+    "key": "ot:receipt-market-poster",
+    "name": "Hóa đơn quầy chợ",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 122,
+    "slug": "receipt-market-poster",
+    "fields": [],
+    "industries": [
+      "retail",
+      "business",
+      "events"
+    ],
+    "original": "Receipt poster, market stall"
+  },
+  {
+    "key": "ot:receipt-ingredients-label",
+    "name": "Nhãn thành phần",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 53,
+    "slug": "receipt-ingredients-label",
+    "fields": [],
+    "industries": [
+      "retail",
+      "events"
+    ],
+    "original": "Ingredients label poster"
+  },
+  {
+    "key": "ot:receipt-invoice-grey",
+    "name": "Hóa đơn lưới gọn",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 59,
+    "slug": "receipt-invoice-grey",
+    "fields": [],
+    "industries": [
+      "retail",
+      "business"
+    ],
+    "original": "Invoice, tight grid"
+  },
+  {
+    "key": "ot:receipt-shipping-label",
+    "name": "Nhãn vận chuyển",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 111,
+    "slug": "receipt-shipping-label",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Shipping label story"
+  },
+  {
+    "key": "ot:receipt-lineup-carousel",
+    "name": "Lịch diễn dạng hóa đơn",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 251,
+    "slug": "receipt-lineup-carousel",
+    "fields": [],
+    "industries": [
+      "retail",
+      "business",
+      "events"
+    ],
+    "original": "Line up as a receipt, 3 posts"
+  },
+  {
+    "key": "ot:receipt-price-list",
+    "name": "Bảng giá dạng hóa đơn",
+    "group": "Tài liệu & in ấn",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 82,
+    "slug": "receipt-price-list",
+    "fields": [],
+    "industries": [
+      "retail",
+      "business"
+    ],
+    "original": "Price list on a receipt"
+  },
+  {
+    "key": "ot:stationery-script-invite",
+    "name": "Thiệp cưới vòng hoa hai mặt",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 2,
+    "layers": 19,
+    "slug": "stationery-script-invite",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Wreath wedding invitation, two sides"
+  },
+  {
+    "key": "ot:stationery-arch-menu",
+    "name": "Thực đơn tiệc tối",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 21,
+    "slug": "stationery-arch-menu",
+    "fields": [],
+    "industries": [
+      "food",
+      "events"
+    ],
+    "original": "Dinner menu on cotton paper"
+  },
+  {
+    "key": "ot:stationery-save-the-date",
+    "name": "Thiệp báo ngày cưới",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "slug": "stationery-save-the-date",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Save the date, stacked names"
+  },
+  {
+    "key": "ot:stationery-place-cards",
+    "name": "Thẻ tên để bàn",
+    "group": "Sự kiện & poster",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 41,
+    "slug": "stationery-place-cards",
+    "fields": [],
+    "industries": [
+      "food",
+      "events",
+      "creative"
+    ],
+    "original": "Place cards, tent fold sheet"
+  },
+  {
+    "key": "ot:stationery-supper-line",
+    "name": "Thiệp mời dùng bữa",
+    "group": "Sự kiện & poster",
+    "w": 1000,
+    "h": 1500,
+    "pages": 1,
+    "layers": 8,
+    "slug": "stationery-supper-line",
+    "fields": [],
+    "industries": [
+      "food",
+      "events"
+    ],
+    "original": "Supper invitation, inked table"
+  },
+  {
+    "key": "ot:stationery-coordinates",
+    "name": "Thông báo tọa độ",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 14,
+    "slug": "stationery-coordinates",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Coordinates announcement"
+  },
+  {
+    "key": "ot:stationery-florist-card",
+    "name": "Danh thiếp chữ lồng",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 13,
+    "slug": "stationery-florist-card",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Business card, inked monogram"
+  },
+  {
+    "key": "ot:food-menu-cafe-nord",
+    "name": "Thực đơn cà phê chữ xoay",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 59,
+    "slug": "food-menu-cafe-nord",
+    "fields": [],
+    "industries": [
+      "food",
+      "retail",
+      "creative"
+    ],
+    "original": "Cafe menu, rotated name"
+  },
+  {
+    "key": "ot:food-menu-checker-diner",
+    "name": "Áp phích thực đơn quán ăn",
+    "group": "Ẩm thực",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 123,
+    "slug": "food-menu-checker-diner",
+    "fields": [],
+    "industries": [
+      "food",
+      "events",
+      "creative"
+    ],
+    "original": "Diner menu poster"
+  },
+  {
+    "key": "ot:food-menu-colour-cards",
+    "name": "Thực đơn thẻ màu",
+    "group": "Ẩm thực",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 94,
+    "slug": "food-menu-colour-cards",
+    "fields": [],
+    "industries": [
+      "food",
+      "events",
+      "creative"
+    ],
+    "original": "Menu in colour cards"
+  },
+  {
+    "key": "ot:food-menu-special-story",
+    "name": "Món ngon trong ngày",
+    "group": "Ẩm thực",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 13,
+    "slug": "food-menu-special-story",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Special of the day story"
+  },
+  {
+    "key": "ot:food-menu-wine-list",
+    "name": "Danh sách rượu hai trang",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 83,
+    "slug": "food-menu-wine-list",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Wine list, two pages"
+  },
+  {
+    "key": "ot:food-menu-drinks-blocks",
+    "name": "Bảng đồ uống dạng lưới",
+    "group": "Ẩm thực",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 93,
+    "slug": "food-menu-drinks-blocks",
+    "fields": [],
+    "industries": [
+      "food",
+      "events"
+    ],
+    "original": "Drinks menu block grid"
+  },
+  {
+    "key": "ot:food-menu-lunch-week",
+    "name": "Thực đơn trưa cả tuần",
+    "group": "Ẩm thực",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 28,
+    "slug": "food-menu-lunch-week",
+    "fields": [],
+    "industries": [
+      "food",
+      "community"
+    ],
+    "original": "Weekly lunch board"
+  },
+  {
+    "key": "ot:food-menu-board-slide",
+    "name": "Bảng thực đơn điện tử",
+    "group": "Ẩm thực",
+    "w": 1920,
+    "h": 1080,
+    "pages": 1,
+    "layers": 56,
+    "slug": "food-menu-board-slide",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Digital menu board"
+  },
+  {
+    "key": "ot:earthy-grape-poster",
+    "name": "Hội chợ rượu vang",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 20,
+    "slug": "earthy-grape-poster",
+    "fields": [],
+    "industries": [
+      "food",
+      "events"
+    ],
+    "original": "Wine fair poster, cut paper grapes"
+  },
+  {
+    "key": "ot:earthy-leaf-collage-post",
+    "name": "Thư viện hạt giống",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 7,
+    "slug": "earthy-leaf-collage-post",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Seed library, torn paper collage"
+  },
+  {
+    "key": "ot:earthy-pottery-slides",
+    "name": "Khóa học làm gốm",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 25,
+    "slug": "earthy-pottery-slides",
+    "fields": [],
+    "industries": [
+      "education",
+      "creative"
+    ],
+    "original": "Pottery course, 3 slides"
+  },
+  {
+    "key": "ot:earthy-giant-letters",
+    "name": "Ngày mở cửa xưởng nghệ thuật",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 6,
+    "slug": "earthy-giant-letters",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Open studio, giant cropped letters"
+  },
+  {
+    "key": "ot:earthy-flower-share",
+    "name": "Chia sẻ hoa cắt giấy",
+    "group": "Sự kiện & poster",
+    "w": 1000,
+    "h": 1500,
+    "pages": 1,
+    "layers": 7,
+    "slug": "earthy-flower-share",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Flower share, cut paper blooms"
+  },
+  {
+    "key": "ot:deck-corporate-clean-project",
+    "name": "Thuyết trình dự án học tập",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 15,
+    "layers": 282,
+    "slug": "deck-corporate-clean-project",
+    "fields": [],
+    "industries": [
+      "education",
+      "business"
+    ],
+    "original": "School project presentation"
+  },
+  {
+    "key": "ot:deck-corporate-clean-update",
+    "name": "Cập nhật hoạt động quý",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 14,
+    "layers": 422,
+    "slug": "deck-corporate-clean-update",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Quarterly company update"
+  },
+  {
+    "key": "ot:corporate-pitch-deck",
+    "name": "Gọi vốn vòng hạt giống",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 8,
+    "layers": 138,
+    "slug": "corporate-pitch-deck",
+    "fields": [],
+    "industries": [
+      "tech",
+      "business"
+    ],
+    "original": "Seed pitch deck"
+  },
+  {
+    "key": "ot:corporate-investor-update",
+    "name": "Báo cáo nhà đầu tư",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 6,
+    "layers": 117,
+    "slug": "corporate-investor-update",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Investor update deck"
+  },
+  {
+    "key": "ot:corporate-quarterly-report",
+    "name": "Báo cáo quý doanh nghiệp",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 3,
+    "layers": 71,
+    "slug": "corporate-quarterly-report",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Quarterly report"
+  },
+  {
+    "key": "ot:corporate-case-study-carousel",
+    "name": "Bộ ảnh nghiên cứu tình huống",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 5,
+    "layers": 48,
+    "slug": "corporate-case-study-carousel",
+    "fields": [],
+    "industries": [
+      "education",
+      "business",
+      "creative"
+    ],
+    "original": "Case study carousel"
+  },
+  {
+    "key": "ot:corporate-hiring-post",
+    "name": "Tin tuyển dụng",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 30,
+    "slug": "corporate-hiring-post",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Open roles post"
+  },
+  {
+    "key": "ot:corporate-hiring-story",
+    "name": "Vị trí nổi bật",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 15,
+    "slug": "corporate-hiring-story",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Role spotlight story"
+  },
+  {
+    "key": "ot:corporate-funding-announcement",
+    "name": "Thông báo gọi vốn",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 20,
+    "slug": "corporate-funding-announcement",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Funding announcement"
+  },
+  {
+    "key": "ot:corporate-webinar-banner",
+    "name": "Băng rôn hội thảo trực tuyến",
+    "group": "Sự kiện & poster",
+    "w": 1200,
+    "h": 400,
+    "pages": 1,
+    "layers": 12,
+    "slug": "corporate-webinar-banner",
+    "fields": [],
+    "industries": [
+      "education",
+      "business",
+      "events"
+    ],
+    "original": "Webinar banner"
+  },
+  {
+    "key": "ot:corporate-webinar-card",
+    "name": "Thẻ mời hội thảo trực tuyến",
+    "group": "Sự kiện & poster",
+    "w": 1200,
+    "h": 630,
+    "pages": 1,
+    "layers": 12,
+    "slug": "corporate-webinar-card",
+    "fields": [],
+    "industries": [
+      "education",
+      "business",
+      "events"
+    ],
+    "original": "Webinar share card"
+  },
+  {
+    "key": "ot:corporate-stat-post",
+    "name": "Thống kê nổi bật",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 6,
+    "slug": "corporate-stat-post",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Big stat post"
+  },
+  {
+    "key": "ot:corporate-customer-quote",
+    "name": "Nhận xét khách hàng",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 11,
+    "slug": "corporate-customer-quote",
+    "fields": [],
+    "industries": [
+      "business",
+      "community"
+    ],
+    "original": "Customer quote"
+  },
+  {
+    "key": "ot:corporate-business-card",
+    "name": "Danh thiếp doanh nghiệp",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 21,
+    "slug": "corporate-business-card",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Business card"
+  },
+  {
+    "key": "ot:corporate-summit-invite",
+    "name": "Thiệp mời hội nghị",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 1,
+    "layers": 13,
+    "slug": "corporate-summit-invite",
+    "fields": [],
+    "industries": [
+      "business",
+      "events"
+    ],
+    "original": "Conference invitation"
+  },
+  {
+    "key": "ot:corporate-new-hire-post",
+    "name": "Chào đón nhân viên mới",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 13,
+    "slug": "corporate-new-hire-post",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Welcome a new hire"
+  },
+  {
+    "key": "ot:corporate-proposal",
+    "name": "Đề xuất dự án",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 45,
+    "slug": "corporate-proposal",
+    "fields": [],
+    "industries": [
+      "business",
+      "community"
+    ],
+    "original": "Project proposal"
+  },
+  {
+    "key": "ot:fika-poster",
+    "name": "Cà phê lúc bốn giờ",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 6,
+    "slug": "fika-poster",
+    "fields": [],
+    "industries": [
+      "food",
+      "events"
+    ],
+    "original": "Fika at four"
+  },
+  {
+    "key": "ot:open-studio",
+    "name": "Ghé thăm studio",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 6,
+    "slug": "open-studio",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Open studio"
+  },
+  {
+    "key": "ot:game-night",
+    "name": "Đêm trò chơi",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 6,
+    "slug": "game-night",
+    "fields": [],
+    "industries": [
+      "tech",
+      "events"
+    ],
+    "original": "Game night"
+  },
+  {
+    "key": "ot:archipelago-thumb",
+    "name": "Cuối tuần trên đảo",
+    "group": "Mạng xã hội",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 5,
+    "slug": "archipelago-thumb",
+    "fields": [],
+    "industries": [
+      "travel"
+    ],
+    "original": "Weekend in the archipelago"
+  },
+  {
+    "key": "ot:wedding-invite",
+    "name": "Thiệp hẹn ngày",
+    "group": "Sự kiện & poster",
+    "w": 480,
+    "h": 673,
+    "pages": 1,
+    "layers": 5,
+    "slug": "wedding-invite",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Save the date"
+  },
+  {
+    "key": "ot:gig-poster",
+    "name": "Áp phích đêm nhạc",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 6,
+    "slug": "gig-poster",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Gig poster"
+  },
+  {
+    "key": "ot:adopt-dog",
+    "name": "Nhận nuôi thú cưng",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 5,
+    "slug": "adopt-dog",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Adopt me"
+  },
+  {
+    "key": "ot:bakery-menu",
+    "name": "Bảng món tiệm bánh",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 6,
+    "slug": "bakery-menu",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Bakery menu"
+  },
+  {
+    "key": "ot:run-club",
+    "name": "Câu lạc bộ chạy bộ",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 5,
+    "slug": "run-club",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "events"
+    ],
+    "original": "Run club"
+  },
+  {
+    "key": "ot:ceramics-flyer",
+    "name": "Lớp gốm thủ công",
+    "group": "Tài liệu & in ấn",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 7,
+    "slug": "ceramics-flyer",
+    "fields": [],
+    "industries": [
+      "education",
+      "creative"
+    ],
+    "original": "Ceramics workshop"
+  },
+  {
+    "key": "ot:portfolio-deck",
+    "name": "Hồ sơ tác phẩm",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 2,
+    "layers": 9,
+    "slug": "portfolio-deck",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Portfolio"
+  },
+  {
+    "key": "ot:sushi-menu",
+    "name": "Đêm ẩm thực Nhật Bản",
+    "group": "Ẩm thực",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 5,
+    "slug": "sushi-menu",
+    "fields": [],
+    "industries": [
+      "food",
+      "events"
+    ],
+    "original": "Omakase night"
+  },
+  {
+    "key": "ot:forest-retreat",
+    "name": "Kỳ nghỉ giữa rừng",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 5,
+    "slug": "forest-retreat",
+    "fields": [],
+    "industries": [
+      "travel"
+    ],
+    "original": "Forest retreat"
+  },
+  {
+    "key": "ot:pixel-hello",
+    "name": "Lời chào điểm ảnh",
+    "group": "Mạng xã hội",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 7,
+    "slug": "pixel-hello",
+    "fields": [],
+    "industries": [
+      "tech",
+      "community",
+      "creative"
+    ],
+    "original": "Pixel hello"
+  },
+  {
+    "key": "ot:pink-quote",
+    "name": "Thẻ trích dẫn",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 4,
+    "slug": "pink-quote",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Quote card"
+  },
+  {
+    "key": "ot:pitch-deck",
+    "name": "Thuyết trình gọi vốn",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 16,
+    "slug": "pitch-deck",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Pitch deck"
+  },
+  {
+    "key": "ot:resume",
+    "name": "Hồ sơ ứng tuyển",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 12,
+    "slug": "resume",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Resume"
+  },
+  {
+    "key": "ot:birthday",
+    "name": "Tiệc sinh nhật",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 7,
+    "slug": "birthday",
+    "fields": [],
+    "industries": [
+      "events",
+      "community"
+    ],
+    "original": "Birthday party"
+  },
+  {
+    "key": "ot:carousel",
+    "name": "Năm mẹo hữu ích",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 4,
+    "layers": 13,
+    "slug": "carousel",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Carousel: five tips"
+  },
+  {
+    "key": "ot:podcast-cover",
+    "name": "Bìa chương trình âm thanh",
+    "group": "Mạng xã hội",
+    "w": 1400,
+    "h": 1400,
+    "pages": 1,
+    "layers": 3,
+    "slug": "podcast-cover",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Podcast cover"
+  },
+  {
+    "key": "ot:logo-pixel",
+    "name": "Logo điểm ảnh",
+    "group": "Nhận diện",
+    "w": 500,
+    "h": 500,
+    "pages": 1,
+    "layers": 3,
+    "slug": "logo-pixel",
+    "fields": [],
+    "industries": [
+      "tech",
+      "creative"
+    ],
+    "original": "Logo: pixel mark"
+  },
+  {
+    "key": "ot:logo-badge",
+    "name": "Logo huy hiệu tròn",
+    "group": "Nhận diện",
+    "w": 500,
+    "h": 500,
+    "pages": 1,
+    "layers": 3,
+    "slug": "logo-badge",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Logo: round badge"
+  },
+  {
+    "key": "ot:linkedin-banner",
+    "name": "Băng rôn LinkedIn",
+    "group": "Kinh doanh",
+    "w": 1584,
+    "h": 396,
+    "pages": 1,
+    "layers": 2,
+    "slug": "linkedin-banner",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "LinkedIn banner"
+  },
+  {
+    "key": "ot:email-header",
+    "name": "Ảnh đầu bản tin",
+    "group": "Kinh doanh",
+    "w": 1200,
+    "h": 400,
+    "pages": 1,
+    "layers": 3,
+    "slug": "email-header",
+    "fields": [],
+    "industries": [
+      "community",
+      "creative"
+    ],
+    "original": "Newsletter header"
+  },
+  {
+    "key": "ot:recipe-card",
+    "name": "Thẻ công thức nấu ăn",
+    "group": "Ẩm thực",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 5,
+    "slug": "recipe-card",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Recipe card"
+  },
+  {
+    "key": "ot:whiteboard",
+    "name": "Bảng lên ý tưởng",
+    "group": "Khác",
+    "w": 4000,
+    "h": 2600,
+    "pages": 1,
+    "layers": 17,
+    "slug": "whiteboard",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Brainstorm board"
+  },
+  {
+    "key": "ot:city-guide",
+    "name": "Cẩm nang du lịch thành phố",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 6,
+    "slug": "city-guide",
+    "fields": [],
+    "industries": [
+      "travel"
+    ],
+    "original": "City guide"
+  },
+  {
+    "key": "ot:flea-story",
+    "name": "Tin chợ đồ cũ",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 8,
+    "slug": "flea-story",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Flea market story"
+  },
+  {
+    "key": "ot:bread-thumb",
+    "name": "Bìa video YouTube",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 6,
+    "slug": "bread-thumb",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "YouTube thumbnail"
+  },
+  {
+    "key": "ot:newsletter-a4",
+    "name": "Bản tin khu phố",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 17,
+    "slug": "newsletter-a4",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Neighbourhood newsletter"
+  },
+  {
+    "key": "ot:concert-ticket",
+    "name": "Vé hòa nhạc",
+    "group": "Tài liệu & in ấn",
+    "w": 1600,
+    "h": 600,
+    "pages": 1,
+    "layers": 13,
+    "slug": "concert-ticket",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Concert ticket"
+  },
+  {
+    "key": "ot:cafe-menu-board",
+    "name": "Bảng thực đơn cà phê",
+    "group": "Ẩm thực",
+    "w": 1920,
+    "h": 1080,
+    "pages": 1,
+    "layers": 11,
+    "slug": "cafe-menu-board",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Cafe menu board"
+  },
+  {
+    "key": "ot:crayfish-invite",
+    "name": "Thiệp tiệc hải sản",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 9,
+    "slug": "crayfish-invite",
+    "fields": [],
+    "industries": [
+      "food",
+      "events"
+    ],
+    "original": "Crayfish party invite"
+  },
+  {
+    "key": "ot:launch-deck",
+    "name": "Trình chiếu ra mắt sản phẩm",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 5,
+    "layers": 25,
+    "slug": "launch-deck",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Product launch deck"
+  },
+  {
+    "key": "ot:lost-cat",
+    "name": "Áp phích tìm mèo",
+    "group": "Sự kiện & poster",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 25,
+    "slug": "lost-cat",
+    "fields": [],
+    "industries": [
+      "events",
+      "community",
+      "creative"
+    ],
+    "original": "Lost cat poster"
+  },
+  {
+    "key": "ot:flat-to-let",
+    "name": "Căn hộ cho thuê",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 18,
+    "slug": "flat-to-let",
+    "fields": [],
+    "industries": [
+      "property"
+    ],
+    "original": "Flat for rent"
+  },
+  {
+    "key": "ot:conference-badge",
+    "name": "Thẻ đeo hội nghị",
+    "group": "Tài liệu & in ấn",
+    "w": 600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "slug": "conference-badge",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Conference badge"
+  },
+  {
+    "key": "ot:cold-water-poster",
+    "name": "Áp phích nghệ thuật chữ",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 5,
+    "slug": "cold-water-poster",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Type poster"
+  },
+  {
+    "key": "ot:thank-you-card",
+    "name": "Thiệp cảm ơn",
+    "group": "Sự kiện & poster",
+    "w": 559,
+    "h": 397,
+    "pages": 2,
+    "layers": 6,
+    "slug": "thank-you-card",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Thank you card"
+  },
+  {
+    "key": "cv:mega-sale",
+    "name": "Bài đăng đại giảm giá",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 7,
+    "slug": "mega-sale",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Mega Sale Post"
+  },
+  {
+    "key": "cv:dream-bigger",
+    "name": "Trích dẫn truyền cảm hứng",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 5,
+    "slug": "dream-bigger",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Inspirational Quote"
+  },
+  {
+    "key": "cv:coffee-brew",
+    "name": "Khuyến mãi cà phê",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 7,
+    "slug": "coffee-brew",
+    "fields": [],
+    "industries": [
+      "food",
+      "retail"
+    ],
+    "original": "Coffee Promo"
+  },
+  {
+    "key": "cv:sunset-fest",
+    "name": "Lễ hội âm nhạc",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 6,
+    "slug": "sunset-fest",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Music Festival"
+  },
+  {
+    "key": "cv:new-drop-story",
+    "name": "Tin ra mắt bộ sưu tập",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 7,
+    "slug": "new-drop-story",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "New Drop Story"
+  },
+  {
+    "key": "cv:no-excuses",
+    "name": "Tin tập luyện",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 5,
+    "slug": "no-excuses",
+    "fields": [],
+    "industries": [
+      "wellness"
+    ],
+    "original": "Workout Story"
+  },
+  {
+    "key": "cv:startup-pitch",
+    "name": "Gọi vốn khởi nghiệp",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 24,
+    "slug": "startup-pitch",
+    "fields": [],
+    "industries": [
+      "tech",
+      "business"
+    ],
+    "original": "Startup Pitch Deck"
+  },
+  {
+    "key": "cv:live-music",
+    "name": "Áp phích nhạc sống",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 7,
+    "slug": "live-music",
+    "fields": [],
+    "industries": [
+      "events",
+      "community",
+      "creative"
+    ],
+    "original": "Live Music Poster"
+  },
+  {
+    "key": "cv:yoga-calm",
+    "name": "Tờ rơi lớp yoga",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 7,
+    "slug": "yoga-calm",
+    "fields": [],
+    "industries": [
+      "wellness"
+    ],
+    "original": "Yoga Class Flyer"
+  },
+  {
+    "key": "cv:nova-logo",
+    "name": "Logo tối giản",
+    "group": "Nhận diện",
+    "w": 500,
+    "h": 500,
+    "pages": 1,
+    "layers": 4,
+    "slug": "nova-logo",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Minimal Logo"
+  },
+  {
+    "key": "cv:ai-tools-thumb",
+    "name": "Bìa YouTube công nghệ",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 7,
+    "slug": "ai-tools-thumb",
+    "fields": [],
+    "industries": [
+      "tech"
+    ],
+    "original": "Tech YouTube Thumbnail"
+  },
+  {
+    "key": "cv:prompt-playground",
+    "name": "Thử nghiệm câu lệnh AI",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 8,
+    "slug": "prompt-playground",
+    "fields": [],
+    "industries": [
+      "tech"
+    ],
+    "original": "Prompt Playground"
+  },
+  {
+    "key": "cv:notes-app-chic",
+    "name": "Ghi chú thời thượng",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "notes-app-chic",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Notes App Chic"
+  },
+  {
+    "key": "cv:texture-check",
+    "name": "Chất liệu và kết cấu",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 1,
+    "layers": 8,
+    "slug": "texture-check",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Texture Check"
+  },
+  {
+    "key": "cv:opt-out-era",
+    "name": "Phong cách phá cách",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "opt-out-era",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Opt Out Era"
+  },
+  {
+    "key": "cv:granny-wave",
+    "name": "Cảm hứng hoài cổ",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 9,
+    "slug": "granny-wave",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Granny Wave"
+  },
+  {
+    "key": "cv:minimal-resume",
+    "name": "Hồ sơ ứng tuyển tối giản",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 17,
+    "slug": "minimal-resume",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Minimal Resume"
+  },
+  {
+    "key": "cv:elegant-certificate",
+    "name": "Chứng nhận thành tích cổ điển",
+    "group": "Chứng nhận",
+    "w": 1754,
+    "h": 1240,
+    "pages": 1,
+    "layers": 13,
+    "slug": "elegant-certificate",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Certificate of Achievement"
+  },
+  {
+    "key": "cv:clean-invoice",
+    "name": "Hóa đơn tinh gọn",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 28,
+    "slug": "clean-invoice",
+    "fields": [],
+    "industries": [
+      "retail",
+      "business"
+    ],
+    "original": "Clean Invoice"
+  },
+  {
+    "key": "cv:monthly-calendar",
+    "name": "Lịch tháng",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 35,
+    "slug": "monthly-calendar",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Monthly Calendar"
+  },
+  {
+    "key": "cv:business-card",
+    "name": "Danh thiếp hiện đại",
+    "group": "Nhận diện",
+    "w": 1050,
+    "h": 600,
+    "pages": 1,
+    "layers": 6,
+    "slug": "business-card",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Business Card"
+  },
+  {
+    "key": "cv:flash-sale-story",
+    "name": "Tin giảm giá nhanh",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "flash-sale-story",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Flash Sale Story"
+  },
+  {
+    "key": "cv:minimal-quote-post",
+    "name": "Trích dẫn tối giản",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 7,
+    "slug": "minimal-quote-post",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Minimal Quote Post"
+  },
+  {
+    "key": "cv:restaurant-pasta",
+    "name": "Món đặc biệt nhà hàng Ý",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "slug": "restaurant-pasta",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Trattoria Special"
+  },
+  {
+    "key": "cv:real-estate-open",
+    "name": "Bài đăng mở bán nhà",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 12,
+    "slug": "real-estate-open",
+    "fields": [],
+    "industries": [
+      "property"
+    ],
+    "original": "Open House Post"
+  },
+  {
+    "key": "cv:fitness-bootcamp",
+    "name": "Thử thách tập luyện",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "fitness-bootcamp",
+    "fields": [],
+    "industries": [
+      "wellness"
+    ],
+    "original": "Bootcamp Challenge"
+  },
+  {
+    "key": "cv:webinar-announce",
+    "name": "Thông báo hội thảo trực tuyến",
+    "group": "Sự kiện & poster",
+    "w": 1200,
+    "h": 630,
+    "pages": 1,
+    "layers": 9,
+    "slug": "webinar-announce",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Webinar Announcement"
+  },
+  {
+    "key": "cv:podcast-cover-art",
+    "name": "Bìa podcast",
+    "group": "Mạng xã hội",
+    "w": 1400,
+    "h": 1400,
+    "pages": 1,
+    "layers": 8,
+    "slug": "podcast-cover-art",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Podcast Cover"
+  },
+  {
+    "key": "cv:birthday-bash-story",
+    "name": "Tin mừng sinh nhật",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "birthday-bash-story",
+    "fields": [],
+    "industries": [
+      "events",
+      "community"
+    ],
+    "original": "Birthday Bash Story"
+  },
+  {
+    "key": "cv:travel-guide-story",
+    "name": "Nhật ký xê dịch",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "slug": "travel-guide-story",
+    "fields": [],
+    "industries": [
+      "travel"
+    ],
+    "original": "Wanderlust Story"
+  },
+  {
+    "key": "cv:linkedin-pro-banner",
+    "name": "Ảnh bìa LinkedIn chuyên nghiệp",
+    "group": "Mạng xã hội",
+    "w": 1584,
+    "h": 396,
+    "pages": 1,
+    "layers": 8,
+    "slug": "linkedin-pro-banner",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "LinkedIn Pro Banner"
+  },
+  {
+    "key": "cv:pitch-deck-noir",
+    "name": "Thuyết trình gọi vốn nền đen",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 2,
+    "layers": 16,
+    "slug": "pitch-deck-noir",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Pitch Deck Noir"
+  },
+  {
+    "key": "cv:quarterly-report-deck",
+    "name": "Báo cáo tài chính quý",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 1,
+    "layers": 9,
+    "slug": "quarterly-report-deck",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Quarterly Report"
+  },
+  {
+    "key": "cv:webinar-101-deck",
+    "name": "Hướng dẫn tổ chức hội thảo",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 1,
+    "layers": 8,
+    "slug": "webinar-101-deck",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Webinar 101 Deck"
+  },
+  {
+    "key": "cv:course-welcome-deck",
+    "name": "Chào mừng học viên",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 1,
+    "layers": 8,
+    "slug": "course-welcome-deck",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Course Welcome"
+  },
+  {
+    "key": "cv:roadmap-2027",
+    "name": "Kế hoạch phát triển sản phẩm",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 1,
+    "layers": 15,
+    "slug": "roadmap-2027",
+    "fields": [],
+    "industries": [
+      "retail",
+      "business"
+    ],
+    "original": "Product Roadmap"
+  },
+  {
+    "key": "cv:meet-the-team-deck",
+    "name": "Gặp gỡ đội ngũ",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 1,
+    "layers": 17,
+    "slug": "meet-the-team-deck",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Meet the Team"
+  },
+  {
+    "key": "cv:gig-poster-neon",
+    "name": "Áp phích đêm nhạc neon",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 11,
+    "slug": "gig-poster-neon",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Neon Gig Poster"
+  },
+  {
+    "key": "cv:charity-fundraiser-flyer",
+    "name": "Gây quỹ thiện nguyện",
+    "group": "Tài liệu & in ấn",
+    "w": 1275,
+    "h": 1650,
+    "pages": 1,
+    "layers": 11,
+    "slug": "charity-fundraiser-flyer",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Charity Fundraiser"
+  },
+  {
+    "key": "cv:artisan-menu",
+    "name": "Thực đơn cà phê thủ công",
+    "group": "Ẩm thực",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 23,
+    "slug": "artisan-menu",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Artisan Cafe Menu"
+  },
+  {
+    "key": "cv:spa-voucher",
+    "name": "Phiếu quà tặng spa",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 874,
+    "pages": 1,
+    "layers": 12,
+    "slug": "spa-voucher",
+    "fields": [],
+    "industries": [
+      "beauty",
+      "retail"
+    ],
+    "original": "Spa Gift Voucher"
+  },
+  {
+    "key": "cv:open-house-yard-sign",
+    "name": "Biển thông báo mở bán nhà",
+    "group": "Tài liệu & in ấn",
+    "w": 1224,
+    "h": 612,
+    "pages": 1,
+    "layers": 10,
+    "slug": "open-house-yard-sign",
+    "fields": [],
+    "industries": [
+      "property"
+    ],
+    "original": "Open House Sign"
+  },
+  {
+    "key": "cv:dark-luxe-card",
+    "name": "Danh thiếp đen cao cấp",
+    "group": "Tài liệu & in ấn",
+    "w": 1050,
+    "h": 600,
+    "pages": 1,
+    "layers": 7,
+    "slug": "dark-luxe-card",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Luxe Dark Card"
+  },
+  {
+    "key": "cv:wedding-thank-you",
+    "name": "Thiệp cảm ơn sau lễ cưới",
+    "group": "Tài liệu & in ấn",
+    "w": 1050,
+    "h": 600,
+    "pages": 1,
+    "layers": 7,
+    "slug": "wedding-thank-you",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Wedding Thank You"
+  },
+  {
+    "key": "cv:coupon-tear-off",
+    "name": "Phiếu ưu đãi",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 874,
+    "pages": 1,
+    "layers": 12,
+    "slug": "coupon-tear-off",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Coupon Special"
+  },
+  {
+    "key": "cv:project-proposal-doc",
+    "name": "Đề xuất dự án sáng tạo",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 16,
+    "slug": "project-proposal-doc",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Project Proposal"
+  },
+  {
+    "key": "cv:community-newsletter",
+    "name": "Bản tin cộng đồng",
+    "group": "Tài liệu & in ấn",
+    "w": 1275,
+    "h": 1650,
+    "pages": 1,
+    "layers": 17,
+    "slug": "community-newsletter",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Community Newsletter"
+  },
+  {
+    "key": "cv:ebook-cover-motivation",
+    "name": "Bìa sách điện tử",
+    "group": "Tài liệu & in ấn",
+    "w": 1600,
+    "h": 2560,
+    "pages": 1,
+    "layers": 8,
+    "slug": "ebook-cover-motivation",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Ebook Cover"
+  },
+  {
+    "key": "cv:whitepaper-tech",
+    "name": "Sách trắng công nghệ",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 13,
+    "slug": "whitepaper-tech",
+    "fields": [],
+    "industries": [
+      "tech"
+    ],
+    "original": "Tech Whitepaper"
+  },
+  {
+    "key": "cv:press-release-kit",
+    "name": "Thông cáo báo chí",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 12,
+    "slug": "press-release-kit",
+    "fields": [],
+    "industries": [
+      "tech",
+      "business"
+    ],
+    "original": "Press Release"
+  },
+  {
+    "key": "cv:meeting-agenda-doc",
+    "name": "Chương trình họp",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 27,
+    "slug": "meeting-agenda-doc",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Meeting Agenda"
+  },
+  {
+    "key": "cv:invoice-studio",
+    "name": "Hóa đơn studio",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 32,
+    "slug": "invoice-studio",
+    "fields": [],
+    "industries": [
+      "retail",
+      "business",
+      "creative"
+    ],
+    "original": "Studio Invoice"
+  },
+  {
+    "key": "cv:case-study-saas",
+    "name": "Nghiên cứu tình huống",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 18,
+    "slug": "case-study-saas",
+    "fields": [],
+    "industries": [
+      "education",
+      "tech"
+    ],
+    "original": "Case Study"
+  },
+  {
+    "key": "cv:gaming-thumbnail",
+    "name": "Bìa video trò chơi",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 11,
+    "slug": "gaming-thumbnail",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Gaming Thumbnail"
+  },
+  {
+    "key": "cv:tutorial-thumb",
+    "name": "Bìa video hướng dẫn",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "tutorial-thumb",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Tutorial Thumbnail"
+  },
+  {
+    "key": "cv:podcast-episode-thumb",
+    "name": "Tập podcast",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 9,
+    "slug": "podcast-episode-thumb",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Podcast Episode"
+  },
+  {
+    "key": "cv:unboxing-thumb",
+    "name": "Bìa video mở hộp",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "unboxing-thumb",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Unboxing Thumbnail"
+  },
+  {
+    "key": "cv:orbit-tech-logo",
+    "name": "Logo công nghệ quỹ đạo",
+    "group": "Nhận diện",
+    "w": 800,
+    "h": 800,
+    "pages": 1,
+    "layers": 6,
+    "slug": "orbit-tech-logo",
+    "fields": [],
+    "industries": [
+      "tech",
+      "creative"
+    ],
+    "original": "Orbit Tech Logo"
+  },
+  {
+    "key": "cv:bloom-cafe-logo",
+    "name": "Logo quán cà phê",
+    "group": "Nhận diện",
+    "w": 800,
+    "h": 800,
+    "pages": 1,
+    "layers": 10,
+    "slug": "bloom-cafe-logo",
+    "fields": [],
+    "industries": [
+      "food",
+      "creative"
+    ],
+    "original": "Bloom Cafe Logo"
+  },
+  {
+    "key": "cv:apex-fitness-logo",
+    "name": "Logo phòng tập",
+    "group": "Nhận diện",
+    "w": 800,
+    "h": 800,
+    "pages": 1,
+    "layers": 6,
+    "slug": "apex-fitness-logo",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "creative"
+    ],
+    "original": "Apex Fitness Logo"
+  },
+  {
+    "key": "cv:podcast-quote-card",
+    "name": "Thẻ trích dẫn podcast",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 9,
+    "slug": "podcast-quote-card",
+    "fields": [],
+    "industries": [
+      "events",
+      "community"
+    ],
+    "original": "Podcast Quote Card"
+  },
+  {
+    "key": "cv:realestate-new-listing",
+    "name": "Bài đăng bất động sản",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 18,
+    "slug": "realestate-new-listing",
+    "fields": [],
+    "industries": [
+      "property"
+    ],
+    "original": "New Listing Post"
+  },
+  {
+    "key": "cv:no-excuses-bootcamp",
+    "name": "Khóa huấn luyện thể lực",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 8,
+    "slug": "no-excuses-bootcamp",
+    "fields": [],
+    "industries": [
+      "wellness"
+    ],
+    "original": "Fitness Bootcamp"
+  },
+  {
+    "key": "cv:restaurant-special",
+    "name": "Bài đăng món ngon mỗi ngày",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "restaurant-special",
+    "fields": [],
+    "industries": [
+      "food",
+      "community"
+    ],
+    "original": "Daily Special Post"
+  },
+  {
+    "key": "cv:fashion-lookbook",
+    "name": "Sổ tay thời trang mùa hè",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 11,
+    "slug": "fashion-lookbook",
+    "fields": [],
+    "industries": [
+      "beauty",
+      "creative"
+    ],
+    "original": "Fashion Lookbook"
+  },
+  {
+    "key": "cv:webinar-announcement",
+    "name": "Thư mời hội thảo trực tuyến",
+    "group": "Sự kiện & poster",
+    "w": 1200,
+    "h": 627,
+    "pages": 1,
+    "layers": 13,
+    "slug": "webinar-announcement",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Webinar Announcement"
+  },
+  {
+    "key": "cv:linkedin-banner",
+    "name": "Ảnh bìa LinkedIn",
+    "group": "Mạng xã hội",
+    "w": 1584,
+    "h": 396,
+    "pages": 1,
+    "layers": 6,
+    "slug": "linkedin-banner",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "LinkedIn Banner"
+  },
+  {
+    "key": "cv:pinterest-recipe",
+    "name": "Ghim công thức nấu ăn",
+    "group": "Ẩm thực",
+    "w": 1000,
+    "h": 1500,
+    "pages": 1,
+    "layers": 11,
+    "slug": "pinterest-recipe",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Recipe Pin"
+  },
+  {
+    "key": "cv:birthday-story",
+    "name": "Tin sinh nhật",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 16,
+    "slug": "birthday-story",
+    "fields": [],
+    "industries": [
+      "events",
+      "community"
+    ],
+    "original": "Birthday Story"
+  },
+  {
+    "key": "cv:black-friday-post",
+    "name": "Bài đăng Black Friday",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "black-friday-post",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Black Friday Post"
+  },
+  {
+    "key": "cv:playlist-cover",
+    "name": "Bìa danh sách nhạc",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 8,
+    "slug": "playlist-cover",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Playlist Cover"
+  },
+  {
+    "key": "cv:monday-motivation",
+    "name": "Động lực đầu tuần",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 6,
+    "slug": "monday-motivation",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Monday Motivation"
+  },
+  {
+    "key": "cv:ends-tonight-story",
+    "name": "Tin khuyến mãi chớp nhoáng",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 16,
+    "slug": "ends-tonight-story",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Flash Sale Story"
+  },
+  {
+    "key": "cv:grand-opening",
+    "name": "Khai trương cửa hàng",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "grand-opening",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Grand Opening"
+  },
+  {
+    "key": "cv:investor-pitch",
+    "name": "Trình bày gọi vốn",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 53,
+    "slug": "investor-pitch",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Investor Pitch Deck"
+  },
+  {
+    "key": "cv:marketing-plan",
+    "name": "Kế hoạch tiếp thị",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 37,
+    "slug": "marketing-plan",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Marketing Plan Deck"
+  },
+  {
+    "key": "cv:course-intro",
+    "name": "Giới thiệu khóa học",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 43,
+    "slug": "course-intro",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Course Intro Deck"
+  },
+  {
+    "key": "cv:agency-portfolio",
+    "name": "Hồ sơ năng lực công ty",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 28,
+    "slug": "agency-portfolio",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Agency Portfolio Deck"
+  },
+  {
+    "key": "cv:quarterly-review",
+    "name": "Đánh giá kết quả quý",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 35,
+    "slug": "quarterly-review",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Quarterly Review Deck"
+  },
+  {
+    "key": "cv:demo-day",
+    "name": "Trình diễn dự án",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 37,
+    "slug": "demo-day",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Demo Day Deck"
+  },
+  {
+    "key": "cv:nonprofit-impact",
+    "name": "Báo cáo tác động cộng đồng",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 24,
+    "slug": "nonprofit-impact",
+    "fields": [],
+    "industries": [
+      "business",
+      "community"
+    ],
+    "original": "Nonprofit Impact Deck"
+  },
+  {
+    "key": "cv:product-launch-deck",
+    "name": "Thuyết trình sản phẩm mới",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 3,
+    "layers": 27,
+    "slug": "product-launch-deck",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Product Launch Keynote"
+  },
+  {
+    "key": "cv:wedding-invitation",
+    "name": "Thiệp cưới",
+    "group": "Tài liệu & in ấn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 14,
+    "slug": "wedding-invitation",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Wedding Invitation"
+  },
+  {
+    "key": "cv:gym-flyer",
+    "name": "Tờ rơi hội viên phòng tập",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 18,
+    "slug": "gym-flyer",
+    "fields": [],
+    "industries": [
+      "wellness"
+    ],
+    "original": "Gym Membership Flyer"
+  },
+  {
+    "key": "cv:cafe-menu",
+    "name": "Bảng thực đơn quán cà phê",
+    "group": "Ẩm thực",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 31,
+    "slug": "cafe-menu",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Cafe Menu Board"
+  },
+  {
+    "key": "cv:concert-poster",
+    "name": "Áp phích hòa nhạc",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 9,
+    "slug": "concert-poster",
+    "fields": [],
+    "industries": [
+      "events",
+      "creative"
+    ],
+    "original": "Concert Poster"
+  },
+  {
+    "key": "cv:yoga-flyer",
+    "name": "Lớp yoga",
+    "group": "Tài liệu & in ấn",
+    "w": 1080,
+    "h": 1560,
+    "pages": 1,
+    "layers": 16,
+    "slug": "yoga-flyer",
+    "fields": [],
+    "industries": [
+      "wellness",
+      "creative"
+    ],
+    "original": "Yoga Studio Flyer"
+  },
+  {
+    "key": "cv:gift-certificate",
+    "name": "Phiếu quà tặng",
+    "group": "Chứng nhận",
+    "w": 1123,
+    "h": 794,
+    "pages": 1,
+    "layers": 13,
+    "slug": "gift-certificate",
+    "fields": [],
+    "industries": [
+      "education",
+      "retail"
+    ],
+    "original": "Gift Certificate"
+  },
+  {
+    "key": "cv:modern-business-card",
+    "name": "Danh thiếp thanh lịch",
+    "group": "Nhận diện",
+    "w": 1050,
+    "h": 600,
+    "pages": 1,
+    "layers": 10,
+    "slug": "modern-business-card",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Modern Business Card"
+  },
+  {
+    "key": "cv:open-mic-flyer",
+    "name": "Tờ rơi sân khấu mở",
+    "group": "Tài liệu & in ấn",
+    "w": 1080,
+    "h": 1560,
+    "pages": 1,
+    "layers": 10,
+    "slug": "open-mic-flyer",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Open Mic Flyer"
+  },
+  {
+    "key": "cv:moving-sale",
+    "name": "Biển thanh lý chuyển nhà",
+    "group": "Tài liệu & in ấn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 11,
+    "slug": "moving-sale",
+    "fields": [],
+    "industries": [
+      "retail"
+    ],
+    "original": "Moving Sale Sign"
+  },
+  {
+    "key": "cv:resume-executive",
+    "name": "Hồ sơ quản lý",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 28,
+    "slug": "resume-executive",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Executive Resume"
+  },
+  {
+    "key": "cv:resume-creative",
+    "name": "Hồ sơ sáng tạo",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 37,
+    "slug": "resume-creative",
+    "fields": [],
+    "industries": [
+      "business",
+      "creative"
+    ],
+    "original": "Creative Resume"
+  },
+  {
+    "key": "cv:cover-letter",
+    "name": "Thư ứng tuyển",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 15,
+    "slug": "cover-letter",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Cover Letter"
+  },
+  {
+    "key": "cv:project-proposal",
+    "name": "Đề xuất hợp tác",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 24,
+    "slug": "project-proposal",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Project Proposal"
+  },
+  {
+    "key": "cv:invoice-clean",
+    "name": "Hóa đơn doanh nghiệp",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 37,
+    "slug": "invoice-clean",
+    "fields": [],
+    "industries": [
+      "retail",
+      "business"
+    ],
+    "original": "Clean Invoice"
+  },
+  {
+    "key": "cv:school-newsletter",
+    "name": "Bản tin trường học",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 22,
+    "slug": "school-newsletter",
+    "fields": [],
+    "industries": [
+      "education",
+      "community"
+    ],
+    "original": "School Newsletter"
+  },
+  {
+    "key": "cv:whitepaper-cover",
+    "name": "Tài liệu kỹ thuật công nghệ",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 11,
+    "slug": "whitepaper-cover",
+    "fields": [],
+    "industries": [
+      "tech"
+    ],
+    "original": "Tech Whitepaper"
+  },
+  {
+    "key": "cv:meeting-agenda",
+    "name": "Lịch họp",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 32,
+    "slug": "meeting-agenda",
+    "fields": [],
+    "industries": [
+      "business"
+    ],
+    "original": "Meeting Agenda"
+  },
+  {
+    "key": "cv:press-release",
+    "name": "Thông báo báo chí",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 17,
+    "slug": "press-release",
+    "fields": [],
+    "industries": [
+      "tech"
+    ],
+    "original": "Press Release"
+  },
+  {
+    "key": "cv:yt-gaming-thumb",
+    "name": "Bìa video chơi game",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "yt-gaming-thumb",
+    "fields": [],
+    "industries": [
+      "tech"
+    ],
+    "original": "Gaming Thumbnail"
+  },
+  {
+    "key": "cv:yt-tech-review",
+    "name": "Bìa video đánh giá công nghệ",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 12,
+    "slug": "yt-tech-review",
+    "fields": [],
+    "industries": [
+      "tech"
+    ],
+    "original": "Tech Review Thumbnail"
+  },
+  {
+    "key": "cv:yt-vlog-thumb",
+    "name": "Bìa video đời sống",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 11,
+    "slug": "yt-vlog-thumb",
+    "fields": [],
+    "industries": [
+      "community"
+    ],
+    "original": "Daily Vlog Thumbnail"
+  },
+  {
+    "key": "cv:yt-tutorial-thumb",
+    "name": "Bìa video chỉ dẫn",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 15,
+    "slug": "yt-tutorial-thumb",
+    "fields": [],
+    "industries": [
+      "education"
+    ],
+    "original": "Tutorial Thumbnail"
+  },
+  {
+    "key": "cv:yt-podcast-thumb",
+    "name": "Bìa tập podcast",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 9,
+    "slug": "yt-podcast-thumb",
+    "fields": [],
+    "industries": [
+      "events"
+    ],
+    "original": "Podcast Episode Thumbnail"
+  },
+  {
+    "key": "cv:yt-fitness-thumb",
+    "name": "Bìa video thể hình",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 11,
+    "slug": "yt-fitness-thumb",
+    "fields": [],
+    "industries": [
+      "wellness"
+    ],
+    "original": "Fitness Thumbnail"
+  },
+  {
+    "key": "cv:yt-cooking-thumb",
+    "name": "Bìa video nấu ăn",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 9,
+    "slug": "yt-cooking-thumb",
+    "fields": [],
+    "industries": [
+      "food"
+    ],
+    "original": "Cooking Thumbnail"
+  },
+  {
+    "key": "cv:roastery-badge-logo",
+    "name": "Logo xưởng rang cà phê",
+    "group": "Nhận diện",
+    "w": 800,
+    "h": 800,
+    "pages": 1,
+    "layers": 10,
+    "slug": "roastery-badge-logo",
+    "fields": [],
+    "industries": [
+      "food",
+      "creative"
+    ],
+    "original": "Roastery Badge Logo"
+  },
+  {
+    "key": "cv:nova-labs-logo",
+    "name": "Logo khởi nghiệp công nghệ",
+    "group": "Nhận diện",
+    "w": 800,
+    "h": 800,
+    "pages": 1,
+    "layers": 6,
+    "slug": "nova-labs-logo",
+    "fields": [],
+    "industries": [
+      "tech",
+      "creative"
+    ],
+    "original": "Tech Startup Logo"
+  },
+  {
+    "key": "cv:monogram-salon-logo",
+    "name": "Logo chữ lồng sang trọng",
+    "group": "Nhận diện",
+    "w": 800,
+    "h": 800,
+    "pages": 1,
+    "layers": 7,
+    "slug": "monogram-salon-logo",
+    "fields": [],
+    "industries": [
+      "creative"
+    ],
+    "original": "Elegant Monogram Logo"
+  }
+]

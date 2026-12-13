@@ -1,0 +1,61 @@
+{
+  "name": "@opentempl/desktop",
+  "productName": "TAKI DESIGN",
+  "private": true,
+  "version": "0.5.0",
+  "description": "Ứng dụng thiết kế trên thiết bị",
+  "main": "main.cjs",
+  "author": "TAKI",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack:mac": "electron-builder --mac dmg --arm64 --x64",
+    "pack:win": "electron-builder --win nsis --x64",
+    "pack:linux": "electron-builder --linux AppImage deb --x64",
+    "prestart": "node ../../scripts/sync-pilot-desktop.mjs",
+    "prepack:win": "node ../../scripts/sync-pilot-desktop.mjs",
+    "prepack:mac": "node ../../scripts/sync-pilot-desktop.mjs"
+  },
+  "build": {
+    "appId": "vn.taki.design",
+    "productName": "TAKI DESIGN",
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "app/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "icon": "icon.png",
+      "identity": null,
+      "artifactName": "${productName}-${version}-mac-${arch}.${ext}"
+    },
+    "win": {
+      "icon": "icon.png",
+      "artifactName": "${productName}-${version}-win-x64.${ext}"
+    },
+    "linux": {
+      "icon": "icon.png",
+      "category": "Graphics",
+      "executableName": "opentempl",
+      "maintainer": "Noah <261804785+noah-thing@users.noreply.github.com>",
+      "artifactName": "${productName}-${version}-linux-x64.${ext}"
+    },
+    "fileAssociations": [
+      {
+        "ext": "takidesign",
+        "name": "TAKI DESIGN",
+        "role": "Editor"
+      }
+    ],
+    "electronVersion": "45.0.0"
+  },
+  "devDependencies": {
+    "electron": "45.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "homepage": "https://taki.vn"
+}

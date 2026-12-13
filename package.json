@@ -1,0 +1,25 @@
+{
+  "name": "opentempl",
+  "private": true,
+  "version": "0.5.0",
+  "description": "TAKI DESIGN · Kho 505 mẫu",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @opentempl/editor",
+    "dev:site": "npm run dev -w @opentempl/site",
+    "build": "npm run build -w @opentempl/editor",
+    "preview": "npm run preview -w @opentempl/editor",
+    "typecheck": "npm run typecheck -w @opentempl/editor",
+    "test": "npm test -w @opentempl/editor",
+    "desktop": "npm run start -w @opentempl/desktop"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@sparticuz/chromium": "^153.0.0",
+    "puppeteer-core": "^25.16.0",
+    "zod": "^4.6.7"
+  }
+}

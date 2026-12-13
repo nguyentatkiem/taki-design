@@ -1,0 +1,9 @@
+import { createRoot } from 'react-dom/client'
+import { App } from './App'
+import './styles/app.css'
+import './taki/design.css'
+import './taki/catalog-02.css'
+
+createRoot(document.getElementById('root')!).render(<App />)
+
+import './taki/projects-03.css'

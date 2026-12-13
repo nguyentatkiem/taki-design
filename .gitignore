@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+qa/out/
+assets/raw/*.png
+apps/editor/templates/shots/
+assets/raw/
+.vercel
+.env*
+
+# local working notes, never published
+.local-notes/
+
+# Rebuilt by the editor setup scripts
+apps/editor/public/library/
+apps/editor/pilot-public/library/
+apps/editor/pilot-public/packs/
+apps/editor/pilot-public/assets.manifest.json
+apps/editor/pilot-public/covers/
+apps/editor/pilot-public/fonts/**/*.woff2
+apps/site/public/
+qa-output/

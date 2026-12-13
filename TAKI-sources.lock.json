@@ -1,0 +1,33 @@
+{
+  "ot": {
+    "url": "https://github.com/noah-thing/opentempl.git",
+    "commit": "015064f1005e63563f73ebe0dfbeb84d90439bcc"
+  },
+  "cv": {
+    "url": "https://github.com/mir-ashiq/canvix.git",
+    "commit": "d0c249ab82e15f202b70db525a7e14bac2bd8b07",
+    "files": {
+      "LICENSE": "e3628fcc1dfb1c17a5df5fac54c31f69c169b9d03f4b3afbddccd071d4495a3b",
+      "src/lib/editor-utils.ts": "580469d65f144828c2432f10c02793a7844cab221f4905afbb86142cd2d4a92a",
+      "src/lib/fonts/catalog.ts": "d46a3b0b82180cdb47f1c589cc82f671021f1859f40e8e91276b79ed6dd5f908",
+      "src/lib/shapes.ts": "8a0b21f36df879fa99214ac30f799967d88b641b452b570cf64934643cff7a72",
+      "src/lib/templates/collection-v07.ts": "130208d46baea006cbb59b8d69c1b651043ace42733f7ab0ee0749031ebdb4d3",
+      "src/lib/templates/collection-v08-decks.ts": "e35654cde775a1df2fb0f984fd53d30c17c9367bc21d68158d6e9f3859e006dc",
+      "src/lib/templates/collection-v08-docs.ts": "2316bd8975be0df65acecb52f943dfcc2156b0bd10be300464136d3339ccbcb3",
+      "src/lib/templates/collection-v08-logos.ts": "4fbecc0de1562c782b37439282c0b7025c0f895befcfce58b2a4e1691d364275",
+      "src/lib/templates/collection-v08-print.ts": "92ab889fd225a41d96bd547b419753007ff2c0117a1e9e4c783b1bbaa84c2aef",
+      "src/lib/templates/collection-v08-social.ts": "1f944440c82059f5b65022c2ce0f0dcba256468189ef29af973bd7160321f45f",
+      "src/lib/templates/collection-v08-thumbnails.ts": "9fc467f02738366898924bb27b86ce724eaeb0a7286715d84e64e61982210533",
+      "src/lib/templates/collection-v17-fields.ts": "f2b546360084b2c6a0ab6c3cc20f9da105cce2e087bf2b375b14304d3b02e7e0",
+      "src/lib/templates/fields.test.ts": "b4f9e687fbbfec9dfdf55eb14bf363a474883dd3bc6228a8d493295ba6f80ab5",
+      "src/lib/templates/fields.ts": "54c98cafdea480fa09085ab9c1030d576a7f731b794531a3bef741450de49ad3",
+      "src/lib/templates/helpers.test.ts": "7a019a4a6b6b2e42cf1234d2a6b9041114869ec6ccb5fc9518c1b62bff006b26",
+      "src/lib/templates/helpers.ts": "c3d2d89665d09b76771458381defced99674067c46d98176e8a4ad2b0d3a6f91",
+      "src/lib/templates/index.ts": "9226b79c58bcd57ae6c4f01362e5ac079fe97068dd2ac3f6070b14e3c912eb25",
+      "src/lib/templates/variants.test.ts": "192e4bc62bc8e44bdb9ae72754b717b63ba2469227adb405ff9b10e4decb3bb0",
+      "src/lib/templates/variants.ts": "2c29d6b4e4ce530e2c3f5096b85e19631af3d065f9eff244f2ae0d41a2fa9f75",
+      "src/lib/types.ts": "d3be649dd434921f170225a756e5f1c47236a4f539449c50b42b1a256c28fc6c",
+      "src/lib/agent/brief.ts": "66181cbe9aa839f90c35a181aa6938a5976addd71ee288a0c31d08b885f9ed6c"
+    }
+  }
+}

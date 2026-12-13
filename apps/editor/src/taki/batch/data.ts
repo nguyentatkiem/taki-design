@@ -1,0 +1,148 @@
+import { csvToFieldRows, parseCsv } from '../../vendor/canvix/src/lib/templates/fields'
+
+export const MAX_BYTES = 2_000_000
+export type Separator = ',' | ';' | '\t' | 'names'
+export type Table = { headers: string[]; rows: string[][]; lines: number[] }
+export type Field = { key: string; label: string; optional: boolean }
+export type Choice = { column: string; value: string }
+export type Selection = Record<string, Choice>
+export type Values = Record<string, string>
+
+export function splitNotice(count: number) {
+  return 'Có ' + count + ' dòng. Hãy chia thành các lô tối đa 50 dòng và chọn số bắt đầu cho từng lô.'
+}
+
+export function checkSize(text: string) {
+  if (text.length > MAX_BYTES || new TextEncoder().encode(text).length > MAX_BYTES)
+    throw Error('Danh sách vượt quá 2 MB. Hãy chia nhỏ tệp.')
+  if (text.includes('\0')) throw Error('Hãy lưu tệp CSV dưới dạng UTF-8.')
+}
+
+// Validate the quote boundaries before the Canvix parser, keeping physical line
+// numbers even when a quoted cell spans multiple lines. Quote literal commas
+// in non-CSV input by collecting whole cells with their original delimiters.
+function asCsv(text: string, separator: Exclude<Separator, 'names'>) {
+  let line = 1, first = 1, start = 0, quoted = false, closed = false
+  const lines: number[] = []
+  const records: string[] = []
+  let cells: string[] = []
+  function push(end: number) {
+    const cell = text.slice(start, end)
+    cells.push(separator !== ',' && cell.includes(',') && !cell.startsWith('"') ? '"' + cell + '"' : cell)
+    if (cells.length > 40) throw Error('Dòng ' + first + ' vượt giới hạn 40 cột.')
+    start = end + 1
+    closed = false
+  }
+  for (let i = 0; i <= text.length; i++) {
+    const ch = text[i]
+    const newline = ch === '\n' || ch === '\r'
+    if (quoted) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') i++
+        else { quoted = false; closed = true }
+      } else if (newline) {
+        if (ch === '\r' && text[i + 1] === '\n') i++
+        line++
+      }
+      continue
+    }
+    if (ch === separator) push(i)
+    else if (newline || i === text.length) {
+      push(i)
+      if (cells.some(cell => (cell.startsWith('"') ? cell.slice(1, -1) : cell).trim())) {
+        lines.push(first)
+        records.push(cells.join(','))
+        if (records.length > 501) throw Error('Hãy tách danh sách thành các lô tối đa 50 dòng.')
+      }
+      cells = []
+      if (ch === '\r' && text[i + 1] === '\n') i++
+      start = i + 1
+      first = ++line
+    } else if (ch === '"' && i === start) quoted = true
+    else if (closed || ch === '"') throw Error('Dòng ' + line + ', cột ' + (cells.length + 1) + ' có dấu nháy sai vị trí.')
+  }
+  if (quoted) throw Error('Dòng ' + first + ', cột ' + (cells.length + 1) + ' còn thiếu dấu nháy đóng.')
+  return { records, lines }
+}
+
+export function readTable(raw: string, separator: Separator): Table {
+  checkSize(raw)
+  const text = raw.replace(/^\uFEFF/, '')
+  if (separator === 'names') {
+    const rows: string[][] = [], lines: number[] = []
+    text.split(/\r\n|\r|\n/).forEach((name, index) => {
+      if (name.trim()) { rows.push([name.trim()]); lines.push(index + 1) }
+    })
+    if (!rows.length) throw Error('Nhập ít nhất một tên.')
+    if (rows.length > 50) throw Error(splitNotice(rows.length))
+    return { headers: ['Họ tên'], rows, lines }
+  }
+  const { records, lines } = asCsv(text, separator)
+  if (records.length > 51) throw Error(splitNotice(records.length - 1))
+  if (records.length < 2) throw Error('Cần một dòng tiêu đề và ít nhất một dòng dữ liệu.')
+  const normalized = records.join('\n')
+  if (normalized.length > MAX_BYTES) throw Error('Danh sách vượt giới hạn sau khi đổi dấu phân cách.')
+  const [header, ...rows] = parseCsv(normalized)
+  const headers = header.map(h => h.trim())
+  const seen = new Set<string>()
+  headers.forEach((h, i) => {
+    if (!h) throw Error('Thiếu tiêu đề cột ' + (i + 1) + '.')
+    const key = h.toLowerCase()
+    if (seen.has(key)) throw Error('Trùng tiêu đề ở cột ' + (i + 1) + '.')
+    seen.add(key)
+  })
+  rows.forEach((row, i) => {
+    if (row.length !== headers.length)
+      throw Error('Dòng ' + lines[i + 1] + ' có ' + row.length + ' ô, cần ' + headers.length + '.')
+  })
+  return { headers, rows, lines: lines.slice(1) }
+}
+
+export function mapRows(table: Table, fields: Field[], choices: Selection, allowBlank: boolean) {
+  const keys: string[] = [], indices: number[] = []
+  const fixed: Values = Object.create(null)
+  const issues: string[] = []
+  for (const { key, label, optional } of fields) {
+    const { column, value } = choices[key]
+    if (!column && optional) continue
+    if (column === 'fixed') fixed[key] = value
+    else {
+      const index = table.headers.indexOf(column.slice(1))
+      if (!column.startsWith(':') || index < 0) issues.push('Chọn cột hoặc nhập giá trị chung cho ' + label + '.')
+      else { keys.push(key); indices.push(index) }
+    }
+  }
+  if (!issues.length && !keys.length) issues.push('Hãy ghép ít nhất một cột với nội dung trên mẫu.')
+  const selected = table.rows.map(row => indices.map(i => row[i]))
+  const { rows } = csvToFieldRows([keys, ...selected], keys)
+  const invalid = new Set<number>()
+  let blanks = 0
+  const values = rows.map((row, i) => {
+    const record = { ...row, ...fixed }
+    for (const field of fields) {
+      const value = record[field.key]
+      if (value === undefined) continue
+      const prefix = 'Dòng ' + table.lines[i] + ' · ' + field.label
+      if (!value.trim()) {
+        blanks++
+        if (!allowBlank) invalid.add(i)
+      } else if (value.length > 500 || /\{\{[^}]*\}\}/.test(value)) {
+        issues.push(prefix + (value.length > 500 ? ' vượt 500 ký tự.' : ' còn biến chưa điền.'))
+        invalid.add(i)
+      }
+    }
+    return record
+  })
+  return { values, issues, invalid, blanks }
+}
+
+export function serial(n: number) {
+  return String(n).padStart(4, '0')
+}
+
+export function checkRange(start: number, count: number, pages: number, layers: number) {
+  if (!Number.isSafeInteger(start) || start < 1 || start + count - 1 > 999999)
+    throw Error('Chọn số bắt đầu từ 1 để số cuối không vượt 999999.')
+  if (pages * count > 250 || layers * count > 100000)
+    throw Error('Hãy chia lô nhỏ hơn để mỗi dự án có tối đa 250 trang và 100.000 lớp.')
+}

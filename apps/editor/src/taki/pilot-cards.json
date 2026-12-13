@@ -1,0 +1,389 @@
+[
+  {
+    "key": "ot:magazine-gloss-portrait",
+    "name": "Bìa tạp chí NORD",
+    "group": "Bìa tạp chí",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 25,
+    "slug": "magazine-gloss-portrait",
+    "fields": []
+  },
+  {
+    "key": "ot:pop-sale-burst",
+    "name": "Giảm giá giày",
+    "group": "Kinh doanh",
+    "w": 559,
+    "h": 794,
+    "pages": 1,
+    "layers": 10,
+    "slug": "pop-sale-burst",
+    "fields": []
+  },
+  {
+    "key": "ot:sports-run-club-poster",
+    "name": "Câu lạc bộ chạy",
+    "group": "Sự kiện & poster",
+    "w": 1123,
+    "h": 1587,
+    "pages": 1,
+    "layers": 11,
+    "slug": "sports-run-club-poster",
+    "fields": []
+  },
+  {
+    "key": "ot:food-menu-noodle-bar",
+    "name": "Thực đơn mì kéo tay",
+    "group": "Ẩm thực",
+    "w": 794,
+    "h": 1123,
+    "pages": 2,
+    "layers": 56,
+    "slug": "food-menu-noodle-bar",
+    "fields": []
+  },
+  {
+    "key": "ot:lux-perfume-story",
+    "name": "Nước hoa N°4",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 5,
+    "slug": "lux-perfume-story",
+    "fields": []
+  },
+  {
+    "key": "ot:riso-cutflower-show",
+    "name": "Triển lãm hoa",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 32,
+    "slug": "riso-cutflower-show",
+    "fields": []
+  },
+  {
+    "key": "cv:certificate-completion-dark",
+    "name": "Chứng nhận hoàn thành",
+    "group": "Chứng nhận",
+    "w": 1754,
+    "h": 1240,
+    "pages": 1,
+    "layers": 10,
+    "slug": "certificate-completion-dark",
+    "fields": [
+      "recipient_name",
+      "program",
+      "hours",
+      "date"
+    ]
+  },
+  {
+    "key": "ot:deck-swiss-grid-report",
+    "name": "Báo cáo thường niên",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 14,
+    "layers": 405,
+    "slug": "deck-swiss-grid-report",
+    "fields": []
+  },
+  {
+    "key": "cv:business-card-pro",
+    "name": "Danh thiếp chuyên nghiệp",
+    "group": "Nhận diện",
+    "w": 1050,
+    "h": 600,
+    "pages": 1,
+    "layers": 8,
+    "slug": "business-card-pro",
+    "fields": [
+      "full_name",
+      "job_title",
+      "company",
+      "phone",
+      "email"
+    ]
+  },
+  {
+    "key": "ot:sneaker-drop",
+    "name": "Giày phiên bản mới",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 5,
+    "slug": "sneaker-drop",
+    "fields": []
+  },
+  {
+    "key": "cv:event-flyer-modern",
+    "name": "Thiệp mời sự kiện",
+    "group": "Sự kiện & poster",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 9,
+    "slug": "event-flyer-modern",
+    "fields": [
+      "event_name",
+      "date",
+      "venue",
+      "ticket_price"
+    ]
+  },
+  {
+    "key": "ot:deck-corporate-clean-pitch",
+    "name": "Giới thiệu công ty",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 15,
+    "layers": 525,
+    "slug": "deck-corporate-clean-pitch",
+    "fields": []
+  },
+  {
+    "key": "ot:tech-release-og",
+    "name": "Ra mắt sản phẩm",
+    "group": "Mạng xã hội",
+    "w": 1200,
+    "h": 630,
+    "pages": 1,
+    "layers": 30,
+    "slug": "tech-release-og",
+    "fields": []
+  },
+  {
+    "key": "ot:pop-thumb-shout",
+    "name": "Ảnh bìa video",
+    "group": "Ảnh bìa video",
+    "w": 1280,
+    "h": 720,
+    "pages": 1,
+    "layers": 9,
+    "slug": "pop-thumb-shout",
+    "fields": []
+  },
+  {
+    "key": "ot:corporate-product-sheet",
+    "name": "Giới thiệu sản phẩm",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 47,
+    "slug": "corporate-product-sheet",
+    "fields": []
+  },
+  {
+    "key": "ot:quarter-deck",
+    "name": "Báo cáo quý",
+    "group": "Trình chiếu",
+    "w": 1920,
+    "h": 1080,
+    "pages": 4,
+    "layers": 17,
+    "slug": "quarter-deck",
+    "fields": []
+  },
+  {
+    "key": "ot:business-card",
+    "name": "Danh thiếp hai mặt",
+    "group": "Nhận diện",
+    "w": 1004,
+    "h": 650,
+    "pages": 2,
+    "layers": 5,
+    "slug": "business-card",
+    "fields": []
+  },
+  {
+    "key": "ot:certificate",
+    "name": "Bằng chứng nhận",
+    "group": "Chứng nhận",
+    "w": 1123,
+    "h": 794,
+    "pages": 1,
+    "layers": 10,
+    "slug": "certificate",
+    "fields": []
+  },
+  {
+    "key": "ot:sale-story",
+    "name": "Ưu đãi hôm nay",
+    "group": "Kinh doanh",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 4,
+    "slug": "sale-story",
+    "fields": []
+  },
+  {
+    "key": "ot:weekly-planner",
+    "name": "Kế hoạch tuần",
+    "group": "Tài liệu & in ấn",
+    "w": 794,
+    "h": 1123,
+    "pages": 1,
+    "layers": 13,
+    "slug": "weekly-planner",
+    "fields": []
+  },
+  {
+    "key": "ot:quote-carousel",
+    "name": "Bộ ba trích dẫn",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 12,
+    "slug": "quote-carousel",
+    "fields": []
+  },
+  {
+    "key": "cv:certificate-excellence",
+    "name": "Chứng nhận xuất sắc",
+    "group": "Chứng nhận",
+    "w": 1754,
+    "h": 1240,
+    "pages": 1,
+    "layers": 15,
+    "slug": "certificate-excellence",
+    "fields": [
+      "recipient_name",
+      "course_name",
+      "date",
+      "presenter_name"
+    ]
+  },
+  {
+    "key": "cv:certificate-achievement-modern",
+    "name": "Chứng nhận thành tích",
+    "group": "Chứng nhận",
+    "w": 1754,
+    "h": 1240,
+    "pages": 1,
+    "layers": 10,
+    "slug": "certificate-achievement-modern",
+    "fields": [
+      "recipient_name",
+      "achievement",
+      "date",
+      "organisation"
+    ]
+  },
+  {
+    "key": "cv:certificate-appreciation",
+    "name": "Giấy ghi nhận",
+    "group": "Chứng nhận",
+    "w": 1754,
+    "h": 1240,
+    "pages": 1,
+    "layers": 11,
+    "slug": "certificate-appreciation",
+    "fields": [
+      "recipient_name",
+      "reason",
+      "date",
+      "from"
+    ]
+  },
+  {
+    "key": "cv:business-card-creative",
+    "name": "Danh thiếp sáng tạo",
+    "group": "Nhận diện",
+    "w": 1050,
+    "h": 600,
+    "pages": 1,
+    "layers": 8,
+    "slug": "business-card-creative",
+    "fields": [
+      "full_name",
+      "role",
+      "handle",
+      "website"
+    ]
+  },
+  {
+    "key": "cv:business-card-minimal",
+    "name": "Danh thiếp tối giản",
+    "group": "Nhận diện",
+    "w": 1050,
+    "h": 600,
+    "pages": 1,
+    "layers": 6,
+    "slug": "business-card-minimal",
+    "fields": [
+      "full_name",
+      "title",
+      "email",
+      "phone"
+    ]
+  },
+  {
+    "key": "cv:quote-post-elegant",
+    "name": "Trích dẫn thanh lịch",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 5,
+    "slug": "quote-post-elegant",
+    "fields": [
+      "quote",
+      "author"
+    ]
+  },
+  {
+    "key": "cv:quote-post-bold",
+    "name": "Trích dẫn nổi bật",
+    "group": "Mạng xã hội",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 5,
+    "slug": "quote-post-bold",
+    "fields": [
+      "quote",
+      "author",
+      "handle"
+    ]
+  },
+  {
+    "key": "cv:event-story-festive",
+    "name": "Sự kiện lễ hội",
+    "group": "Sự kiện & poster",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 9,
+    "slug": "event-story-festive",
+    "fields": [
+      "event_name",
+      "date",
+      "location"
+    ]
+  },
+  {
+    "key": "cv:invoice-smart",
+    "name": "Hóa đơn dịch vụ",
+    "group": "Tài liệu & in ấn",
+    "w": 1240,
+    "h": 1754,
+    "pages": 1,
+    "layers": 16,
+    "slug": "invoice-smart",
+    "fields": [
+      "invoice_no",
+      "client_name",
+      "due_date",
+      "amount"
+    ]
+  }
+]

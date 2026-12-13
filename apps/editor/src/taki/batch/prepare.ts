@@ -1,0 +1,109 @@
+import { cloneElements, newId } from '../../doc/design'
+import type { DesignSnapshot, TextElement } from '../../doc/types'
+import { fontsVersion } from '../../fonts/fonts'
+import { layoutText } from '../../text/layout'
+import { labels } from '../catalog'
+import { serial, checkRange, type Field, type Values } from './data'
+
+const marker = /\{\{\s*([a-z][a-z0-9_]{0,30})\s*\}\}/gi
+const reserved = new Set(['constructor', 'prototype', '__proto__'])
+
+export type LayerBinding = { pattern: string; keys: string[] }
+export function findFields(source: DesignSnapshot, pageIds: string[]) {
+  const bindings = new Map<string, LayerBinding>()
+  const fields = new Map<string, Field>()
+  const extra: Field[] = []
+  const isCertificate = source.meta.takiTemplate?.startsWith?.('cv:certificate')
+  for (const pageId of pageIds) {
+    for (const id of source.pages[pageId].elementIds) {
+      const el = source.elements[id]
+      if (el.type !== 'text' || el.hidden || el.locked) continue
+      const pattern = typeof el.takiPattern === 'string' ? el.takiPattern : el.text
+      const keys = [...new Set(Array.from(pattern.matchAll(marker), m => m[1].toLowerCase()))]
+      if (keys.length && !keys.some(key => reserved.has(key))) {
+        for (const key of keys) {
+          let label = Object.hasOwn(labels, key) ? labels[key] : key
+          if (isCertificate && key === 'date') label = 'Ngày cấp'
+          fields.set(key, { key, label, optional: false })
+        }
+        bindings.set(id, { pattern, keys })
+      } else {
+        const pageName = pageIds.length > 1 ? 'Trang ' + (pageIds.indexOf(pageId) + 1) + ' · ' : ''
+        const key = 'layer-' + extra.length
+        extra.push({ key, label: pageName + (el.text.trim().slice(0, 48) || 'Lớp chữ trống'), optional: true })
+        bindings.set(id, { pattern: '', keys: [key] })
+      }
+    }
+  }
+  const required = [...fields.values()]
+  return { bindings, required, extra, fields: [...required, ...extra] }
+}
+
+export type Prepared = { snapshot: DesignSnapshot; reduced: number[]; overflow: number[] }
+
+// Keep text inside its original frame. Use the editor's own line measurement
+// and only shrink an affected layer, never truncate a recipient's name.
+function fit(el: TextElement, height: number) {
+  const original = el.fontSize
+  const available = Math.min(height - el.y, Math.max(el.h, el.lineHeight * original))
+  function fits(fontSize: number) {
+    const layout = layoutText({ ...el, fontSize }, fontsVersion())
+    return layout.height <= available + 1 && layout.maxLineWidth <= el.w + 1
+  }
+  if (fits(original)) return 'ok'
+  let lo = Math.min(original, Math.max(9, Math.ceil(original * .55)))
+  let hi = Math.floor(original)
+  if (!fits(lo)) return 'overflow'
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2)
+    if (fits(mid)) lo = mid
+    else hi = mid - 1
+  }
+  el.fontSize = lo
+  return 'reduced'
+}
+
+// Match the OpenTempl BulkPanel's group and connector remapping. The result
+// remains in memory until the user explicitly creates an independent document.
+export function prepareBatch(source: DesignSnapshot, pageIds: string[], bindings: Map<string, LayerBinding>,
+  rows: Values[], start: number): Prepared {
+  const layerCount = pageIds.reduce((sum, id) => sum + source.pages[id].elementIds.length, 0)
+  checkRange(start, rows.length, pageIds.length, layerCount)
+  if (!rows.length || !pageIds.length) throw Error('Cần ít nhất một dòng và một trang nguồn.')
+  const title = source.meta.title.slice(0, 110) + ' · ' + serial(start) + '–' + serial(start + rows.length - 1)
+  const snapshot: DesignSnapshot = {
+    meta: { ...source.meta, title, takiBatch: { start, pagesPerRow: pageIds.length } },
+    pageOrder: [], pages: {}, elements: {}
+  }
+  const reduced = new Set<number>(), overflow = new Set<number>()
+  rows.forEach((values, row) => {
+    const groups = new Map<string, string>()
+    for (const pageId of pageIds) {
+      const page = source.pages[pageId]
+      const originals = page.elementIds.map(id => source.elements[id])
+      const copies = cloneElements(originals, groups)
+      const id = newId()
+      const name = serial(start + row) + (pageIds.length > 1 ? ' · Trang ' + (pageIds.indexOf(pageId) + 1) : '')
+      snapshot.pageOrder.push(id)
+      snapshot.pages[id] = { ...structuredClone(page), id, name, elementIds: copies.map(el => el.id) }
+      copies.forEach((copy, index) => {
+        const binding = bindings.get(originals[index].id)
+        if (copy.type === 'text') {
+          if (binding && binding.keys.some(key => Object.hasOwn(values, key))) {
+            const { pattern, keys } = binding
+            if (keys.some(key => !Object.hasOwn(values, key))) throw Error('Thiếu dữ liệu cho một lớp chữ.')
+            copy.text = pattern ? pattern.replace(marker, (_, key: string) => values[key.toLowerCase()]) : values[keys[0]]
+            if (pattern) copy.takiPattern = pattern
+            delete copy.runs
+            const result = fit(copy, source.meta.height)
+            if (result === 'reduced') reduced.add(row)
+            if (result === 'overflow') overflow.add(row)
+          }
+          if (/\{\{[^}]*\}\}/.test(copy.text)) throw Error('Có lớp chữ còn biến chưa điền ở bản ' + serial(start + row) + '.')
+        }
+        snapshot.elements[copy.id] = copy
+      })
+    }
+  })
+  return { snapshot, reduced: [...reduced], overflow: [...overflow] }
+}

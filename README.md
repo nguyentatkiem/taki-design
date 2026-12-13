@@ -1,2 +1,73 @@
-# taki-design
-TAKI DESIGN · Kho mẫu và trình biên tập thiết kế tiếng Việt cho web, Windows và macOS.
+# TAKI DESIGN · Phiên bản nội bộ 0.5
+
+Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 505 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Kho mẫu 0.5
+
+**Chạy ứng dụng** với Node.js 24 và npm. Từ thư mục gốc, chạy `npm ci`, sau đó `npm run dev`. Dùng `npm run build` để tạo web tĩnh tại `dist/app`. Để mở bản desktop dùng chung giao diện, chạy `npm run desktop` sau khi dựng web.
+
+- Có 383 mẫu OpenTempl, 122 mẫu Canvix và 244 kiểu phối Aurora hoặc Ink. Mỗi mẫu được xác định bằng nguồn và mã. Chọn một trong 12 nhóm ngành trong Kho mẫu hoặc kết hợp nhiều ngành ở Bộ lọc. Với mẫu đã dịch, mục **Nội dung mẫu** cho phép chuyển lại chữ gốc. Nội dung minh họa có sử dụng bản dịch máy. Các tên riêng, thuật ngữ, chữ trên ảnh và vị trí ngắt dòng cần kiểm tra khi dùng chính thức.
+- Các lệnh dev, build và test của trình biên tập tự giải nén tài nguyên từ `resources`. Mỗi ZIP chứa ảnh hoặc phông chữ, kèm mã SHA-256 ở `resources/index.json`. Mã nguồn TypeScript, dữ liệu, giấy phép và bài kiểm thử ở dạng tệp trực tiếp trong repo. `scripts/build-catalog.mjs` lấy dữ liệu từ các nguồn đã khóa, đối chiếu số trang, số lớp và 140 mã ảnh, rồi tạo gói riêng theo mã băm cho từng mẫu. Khi mở một mẫu, ứng dụng kiểm tra lại nội dung gói trước khi cho chỉnh sửa.
+- Chạy `npm run typecheck` và `npm test`. Để dựng lại toàn bộ ảnh đại diện, chạy `python3 qa/render-library.py` sau khi cài Playwright và Chromium như mục kiểm thử bên dưới. Kết quả mặc định ở `qa-output/library`. Bài thử tạo dự án, ghi tệp, đọc lại và kết xuất 1.167 trang bằng bộ dựng ảnh của ứng dụng. Chạy `python3 qa/catalog-browser.py` trên bản đã dựng để kiểm tra bộ lọc, chuyển ngôn ngữ, tạo dự án và mở kho ngoại tuyến.
+- Tệp gốc của hai dự án được ghi nhận trong `TAKI-sources.lock.json`. Gói này phục vụ thử nghiệm nội bộ. Việc rà quyền phân phối từng ảnh vẫn đang chờ hoàn tất.
+
+## Tạo hàng loạt 0.4
+
+Trong kho, mở mẫu rồi chọn **Tạo hàng loạt**. Trong trình biên tập, dùng **Hàng loạt** để nhân từ trang hiện tại hoặc toàn bộ thiết kế. Mở một dự án đã tạo và chọn **Xuất ảnh → Phạm vi** để xuất lại nhiều trang sau khi chỉnh sửa.
+
+- Bộ đọc Canvix ở `vendor/canvix/src/lib/templates/fields.ts` xử lý CSV và ánh xạ các cột. `taki/batch/data.ts` rà giới hạn, dòng gốc và dấu nháy. Dữ liệu đầu vào là chuỗi UTF-8 tối đa 2.000.000 byte, 40 cột, 50 bản mỗi lô, tối đa 500 đơn vị UTF-16 cho một giá trị được dùng.
+- Lớp chữ thông minh mang `takiPattern`. Khi sửa nội dung trực tiếp, lớp đó tách khỏi trường tự động và có thể ghép cột thủ công. Khi đổi màu hoặc kiểu chữ, liên kết vẫn còn. Các mẫu OpenTempl và tệp cũ chưa có thông tin trường dùng ánh xạ thủ công. Tiêu đề biến theo dạng `{{ho_ten}}` cũng được nhận diện.
+- `taki/batch/prepare.ts` dùng `cloneElements` của OpenTempl trên bản chụp. Mỗi trang và lớp có ID mới. `layoutText` đo từng khung chữ sau khi chờ phông. Cảnh báo xuất hiện khi giảm cỡ hoặc khi chữ còn tràn. Mỗi dự án có tối đa 250 trang và 100.000 lớp. Tệp xuất dùng `renderPageBlob`, JSZip và jsPDF. PDF chứa ảnh từng trang. Bản có thể sửa dùng định dạng dự án.
+- Danh sách nhập chỉ tồn tại trong hộp thoại. Dự án kết quả chứa các nội dung đã ghép và tài nguyên của thiết kế. Tệp xuất hàng loạt được đặt tên theo mã mẫu và dải số. Dừng khi tổng ảnh vượt 190 MiB. Chỉ đưa tệp ra trình duyệt hoặc hộp thoại lưu của hệ điều hành sau khi dựng xong toàn bộ lô.
+
+Sau khi dựng bản web và cài các công cụ thử trình duyệt, chạy `python3 qa/batch-browser.py` từ thư mục mã nguồn. Các tệp CSV kiểm thử trong `qa/fixtures-batch` dùng dữ liệu giả lập. Có thể chỉ định thư mục đầu ra ngoài dự án bằng biến `TAKI_QA_DIR`. Kết quả kiểm thử của bản bàn giao nằm ở `Kiem_thu` bên cạnh mã nguồn.
+
+## Quản lý dự án 0.3
+
+Ứng dụng dùng nguyên DesignDoc, Yjs, bộ mẫu và renderer của các bản trước. Kho IndexedDB từng tài liệu vẫn có tên `taki-design-doc-<id>`. `io/document-store.ts` đọc các bản cập nhật Yjs của schema `y-indexeddb` v0.1/0.2. Bộ ghi đợi giao dịch tài liệu và giao dịch danh mục hoàn tất mới báo đã lưu. Nếu lỗi, hàng đợi giữ thay đổi để thử lại, hoặc xuất tệp từ tài liệu đang mở. Web Locks bảo vệ từng ID. Chạy web trên HTTPS/localhost hoặc dùng Electron.
+
+`io/designs.ts` quản lý vòng đời tài liệu. `io/project-manager.ts` thay đổi thư mục và danh mục cùng một giao dịch. Lệnh đưa vào thùng rác đánh dấu thời gian xóa. Xóa vĩnh viễn cần xác nhận, sau đó dọn tài liệu, ảnh xem trước, lịch sử và media riêng do bộ nhập mới quản lý. Các tệp media cũ thiếu thông tin quyền sở hữu được giữ để bảo vệ dự án dùng chung. Bộ nhận diện dùng biểu diễn BrandKit, store brand và hàm xử lý ảnh của OpenTempl. Chỉ thao tác áp dụng trực tiếp trong trình sửa mới thay đổi lớp hiện tại.
+
+Để chạy bài hồi quy quản lý dự án sau khi build, dùng `python3 qa/projects-browser.py` với Playwright và Pillow. Để thử nâng cấp tại cùng địa chỉ, đặt biến `TAKI_PREVIOUS_WEB` tới thư mục Web đã giải nén từ 0.2. Các mẫu dữ liệu đi kèm trong `qa/fixtures-projects`. Báo cáo nghiệm thu trong gói bàn giao ghi rõ môi trường thực thi và giới hạn thử máy đích.
+
+## Kho mẫu 0.2
+
+Trang chủ, tìm kiếm tiếng Việt, bộ lọc kết hợp, mục yêu thích, xem từng trang, ba kiểu phối, trường điền trực tiếp, tạo khổ riêng và thông báo cục bộ dùng chung trên web và desktop. Bản này giữ tên kho IndexedDB và khóa tài liệu của bản 0.1. Khi triển khai web, giữ nguyên origin và hồ sơ trình duyệt. Để chuyển sang địa chỉ hoặc máy khác, tải tệp dự án rồi nhập lại.
+
+Truy cập `#/home`, `#/templates`, `#/favorites` hoặc `#/projects`. Truy vấn và bộ lọc nằm trong URL. Tham số `m` mở cửa sổ xem trước mẫu. Mã ở `apps/editor/src/taki/browse.ts` và `TemplateDetail.tsx`. 54 ảnh WebP trong `apps/editor/pilot-public/covers` được dựng từ chính định nghĩa mẫu và ba kiểu phối. Trình xem trước nội dung điền dùng renderer gốc.
+
+## Dựng lại
+
+Môi trường đã dùng là Node 24 và npm 11. Chạy từ thư mục này.
+
+```sh
+npm ci
+npm run typecheck
+npm test
+npm run build
+npm run preview
+```
+
+Mở địa chỉ hiện trên màn hình. Khi phát triển giao diện, dùng `npm run dev`. Sau khi build, chạy `npm run desktop` để mở Electron. Tệp khóa npm ghi phiên bản phụ thuộc. Lần cài đầu tiên cần kết nối đến kho npm và nguồn tải Electron.
+
+Để chạy lại kiểm thử giao diện cho 30 mẫu, cài Python với `python3 -m pip install playwright Pillow`, tải Chromium bằng `python3 -m playwright install chromium`, build web rồi chạy `python3 qa/pilot-browser.py`. Dữ liệu thử ghi trong thư mục `qa-output` của tiến trình. Có thể chỉ định Chromium có sẵn qua `PLAYWRIGHT_CHROMIUM_EXECUTABLE`.
+
+## Các điểm tích hợp
+
+| Vị trí | Vai trò |
+|---|---|
+| `TAKI-sources.lock.json` | Hai commit nguồn và SHA-256 từng tệp Canvix đã nhập |
+| `apps/editor/src/vendor/canvix` | Các bộ mẫu, trường dữ liệu và hàm biến thể gốc |
+| `apps/editor/src/taki/catalog.ts` và `canvix-adapter.ts` | Chuẩn hóa tên mẫu, màu phối và trường điền. Dựng lớp qua makeTemplate của OpenTempl |
+| `apps/editor/src/taki/Gallery.tsx` và `PilotEditor.tsx` | Kho mẫu, xem trước, biên tập lớp, lưu dự án và xuất ảnh |
+| `apps/editor/src/doc`, `editor`, `io` và `export` | Mô hình tài liệu OpenTempl, thao tác biên tập, lưu trữ và xuất tệp |
+| `apps/editor/pilot-public` | Chỉ các tài nguyên dùng trong bản thử. Có nguồn và ghi công đi kèm |
+| `apps/editor/public` | Dữ liệu đối chiếu cho bộ kiểm thử gốc, nằm ngoài thư mục phân phối của ứng dụng |
+| `apps/desktop/main.cjs` và `preload.cjs` | Cửa sổ Electron, mở tệp từ máy và lưu tệp qua hộp thoại hệ điều hành |
+| `scripts/pilot-offline.mjs` | Tạo danh sách tài nguyên và service worker cho bản build |
+| `apps/editor/test/pilot.test.ts` và `taki-integration.test.ts` | Kiểm tra bộ chuyển đổi, biến thể và dữ liệu của 505 mẫu |
+
+Từ nguồn có thể dựng bộ cài riêng trên hệ điều hành đích bằng `npm run pack:win -w @opentempl/desktop` hoặc `npm run pack:mac -w @opentempl/desktop` sau `npm run build`. Hai bản desktop trong lần bàn giao này là gói chạy sau khi giải nén, bao gồm Electron 45.0.0. Chúng dùng launcher ở `scripts/desktop-launcher.go`. Việc ký, công chứng bản macOS và kiểm thử trên máy đích thuộc đợt phát hành sau.
+
+Phần mã giữ lại giấy phép và ghi công tại `LICENSE`, `apps/editor/src/vendor/canvix/LICENSE` và `apps/editor/pilot-public/notices`. Quyền dùng ảnh trong đợt phân phối công khai được theo dõi riêng. HyCanvas không có mã hoặc tài nguyên trong bản bàn giao này.
+
