@@ -1,16 +1,26 @@
-# TAKI DESIGN · Phiên bản nội bộ 0.7
+# TAKI DESIGN · Phiên bản nội bộ 0.8
 
-Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 517 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 617 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
 
-## Thử nhanh phiên bản 0.7
+## Thử nhanh phiên bản 0.8
+
+- Trên trang chủ, chọn **Trình chiếu** trong **Thiết kế cho doanh nghiệp Việt**. Mở **Kế hoạch quý**, điền tên đơn vị, bấm **Dùng mẫu này**. Hai mươi bộ trình chiếu và bài nhiều trang có ba trang mỗi bộ. Tám mươi mẫu mới còn lại có một trang.
+- Ở **Đồ họa**, tìm “trái tim”, chọn màu và thêm biểu tượng. Thử hai thẻ **Nhãn dán** và **Minh họa**. Có 128 biểu tượng, 19 nhãn dán và 70 hình minh họa. Một số dùng chung tài nguyên với mục Hình ảnh.
+- Chọn một lớp chữ, mở **Chuyển động**, thử **Bay lên** và **Trượt**. Đặt thời lượng, chọn **Áp dụng chuyển trang cho tất cả**, bấm **Xem trình chiếu**. Dùng phím mũi tên để đổi trang và Esc để thoát.
+- Bấm **PowerPoint** để xuất các trang đang hiện hoặc chỉ trang đang chọn. Chữ thông thường và hình cơ bản sửa được trong PowerPoint. Chữ cong và đồ họa phức tạp xuất thành ảnh. Khi ưu tiên sửa chữ, một số hiệu ứng được giản lược. Kiểu chuyển trang có thể khác. Chuyển động từng lớp chỉ phát trong TAKI DESIGN. Máy mở tệp có thể thay phông nếu thiếu phông gốc. Lưu tệp `.takidesign` để giữ đầy đủ hiệu ứng.
+- Để dùng AI, mở mẫu bìa **NORD**, chọn ảnh rồi vào **Chỉnh ảnh → Xóa nền tự động → AI ngoại tuyến**. Dùng **Ngưỡng chủ thể**, cọ xóa và khôi phục để sửa tóc hoặc chi tiết nhỏ. Mô hình và dữ liệu ảnh được xử lý trên máy. Với bản web, chọn **Cài dùng ngoại tuyến** tại trang chủ và đợi xác nhận trước khi ngắt mạng.
+
+## Các công cụ từ phiên bản 0.7
 
 - Vào **Kho mẫu → Mẫu Việt**. Chọn **Lớp AI cho đội bán hàng**, thay đơn vị và ngày. Dùng **Tạo hàng loạt** để chạy thử với `08_Lop_AI.csv` trong thư mục `CSV_mau`. Các nội dung, mức giá và ngày trong mẫu đều là ví dụ.
 - Chọn một lớp chữ, bấm **Hiệu ứng chữ**. Thử **Viền chữ**, thay màu, thêm bóng, rồi lưu dự án để chỉnh tiếp. Mục **Hiệu ứng** cũng có bóng đổ và làm mờ cho hình ảnh và hình khối.
-- Chọn ảnh, vào **Chỉnh ảnh → Xóa nền tự động**. Ứng dụng tìm màu phổ biến ở mép ảnh và tách vùng liền màu ngay trên máy. Ảnh sản phẩm có phông trơn cho kết quả tốt nhất. Với nền phức tạp, bấm vào nền để lấy mẫu, chỉnh độ nhạy rồi dùng **Cọ xóa** hoặc **Khôi phục**. Xem trước, bấm **Áp dụng xóa nền**, rồi đặt ảnh lên màu nền mới. Độ trong suốt thuộc lớp ảnh. Ảnh xuất vẫn có nền trang.
+- Chọn ảnh, vào **Chỉnh ảnh → Xóa nền tự động**. Chế độ **Theo màu** tìm màu phổ biến ở mép ảnh và tách vùng liền màu ngay trên máy. Ảnh sản phẩm có phông trơn cho kết quả tốt nhất. Với nền phức tạp, bấm vào nền để lấy mẫu, chỉnh độ nhạy rồi dùng **Cọ xóa** hoặc **Khôi phục**. Xem trước, bấm **Áp dụng xóa nền**, rồi đặt ảnh lên màu nền mới. Độ trong suốt thuộc lớp ảnh. Ảnh xuất vẫn có nền trang.
 - Mở **Khung ảnh** để đổi hình dạng một ảnh đã chọn. Muốn ghép ảnh, chọn một trong sáu bố cục rồi dùng **Ghép nhiều ảnh từ máy** hoặc điền từng ô từ thư viện ảnh. Bốn ảnh ghép cùng lúc có thể hoàn tác trong một bước.
 - Chọn **Đổi cỡ**. Đặt khổ bằng pixel hoặc chọn nhanh tám khổ có sẵn. **Giữ bố cục** căn giữa và co giãn đồng đều. **Tự dàn trang** điều chỉnh vị trí theo lề của khổ mới. Xem trước trang đang chọn, tạo bản sao nếu cần giữ bản gốc. Lệnh đổi cỡ tác động đến tất cả trang, kể cả các lớp đã khóa vị trí. Kiểm tra lại vị trí chữ và ảnh sau khi đổi tỷ lệ.
 
-Kho có 383 mẫu OpenTempl, 122 mẫu Canvix và 12 mẫu TAKI Việt Nam. 244 kiểu phối Canvix đưa tổng số lên 761 lựa chọn. 24 mẫu hỗ trợ điền nhanh. Định nghĩa gốc của 12 mẫu mới nằm trong `apps/editor/src/templates/taki-vn.ts`. Kiểm tra bằng `python3 qa/pro-browser.py` sau khi build. Đặt `TAKI_VN_ONLY=1` khi chạy `qa/render-library.py` để dựng riêng các ảnh xem trước mới.
+Kho có 383 mẫu OpenTempl, 122 mẫu Canvix và 112 mẫu TAKI Việt Nam. Có 861 lựa chọn khi tính thêm 244 biến thể màu của Canvix. 124 mẫu cho phép điền nhanh. Các mẫu Việt nằm trong `apps/editor/src/templates/taki-vn.ts`, `vn-briefs.ts` và `vn-business.ts`. Xem [cách chạy AI và nguồn mô hình](docs/AI-model.md).
+
+Sau khi build, cài `python3 -m pip install playwright Pillow python-pptx` và `python3 -m playwright install chromium`. Chạy `python3 qa/ai-browser.py`, `python3 qa/slides-browser.py`, `python3 qa/pro-browser.py` và `python3 qa/render-library.py`. Đặt `TAKI_VN_ONLY=8` để dựng riêng 100 mẫu mới hoặc `TAKI_VN_ONLY=1` cho toàn bộ mẫu TAKI Việt. Bài kiểm tra PowerPoint mở, sửa tiêu đề và lưu lại bằng python-pptx. Cần kiểm tra trực tiếp trong Microsoft PowerPoint trước khi công bố tương thích.
 
 ## Trình biên tập 0.6
 
@@ -84,7 +94,7 @@ Mở địa chỉ hiện trên màn hình. Khi phát triển giao diện, dùng 
 | `apps/editor/public` | Dữ liệu đối chiếu cho bộ kiểm thử gốc, nằm ngoài thư mục phân phối của ứng dụng |
 | `apps/desktop/main.cjs` và `preload.cjs` | Cửa sổ Electron, mở tệp từ máy và lưu tệp qua hộp thoại hệ điều hành |
 | `scripts/pilot-offline.mjs` | Tạo danh sách tài nguyên và service worker cho bản build |
-| `apps/editor/test/pilot.test.ts` và `taki-integration.test.ts` | Kiểm tra bộ chuyển đổi, biến thể và dữ liệu của 517 mẫu |
+| `apps/editor/test/pilot.test.ts` và `taki-integration.test.ts` | Kiểm tra bộ chuyển đổi, biến thể và dữ liệu của 617 mẫu |
 
 Từ nguồn có thể dựng bộ cài riêng trên hệ điều hành đích bằng `npm run pack:win -w @opentempl/desktop` hoặc `npm run pack:mac -w @opentempl/desktop` sau `npm run build`. Hai bản desktop trong lần bàn giao này là gói chạy sau khi giải nén, bao gồm Electron 45.0.0. Chúng dùng launcher ở `scripts/desktop-launcher.go`. Việc ký, công chứng bản macOS và kiểm thử trên máy đích thuộc đợt phát hành sau.
 

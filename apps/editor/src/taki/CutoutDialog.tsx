@@ -3,6 +3,7 @@ import {useEditor} from '../editor/Editor'
 import type {ImageElement} from '../doc/types'
 import {backgroundMask,drawCutout,readPixels,type Point,type Stroke} from '../tools/cutout'
 import {prepareImage} from '../io/upload'
+import {inferSubject,expandMask} from '../tools/subject'
 import {Modal} from './Modal'
 import {Icon} from '../ui/icons'
 
@@ -21,6 +22,29 @@ function CutoutDialog({photo,close}:{photo:ImageElement;close:()=>void}){
   const [pixels,setPixels]=useState<ImageData>()
   const [mode,setMode]=useState<Tool>('sample')
   const [tolerance,setTolerance]=useState(23)
+  const [ai,setAi]=useState(false)
+  const [running,setRunning]=useState(false)
+  const [prediction,setPrediction]=useState<Uint8ClampedArray>()
+  const [threshold,setThreshold]=useState(50)
+  const pending=useRef<AbortController|null>(null)
+  useEffect(()=>()=>pending.current?.abort(),[])
+  async function useAI(){
+    if(!bitmap.current||running||busy)return
+    setError('');setOriginal(false)
+    const controller=new AbortController()
+    pending.current=controller
+    try{
+      setRunning(true)
+      if(!prediction){
+        const alpha=await inferSubject(bitmap.current,controller.signal)
+        if(controller.signal.aborted)return
+        setPrediction(alpha)
+      }
+      setAi(true);setMode('erase')
+    }catch(e){
+      if(!controller.signal.aborted)setError(e instanceof Error?e.message:'Không mở được mô hình AI.')
+    }finally{pending.current=null;setRunning(false)}
+  }
   const [seed,setSeed]=useState<Point>()
   const [radius,setRadius]=useState(4)
   const [strokes,setStrokes]=useState<Stroke[]>([])
@@ -43,7 +67,8 @@ function CutoutDialog({photo,close}:{photo:ImageElement;close:()=>void}){
     }).catch(()=>{if(live)setError('Không mở được ảnh này để xóa nền.')})
     return ()=>{live=false;bitmap.current?.close();bitmap.current=null}
   },[src])
-  const mask=useMemo(()=>pixels && backgroundMask(pixels.data,pixels.width,pixels.height,tolerance,seed),[pixels,tolerance,seed])
+  const mask=useMemo(()=>pixels && (ai && prediction ? expandMask(prediction,pixels.width,pixels.height,threshold)
+    :backgroundMask(pixels.data,pixels.width,pixels.height,tolerance,seed)),[pixels,tolerance,seed,ai,prediction,threshold])
   useEffect(()=>{
     if(!pixels || !preview.current || !mask)return
     const canvas=preview.current
@@ -58,7 +83,7 @@ function CutoutDialog({photo,close}:{photo:ImageElement;close:()=>void}){
     return {x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height}
   }
   function start(e:PointerEvent<HTMLCanvasElement>){
-    if(!pixels || busy || original || !e.isPrimary)return
+    if(!pixels || busy || running || original || !e.isPrimary)return
     e.preventDefault()
     setError('')
     if(mode==='sample'){setSeed(point(e));return}
@@ -73,7 +98,7 @@ function CutoutDialog({photo,close}:{photo:ImageElement;close:()=>void}){
     setStrokes(prev=>[...prev])
   }
   function reset(){
-    setOriginal(false);setSeed(undefined);setTolerance(23);setMode('sample');setStrokes([]);setError('')
+    setOriginal(false);setSeed(undefined);setTolerance(23);setThreshold(50);setMode(ai?'erase':'sample');setStrokes([]);setError('')
   }
   async function apply(){
     if(!bitmap.current || !src || busy)return
@@ -83,7 +108,7 @@ function CutoutDialog({photo,close}:{photo:ImageElement;close:()=>void}){
       if(!bitmap.current)return
       const canvas=document.createElement('canvas')
       const full=readPixels(bitmap.current,3200)
-      const alpha=backgroundMask(full.data,full.width,full.height,tolerance,seed)
+      const alpha=ai && prediction ? expandMask(prediction,full.width,full.height,threshold) : backgroundMask(full.data,full.width,full.height,tolerance,seed)
       const ratio=drawCutout(full,alpha,strokes,canvas)
       if(ratio>=.9999 || ratio<=0) throw Error('Hãy chọn lại vùng nền hoặc dùng cọ để giữ chủ thể.')
       const png=await new Promise<Blob>((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Không tạo được ảnh PNG.')),'image/png'))
@@ -110,12 +135,20 @@ function CutoutDialog({photo,close}:{photo:ImageElement;close:()=>void}){
       </div>
       <section className="cutout-side">
         <span className="cutout-local">Xử lý trên thiết bị</span>
-        <p>Phù hợp với nền ít màu. Bấm vào vùng cần xóa để chọn màu nền. Mặt caro thể hiện phần trong suốt.</p>
-        <div className="studio-options">{modes.map(([key,name])=>
+        <div className="studio-options">
+          <button disabled={!pixels||busy||running} aria-pressed={!ai&&!running} onClick={()=>{setAi(false);setMode('sample');setOriginal(false);setError('')}}>Theo màu</button>
+          <button disabled={!pixels||busy||running} aria-pressed={ai||running} onClick={()=>void useAI()}>AI ngoại tuyến</button>
+        </div>
+        {running ? <div role="status">Đang nhận diện chủ thể… <button onClick={()=>pending.current?.abort()}>Hủy</button></div>
+          : <p>{ai?'AI đã tách chủ thể. Dùng cọ để sửa viền tóc hoặc chi tiết nhỏ.':'Bấm vào nền đơn sắc để lấy mẫu. Với ảnh nhiều màu, chọn AI ngoại tuyến.'}</p>}
+        <div className="studio-options">{modes.filter(([key])=>!ai||key!=='sample').map(([key,name])=>
           <button key={key} disabled={busy} aria-pressed={!original && mode===key} onClick={()=>{setOriginal(false);setMode(key)}}>{name}</button>)}</div>
+        {ai?<label>Ngưỡng chủ thể · {threshold}
+          <input type="range" aria-label="Ngưỡng chủ thể" value={threshold} min={10} max={90} disabled={busy||original}
+            onChange={e=>setThreshold(+e.target.value)}/></label>:
         <label>Độ nhạy màu · {tolerance}
           <input type="range" min={1} max={100} value={tolerance} disabled={busy||original}
-            aria-label="Độ nhạy màu" onChange={e=>setTolerance(+e.target.value)}/></label>
+            aria-label="Độ nhạy màu" onChange={e=>setTolerance(+e.target.value)}/></label>}
         {mode!=='sample' && <label>Cỡ cọ · {radius}
           <input type="range" min={1} max={18} step={0.5} value={radius} disabled={busy||original}
             aria-label="Cỡ cọ" onChange={e=>setRadius(+e.target.value)}/></label>}
@@ -128,7 +161,7 @@ function CutoutDialog({photo,close}:{photo:ImageElement;close:()=>void}){
         {error ? <p role="alert">{error}</p> : !pixels ? <p>Đang đọc ảnh…</p> : removed>=.9999 ?
           <p role="alert">Ảnh đã bị xóa hết. Giảm độ nhạy hoặc dùng cọ khôi phục.</p> :
           <p role="status">{removed>0?'Đã tách khoảng '+Math.round(removed*100)+'% diện tích ảnh.':'Chọn một màu nền hoặc dùng cọ xóa.'}</p>}
-        <button className="tk-primary" disabled={!pixels||busy||removed<=0||removed>=.9999||original} onClick={()=>void apply()}>
+        <button className="tk-primary" disabled={!pixels||busy||running||removed<=0||removed>=.9999||original} onClick={()=>void apply()}>
           {busy?'Đang tách nền…':'Áp dụng xóa nền'}</button>
       </section>
     </div>

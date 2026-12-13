@@ -8679,5 +8679,1945 @@
     ],
     "original": "TAKI Việt Nam Ngày hội đổi sách",
     "pack": "4c22b412cf8af7ac5f802fa585c1a4c0feb2b3c9b40cb4055111da3da22b94c2"
+  },
+  {
+    "key": "vn:viet-class-1",
+    "name": "Khóa học · AI cho CEO",
+    "group": "Khóa học",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 12,
+    "slug": "viet-class-1",
+    "fields": [
+      "organisation",
+      "date",
+      "website"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "TAKI Việt Nam Khóa học · AI cho CEO Từ ý tưởng đến quy trình làm việc",
+    "pack": "5684dc216b0efc93da01104bdcb90a77947a47d004c68a522104a6224b6fde67"
+  },
+  {
+    "key": "vn:viet-class-2",
+    "name": "Khóa học · Gốm cho người mới",
+    "group": "Khóa học",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 13,
+    "slug": "viet-class-2",
+    "fields": [
+      "organisation",
+      "date",
+      "website"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Khóa học · Gốm cho người mới Tự tay nặn chiếc cốc đầu tiên",
+    "pack": "8b4e58f51c7efa4460b810b855efb1d9b8391388c7e8903914629231dcfe7960"
+  },
+  {
+    "key": "vn:viet-class-3",
+    "name": "Khóa học · Lập ngân sách",
+    "group": "Khóa học",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 12,
+    "slug": "viet-class-3",
+    "fields": [
+      "organisation",
+      "date",
+      "website"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "TAKI Việt Nam Khóa học · Lập ngân sách Tính chi phí và điểm hòa vốn cho cửa hàng",
+    "pack": "5aa1c50133303c498987a369abe56e73469414ec30cbc812a78becede545893b"
+  },
+  {
+    "key": "vn:viet-class-4",
+    "name": "Khóa học · Tự động hóa",
+    "group": "Khóa học",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 13,
+    "slug": "viet-class-4",
+    "fields": [
+      "organisation",
+      "date",
+      "website"
+    ],
+    "industries": [
+      "tech"
+    ],
+    "original": "TAKI Việt Nam Khóa học · Tự động hóa Kết nối biểu mẫu, bảng tính và email",
+    "pack": "b042b534d54cabc80299476da3959076d8e632af5e630ff273551c0accabc45e"
+  },
+  {
+    "key": "vn:viet-class-5",
+    "name": "Khóa học · Nói trước đám đông",
+    "group": "Khóa học",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 12,
+    "slug": "viet-class-5",
+    "fields": [
+      "organisation",
+      "date",
+      "website"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "TAKI Việt Nam Khóa học · Nói trước đám đông Luyện kể chuyện bằng trải nghiệm thật",
+    "pack": "cd609a6d383abb6b543bc16c70a0f15bbef61c0178adc4f4c12a6914e858a47e"
+  },
+  {
+    "key": "vn:viet-class-6",
+    "name": "Khóa học · Cắm hoa tại nhà",
+    "group": "Khóa học",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 13,
+    "slug": "viet-class-6",
+    "fields": [
+      "organisation",
+      "date",
+      "website"
+    ],
+    "industries": [
+      "beauty"
+    ],
+    "original": "TAKI Việt Nam Khóa học · Cắm hoa tại nhà Từ cách chọn cành đến phối màu",
+    "pack": "7dcf4687c1b45054613a1188199542efd15949b3134c669c09f53934e7bac1d6"
+  },
+  {
+    "key": "vn:viet-class-7",
+    "name": "Khóa học · Pha cà phê",
+    "group": "Khóa học",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 12,
+    "slug": "viet-class-7",
+    "fields": [
+      "organisation",
+      "date",
+      "website"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Khóa học · Pha cà phê Chỉnh độ xay, nhiệt độ và thời gian ủ",
+    "pack": "f46c72b829b1c748bade4e1993d3afad58b405e0eb8cebac415e80ad1cf3fde7"
+  },
+  {
+    "key": "vn:viet-class-8",
+    "name": "Khóa học · Bán hàng đa kênh",
+    "group": "Khóa học",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 13,
+    "slug": "viet-class-8",
+    "fields": [
+      "organisation",
+      "date",
+      "website"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "TAKI Việt Nam Khóa học · Bán hàng đa kênh Thống nhất tồn kho và xử lý đơn hàng",
+    "pack": "d5c12c5160830a2343af5ac24366e5ea564753588e8a0155f805a727653fc818"
+  },
+  {
+    "key": "vn:viet-class-9",
+    "name": "Khóa học · Ký họa phố",
+    "group": "Khóa học",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 12,
+    "slug": "viet-class-9",
+    "fields": [
+      "organisation",
+      "date",
+      "website"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Khóa học · Ký họa phố Ghi lại một góc quen bằng màu nước",
+    "pack": "049a033ba77bb82bc330336dead1052bc9f08b21299d99bbc882e80440c8517f"
+  },
+  {
+    "key": "vn:viet-class-10",
+    "name": "Khóa học · Tiếng Anh công sở",
+    "group": "Khóa học",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 13,
+    "slug": "viet-class-10",
+    "fields": [
+      "organisation",
+      "date",
+      "website"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "TAKI Việt Nam Khóa học · Tiếng Anh công sở Thực hành họp và viết thư cho đối tác",
+    "pack": "4f1dc91ae26a52c67659f4bc10890ea63716a91e756fbf55aafb8c03362e0d1f"
+  },
+  {
+    "key": "vn:viet-menu-1",
+    "name": "Thực đơn · Góc cà phê",
+    "group": "Thực đơn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-menu-1",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Thực đơn · Góc cà phê Cà phê rang mộc mỗi sáng",
+    "pack": "9432f91a216149d498c4d1b56433cee4bfd4d92e497c66336f19f676b3de2d92"
+  },
+  {
+    "key": "vn:viet-menu-2",
+    "name": "Thực đơn · Bếp Nhật",
+    "group": "Thực đơn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-menu-2",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Thực đơn · Bếp Nhật Cơm cuộn làm theo đơn",
+    "pack": "85fd5eeb61da03fff985fdb61f43d4bf3db5f52cd5579ce6797a6ffcd73bf75b"
+  },
+  {
+    "key": "vn:viet-menu-3",
+    "name": "Thực đơn · Bánh mới ra lò",
+    "group": "Thực đơn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-menu-3",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Thực đơn · Bánh mới ra lò Nhận bánh nóng từ 7 giờ",
+    "pack": "73ddb30339a25d8de190151874f29a6b66ae4ca9cd1a0f9dc4e2fca98359b947"
+  },
+  {
+    "key": "vn:viet-menu-4",
+    "name": "Thực đơn · Mì nhà làm",
+    "group": "Thực đơn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-menu-4",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Thực đơn · Mì nhà làm Sợi mì tươi và nước dùng hầm chậm",
+    "pack": "9f9c0b52f142b49fd8e401ae35e9e78abd9180db0a08f8f9bf9c485cb9b55862"
+  },
+  {
+    "key": "vn:viet-menu-5",
+    "name": "Thực đơn · Vườn nhỏ",
+    "group": "Thực đơn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-menu-5",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Thực đơn · Vườn nhỏ Nước ép theo mùa",
+    "pack": "2879f8fcf19118e5108d8565d01eb440f87a6bdcad9586a7982dcd15f79dc3be"
+  },
+  {
+    "key": "vn:viet-menu-6",
+    "name": "Thực đơn · Bữa tối hai người",
+    "group": "Thực đơn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-menu-6",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Thực đơn · Bữa tối hai người Đặt bàn trước 17 giờ",
+    "pack": "7773424aea1ceb0402d643eeea9c008de644b6c302ed15d865239ad190d2e5fe"
+  },
+  {
+    "key": "vn:viet-menu-7",
+    "name": "Thực đơn · Cơm trưa",
+    "group": "Thực đơn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-menu-7",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Thực đơn · Cơm trưa Giao tận nơi trong giờ nghỉ",
+    "pack": "d90200cfb6771f69d92a7b3f3589fca0a65ab7e6556f88646513fd4e75450a5f"
+  },
+  {
+    "key": "vn:viet-menu-8",
+    "name": "Thực đơn · Cơm nắm",
+    "group": "Thực đơn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-menu-8",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Thực đơn · Cơm nắm Bữa nhẹ mang đi",
+    "pack": "3c740f9c24ffdf11f6cb5d7327a35cbaa59aeeca1ece59ac4eade1b72c0ea83d"
+  },
+  {
+    "key": "vn:viet-menu-9",
+    "name": "Thực đơn · Vị biển",
+    "group": "Thực đơn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-menu-9",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Thực đơn · Vị biển Cá tươi trong ngày",
+    "pack": "0f871e20290659cc32e3855f78ed5f39d0af2f4f56913ed2a377ccb61723d3b9"
+  },
+  {
+    "key": "vn:viet-menu-10",
+    "name": "Thực đơn · Vị ngọt",
+    "group": "Thực đơn",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-menu-10",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Thực đơn · Vị ngọt Tráng miệng cùng trái cây",
+    "pack": "bea58c1c4a7a7b0ffbfc430bbf9e1c5efd587ed7fb0f9ef06157d9db0e7b0ad2"
+  },
+  {
+    "key": "vn:viet-escape-1",
+    "name": "Du lịch · Hồ xanh",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-escape-1",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Du lịch · Hồ xanh Đi bộ ven hồ và ngắm bình minh",
+    "pack": "a460f6bd178820cfbdff643975448076f89428e38b5e4dd5cbc253110050db91"
+  },
+  {
+    "key": "vn:viet-escape-2",
+    "name": "Du lịch · Đảo nhỏ",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-escape-2",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Du lịch · Đảo nhỏ Chèo thuyền qua những vịnh yên",
+    "pack": "400fbd78780a34bed5361ccad4b6e2b07bac1d4f092c0f059a160c63a85bab20"
+  },
+  {
+    "key": "vn:viet-escape-3",
+    "name": "Du lịch · Vào rừng",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-escape-3",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Du lịch · Vào rừng Cắm trại và học nhận biết cây bản địa",
+    "pack": "1b37ca0b6c8c4903ebfdd371c9e1ce627a06e864b07ea751ea2db902c316234d"
+  },
+  {
+    "key": "vn:viet-escape-4",
+    "name": "Du lịch · Dạo phố",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-escape-4",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Du lịch · Dạo phố Khám phá thành phố bằng tàu điện",
+    "pack": "f913f3701f985dd323eac8934ae8d85791f5cd727a4865f682140a4edcc88b8b"
+  },
+  {
+    "key": "vn:viet-escape-5",
+    "name": "Du lịch · Sóng vỗ",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-escape-5",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Du lịch · Sóng vỗ Chuyến nghỉ dưỡng dành cho gia đình",
+    "pack": "e3dc53f8ff8cf3536dedf1152e1fa9b535cbbee7f361dd316278f59f0b1b98b4"
+  },
+  {
+    "key": "vn:viet-escape-6",
+    "name": "Du lịch · Chuyến tàu qua núi",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-escape-6",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Du lịch · Chuyến tàu qua núi Ngắm phong cảnh qua khung cửa sổ",
+    "pack": "f5505561e7b23d648a04b3bbe0c2d933d9c260de0d6ad890094fcc1c69fed458"
+  },
+  {
+    "key": "vn:viet-escape-7",
+    "name": "Du lịch · Miền nắng",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-escape-7",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Du lịch · Miền nắng Hành trình dọc những làng chài",
+    "pack": "0db0017ba9345b2bf2ab8c495921bb56f238f8ba7fc5a7e4a2f0dc623caac9fa"
+  },
+  {
+    "key": "vn:viet-escape-8",
+    "name": "Du lịch · Phố đêm",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-escape-8",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Du lịch · Phố đêm Thưởng thức món địa phương tại chợ đêm",
+    "pack": "558fbd2bb5ad86f81f8ed2f05e00e58f0c424e46cf8bab6c43ab7a2674abcf68"
+  },
+  {
+    "key": "vn:viet-escape-9",
+    "name": "Du lịch · Mùa lá",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-escape-9",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Du lịch · Mùa lá Chụp ảnh và thưởng trà giữa rừng",
+    "pack": "e1a91571f353e4403aa24a81b834174447f55bf5757569dcded34eb2b68380a4"
+  },
+  {
+    "key": "vn:viet-escape-10",
+    "name": "Du lịch · Nghỉ một ngày",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 11,
+    "slug": "viet-escape-10",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Du lịch · Nghỉ một ngày Thư giãn bên hồ bơi và ăn trưa",
+    "pack": "a503b8c40a5528b1348c1f379f6a5081a5c37e5920b2d549cb2343eeb379228e"
+  },
+  {
+    "key": "vn:viet-hire-1",
+    "name": "Tuyển dụng · Quản lý kinh doanh",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-hire-1",
+    "fields": [
+      "company",
+      "email"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "TAKI Việt Nam Tuyển dụng · Quản lý kinh doanh Dẫn dắt đội ngũ tư vấn khách hàng",
+    "pack": "0e4754e55c08dab57ad9931f1610b0cd0e2f40b9041e1b999e0568938f83fc75"
+  },
+  {
+    "key": "vn:viet-hire-2",
+    "name": "Tuyển dụng · Lập trình giao diện",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-hire-2",
+    "fields": [
+      "company",
+      "email"
+    ],
+    "industries": [
+      "tech"
+    ],
+    "original": "TAKI Việt Nam Tuyển dụng · Lập trình giao diện Xây ứng dụng web phục vụ doanh nghiệp",
+    "pack": "bd69535a2910c497d3f9eae75264e33fe46fc33b99916009f3754b7ce4ba03b0"
+  },
+  {
+    "key": "vn:viet-hire-3",
+    "name": "Tuyển dụng · Nhân viên pha chế",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-hire-3",
+    "fields": [
+      "company",
+      "email"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Tuyển dụng · Nhân viên pha chế Chuẩn bị đồ uống và đón khách tại quầy",
+    "pack": "d7572481633a56be0fe335e3f880c7ade625dbf23b0d11e5d25d7c2f2b907f68"
+  },
+  {
+    "key": "vn:viet-hire-4",
+    "name": "Tuyển dụng · Trợ giảng",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-hire-4",
+    "fields": [
+      "company",
+      "email"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "TAKI Việt Nam Tuyển dụng · Trợ giảng Hỗ trợ học viên trong lớp trực tuyến",
+    "pack": "7efe6d04e3f4694c578f0fe1db704fbaa004da8cfae6970b4ad1e9dae544ff2f"
+  },
+  {
+    "key": "vn:viet-hire-5",
+    "name": "Tuyển dụng · Biên tập viên",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-hire-5",
+    "fields": [
+      "company",
+      "email"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Tuyển dụng · Biên tập viên Viết và biên tập nội dung mạng xã hội",
+    "pack": "e19c4d8eb5c79188cf4799d3be63cd8e16d3ce7556314098e4c502e07f7c9754"
+  },
+  {
+    "key": "vn:viet-hire-6",
+    "name": "Tuyển dụng · Tư vấn viên",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-hire-6",
+    "fields": [
+      "company",
+      "email"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Tuyển dụng · Tư vấn viên Phối trang phục cho khách tại cửa hàng",
+    "pack": "765194aa9a9e612e3496d146c4eff55b1161d8710319080753ca282edef76d7c"
+  },
+  {
+    "key": "vn:viet-hire-7",
+    "name": "Tuyển dụng · Thợ cắm hoa",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-hire-7",
+    "fields": [
+      "company",
+      "email"
+    ],
+    "industries": [
+      "beauty"
+    ],
+    "original": "TAKI Việt Nam Tuyển dụng · Thợ cắm hoa Thiết kế bó hoa theo yêu cầu",
+    "pack": "020b9b3fcae28473955c343e8ec0d904e63993b8ecc4f3651e89c817b8f7dfa7"
+  },
+  {
+    "key": "vn:viet-hire-8",
+    "name": "Tuyển dụng · Chuyên viên cho thuê",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-hire-8",
+    "fields": [
+      "company",
+      "email"
+    ],
+    "industries": [
+      "property"
+    ],
+    "original": "TAKI Việt Nam Tuyển dụng · Chuyên viên cho thuê Tìm mặt bằng theo nhu cầu khách hàng",
+    "pack": "a70082e27f9e0d7a7c032dfa1cfaaa9be9816221ec7dd7b9843e66fa04885e1b"
+  },
+  {
+    "key": "vn:viet-hire-9",
+    "name": "Tuyển dụng · Huấn luyện viên",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-hire-9",
+    "fields": [
+      "company",
+      "email"
+    ],
+    "industries": [
+      "wellness"
+    ],
+    "original": "TAKI Việt Nam Tuyển dụng · Huấn luyện viên Hướng dẫn nhóm chạy bộ cho người mới",
+    "pack": "5f82b714c0574808e847ea059a0227c292c775251634afb44d2785384763fe79"
+  },
+  {
+    "key": "vn:viet-hire-10",
+    "name": "Tuyển dụng · Điều phối cộng đồng",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-hire-10",
+    "fields": [
+      "company",
+      "email"
+    ],
+    "industries": [
+      "community"
+    ],
+    "original": "TAKI Việt Nam Tuyển dụng · Điều phối cộng đồng Tổ chức hoạt động cho thành viên",
+    "pack": "4b6787ad7d8ef416e1ff85053f2d2105dcb7dcaeffd7c8a5b6427950d8a2b880"
+  },
+  {
+    "key": "vn:viet-offer-1",
+    "name": "Bán hàng · Giày mới về phố",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "viet-offer-1",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Bán hàng · Giày mới về phố Tặng vớ khi mua một đôi",
+    "pack": "07badc8a2bb510c4a5157e55c6c218df9c59ec3fd8ffc2c6ae9681f684d42f6c"
+  },
+  {
+    "key": "vn:viet-offer-2",
+    "name": "Bán hàng · Hương gỗ",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "viet-offer-2",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "beauty"
+    ],
+    "original": "TAKI Việt Nam Bán hàng · Hương gỗ Hương thơm dành cho buổi tối",
+    "pack": "47e790e39532703512057b3ed32499129a4e6321fdac44bf3f740fe41958b35a"
+  },
+  {
+    "key": "vn:viet-offer-3",
+    "name": "Bán hàng · Ghế đọc sách",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "viet-offer-3",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Bán hàng · Ghế đọc sách Đệm vải dệt và chân gỗ tự nhiên",
+    "pack": "6b5dbdccb5762284732733769819ebb160bc2fec9dd26bbf71ed81f7cf4f845f"
+  },
+  {
+    "key": "vn:viet-offer-4",
+    "name": "Bán hàng · Một góc xanh",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "viet-offer-4",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Bán hàng · Một góc xanh Cây để bàn kèm chậu gốm",
+    "pack": "63f9db3cf3c28aa448523e18cab8959296dfa014e453522558ffdc8568d162e7"
+  },
+  {
+    "key": "vn:viet-offer-5",
+    "name": "Bán hàng · Căn hộ sáng",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "viet-offer-5",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "property"
+    ],
+    "original": "TAKI Việt Nam Bán hàng · Căn hộ sáng Hẹn xem nhà mẫu cuối tuần",
+    "pack": "63c82da94b3528760a2afd0f41489bc0a55598d55df509308d1982d55680ac1f"
+  },
+  {
+    "key": "vn:viet-offer-6",
+    "name": "Bán hàng · Đèn thả trần",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "viet-offer-6",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Bán hàng · Đèn thả trần Ánh sáng ấm cho bàn ăn gia đình",
+    "pack": "787c6b017e999b48a6c659eed1cdd891727c71aaf3889400d62319b1264475d7"
+  },
+  {
+    "key": "vn:viet-offer-7",
+    "name": "Bán hàng · Hộp bánh sum vầy",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "viet-offer-7",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Bán hàng · Hộp bánh sum vầy Sáu vị bánh và thiệp viết tay",
+    "pack": "c73b9c7dc4514c87ab5284c7a02fa73e1e560fcd6962e66ee05a94768801e482"
+  },
+  {
+    "key": "vn:viet-offer-8",
+    "name": "Bán hàng · Bình gốm",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "viet-offer-8",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Bán hàng · Bình gốm Nặn tay và phủ men mờ",
+    "pack": "a4603bd2c691e17c8ac60db693538fe62c33358d0700327f95df4451080cc520"
+  },
+  {
+    "key": "vn:viet-offer-9",
+    "name": "Bán hàng · Hoa theo mùa",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "viet-offer-9",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "beauty"
+    ],
+    "original": "TAKI Việt Nam Bán hàng · Hoa theo mùa Gửi một lời chúc cùng hoa tươi",
+    "pack": "ee444e1a2550ea14dc29c3c3680e72852bd2e747621765b788b3bd866da0a3ab"
+  },
+  {
+    "key": "vn:viet-offer-10",
+    "name": "Bán hàng · Chạm đích",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 9,
+    "slug": "viet-offer-10",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Bán hàng · Chạm đích Giày tập cho những cung đường ngắn",
+    "pack": "da1c1cb3364ef4d97a8422a0d36b20a3135263648b4656b95955c1ab6c6302e6"
+  },
+  {
+    "key": "vn:viet-deck-1",
+    "name": "Trình chiếu · Kế hoạch quý",
+    "group": "Trình chiếu",
+    "w": 1600,
+    "h": 900,
+    "pages": 3,
+    "layers": 25,
+    "slug": "viet-deck-1",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "TAKI Việt Nam Trình chiếu · Kế hoạch quý Phiên họp điều hành",
+    "pack": "bb7ffb57e35380b1cb28be63a2895c4c0130a8852ea932179f125a10df415908"
+  },
+  {
+    "key": "vn:viet-deck-2",
+    "name": "Trình chiếu · Lớp học AI",
+    "group": "Trình chiếu",
+    "w": 1600,
+    "h": 900,
+    "pages": 3,
+    "layers": 25,
+    "slug": "viet-deck-2",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "TAKI Việt Nam Trình chiếu · Lớp học AI Đào tạo nội bộ",
+    "pack": "53b391015d8f21498c3ffa8f331f98d1651671b59b459b61cec4394953fdb947"
+  },
+  {
+    "key": "vn:viet-deck-3",
+    "name": "Trình chiếu · Bản đồ dữ liệu",
+    "group": "Trình chiếu",
+    "w": 1600,
+    "h": 900,
+    "pages": 3,
+    "layers": 25,
+    "slug": "viet-deck-3",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "tech"
+    ],
+    "original": "TAKI Việt Nam Trình chiếu · Bản đồ dữ liệu Kế hoạch triển khai CRM",
+    "pack": "70c1d4bf09fa334e8f233d130bb30797318050171692a7e2cbe5934d92d12332"
+  },
+  {
+    "key": "vn:viet-deck-4",
+    "name": "Trình chiếu · Báo cáo bán lẻ",
+    "group": "Trình chiếu",
+    "w": 1600,
+    "h": 900,
+    "pages": 3,
+    "layers": 25,
+    "slug": "viet-deck-4",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Trình chiếu · Báo cáo bán lẻ Họp quản lý cửa hàng",
+    "pack": "3a8a4875129bf9c778a19cbec3bdefbc0e1e8360be0bca40aef9e85f0ddb9fe5"
+  },
+  {
+    "key": "vn:viet-deck-5",
+    "name": "Trình chiếu · Dự toán năm",
+    "group": "Trình chiếu",
+    "w": 1600,
+    "h": 900,
+    "pages": 3,
+    "layers": 25,
+    "slug": "viet-deck-5",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "TAKI Việt Nam Trình chiếu · Dự toán năm Phiên lập ngân sách",
+    "pack": "0850597bb02d46be161bd38d94b9a5c428a79a9c9ba838a3472f5d8a86a56c23"
+  },
+  {
+    "key": "vn:viet-deck-6",
+    "name": "Trình chiếu · Câu chuyện thương hiệu",
+    "group": "Trình chiếu",
+    "w": 1600,
+    "h": 900,
+    "pages": 3,
+    "layers": 25,
+    "slug": "viet-deck-6",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Trình chiếu · Câu chuyện thương hiệu Định hướng sáng tạo",
+    "pack": "3c26321ac2301ffa7c2833e4e681e0de9bbbe8fced4b04117c926f0988e206dc"
+  },
+  {
+    "key": "vn:viet-deck-7",
+    "name": "Trình chiếu · Dự án căn hộ",
+    "group": "Trình chiếu",
+    "w": 1600,
+    "h": 900,
+    "pages": 3,
+    "layers": 25,
+    "slug": "viet-deck-7",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "property"
+    ],
+    "original": "TAKI Việt Nam Trình chiếu · Dự án căn hộ Giới thiệu không gian sống",
+    "pack": "b9f0d418c262d200f65fa056e84b767139e119feec7a499d64927b88208eef55"
+  },
+  {
+    "key": "vn:viet-deck-8",
+    "name": "Trình chiếu · Ngày hội chạy",
+    "group": "Trình chiếu",
+    "w": 1600,
+    "h": 900,
+    "pages": 3,
+    "layers": 25,
+    "slug": "viet-deck-8",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "wellness"
+    ],
+    "original": "TAKI Việt Nam Trình chiếu · Ngày hội chạy Kế hoạch tổ chức",
+    "pack": "5474b58e33fabcb1b215a619c74d1505c079f0b7acec0073186e40954642e059"
+  },
+  {
+    "key": "vn:viet-deck-9",
+    "name": "Trình chiếu · Kịch bản sự kiện",
+    "group": "Trình chiếu",
+    "w": 1600,
+    "h": 900,
+    "pages": 3,
+    "layers": 25,
+    "slug": "viet-deck-9",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "events"
+    ],
+    "original": "TAKI Việt Nam Trình chiếu · Kịch bản sự kiện Họp ban tổ chức",
+    "pack": "b044bfd523e77cb188035d162dbf92da097fd96f92f5fad6f80b5e9f4cb043a6"
+  },
+  {
+    "key": "vn:viet-deck-10",
+    "name": "Trình chiếu · Sản phẩm mới",
+    "group": "Trình chiếu",
+    "w": 1600,
+    "h": 900,
+    "pages": 3,
+    "layers": 25,
+    "slug": "viet-deck-10",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "tech"
+    ],
+    "original": "TAKI Việt Nam Trình chiếu · Sản phẩm mới Buổi giới thiệu giải pháp",
+    "pack": "7dce04e17200ac614ac92da42f119c0d8e17a157e531e6b2effe4c6278147cb2"
+  },
+  {
+    "key": "vn:viet-tips-1",
+    "name": "Bài nhiều trang · Chốt lịch hẹn",
+    "group": "Bài nhiều trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 27,
+    "slug": "viet-tips-1",
+    "fields": [
+      "organisation",
+      "website"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "TAKI Việt Nam Bài nhiều trang · Chốt lịch hẹn Hai bước sau cuộc gọi",
+    "pack": "4107564866eb6aecb4fb7ee6a47ddc3922a619d507a918d53d8bdc0c2ced6bb9"
+  },
+  {
+    "key": "vn:viet-tips-2",
+    "name": "Bài nhiều trang · Pha phin tại nhà",
+    "group": "Bài nhiều trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 27,
+    "slug": "viet-tips-2",
+    "fields": [
+      "organisation",
+      "website"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Bài nhiều trang · Pha phin tại nhà Hai mẹo cho buổi sáng",
+    "pack": "564b8fcfecf5da94b1de67a00d8e994623ea224bff7f5df8e3e32fa217b351be"
+  },
+  {
+    "key": "vn:viet-tips-3",
+    "name": "Bài nhiều trang · Chụp ảnh sản phẩm",
+    "group": "Bài nhiều trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 27,
+    "slug": "viet-tips-3",
+    "fields": [
+      "organisation",
+      "website"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Bài nhiều trang · Chụp ảnh sản phẩm Tận dụng ánh sáng cửa sổ",
+    "pack": "b42d1f8fa665888a8a9bbc83fac2753be298a076ee06d01a35366eb30caca466"
+  },
+  {
+    "key": "vn:viet-tips-4",
+    "name": "Bài nhiều trang · Học cùng con",
+    "group": "Bài nhiều trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 27,
+    "slug": "viet-tips-4",
+    "fields": [
+      "organisation",
+      "website"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "TAKI Việt Nam Bài nhiều trang · Học cùng con Gợi ý cho cha mẹ",
+    "pack": "d33a74fa5afad06fc1818134d7f0ac53b24a29684446c33cf03709c531abb9ce"
+  },
+  {
+    "key": "vn:viet-tips-5",
+    "name": "Bài nhiều trang · Viết yêu cầu cho AI",
+    "group": "Bài nhiều trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 27,
+    "slug": "viet-tips-5",
+    "fields": [
+      "organisation",
+      "website"
+    ],
+    "industries": [
+      "tech"
+    ],
+    "original": "TAKI Việt Nam Bài nhiều trang · Viết yêu cầu cho AI Hai cách giúp AI hiểu việc",
+    "pack": "525279c6c181a72fa3e405d4422eb82d8f995f48e4752db9b4f7558c35ab9997"
+  },
+  {
+    "key": "vn:viet-tips-6",
+    "name": "Bài nhiều trang · Đi gọn nhẹ",
+    "group": "Bài nhiều trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 27,
+    "slug": "viet-tips-6",
+    "fields": [
+      "organisation",
+      "website"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Bài nhiều trang · Đi gọn nhẹ Chuẩn bị cho chuyến đi ngắn",
+    "pack": "b51c7de1c1937ad84da2a487a6e26a0fc7c4c03d1ecf83daa8f3d56ff19572da"
+  },
+  {
+    "key": "vn:viet-tips-7",
+    "name": "Bài nhiều trang · Đổi đồ cũ",
+    "group": "Bài nhiều trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 27,
+    "slug": "viet-tips-7",
+    "fields": [
+      "organisation",
+      "website"
+    ],
+    "industries": [
+      "community"
+    ],
+    "original": "TAKI Việt Nam Bài nhiều trang · Đổi đồ cũ Hẹn nhau tại phiên chợ",
+    "pack": "4e1b19d7443d868907cfec6416bcb772c5f3a1552f37c24ecb1e490864de426c"
+  },
+  {
+    "key": "vn:viet-tips-8",
+    "name": "Bài nhiều trang · Chọn cỡ giày",
+    "group": "Bài nhiều trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 27,
+    "slug": "viet-tips-8",
+    "fields": [
+      "organisation",
+      "website"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Bài nhiều trang · Chọn cỡ giày Cách đo tại nhà",
+    "pack": "2aa2b12c7b56af0e558568eb0217fe0ed38e643a8ed2f46d6521fb8ccdb6c313"
+  },
+  {
+    "key": "vn:viet-tips-9",
+    "name": "Bài nhiều trang · Xem nhà lần đầu",
+    "group": "Bài nhiều trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 27,
+    "slug": "viet-tips-9",
+    "fields": [
+      "organisation",
+      "website"
+    ],
+    "industries": [
+      "property"
+    ],
+    "original": "TAKI Việt Nam Bài nhiều trang · Xem nhà lần đầu Những điều cần ghi lại",
+    "pack": "ff1186d743784d2e96d3f61cc896b0f57568125892d956e742ba90423b3c78b6"
+  },
+  {
+    "key": "vn:viet-tips-10",
+    "name": "Bài nhiều trang · Giữ hoa tươi",
+    "group": "Bài nhiều trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 3,
+    "layers": 27,
+    "slug": "viet-tips-10",
+    "fields": [
+      "organisation",
+      "website"
+    ],
+    "industries": [
+      "beauty"
+    ],
+    "original": "TAKI Việt Nam Bài nhiều trang · Giữ hoa tươi Hai việc đơn giản mỗi sáng",
+    "pack": "c99b42e50546da2ef0d597a8f42ec18afe6b9352afbf2954031495a3c212609f"
+  },
+  {
+    "key": "vn:viet-ticket-1",
+    "name": "Vé sự kiện · Đêm indie",
+    "group": "Vé sự kiện",
+    "w": 1440,
+    "h": 720,
+    "pages": 1,
+    "layers": 32,
+    "slug": "viet-ticket-1",
+    "fields": [
+      "company",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "events"
+    ],
+    "original": "TAKI Việt Nam Vé sự kiện · Đêm indie Âm nhạc trên sân thượng",
+    "pack": "7fdb0c3bb16fda08f5044ebea37ee85a84cdb0efbd03ec8a1b3558914cae179b"
+  },
+  {
+    "key": "vn:viet-ticket-2",
+    "name": "Vé sự kiện · Ngày hội thú cưng",
+    "group": "Vé sự kiện",
+    "w": 1440,
+    "h": 720,
+    "pages": 1,
+    "layers": 32,
+    "slug": "viet-ticket-2",
+    "fields": [
+      "company",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "community"
+    ],
+    "original": "TAKI Việt Nam Vé sự kiện · Ngày hội thú cưng Gặp gỡ những người bạn nhỏ",
+    "pack": "f32bc4be9ff837db2333a5fde92c0e2bdba3e6b4ccce1fae22da0e67aef27ab1"
+  },
+  {
+    "key": "vn:viet-ticket-3",
+    "name": "Vé sự kiện · Jazz cuối phố",
+    "group": "Vé sự kiện",
+    "w": 1440,
+    "h": 720,
+    "pages": 1,
+    "layers": 32,
+    "slug": "viet-ticket-3",
+    "fields": [
+      "company",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "events"
+    ],
+    "original": "TAKI Việt Nam Vé sự kiện · Jazz cuối phố Đêm hòa nhạc tại phòng trà",
+    "pack": "29d604829747b267d22e98e00692f88330bb9a8ef890f770326a6fd18c5daadb"
+  },
+  {
+    "key": "vn:viet-ticket-4",
+    "name": "Vé sự kiện · Mùa in lụa",
+    "group": "Vé sự kiện",
+    "w": 1440,
+    "h": 720,
+    "pages": 1,
+    "layers": 32,
+    "slug": "viet-ticket-4",
+    "fields": [
+      "company",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Vé sự kiện · Mùa in lụa Khai mạc triển lãm đồ họa",
+    "pack": "8ff58a2f865f46767d60d0ad768be0707d8d66d8e81adaef82c36ca39a6b84cf"
+  },
+  {
+    "key": "vn:viet-ticket-5",
+    "name": "Vé sự kiện · Giải chạy tiếp sức",
+    "group": "Vé sự kiện",
+    "w": 1440,
+    "h": 720,
+    "pages": 1,
+    "layers": 32,
+    "slug": "viet-ticket-5",
+    "fields": [
+      "company",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "wellness"
+    ],
+    "original": "TAKI Việt Nam Vé sự kiện · Giải chạy tiếp sức Nhận vật phẩm trước giờ xuất phát",
+    "pack": "cb804653655ac238f192a6139ae4e192f88837288c18ce126ffba356a8420cdc"
+  },
+  {
+    "key": "vn:viet-ticket-6",
+    "name": "Vé sự kiện · Thế giới nhỏ",
+    "group": "Vé sự kiện",
+    "w": 1440,
+    "h": 720,
+    "pages": 1,
+    "layers": 32,
+    "slug": "viet-ticket-6",
+    "fields": [
+      "company",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "TAKI Việt Nam Vé sự kiện · Thế giới nhỏ Chuyên đề khám phá thiên nhiên",
+    "pack": "5c97b1ef3f37639d186275cd6eaa881baf300403522bf74ca3289818d075fc05"
+  },
+  {
+    "key": "vn:viet-ticket-7",
+    "name": "Vé sự kiện · Chợ nông sản",
+    "group": "Vé sự kiện",
+    "w": 1440,
+    "h": 720,
+    "pages": 1,
+    "layers": 32,
+    "slug": "viet-ticket-7",
+    "fields": [
+      "company",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Vé sự kiện · Chợ nông sản Từ trang trại đến bàn ăn",
+    "pack": "244e161cf98d65e6e53b874b769634de3c307f5882d7483501ddbcc16b5b50ec"
+  },
+  {
+    "key": "vn:viet-ticket-8",
+    "name": "Vé sự kiện · Ngày hội số",
+    "group": "Vé sự kiện",
+    "w": 1440,
+    "h": 720,
+    "pages": 1,
+    "layers": 32,
+    "slug": "viet-ticket-8",
+    "fields": [
+      "company",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "tech"
+    ],
+    "original": "TAKI Việt Nam Vé sự kiện · Ngày hội số Trải nghiệm công nghệ mới",
+    "pack": "276aa8eb7d584b709e034b40f356e73116d88cdf8d3cf72e79fbc49a36b2fe0f"
+  },
+  {
+    "key": "vn:viet-ticket-9",
+    "name": "Vé sự kiện · Sân khấu trẻ",
+    "group": "Vé sự kiện",
+    "w": 1440,
+    "h": 720,
+    "pages": 1,
+    "layers": 32,
+    "slug": "viet-ticket-9",
+    "fields": [
+      "company",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "events"
+    ],
+    "original": "TAKI Việt Nam Vé sự kiện · Sân khấu trẻ Đêm diễn gây quỹ học bổng",
+    "pack": "0d90aa190f777a7d2f7a85c1d4178ef2b634d7f1129b11d30df11552f24b9759"
+  },
+  {
+    "key": "vn:viet-ticket-10",
+    "name": "Vé sự kiện · Chạm đất",
+    "group": "Vé sự kiện",
+    "w": 1440,
+    "h": 720,
+    "pages": 1,
+    "layers": 32,
+    "slug": "viet-ticket-10",
+    "fields": [
+      "company",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Vé sự kiện · Chạm đất Buổi trải nghiệm làm gốm",
+    "pack": "3859b1fc8913282aafe5550327cebd60eed6f662299645a236769352e18e6a99"
+  },
+  {
+    "key": "vn:viet-contact-1",
+    "name": "Danh thiếp · Tư vấn chiến lược",
+    "group": "Danh thiếp",
+    "w": 1200,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-contact-1",
+    "fields": [
+      "company",
+      "full_name",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "TAKI Việt Nam Danh thiếp · Tư vấn chiến lược Kế hoạch và vận hành",
+    "pack": "bdb8eea4ce803a61d0708a3376c36eb08c55d68899f09e20d612f31e196ac2ed"
+  },
+  {
+    "key": "vn:viet-contact-2",
+    "name": "Danh thiếp · Kỹ sư phần mềm",
+    "group": "Danh thiếp",
+    "w": 1200,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-contact-2",
+    "fields": [
+      "company",
+      "full_name",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "tech"
+    ],
+    "original": "TAKI Việt Nam Danh thiếp · Kỹ sư phần mềm Ứng dụng và tự động hóa",
+    "pack": "0dc03da442dfe836db8f924f8ad1487646b5ff03072748d369832a28a97bbe5e"
+  },
+  {
+    "key": "vn:viet-contact-3",
+    "name": "Danh thiếp · Nghệ nhân gốm",
+    "group": "Danh thiếp",
+    "w": 1200,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-contact-3",
+    "fields": [
+      "company",
+      "full_name",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Danh thiếp · Nghệ nhân gốm Gốm trang trí nội thất",
+    "pack": "f517745efc0327832c546ee4af4ff09237f098618674c039f4ae7e634299b18c"
+  },
+  {
+    "key": "vn:viet-contact-4",
+    "name": "Danh thiếp · Giảng viên",
+    "group": "Danh thiếp",
+    "w": 1200,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-contact-4",
+    "fields": [
+      "company",
+      "full_name",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "TAKI Việt Nam Danh thiếp · Giảng viên Đào tạo doanh nghiệp",
+    "pack": "1d19f19f1b5851546547176d88240d12632694ce291fff8f93181b9923fed349"
+  },
+  {
+    "key": "vn:viet-contact-5",
+    "name": "Danh thiếp · Tư vấn căn hộ",
+    "group": "Danh thiếp",
+    "w": 1200,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-contact-5",
+    "fields": [
+      "company",
+      "full_name",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "property"
+    ],
+    "original": "TAKI Việt Nam Danh thiếp · Tư vấn căn hộ Nhà ở và mặt bằng",
+    "pack": "e46c5bed23e360ec8eec19d642dfe555cd983b4d3a0b2feb012f7b0360632784"
+  },
+  {
+    "key": "vn:viet-contact-6",
+    "name": "Danh thiếp · Nhà tạo mẫu",
+    "group": "Danh thiếp",
+    "w": 1200,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-contact-6",
+    "fields": [
+      "company",
+      "full_name",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "beauty"
+    ],
+    "original": "TAKI Việt Nam Danh thiếp · Nhà tạo mẫu Tư vấn phong cách",
+    "pack": "9d7cadbbf724c1f27e5a06199ba850f2aa599773cef7ea3dd3f7fc8d6b584fbf"
+  },
+  {
+    "key": "vn:viet-contact-7",
+    "name": "Danh thiếp · Điều phối sự kiện",
+    "group": "Danh thiếp",
+    "w": 1200,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-contact-7",
+    "fields": [
+      "company",
+      "full_name",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "events"
+    ],
+    "original": "TAKI Việt Nam Danh thiếp · Điều phối sự kiện Hội nghị và triển lãm",
+    "pack": "2e66f2244259cc772393f3ef082870ef64ead867a8ce90d3cd113f75d2d76635"
+  },
+  {
+    "key": "vn:viet-contact-8",
+    "name": "Danh thiếp · Đầu bếp",
+    "group": "Danh thiếp",
+    "w": 1200,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-contact-8",
+    "fields": [
+      "company",
+      "full_name",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Danh thiếp · Đầu bếp Tiệc riêng theo yêu cầu",
+    "pack": "128c7fe3d1e4c2ef5260e3032cdb022337664273abe38ccace15be29d7b4468a"
+  },
+  {
+    "key": "vn:viet-contact-9",
+    "name": "Danh thiếp · Hướng dẫn viên",
+    "group": "Danh thiếp",
+    "w": 1200,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-contact-9",
+    "fields": [
+      "company",
+      "full_name",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Danh thiếp · Hướng dẫn viên Chuyến đi theo nhóm nhỏ",
+    "pack": "399b03845d7d443963cc28f5a35bdb77ee4b4e5b9dba850cb6be50145bb904fd"
+  },
+  {
+    "key": "vn:viet-contact-10",
+    "name": "Danh thiếp · Huấn luyện viên",
+    "group": "Danh thiếp",
+    "w": 1200,
+    "h": 720,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-contact-10",
+    "fields": [
+      "company",
+      "full_name",
+      "phone",
+      "email"
+    ],
+    "industries": [
+      "wellness"
+    ],
+    "original": "TAKI Việt Nam Danh thiếp · Huấn luyện viên Thể thao ngoài trời",
+    "pack": "810b7087926261571cd51ca74089b7f0ace152fe9594231c3ed7c3b111bf5f71"
+  },
+  {
+    "key": "vn:viet-voucher-1",
+    "name": "Phiếu quà tặng · Ngày của bạn",
+    "group": "Phiếu quà tặng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-voucher-1",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "beauty"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng · Ngày của bạn Dịch vụ chăm sóc da",
+    "pack": "5878e4340fb0e91315acdc360087a4c604ef6cd09b6bbb1e9a8caec0329df829"
+  },
+  {
+    "key": "vn:viet-voucher-2",
+    "name": "Phiếu quà tặng · Mua lần đầu",
+    "group": "Phiếu quà tặng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-voucher-2",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng · Mua lần đầu Đơn từ 500.000đ",
+    "pack": "00409eb92ee8cb7873feb7eca157acbb641e317314638ea40c77504ec58ff7a4"
+  },
+  {
+    "key": "vn:viet-voucher-3",
+    "name": "Phiếu quà tặng · Giờ vàng",
+    "group": "Phiếu quà tặng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-voucher-3",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng · Giờ vàng Đồ uống thứ hai",
+    "pack": "0b628a76f08489c941f84428c16e61e8cdbfcd217b409c30a650d049383aa5ab"
+  },
+  {
+    "key": "vn:viet-voucher-4",
+    "name": "Phiếu quà tặng · Nghỉ cuối tuần",
+    "group": "Phiếu quà tặng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-voucher-4",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng · Nghỉ cuối tuần Phòng đôi hai đêm",
+    "pack": "f87d3f53372d5aaf83c195f531fadd36e21bfbda600ff454207a1f18567173f8"
+  },
+  {
+    "key": "vn:viet-voucher-5",
+    "name": "Phiếu quà tặng · Học cùng bạn",
+    "group": "Phiếu quà tặng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-voucher-5",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng · Học cùng bạn Đăng ký theo nhóm",
+    "pack": "8fe9135201636162e1401b8a8ef95b9447550b03dab02ba26d5ccc41e11d2a14"
+  },
+  {
+    "key": "vn:viet-voucher-6",
+    "name": "Phiếu quà tặng · Hẹn hò",
+    "group": "Phiếu quà tặng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-voucher-6",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "events"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng · Hẹn hò Hai vé nghe nhạc",
+    "pack": "856a56607226285a3e4c884aac98d91cc597d031953c348e6fddd64ad5f73e52"
+  },
+  {
+    "key": "vn:viet-voucher-7",
+    "name": "Phiếu quà tặng · Vẽ cùng nhau",
+    "group": "Phiếu quà tặng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-voucher-7",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng · Vẽ cùng nhau Vật liệu lớp ký họa",
+    "pack": "84aa091c5ac417794134167b15001ef90696a9fea91bb8c8d2557d48d445f37c"
+  },
+  {
+    "key": "vn:viet-voucher-8",
+    "name": "Phiếu quà tặng · Cảm ơn bạn",
+    "group": "Phiếu quà tặng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-voucher-8",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "community"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng · Cảm ơn bạn Món quà dành cho tình nguyện viên",
+    "pack": "f7d5c41a71e1fdf0953181ddcab588b0605bc7d8f10156d49473ae967f8fcc7d"
+  },
+  {
+    "key": "vn:viet-voucher-9",
+    "name": "Phiếu quà tặng · Thử buổi tập",
+    "group": "Phiếu quà tặng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-voucher-9",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "wellness"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng · Thử buổi tập Lớp chạy bộ cuối tuần",
+    "pack": "9c775a79347f6f228c2820ccded79c91ba8b47ac3d4cc576eee6ab34340d247b"
+  },
+  {
+    "key": "vn:viet-voucher-10",
+    "name": "Phiếu quà tặng · Ưu đãi hội viên",
+    "group": "Phiếu quà tặng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "slug": "viet-voucher-10",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng · Ưu đãi hội viên Phòng họp theo giờ",
+    "pack": "c5eb4c8526e628e7014348e2c434acf315b8f8dade10a1af7cbb3077ef272478"
   }
 ]

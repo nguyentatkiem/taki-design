@@ -17,6 +17,7 @@ import {rememberGallery} from './return-to-gallery'
 
 const nav = [['home','home','Trang chủ'],['templates','nav-templates','Kho mẫu'],['projects','folder','Dự án'],['favorites','heart','Yêu thích'],['brand','nav-brand','Bộ nhận diện'],['trash','trash','Thùng rác'],['settings','adjust','Cài đặt']] as const
 
+const collectionLinks=[['Khóa học','present'],['Bán hàng','star'],['Trình chiếu','file'],['Tuyển dụng','users'],['Bài nhiều trang','layers'],['Thực đơn','image'],['Vé sự kiện','music'],['Phiếu quà tặng','heart'],['Danh thiếp','brand'],['Du lịch','sparkle']]
 const featuredIds = ['ot:magazine-gloss-portrait','ot:food-menu-noodle-bar','ot:sports-run-club-poster','cv:certificate-completion-dark','ot:riso-cutflower-show']
 const featured = featuredIds.map(key=>catalog.find(c=>c.key===key)!)
 const quickGroups=['Bìa tạp chí','Chứng nhận','Trình chiếu']
@@ -112,14 +113,20 @@ export function Gallery({hash}:{hash:string}){
     <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
       <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
     {problem&&!panel&&<p role="alert">{problem}</p>}
-    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}</section>
+    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 0.8</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}</div>
+        <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 112 mẫu Việt">
+          {['class-1','menu-2','offer-1'].map(id=><img key={id} src={'./covers/vn-viet-'+id+'-base.webp'} alt=""/>)}
+        </a></section>
       <div className="format-bar">{presets.map(p=><button key={p.id} disabled={busy} onClick={()=>void open(()=>createDesign({meta:{title:p.label,width:p.w,height:p.h,formatId:p.id}}))}>
         <span><Icon name={p.icon} size={22}/></span>{p.label}</button>)}<button onClick={()=>showPanel('custom')}><span><Icon name="resize" size={21}/></span>Tùy chỉnh</button></div>
       {projects.length>0&&<section className="home-section"><header><h2>Thiết kế gần đây</h2><a href="#/projects">Xem dự án →</a></header>
         <div className="tk-grid">{projects.slice(0,5).map(p=><ProjectCard key={p.id} entry={p}/>)}</div></section>}
       <section className="home-section vn-collection"><header><h2>Thiết kế cho doanh nghiệp Việt</h2>
-        <a href="#/templates?source=vn">Xem 12 mẫu Việt →</a></header>
-        {cardGrid(catalog.filter(c=>c.key.startsWith('vn:')).slice(0,5))}</section>
+        <a href="#/templates?source=vn">Xem 112 mẫu Việt →</a></header>
+        <div className="collection-links">{collectionLinks.map(([name,icon])=>
+          <a key={name} href={browseHash({section:'templates',q:'',group:name,filters:{...emptyFilters(),source:['vn']}})}>
+            <Icon name={icon} size={15}/>{name}</a>)}</div>
+        {cardGrid(['viet-class-1','viet-offer-5','viet-deck-3','viet-tips-7','viet-ticket-3'].map(id=>catalog.find(c=>c.key==='vn:'+id)!))}</section>
       <section className="home-section"><header><h2>Mẫu nổi bật</h2><a href="#/templates">Xem toàn bộ {catalog.length} mẫu →</a></header>{cardGrid(featured)}</section>
     </>:<><div className="tk-heading"><h1>{nav.find(([id])=>id===section)?.[2]}</h1>{section!=='brand'&&section!=='settings'&&<small aria-live="polite">{isProjects?visibleProjects.length+' dự án':matches.length+' mẫu'}</small>}</div>
       {section==='brand'?<BrandsPanel/>:section==='settings'?<Settings/>:isProjects?<Projects key={section} query={q} trash={section==='trash'}/>:<>

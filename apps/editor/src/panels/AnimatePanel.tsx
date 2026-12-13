@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
-import type { AnimationKind, Element } from '../doc/types';
+import type { AnimationKind, Element, PageTransition } from '../doc/types';
 import { ANIMATIONS, animState } from '../render/animate';
 import { Section, Slider } from './controls';
 
@@ -50,67 +50,78 @@ export default function AnimatePanel() {
   const editor = useEditor();
   const sel = useUI((s) => s.selection);
   const pageId = useUI((s) => s.activePageId);
-  const els = useDoc((s) => sel.map((id) => s.elements[id]).filter(Boolean)) as Element[];
+  const els = useDoc((s) => sel.map((id) => s.elements[id]).filter(e=>e && !e.locked && !e.hidden)) as Element[];
   const [hover, setHover] = useState<AnimationKind | null>(null);
-  const el = els[0];
-  const anim = el?.anim ?? { kind: 'none' as AnimationKind, delay: 0, duration: 700 };
-
-  const setAll = (kind: AnimationKind) => editor.updateSelected((e) => ({ anim: kind === 'none' ? null : { kind, delay: e.anim?.delay ?? 0, duration: e.anim?.duration ?? 700 } }));
-
+  const el = els.find(e=>!e.locked && !e.hidden);
+  const page = useDoc(s=>pageId ? s.pages[pageId]:null);
+  const order = useDoc(s=>s.pageOrder.filter(id=>!s.pages[id]?.hidden));
+  const [scope,setScope] = useState<'layer'|'page'>('layer')
+  const pageMode = scope==='page' || !el
+  if(!page || !pageId) return null
+  const options:Record<PageTransition,string>={none:'Không',fade:'Mờ dần',slide:'Trượt',zoom:'Thu phóng',flip:'Lật trang',circle:'Vòng tròn'}
+  const labels:Record<AnimationKind,string>={none:'Không',fade:'Hiện dần',rise:'Bay lên',drop:'Thả xuống',pop:'Bật lên',wipe:'Quét',pan:'Lướt',blur:'Rõ dần',typewriter:'Gõ chữ',stomp:'Nhấn',tumble:'Xoay'}
+  const anim = el?.anim ?? {kind:'none',delay:0,duration:700}
+  const apply=(kind:AnimationKind)=>{
+    editor.doc.undo.stopCapturing()
+    if(pageMode)animatePage(kind)
+    else editor.updateSelected(e=>e.hidden?null:({anim:kind==='none'?null:{kind,delay:e.anim?.delay??0,duration:e.anim?.duration??700}}))
+    editor.doc.undo.stopCapturing()
+  }
   // Animate the whole page in reading order with a stagger.
   const animatePage = (kind: AnimationKind) => {
     if (!pageId) return;
     const ids = editor.s.pages[pageId].elementIds;
     const sorted = ids
       .map((id) => editor.s.elements[id])
-      .filter(Boolean)
+      .filter(e=>e && !e.locked && !e.hidden)
       .sort((a, b) => (Math.abs(a.y - b.y) > 40 ? a.y - b.y : a.x - b.x));
-    editor.doc.updateElements(Object.fromEntries(sorted.map((e, i) => [e.id, { anim: kind === 'none' ? null : { kind, delay: i * 140, duration: 700 } }])));
-    editor.toast(kind === 'none' ? 'Animations removed from this page' : `${sorted.length} elements animate in order`);
+    editor.doc.updateElements(Object.fromEntries(sorted.map((e, i) => [e.id, { anim: kind === 'none' ? null : { kind, delay: Math.round(i*Math.min(140,4000/Math.max(1,sorted.length-1))), duration: 700 } }])));
+    editor.toast(kind === 'none' ? 'Đã bỏ chuyển động trên các lớp có thể sửa' : `${sorted.length} lớp xuất hiện lần lượt`);
   };
 
   return (
     <>
-      {el ? (
-        <Section title="Selected element">
+      <button className="tk-primary" disabled={!order.length} onClick={()=>editor.ui.set({presenting:true,presentStart:Math.max(0,order.indexOf(pageId))})}>Xem trình chiếu</button>
+      <Section title="Chuyển trang">
+        <div className="motion-choices">{Object.entries(options).map(([key,name])=>
+          <button aria-label={'Chuyển trang · '+name} key={key} aria-pressed={page.transition===key}
+            onClick={()=>{editor.doc.undo.stopCapturing();editor.doc.updatePage(pageId,{transition:key as PageTransition})}}>{name}</button>)}</div>
+        <button className="btn btn-outline" onClick={()=>{
+          editor.doc.undo.stopCapturing()
+          editor.doc.transact(()=>editor.s.pageOrder.forEach(id=>editor.doc.updatePage(id,{transition:page.transition})))
+          editor.toast('Đã áp dụng cho '+editor.s.pageOrder.length+' trang')
+        }}>Áp dụng chuyển trang cho tất cả</button>
+        <span className="label">Thời gian tự phát (giây)</span>
+        <Slider label="Thời gian tự phát" min={1} max={60} value={page.duration} onChange={duration=>editor.doc.updatePage(pageId,{duration})}/>
+      </Section>
+      <Section title="Chuyển động">
+        <div className="studio-options">
+          <button disabled={!el} aria-pressed={!pageMode} onClick={()=>setScope('layer')}>Lớp đang chọn</button>
+          <button aria-pressed={pageMode} onClick={()=>setScope('page')}>Cả trang</button>
+        </div>
+        {pageMode&&<p>Áp dụng lần lượt cho các lớp đang hiện và chưa khóa trên trang này.</p>}
           <div className="effect-grid">
             {ANIMATIONS.map((a) => (
               <button
-                key={a.kind}
-                className={`effect-tile ${anim.kind === a.kind ? 'is-on' : ''}`}
+                key={a.kind} aria-label={'Chuyển động · '+labels[a.kind]} aria-pressed={!pageMode && anim.kind===a.kind}
+                className={`effect-tile ${!pageMode && anim.kind === a.kind ? 'is-on' : ''}`}
                 onMouseEnter={() => setHover(a.kind)}
                 onMouseLeave={() => setHover(null)}
-                onClick={() => setAll(a.kind)}
+                onClick={() => apply(a.kind)}
               >
                 <span className="face">{a.kind === 'none' ? <span style={{ fontWeight: 700, fontSize: 26 }}>Ag</span> : <Preview kind={a.kind} playing={hover === a.kind || anim.kind === a.kind} />}</span>
-                {a.label}
+                {labels[a.kind]}
               </button>
             ))}
           </div>
-          {anim.kind !== 'none' ? (
+          {!pageMode && anim.kind !== 'none' ? (
             <div style={{ marginTop: 14 }}>
-              <span className="label">Duration</span>
-              <Slider value={anim.duration / 1000} min={0.1} max={4} step={0.05} unit="s" onChange={(v) => editor.updateSelected((e) => (e.anim ? { anim: { ...e.anim, duration: Math.round(v * 1000) } } : null))} />
-              <span className="label">Delay</span>
-              <Slider value={anim.delay / 1000} min={0} max={8} step={0.05} unit="s" onChange={(v) => editor.updateSelected((e) => (e.anim ? { anim: { ...e.anim, delay: Math.round(v * 1000) } } : null))} />
+              <span className="label">Thời lượng (giây)</span>
+              <Slider label="Thời lượng" value={anim.duration / 1000} min={0.1} max={4} step={0.05} unit="s" onChange={(v) => editor.updateSelected((e) => (e.anim ? { anim: { ...e.anim, duration: Math.round(v * 1000) } } : null))} />
+              <span className="label">Độ trễ (giây)</span>
+              <Slider label="Độ trễ" value={anim.delay / 1000} min={0} max={8} step={0.05} unit="s" onChange={(v) => editor.updateSelected((e) => (e.anim ? { anim: { ...e.anim, delay: Math.round(v * 1000) } } : null))} />
             </div>
           ) : null}
-        </Section>
-      ) : null}
-      <Section title="Whole page">
-        <p className="hint" style={{ margin: '0 0 8px' }}>
-          Every element enters in reading order, one after another.
-        </p>
-        <div className="chips">
-          {ANIMATIONS.map((a) => (
-            <button key={a.kind} className="chip" onClick={() => animatePage(a.kind)}>
-              {a.label}
-            </button>
-          ))}
-        </div>
-        <button className="btn btn-outline btn-block" style={{ marginTop: 12 }} onClick={() => editor.ui.set({ presenting: true, presentStart: editor.s.pageOrder.indexOf(pageId ?? '') })}>
-          Preview in Present mode
-        </button>
       </Section>
     </>
   );

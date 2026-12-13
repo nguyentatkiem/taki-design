@@ -12,7 +12,9 @@ covers.mkdir(exist_ok=True)
 cards = json.loads((editor/'src/taki/catalog.vi.json').read_text())
 queue = asyncio.Queue()
 local_only = os.getenv('TAKI_VN_ONLY') == '1'
+new_only = os.getenv('TAKI_VN_ONLY') == '8'
 for index, card in enumerate(cards):
+    if new_only and not card['key'].startswith('vn:viet-'): continue
     if local_only and not card['key'].startswith('vn:'): continue
     for style in (['base','ink','aurora'] if card['key'].startswith('cv:') else ['base']):
         queue.put_nowait((index, style))
@@ -45,7 +47,7 @@ async def run(url):
         await browser.close()
         (out/'renders.json').write_text(json.dumps(dict(results=results,errors=errors),indent=2))
         print(len(results),sum(row['pages'] for row in results),sum(row['layers'] for row in results),len(errors),flush=True)
-        assert not errors and len(results)==(12 if local_only else 761) and sum(row['pages'] for row in results)==(12 if local_only else 1179)
+        assert not errors and len(results)==(100 if new_only else 112 if local_only else 861) and sum(row['pages'] for row in results)==(140 if new_only else 152 if local_only else 1319)
 
 with socket.socket() as listener:
     listener.bind(('127.0.0.1',0))

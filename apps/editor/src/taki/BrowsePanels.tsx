@@ -47,6 +47,7 @@ export function FilterPanel({current,count,onApply,onClose}:{
   </form></Modal>
 }
 export const updates = [
+  {id:'editor-08', title:'Thêm 100 mẫu Việt và xuất PowerPoint', text:'Thử tách nền AI ngay trên máy, thêm đồ họa, đặt chuyển động cho lớp và xem trước khi trình chiếu.'},
   {id:'editor-07', title:'12 mẫu Việt và công cụ chỉnh ảnh', text:'Mở Mẫu Việt để điền thông tin doanh nghiệp. Thử xóa nền, ghép ảnh và đổi khổ ngay trong trình biên tập.'},
   {id:'catalog-05', title:'505 mẫu theo 12 nhóm ngành', text:'Chọn ngành nghề trong Kho mẫu. Với mẫu đã dịch, bạn có thể chuyển về nội dung gốc trước khi tạo dự án.'},
   {id:'catalog-02', title:'Mở kho mẫu theo nhu cầu',text:'Lọc theo khổ dọc, ngang, vuông hoặc tìm mẫu điền nhanh. Gõ từ khóa có dấu hoặc không dấu.'},

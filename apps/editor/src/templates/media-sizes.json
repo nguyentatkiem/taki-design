@@ -1,0 +1,486 @@
+{
+ "art/academic-beetle-engraving.jpg": [
+  1600,
+  1600
+ ],
+ "art/asia-city-pop-skyline.jpg": [
+  1066,
+  1600
+ ],
+ "art/asia-onigiri-ink.jpg": [
+  1600,
+  1600
+ ],
+ "art/asia-sale-hanger.jpg": [
+  1066,
+  1600
+ ],
+ "art/bauhaus-sun-blocks-print.jpg": [
+  1066,
+  1600
+ ],
+ "art/bauhaus-tube-lines-print.jpg": [
+  1066,
+  1600
+ ],
+ "art/botanical-plate-foxglove.jpg": [
+  1066,
+  1600
+ ],
+ "art/botanical-specimen-sheet.jpg": [
+  1066,
+  1600
+ ],
+ "art/coll-cutpaper-bird.png": [
+  1400,
+  1400
+ ],
+ "art/coll-cutpaper-plant.png": [
+  933,
+  1400
+ ],
+ "art/coll-ground-layers.jpg": [
+  1066,
+  1600
+ ],
+ "art/coll-paper-cream.png": [
+  933,
+  1400
+ ],
+ "art/coll-scraps-sheet.png": [
+  1400,
+  933
+ ],
+ "art/coll-tape-sheet.png": [
+  1400,
+  933
+ ],
+ "art/coll-ticket-stub.png": [
+  1400,
+  933
+ ],
+ "art/earthy-flower-cutout.png": [
+  933,
+  1400
+ ],
+ "art/earthy-grape-cutout.png": [
+  933,
+  1400
+ ],
+ "art/earthy-leaf-collage.jpg": [
+  1600,
+  1600
+ ],
+ "art/earthy-pebble-column.png": [
+  933,
+  1400
+ ],
+ "art/folk-flower-garland.png": [
+  1400,
+  933
+ ],
+ "art/folk-flower-pair.png": [
+  933,
+  1400
+ ],
+ "art/folk-motif-sheet.png": [
+  933,
+  1400
+ ],
+ "art/folk-papercut-pair.png": [
+  1400,
+  1400
+ ],
+ "art/food-noodle-bowl-print.jpg": [
+  1066,
+  1600
+ ],
+ "art/hand-blue-ink-jug.png": [
+  933,
+  1400
+ ],
+ "art/hand-blue-marker-route.png": [
+  933,
+  1400
+ ],
+ "art/hand-crayon-sofa.png": [
+  1400,
+  933
+ ],
+ "art/hand-marker-faces.png": [
+  1400,
+  1400
+ ],
+ "art/hand-marker-playground.png": [
+  1400,
+  1400
+ ],
+ "art/hand-red-marker-loop.png": [
+  1400,
+  933
+ ],
+ "art/jp-ink-enso.png": [
+  1400,
+  1400
+ ],
+ "art/kids-gouache-confetti.jpg": [
+  1600,
+  1066
+ ],
+ "art/kids-gouache-fruit-faces.png": [
+  1400,
+  1400
+ ],
+ "art/lux-blind-emboss.jpg": [
+  1600,
+  1066
+ ],
+ "art/lux-bottle-aquatint.jpg": [
+  1066,
+  1600
+ ],
+ "art/lux-pressed-botanicals.jpg": [
+  1600,
+  1066
+ ],
+ "art/lux-wax-seal.png": [
+  1400,
+  1400
+ ],
+ "art/mascot-cast-sheet.png": [
+  1400,
+  933
+ ],
+ "art/mascot-fluffy-red.png": [
+  933,
+  1400
+ ],
+ "art/mid-atomic-starburst.png": [
+  1400,
+  1400
+ ],
+ "art/mid-chair-cutout.png": [
+  933,
+  1400
+ ],
+ "art/mid-city-skyline.jpg": [
+  1600,
+  1066
+ ],
+ "art/mid-coast-poster.jpg": [
+  1066,
+  1600
+ ],
+ "art/mid-jazz-sleeve.jpg": [
+  1600,
+  1600
+ ],
+ "art/mid-lamps-poster.jpg": [
+  1066,
+  1600
+ ],
+ "art/mid-train-gouache.jpg": [
+  1066,
+  1600
+ ],
+ "art/nordic-birch-linocut.jpg": [
+  1066,
+  1600
+ ],
+ "art/nordic-lino-chair.png": [
+  933,
+  1400
+ ],
+ "art/nordic-lino-jug.png": [
+  933,
+  1400
+ ],
+ "art/nordic-lino-pendant-lamp.png": [
+  933,
+  1400
+ ],
+ "art/nordic-lino-stool.png": [
+  933,
+  1400
+ ],
+ "art/riso-print-fish.jpg": [
+  1066,
+  1600
+ ],
+ "art/riso-print-pool.jpg": [
+  1600,
+  1066
+ ],
+ "art/riso-print-street.jpg": [
+  1066,
+  1600
+ ],
+ "art/riso-print-wildflowers.jpg": [
+  1066,
+  1600
+ ],
+ "art/seventies-arches-poster.jpg": [
+  1066,
+  1600
+ ],
+ "art/seventies-half-arch.png": [
+  1400,
+  1400
+ ],
+ "art/seventies-quarter-stripes.png": [
+  1400,
+  1400
+ ],
+ "art/seventies-radial-emblem.png": [
+  1400,
+  1400
+ ],
+ "art/seventies-ribbon-wave.png": [
+  1400,
+  933
+ ],
+ "art/seventies-sun-rings.png": [
+  1400,
+  1400
+ ],
+ "art/seventies-sun-water.jpg": [
+  1600,
+  1600
+ ],
+ "art/stat-cotton-sheet.png": [
+  933,
+  1400
+ ],
+ "art/stat-ink-supper.png": [
+  1400,
+  933
+ ],
+ "art/stat-letterpress-ornament.png": [
+  1400,
+  933
+ ],
+ "art/stat-monogram-frame.png": [
+  1400,
+  1400
+ ],
+ "art/stat-olive-branch.png": [
+  933,
+  1400
+ ],
+ "art/stat-pressed-sprig.png": [
+  933,
+  1400
+ ],
+ "art/stat-watercolour-wreath.png": [
+  1400,
+  1400
+ ],
+ "art/stat-wax-seal.png": [
+  1400,
+  1400
+ ],
+ "photos/archipelago.jpg": [
+  1536,
+  1024
+ ],
+ "photos/bread.jpg": [
+  1024,
+  1536
+ ],
+ "photos/city-tram.jpg": [
+  1066,
+  1600
+ ],
+ "photos/city.jpg": [
+  1024,
+  1536
+ ],
+ "photos/coffee-pour.jpg": [
+  1066,
+  1600
+ ],
+ "photos/coffee.jpg": [
+  1024,
+  1536
+ ],
+ "photos/concert.jpg": [
+  1536,
+  1024
+ ],
+ "photos/crowd-gig.jpg": [
+  1600,
+  1066
+ ],
+ "photos/desk.jpg": [
+  1536,
+  1024
+ ],
+ "photos/dinner-table.jpg": [
+  1600,
+  1066
+ ],
+ "photos/dog.jpg": [
+  1024,
+  1024
+ ],
+ "photos/flowers-studio.jpg": [
+  1066,
+  1600
+ ],
+ "photos/flowers.jpg": [
+  1024,
+  1024
+ ],
+ "photos/food.jpg": [
+  1536,
+  1024
+ ],
+ "photos/forest.jpg": [
+  1024,
+  1536
+ ],
+ "photos/friends.jpg": [
+  1536,
+  1024
+ ],
+ "photos/hands-clay.jpg": [
+  1600,
+  1066
+ ],
+ "photos/man.jpg": [
+  1024,
+  1536
+ ],
+ "photos/market-produce.jpg": [
+  1600,
+  1066
+ ],
+ "photos/mountain-lake.jpg": [
+  1600,
+  1066
+ ],
+ "photos/ocean.jpg": [
+  1536,
+  1024
+ ],
+ "photos/plant.jpg": [
+  1024,
+  1536
+ ],
+ "photos/portrait-man-sun.jpg": [
+  1066,
+  1600
+ ],
+ "photos/portrait-window.jpg": [
+  1066,
+  1600
+ ],
+ "photos/portrait.jpg": [
+  1024,
+  1536
+ ],
+ "photos/runner-track.jpg": [
+  1066,
+  1600
+ ],
+ "photos/runner.jpg": [
+  1024,
+  1536
+ ],
+ "photos/skater.jpg": [
+  1024,
+  1536
+ ],
+ "photos/sneaker-concrete.jpg": [
+  1600,
+  1066
+ ],
+ "photos/sneaker.jpg": [
+  1024,
+  1024
+ ],
+ "photos/studio.jpg": [
+  1536,
+  1024
+ ],
+ "photos/sushi.jpg": [
+  1536,
+  1024
+ ],
+ "stickers/char-blob-blue.webp": [
+  640,
+  627
+ ],
+ "stickers/char-circle-mint.webp": [
+  639,
+  640
+ ],
+ "stickers/char-cloud-lilac.webp": [
+  640,
+  438
+ ],
+ "stickers/char-flower-pink.webp": [
+  608,
+  640
+ ],
+ "stickers/char-square-red.webp": [
+  640,
+  626
+ ],
+ "stickers/char-star-yellow.webp": [
+  640,
+  612
+ ],
+ "stickers/glass-arrow.webp": [
+  640,
+  602
+ ],
+ "stickers/glass-blob.webp": [
+  640,
+  633
+ ],
+ "stickers/glass-squiggle.webp": [
+  295,
+  640
+ ],
+ "stickers/voxel-bolt.webp": [
+  445,
+  640
+ ],
+ "stickers/voxel-bucket.webp": [
+  521,
+  640
+ ],
+ "stickers/voxel-crown.webp": [
+  640,
+  535
+ ],
+ "stickers/voxel-cursor.webp": [
+  454,
+  640
+ ],
+ "stickers/voxel-eye.webp": [
+  626,
+  640
+ ],
+ "stickers/voxel-frame.webp": [
+  562,
+  640
+ ],
+ "stickers/voxel-heart.webp": [
+  640,
+  626
+ ],
+ "stickers/voxel-pen.webp": [
+  559,
+  640
+ ],
+ "stickers/voxel-scissors.webp": [
+  532,
+  640
+ ],
+ "stickers/voxel-star.webp": [
+  574,
+  640
+ ]
+}

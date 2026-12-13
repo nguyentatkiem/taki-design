@@ -52,8 +52,8 @@ with sync_playwright() as pw:
     try:
         t.goto(url+'/#/templates')
         button('Mẫu Việt').click()
-        expect(t.locator('.tk-card')).to_have_count(12)
-        expect(t.locator('.tk-heading')).to_contain_text('12 mẫu')
+        expect(t.locator('.tk-card')).to_have_count(20)
+        expect(t.locator('.tk-heading')).to_contain_text('112 mẫu')
         t.wait_for_load_state('networkidle')
         capture('mau-viet')
         t.locator('[data-key="vn:ai-sales"] .tk-card-main').click()

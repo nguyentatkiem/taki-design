@@ -78,10 +78,10 @@ describe('Biên tập 0.7',()=>{
   })
   it('offers a Vietnamese template for every industry with batch fields',()=>{
     const rows=findCards('','',{...emptyFilters(),source:['vn']})
-    expect(rows).toHaveLength(12)
+    expect(rows).toHaveLength(112)
     expect(new Set(rows.flatMap(c=>c.industries)).size).toBe(12)
     expect(rows.every(c=>c.fields.length>=2 && c.layers>=8)).toBe(true)
-    expect(catalog.filter(c=>c.fields.length)).toHaveLength(24)
+    expect(catalog.filter(c=>c.fields.length)).toHaveLength(124)
     expect(findCards('doi sach')[0].key).toBe('vn:doi-sach')
   })
 })

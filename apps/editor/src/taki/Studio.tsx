@@ -8,6 +8,8 @@ import {PageStrip} from '../chrome/PageStrip'
 import LayersPanel from '../panels/LayersPanel'
 import DrawPanel from '../panels/DrawPanel'
 import PositionPanel from '../panels/PositionPanel'
+import AnimatePanel from '../panels/AnimatePanel'
+import {Graphics} from './Graphics'
 import {FramePanel} from './FramePanel'
 import EffectsPanel from '../panels/EffectsPanel'
 import ResizePanel from '../panels/ResizePanel'
@@ -17,6 +19,7 @@ import {PhotoAdjust, PhotoPanel, Shapes, TextPanel} from './StudioPanels'
 const tools: [PanelId,string,string][] = [
   ['layers','nav-layers','Các lớp'],['text','nav-text','Văn bản'],['photos','nav-photos','Hình ảnh'],
   ['frames','grid','Khung ảnh'],['elements','nav-elements','Hình khối'],['effects','effects','Hiệu ứng'],
+  ['graphics','sparkle','Đồ họa'],['animate','animate','Chuyển động'],
   ['resize','resize','Đổi cỡ'],['position','position','Vị trí'],['draw','nav-draw','Bút vẽ'],
   ['background','background','Nền trang'],['brand','nav-brand','Thương hiệu'],
 ]
@@ -67,6 +70,8 @@ export function PilotTools(){
         {panel==='elements' && <Shapes {...props}/>}
         {panel==='frames' && <FramePanel el={current?.type==='image'?current:undefined}/>}
         {panel==='effects' && <EffectsPanel/>}
+        {panel==='animate' && <AnimatePanel/>}
+        {panel==='graphics' && <Graphics/>}
         {panel==='resize' && <ResizePanel/>}
         {panel==='position' && <PositionPanel/>}
         {panel==='draw' && <DrawPanel/>}
@@ -86,7 +91,7 @@ export function ContextTools() {
   const single = els.length===1 ? els[0] : null
   const locked = els.some(el=>el.locked)
   const grouped = editor.isGrouped()
-  const edit:PanelId = single?.type==='image' ? single.assetId ? 'adjust':'photos' :
+  const edit:PanelId = single?.type==='svg' ? 'graphics' : single?.type==='image' ? single.assetId ? 'adjust':'photos' :
     single?.type==='text'?'text':single?.type==='shape'?'elements':'position'
   const open = (panel:PanelId)=>{
     editor.ui.set({panel,tool:'select',editingTextId:null})
@@ -98,7 +103,8 @@ export function ContextTools() {
       <strong>Trang thiết kế</strong>
       <button onClick={()=>open('resize')}><Icon name="resize" size={15}/>Đổi kích thước</button>
       <button onClick={()=>open('background')}><Icon name="background" size={15}/>Đổi nền</button>
-      <button onClick={()=>editor.ui.set({presenting:true,presentStart:0})}>Trình chiếu</button>
+      <button onClick={()=>open('animate')}><Icon name="animate" size={15}/>Hiệu ứng trang</button>
+      <button onClick={()=>editor.ui.set({presenting:true,presentStart:0})}><Icon name="play" size={15}/>Trình chiếu</button>
       <span className="studio-tip">Giữ Shift để chọn nhiều lớp</span>
     </> : <>
       <strong>{single ? tools.find(t=>t[0]===(edit==='adjust'?'photos':edit))?.[2] : els.length+' lớp'}</strong>

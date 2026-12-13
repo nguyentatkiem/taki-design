@@ -1,7 +1,7 @@
 {
   "name": "@opentempl/editor",
   "private": true,
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5181",
@@ -21,6 +21,7 @@
     "jszip": "^3.10.2",
     "mp4-muxer": "^5.2.2",
     "nanoid": "^6.0.2",
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
     "pdfjs-dist": "^6.4.299",
     "peerjs": "^1.5.5",
     "polygon-clipping": "^0.15.7",

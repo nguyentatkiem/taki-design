@@ -13,6 +13,7 @@ export type PanelId =
   | 'draw'
   | 'brand'
   | 'layers'
+  | 'graphics'
   | 'apps'
   | 'audio'
   | 'styles'

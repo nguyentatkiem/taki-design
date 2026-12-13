@@ -146,7 +146,7 @@ export function Present() {
     () => ({ assetUrl: (id) => editor.doc.assetUrl(id), assetSize: () => undefined, fontsVersion, mode: 'present', time, idPrefix: 'present-' }),
     [editor, fontsVersion, time],
   );
-  if (!page) return null;
+  if (!page) return <div className="present"><button className="tk-primary" onClick={exit}>Không có trang hiện · Thoát</button></div>;
   const scale = Math.min(size.w / meta.width, size.h / meta.height);
 
   const onClick = (e: React.MouseEvent) => {
@@ -168,25 +168,19 @@ export function Present() {
         </RenderContext.Provider>
       </div>
       <div className="present-controls" onClick={(e) => e.stopPropagation()}>
-        <button onClick={() => go(-1)} title="Previous">
+        <button onClick={() => go(-1)} aria-label="Trang trình chiếu trước" title="Quay lại">
           <Icon name="chevron-left" />
         </button>
         <span className="count">
-          {index + 1} of {order.length}
+          {index + 1} / {order.length}
         </span>
-        <button onClick={() => go(1)} title="Next">
+        <button onClick={() => go(1)} aria-label="Trang trình chiếu sau" title="Tiếp theo">
           <Icon name="chevron-right" />
         </button>
-        <button
-          onClick={() => window.open(`${window.location.pathname}#/presenter/${editor.s.meta.id}`, 'tavla-presenter', 'width=1280,height=760')}
-          title="Presenter view with notes and a timer"
-        >
-          <Icon name="notes" />
-        </button>
-        <button onClick={() => setAuto((a) => !a)} title="Autoplay (A)" style={{ background: auto ? 'rgba(255,255,255,.18)' : undefined }}>
+        <button onClick={() => setAuto((a) => !a)} title="Tự phát (A)" aria-pressed={auto} style={{ background: auto ? 'rgba(255,255,255,.18)' : undefined }}>
           <Icon name="play" />
         </button>
-        <button onClick={exit} title="Exit (Esc)">
+        <button onClick={exit} title="Thoát (Esc)" aria-label="Thoát trình chiếu">
           <Icon name="close" />
         </button>
       </div>

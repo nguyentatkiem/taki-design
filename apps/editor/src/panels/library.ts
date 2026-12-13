@@ -17,7 +17,7 @@ export const LIBRARY_MIME = 'application/x-tavla-item';
 export type LibraryItem =
   | { kind: 'shape'; shape: ShapeKind; color?: string }
   | { kind: 'svg'; svg: string; name: string; w?: number; h?: number; source?: string }
-  | { kind: 'photo'; url: string; credit?: string; name: string; w: number; h: number; download?: string }
+  | { kind: 'photo'; url: string; credit?: string; name: string; w: number; h: number; download?: string; asLayer?: boolean }
   | { kind: 'elements'; elements: Element[] } // combos, text presets, frames, stickers built from elements
   | { kind: 'text'; patch: Partial<import('../doc/types').TextElement> };
 
@@ -79,7 +79,7 @@ export function addLibraryItem(editor: Editor, item: LibraryItem, at?: Point, ov
       break;
     }
     case 'photo':
-      placePhoto(editor, item, at, overId);
+      placePhoto(editor, item, at, item.asLayer ? null : overId);
       break;
     case 'text': {
       const t = makeText({ ...item.patch, w: Math.min(editor.s.meta.width * 0.8, (item.patch.w as number) ?? 900) });
