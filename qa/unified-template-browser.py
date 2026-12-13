@@ -20,7 +20,32 @@ try:
         page=browser.new_page(viewport={'width':1440,'height':950})
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(base+'#/templates')
+        page.set_viewport_size({'width':390,'height':844})
+        page.goto(base+'#/home')
+        entry=page.get_by_role('link',name='Mở kho 957 mẫu',exact=True)
+        expect(entry).to_be_in_viewport()
+        assert entry.get_attribute('href')=='#/templates'
+        entry.click()
+        tiles=page.locator('.tk-card')
+        expect(tiles).to_have_count(957)
+        keys=tiles.evaluate_all('(els)=>els.map(e=>e.dataset.key)')
+        assert len(set(keys))==957
+        for prefix,count in [('vn',312),('ot',383),('cv',122),('hycanvas',140)]:
+            assert sum(key.startswith(prefix+':') for key in keys)==count
+        tail=tiles.last
+        tail.scroll_into_view_if_needed()
+        expect(tail.locator('img')).to_have_js_property('complete',True)
+        assert tail.locator('img').evaluate('el=>el.naturalWidth')>0
+        tail.locator('.tk-card-main').click()
+        expect(page.get_by_role('dialog').get_by_role('button',name='Dùng mẫu này')).to_be_enabled()
+        page.get_by_role('button',name='Đóng',exact=True).click()
+        expect(tail).to_be_in_viewport()
+        page.reload()
+        expect(tail).to_be_in_viewport()
+        page.set_viewport_size({'width':1440,'height':950})
+        page.goto(base+'#/templates?source=hycanvas')
+        expect(tiles).to_have_count(140)
+        page.get_by_role('link',name='Xem toàn bộ 957 mẫu',exact=True).click()
         expect(page.locator('.tk-heading')).to_contain_text('957 mẫu')
         search=page.get_by_role('combobox',name='Tìm kiếm')
         search.fill('Main Street Startup Pitch')
@@ -39,7 +64,9 @@ try:
         page.locator('.tk-rail').get_by_role('button',name='Chèn mẫu').click()
         panel=page.locator('.tk-panel-body')
         expect(panel).to_contain_text('957 mẫu')
+        expect(panel.locator('.tk-insert-grid button')).to_have_count(957)
         panel.get_by_label('Nguồn mẫu để chèn').select_option('hycanvas')
+        expect(panel.locator('.tk-insert-grid button')).to_have_count(140)
         expect(panel).to_contain_text('140 mẫu')
         panel.get_by_label('Tìm mẫu',exact=True).fill('Main Street Startup Pitch')
         panel.get_by_title('Main Street Startup Pitch',exact=True).click()

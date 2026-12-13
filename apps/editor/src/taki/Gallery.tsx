@@ -46,13 +46,12 @@ export function Gallery({hash}:{hash:string}){
   const [panel,setPanel]=useState<''|'create'|'custom'|'brief'|'campaign'|'filters'|'updates'|'keys'|'ocr'>('')
   const [favorites,setFavorites]=useState<string[]>([]),[read,setRead]=useState<string[]>([])
   const [projects,setProjects]=useState<DesignEntry[]>([]),[problem,setProblem]=useState(''),[busy,setBusy]=useState(false)
-  const [homeQuery,setHomeQuery]=useState(''),[,refreshSize]=useState(0)
+  const [homeQuery,setHomeQuery]=useState('')
   const main=useRef<HTMLElement>(null), input=useRef<HTMLInputElement>(null), pending=useRef(false)
   const [importStatus,setImportStatus]=useState('')
   const detailOrigin=useRef(''), home=section==='home', isProjects=section==='projects'||section==='trash'
   const allowed=useMemo(()=>section==='favorites'?new Set(favorites):undefined,[section,favorites])
   const matches=useMemo(()=>findCards(q,group,filters,allowed),[q,group,filters,allowed])
-  const size=viewOf(route).size
   const visibleProjects=projects.filter(p=>normalize(q).split(' ').every(v=>normalize(p.title).includes(v)))
   const typed=home?homeQuery:q
   const suggestions=useMemo(()=>typed.trim()?findCards(typed,home?'':group,home?emptyFilters():filters,home?undefined:allowed).slice(0,5).map(c=>c.name):topics,[typed,home,group,filters,allowed])
@@ -115,6 +114,7 @@ export function Gallery({hash}:{hash:string}){
     onChange={v=>home?setHomeQuery(v):update({q:v},true)}
     onSubmit={v=>home?go(browseHash({section:'templates',q:v,group:'',filters:emptyFilters()})):update({q:v},true)}/>
   const facetCount=facetKeys.reduce((n,k)=>n+filters[k].length,0)
+  const narrowed=Boolean(q||group||facetCount)
   return <div className="tk-home"><aside className="tk-nav"><div className="tk-logo"><b>T</b> TAKI DESIGN</div>
     <button className="tk-primary" onClick={()=>showPanel('create')}>＋ Tạo thiết kế</button><nav>{nav.map(([id,icon,title])=><a href={id==='hycanvas'?'#/templates?source=hycanvas':'#/'+id} aria-current={(section==='templates'&&filters.source.length===1&&filters.source[0]==='hycanvas'?id==='hycanvas':section===id)?'page':undefined} key={id}><Icon name={icon} size={18}/>{title}</a>)}</nav>
     <button className="tk-import" disabled={busy} onClick={()=>pickFile(false)}><Icon name="upload" size={17}/> Mở tệp dự án</button>
@@ -130,7 +130,7 @@ export function Gallery({hash}:{hash:string}){
     <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
       <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
     {problem&&!panel&&<p role="alert">{problem}</p>}
-    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 2.5</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showPanel('campaign')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div>
+    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 2.5.1</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<div className="hero-actions"><a className="catalog-entry" href="#/templates"><Icon name="nav-templates" size={18}/>Mở kho {catalog.length} mẫu</a><button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showPanel('campaign')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div></div>
         <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 312 mẫu Việt">
           {['class-1','menu-2','offer-1'].map(id=><img key={id} src={'./covers/vn-viet-'+id+'-base.webp'} alt=""/>)}
         </a></section>
@@ -148,9 +148,9 @@ export function Gallery({hash}:{hash:string}){
         {cardGrid(['nganh-2-1','nganh-5-4','nganh-8-6','nganh-13-7','nganh-17-9'].map(slug=>catalog.find(c=>c.slug===slug)!))}
       </section>
       <section className="home-section"><header><h2>Mẫu nổi bật</h2><a href="#/templates">Xem toàn bộ {catalog.length} mẫu →</a></header>{cardGrid(featured)}</section>
-    </>:<><div className="tk-heading"><h1>{nav.find(([id])=>id===section)?.[2]}</h1>{section!=='brand'&&section!=='settings'&&section!=='personal'&&<small aria-live="polite">{isProjects?visibleProjects.length+' dự án':matches.length+' mẫu'}</small>}</div>
+    </>:<><div className="tk-heading"><h1>{nav.find(([id])=>id===section)?.[2]}</h1>{section!=='brand'&&section!=='settings'&&section!=='personal'&&<small aria-live="polite">{isProjects?visibleProjects.length+' dự án':matches.length+' mẫu'}</small>}{section==='templates'&&narrowed&&<a className="catalog-reset" href="#/templates">Xem toàn bộ {catalog.length} mẫu</a>}</div>
       {section==='personal'?<PersonalTemplates query={q} enter={enter}/>:section==='brand'?<BrandsPanel/>:section==='settings'?<Settings/>:isProjects?<Projects key={section} query={q} trash={section==='trash'}/>:<>
-        <div className="browse-controls"><div className="group-scroll tk-chips"><button aria-pressed={!group&&!facetCount} onClick={()=>update({group:'',filters:emptyFilters()})}>Tất cả</button>
+        <div className="browse-controls"><div className="group-scroll tk-chips"><button aria-pressed={!narrowed} onClick={reset}>Tất cả</button>
         <button aria-pressed={filters.content.includes('fields')} onClick={()=>update({group:'',filters:{...filters,content:filters.content.includes('fields')?[]:['fields']}})}>Điền nhanh</button>
         <button aria-pressed={filters.source.includes('vn')} onClick={()=>update({group:'',filters:{...filters,source:filters.source.includes('vn')?[]:['vn']}})}>Mẫu Việt</button>
         {quickGroups.map(g=><button key={g} aria-pressed={group===g} onClick={()=>update({group:group===g?'':g})}>{g}</button>)}
@@ -167,9 +167,8 @@ export function Gallery({hash}:{hash:string}){
         </select>
         <button className="filter-toggle"  onClick={()=>showPanel('filters')}><Icon name="adjust"/> Bộ lọc{facetCount>0?' ('+facetCount+')':''}</button></div>
         {facetCount>0&&<div className="active-filters">{facetKeys.flatMap(k=>filters[k].map(v=><button key={k+v} onClick={()=>update({filters:{...filters,[k]:filters[k].filter(x=>x!==v)}})}>{Object.entries(facets[k].choices).find(([id])=>id===v)?.[1]} ×</button>))}</div>}
-        {matches.length>0?cardGrid(matches.slice(0,size)):<div className="browse-empty"><Icon name={section==='favorites'?'heart':'search'} size={26}/><h3>{section==='favorites'&&!favorites.length?'Chưa có mẫu yêu thích':'Chưa có mẫu phù hợp'}</h3>
+        {matches.length>0?cardGrid(matches):<div className="browse-empty"><Icon name={section==='favorites'?'heart':'search'} size={26}/><h3>{section==='favorites'&&!favorites.length?'Chưa có mẫu yêu thích':'Chưa có mẫu phù hợp'}</h3>
           {section==='favorites'&&!favorites.length?<a href="#/templates">Chọn mẫu trong kho →</a>:<button onClick={reset}>Xóa từ khóa và bộ lọc</button>}</div>}
-        {matches.length>size&&<button className="more-cards" onClick={()=>{rememberView(route,{size:size+20});refreshSize(i=>i+1)}}>Xem thêm {Math.min(20,matches.length-size)} mẫu</button>}
       </>}</>}
   </main>
   {selected&&<TemplateDetail key={selected.key} card={selected} onClose={closeDetail} onRelated={showDetail} onCreate={enter}/>}

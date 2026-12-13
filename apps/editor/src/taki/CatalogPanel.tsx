@@ -8,19 +8,19 @@ import {insertPages} from './insert-pages'
 
 export function CatalogPanel(){
   const editor=useEditor()
-  const [query,setQuery]=useState(''), [limit,setLimit]=useState(24)
+  const [query,setQuery]=useState('')
   const [card,setCard]=useState<Card|null>(null)
   const [source,setSource]=useState('')
   const matches=useMemo(()=>findCards(query,'',{...emptyFilters(),source:source?[source]:[]}),[query,source])
   return <>
-    <label>Tìm mẫu<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimit(24)}}/></label>
-    <label>Nguồn mẫu<select aria-label="Nguồn mẫu để chèn" value={source} onChange={e=>{setSource(e.target.value);setLimit(24)}}>
+    <label>Tìm mẫu<input type="search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+    <label>Nguồn mẫu<select aria-label="Nguồn mẫu để chèn" value={source} onChange={e=>setSource(e.target.value)}>
       <option value="">Tất cả nguồn</option>{Object.entries(sourceNames).map(([key,name])=><option key={key} value={key}>{name}</option>)}
     </select></label>
     <p aria-live="polite">{matches.length} mẫu</p>
-    <div className="tk-insert-grid">{matches.slice(0,limit).map(c=><button key={c.key} title={c.name} onClick={()=>setCard(c)}>
+    {(query||source)&&<button onClick={()=>{setQuery('');setSource('')}}>Xóa từ khóa và bộ lọc</button>}
+    <div className="tk-insert-grid">{matches.map(c=><button key={c.key} title={c.name} onClick={()=>setCard(c)}>
       <img alt="" loading="lazy" src={coverUrl(c)}/><span>{c.name}</span></button>)}</div>
-    {matches.length>limit&&<button onClick={()=>setLimit(limit+24)}>Xem thêm mẫu</button>}
     {card&&<TemplateDetail key={card.key} card={card} onRelated={setCard} onClose={()=>setCard(null)}
       onCreate={id=>{location.hash='/d/'+id}} onInsert={async(build)=>{
         const target=editor.state.activePageId

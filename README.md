@@ -1,6 +1,10 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.5
+# TAKI DESIGN · Phiên bản nội bộ 2.5.1
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 957 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Mở toàn bộ kho mẫu trong bản 2.5.1
+
+Trên trang chủ, chọn **Mở kho 957 mẫu**. Cuộn để xem toàn bộ kết quả. Ảnh bìa tải dần theo vị trí cuộn. Bảng **Chèn mẫu** trong trình sửa cũng mở toàn bộ kho. Khi đang tìm kiếm hoặc lọc theo ngành, chủ đề hay nguồn, bấm **Xem toàn bộ 957 mẫu** trong Kho mẫu để quay lại danh sách đầy đủ.
 
 ## Quản trị nhóm và thương hiệu trong bản 2.5
 

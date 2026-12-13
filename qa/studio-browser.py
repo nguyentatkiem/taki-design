@@ -27,8 +27,6 @@ with sync_playwright() as pw:
     def select(key):
         t.goto(url+'/#/templates')
         t.wait_for_selector('.tk-card-main')
-        if button('Xem thêm 20 mẫu').is_visible():
-            button('Xem thêm 20 mẫu').click()
         t.locator('.tk-card[data-key="' + key + '"] .tk-card-main').click()
         expect(button('Dùng mẫu này')).to_be_visible()
     rail = t.locator('.tk-rail')
