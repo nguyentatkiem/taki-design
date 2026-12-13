@@ -98,7 +98,7 @@ export function designColors(snap: DesignSnapshot, pageIds: Id[]): string[] {
     eachHex(page.background, note);
     for (const id of page.elementIds) {
       const el = snap.elements[id];
-      if (!el || el.type === 'image' || el.type === 'video') continue;
+      if (!el || el.locked || el.type === 'image' || el.type === 'video') continue;
       if (el.type === 'svg') svgShown(el).forEach(([, shown]) => HEX.test(shown) && note(shown));
       else eachHex(visible(el), note);
     }
@@ -128,7 +128,7 @@ export function recolor(snap: DesignSnapshot, pageIds: Id[], palette: string[]) 
     pages[pid] = { background: eachHex(page.background, swap) as Fill };
     for (const id of page.elementIds) {
       const el = snap.elements[id];
-      if (!el || el.type === 'image' || el.type === 'video') continue;
+      if (!el || el.locked || el.type === 'image' || el.type === 'video') continue;
       if (el.type === 'svg') {
         const colors: Record<string, string> = { ...el.colors };
         for (const [orig, shown] of svgShown(el)) if (HEX.test(shown)) colors[orig] = swap(shown);
@@ -148,7 +148,7 @@ export function recolor(snap: DesignSnapshot, pageIds: Id[], palette: string[]) 
 export function refont(snap: DesignSnapshot, pageIds: Id[], pair: FontPair, nearest: (family: string, weight: number) => number) {
   const elements: Record<Id, Partial<Element>> = {};
   for (const pid of pageIds) {
-    const texts = snap.pages[pid].elementIds.map((id) => snap.elements[id]).filter((e): e is Element & { type: 'text' } => e?.type === 'text');
+    const texts = snap.pages[pid].elementIds.map((id) => snap.elements[id]).filter((e): e is Element & { type: 'text' } => e?.type === 'text' && !e.locked);
     const top = Math.max(0, ...texts.map((t) => t.fontSize));
     for (const t of texts) {
       const heading = t.role === 'heading' || t.role === 'subheading' || t.fontSize >= Math.max(40, top * 0.55);

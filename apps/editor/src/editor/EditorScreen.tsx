@@ -17,6 +17,9 @@ import {startAutoVersions} from '../io/versions'
 import {EditorHeader} from '../taki/PilotEditor'
 import {PilotTools,CanvasBar,ContextTools} from '../taki/Studio'
 
+import {FindReplace} from '../chrome/FindReplace'
+import {CommandPalette} from '../chrome/CommandPalette'
+
 export function EditorScreen({id}:{id:string}){
  const [locked,setLocked]=useState(false)
  const [editor,setEditor]=useState<Editor|null>(null),[failure,setFailure]=useState('')
@@ -41,8 +44,9 @@ export function EditorScreen({id}:{id:string}){
 }
 function Layout(){
  useShortcuts()
+ const command=useUI(s=>s.commandOpen), find=useUI(s=>s.findOpen)
  const presenting=useUI(s=>s.presenting)
  return <div className="editor tk-editor"><EditorHeader/><PilotTools/><main className="workspace">
  <ContextTools/>
- <Rulers/><Viewport/><CanvasBar/></main><ContextMenu/>{presenting&&<Present/>}<Toast/></div>
+ <Rulers/><Viewport/><CanvasBar/></main><ContextMenu/>{command&&<CommandPalette/>}{find&&<FindReplace/>}{presenting&&<Present/>}<Toast/></div>
 }

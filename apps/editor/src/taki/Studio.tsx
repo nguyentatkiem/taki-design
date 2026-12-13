@@ -5,6 +5,9 @@ import type {PanelId} from '../editor/state'
 import {Icon} from '../ui/icons'
 import {CropControls} from '../canvas/CropOverlay'
 import {PageStrip} from '../chrome/PageStrip'
+import {CatalogPanel} from './CatalogPanel'
+import {StudioCommands} from './StudioCommands'
+import StylesPanel from '../panels/StylesPanel'
 import {DataPanel} from './DataPanel'
 import HistoryPanel from '../panels/HistoryPanel'
 import CheckPanel from '../panels/CheckPanel'
@@ -20,6 +23,7 @@ import {BrandsPanel} from './Brands'
 import {PhotoAdjust, PhotoPanel, Shapes, TextPanel} from './StudioPanels'
 
 const tools: [PanelId,string,string][] = [
+  ['templates','grid','Chèn mẫu'],['styles','effects','Phối phong cách'],['apps','qr','QR và lệnh'],
   ['layers','nav-layers','Các lớp'],['text','nav-text','Văn bản'],['photos','nav-photos','Hình ảnh'],
   ['frames','grid','Khung ảnh'],['elements','nav-elements','Hình khối'],['effects','effects','Hiệu ứng'],
   ['graphics','sparkle','Đồ họa'],['animate','animate','Chuyển động'],
@@ -65,6 +69,9 @@ export function PilotTools(){
         {current?.locked && panel!=='layers' && panel!=='position' &&
           <button className="studio-locked" onClick={()=>editor.toggleLock()}>Lớp đang khóa · Mở khóa</button>}
         {(panel==='chart'||panel==='table') && <DataPanel/>}
+        {panel==='templates' && <CatalogPanel/>}
+        {panel==='styles' && <StylesPanel/>}
+        {panel==='apps' && <StudioCommands/>}
         {panel==='history' && <HistoryPanel/>}
         {panel==='check' && <CheckPanel/>}
         {panel==='brand' && <BrandsPanel editor={editor}/>}

@@ -5,6 +5,22 @@ import type { TextElement } from '../doc/types';
 import { Icon } from '../ui/icons';
 import { useEscape } from '../ui/useEscape';
 
+// Replace literally and keep styling on the surrounding characters.
+function replaceText(el:TextElement, re:RegExp, value:string, all:boolean) {
+  let text=el.text
+  let runs=el.runs
+  const matches=[...text.matchAll(re)]
+  for (const hit of (all?matches:matches.slice(0,1)).reverse()) {
+    const start=hit.index!, end=start+hit[0].length, delta=value.length-hit[0].length
+    text=text.slice(0,start)+value+text.slice(end)
+    runs=runs?.map(r=>({...r,
+      start:r.start<=start?r.start:r.start>=end?r.start+delta:start+value.length,
+      end:r.end<=start?r.end:r.end>=end?r.end+delta:start+value.length
+    })).filter(r=>r.end>r.start)
+  }
+  return {text,runs}
+}
+
 // Find and replace across every text box in the design. Locked text is skipped.
 export function FindReplace() {
   const editor = useEditor();
@@ -47,20 +63,22 @@ export function FindReplace() {
   const replaceOne = () => {
     const h = hits[index % Math.max(1, hits.length)];
     if (!h || !re) return;
-    editor.update(h.el.id, { text: h.el.text.replace(new RegExp(re.source, re.flags.replace('g', '')), replace), runs: undefined } as Partial<TextElement>);
+    editor.update(h.el.id, replaceText(h.el,re,replace,false));
   };
   const replaceAll = () => {
     if (!re) return;
-    editor.doc.transact(() => hits.forEach((h) => editor.update(h.el.id, { text: h.el.text.replace(re, replace), runs: undefined } as Partial<TextElement>)));
-    editor.toast(`Replaced ${total} ${total === 1 ? 'match' : 'matches'}`);
+    editor.doc.undo.stopCapturing();
+    editor.doc.transact(() => hits.forEach(h=>editor.update(h.el.id,replaceText(h.el,re,replace,true))));
+    editor.doc.undo.stopCapturing();
+    editor.toast(`Đã thay ${total} kết quả`);
   };
 
   return (
-    <div className="popover find" style={{ right: 20, bottom: 56, width: 340 }} onKeyDown={(e) => e.stopPropagation()}>
+    <div className="popover find" role="dialog" aria-label="Tìm và thay chữ" style={{ right: 20, bottom: 56, width: 340 }} onKeyDown={(e) => e.stopPropagation()}>
       <div style={{ padding: 14 }} className="stack">
         <div className="row-between">
-          <b>Find and replace</b>
-          <button className="icon-btn" onClick={close} title="Close">
+          <b>Tìm và thay chữ</b>
+          <button className="icon-btn" onClick={close} title="Đóng">
             <Icon name="close" />
           </button>
         </div>
@@ -69,7 +87,7 @@ export function FindReplace() {
           <input
             autoFocus
             value={find}
-            placeholder="Find"
+            placeholder="Tìm chữ"
             onChange={(e) => {
               setFind(e.target.value);
               setIndex(0);
@@ -80,32 +98,32 @@ export function FindReplace() {
             }}
           />
           <span className="muted tabular" style={{ whiteSpace: 'nowrap', fontSize: 12 }}>
-            {find ? `${total} found` : ''}
+            {find ? `${total} kết quả` : ''}
           </span>
         </div>
         <div className="field">
-          <input value={replace} placeholder="Replace with" onChange={(e) => setReplace(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && close()} />
+          <input value={replace} placeholder="Thay bằng" onChange={(e) => setReplace(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && close()} />
         </div>
         <div className="row-between">
           <label className="row" style={{ gap: 8, fontSize: 12 }}>
-            <button className={`switch ${caseSensitive ? 'is-on' : ''}`} onClick={() => setCase((c) => !c)} aria-label="Match case" />
-            Match case
+            <button className={`switch ${caseSensitive ? 'is-on' : ''}`} onClick={() => setCase((c) => !c)} aria-label="Phân biệt hoa thường" />
+            Phân biệt hoa thường
           </label>
           <div className="row" style={{ gap: 4 }}>
-            <button className="icon-btn" title="Previous" onClick={() => go(index - 1)} disabled={!hits.length}>
+            <button className="icon-btn" title="Trước" onClick={() => go(index - 1)} disabled={!hits.length}>
               <Icon name="chevron-up" />
             </button>
-            <button className="icon-btn" title="Next" onClick={() => go(index + 1)} disabled={!hits.length}>
+            <button className="icon-btn" title="Sau" onClick={() => go(index + 1)} disabled={!hits.length}>
               <Icon name="chevron-down" />
             </button>
           </div>
         </div>
         <div className="grid-2">
           <button className="btn btn-outline btn-sm" disabled={!hits.length} onClick={replaceOne}>
-            Replace
+            Thay một lần
           </button>
           <button className="btn btn-ink btn-sm" disabled={!hits.length} onClick={replaceAll}>
-            Replace all
+            Thay tất cả
           </button>
         </div>
       </div>

@@ -3,9 +3,10 @@ import { useEditor, type Editor } from '../editor/Editor';
 import { Icon } from '../ui/icons';
 import { QUICK } from '../editor/shortcuts';
 import { SHAPE_KINDS } from '../render/shapes';
-import { makeShape, makeChart, makeQr, makeTable } from '../doc/factory';
+import { makeShape, makeChart, makeTable } from '../doc/factory';
 import { navigate } from '../App';
-import { toggleTheme } from '../ui/theme';
+import {shapeNames} from '../taki/shape-names';
+import {normalize} from '../taki/browse';
 import { COBALT } from '../doc/colors';
 
 interface Command {
@@ -17,89 +18,85 @@ interface Command {
 
 function commands(): Command[] {
   const list: Command[] = [
-    { label: 'Add a heading', group: 'Add', run: QUICK.heading },
-    { label: 'Add a subheading', group: 'Add', run: QUICK.subheading },
-    { label: 'Add body text', group: 'Add', run: QUICK.body },
-    { label: 'Add a line', group: 'Add', run: QUICK.line },
-    { label: 'Add a bar chart', group: 'Add', run: (ed) => ed.add([makeChart('column')]) },
-    { label: 'Add a line chart', group: 'Add', run: (ed) => ed.add([makeChart('line')]) },
-    { label: 'Add a pie chart', group: 'Add', run: (ed) => ed.add([makeChart('donut')]) },
-    { label: 'Add a table', group: 'Add', run: (ed) => ed.add([makeTable()]) },
-    { label: 'Add a QR code', group: 'Add', run: (ed) => ed.add([makeQr('https://opentempl.org')]) },
+    { label: 'Thêm tiêu đề', group: 'Thêm', run: QUICK.heading },
+    { label: 'Thêm tiêu đề phụ', group: 'Thêm', run: QUICK.subheading },
+    { label: 'Thêm văn bản', group: 'Thêm', run: QUICK.body },
+    { label: 'Thêm đường kẻ', group: 'Thêm', run: QUICK.line },
+    { label: 'Thêm biểu đồ cột', group: 'Thêm', run: (ed) => ed.add([makeChart('column')]) },
+    { label: 'Thêm biểu đồ đường', group: 'Thêm', run: (ed) => ed.add([makeChart('line')]) },
+    { label: 'Thêm biểu đồ tròn', group: 'Thêm', run: (ed) => ed.add([makeChart('donut')]) },
+    { label: 'Thêm bảng', group: 'Thêm', run: (ed) => ed.add([makeTable()]) },
+    { label: 'Chèn mã QR', group: 'Thêm', run: (ed) => ed.ui.set({panel:'apps',tool:'select'}) },
     ...SHAPE_KINDS.map((s) => ({
-      label: `Add ${s.label.toLowerCase()}`,
-      group: 'Shapes',
+      label: `Thêm ${shapeNames[s.kind] ?? s.label}`,
+      group: 'Hình khối',
      
       run: (ed: Editor) => ed.add([makeShape(s.kind, { fill: { type: 'solid', color: COBALT } })]),
     })),
-    { label: 'Undo', group: 'Edit', kbd: '⌘Z', run: (ed) => ed.undo() },
-    { label: 'Redo', group: 'Edit', kbd: '⌘⇧Z', run: (ed) => ed.redo() },
-    { label: 'Duplicate selection', group: 'Edit', kbd: '⌘D', run: (ed) => ed.duplicateSelected() },
-    { label: 'Delete selection', group: 'Edit', kbd: '⌫', run: (ed) => ed.deleteSelected() },
-    { label: 'Copy style', group: 'Edit', kbd: '⌥⌘C', run: (ed) => ed.copyStyle() },
-    { label: 'Paste style', group: 'Edit', kbd: '⌥⌘V', run: (ed) => ed.pasteStyle() },
-    { label: 'Find and replace', group: 'Edit', kbd: '⌘F', run: (ed) => ed.ui.set({ findOpen: true }) },
-    { label: 'Add selection to every page', group: 'Pages', run: (ed) => ed.addToAllPages() },
-    { label: 'Toggle dark theme', group: 'View', run: () => toggleTheme() },
-    { label: 'Group selection', group: 'Arrange', kbd: '⌘G', run: (ed) => ed.group() },
-    { label: 'Ungroup', group: 'Arrange', kbd: '⌘⇧G', run: (ed) => ed.ungroup() },
-    { label: 'Combine shapes: union', group: 'Arrange', run: (ed) => ed.combine('union') },
-    { label: 'Combine shapes: subtract', group: 'Arrange', run: (ed) => ed.combine('subtract') },
-    { label: 'Combine shapes: intersect', group: 'Arrange', run: (ed) => ed.combine('intersect') },
-    { label: 'Combine shapes: exclude', group: 'Arrange', run: (ed) => ed.combine('exclude') },
-    { label: 'Styles: palettes and font pairs', group: 'Pages', run: (ed) => ed.openPanel('styles') },
-    { label: 'Check the design for problems', group: 'File', run: (ed) => ed.openPanel('check') },
-    { label: 'Pen tool', group: 'Add', kbd: 'P', run: (ed) => ed.ui.set({ tool: 'pen', selection: [] }) },
-    { label: 'Tidy up into a grid', group: 'Arrange', run: (ed) => ed.tidy() },
-    { label: 'Align left', group: 'Arrange', run: (ed) => ed.align('left') },
-    { label: 'Align centre', group: 'Arrange', run: (ed) => ed.align('hcenter') },
-    { label: 'Align right', group: 'Arrange', run: (ed) => ed.align('right') },
-    { label: 'Align top', group: 'Arrange', run: (ed) => ed.align('top') },
-    { label: 'Align middle', group: 'Arrange', run: (ed) => ed.align('vcenter') },
-    { label: 'Align bottom', group: 'Arrange', run: (ed) => ed.align('bottom') },
-    { label: 'Distribute horizontally', group: 'Arrange', run: (ed) => ed.distribute('x') },
-    { label: 'Distribute vertically', group: 'Arrange', run: (ed) => ed.distribute('y') },
-    { label: 'Bring to front', group: 'Arrange', run: (ed) => ed.reorder('front') },
-    { label: 'Send to back', group: 'Arrange', run: (ed) => ed.reorder('back') },
-    { label: 'Flip horizontal', group: 'Arrange', run: (ed) => ed.flip('x') },
-    { label: 'Flip vertical', group: 'Arrange', run: (ed) => ed.flip('y') },
-    { label: 'Lock or unlock', group: 'Arrange', run: (ed) => ed.toggleLock() },
-    { label: 'Add page', group: 'Pages', run: (ed) => ed.addPage() },
-    { label: 'Duplicate page', group: 'Pages', run: (ed) => ed.duplicatePage() },
-    { label: 'Delete page', group: 'Pages', run: (ed) => ed.deletePage() },
-    { label: 'Page background', group: 'Pages', run: (ed) => ed.openPanel('background') },
-    { label: 'Export', group: 'File', kbd: '⌘E', run: (ed) => ed.ui.set({ exportOpen: true }) },
-    { label: 'Present', group: 'File', kbd: '⌘⌥P', run: (ed) => ed.ui.set({ presenting: true }) },
-    { label: 'Share live', group: 'File', run: (ed) => ed.ui.set({ shareOpen: true }) },
-    { label: 'Resize design', group: 'File', run: (ed) => ed.openPanel('resize') },
-    { label: 'Bulk create', group: 'File', run: (ed) => ed.openPanel('bulk') },
-    { label: 'Version history', group: 'File', run: (ed) => ed.openPanel('history') },
-    { label: 'All designs', group: 'File', run: () => navigate('/') },
-    { label: 'Toggle rulers', group: 'View', kbd: '⌘⇧R', run: (ed) => ed.ui.set({ showRulers: !ed.state.showRulers }) },
-    { label: 'Toggle layout grid', group: 'View', kbd: "⌘'", run: (ed) => ed.ui.set({ showGrid: !ed.state.showGrid }) },
-    { label: 'Toggle snapping', group: 'View', run: (ed) => ed.ui.set({ snap: !ed.state.snap }) },
-    { label: 'Fit page to screen', group: 'View', kbd: '⌘0', run: () => window.dispatchEvent(new Event('tavla:fit')) },
-    { label: 'Keyboard shortcuts', group: 'View', kbd: '?', run: (ed) => ed.ui.set({ shortcutsOpen: true }) },
+    { label: 'Hoàn tác', group: 'Sửa', kbd: '⌘Z', run: (ed) => ed.undo() },
+    { label: 'Làm lại', group: 'Sửa', kbd: '⌘⇧Z', run: (ed) => ed.redo() },
+    { label: 'Nhân đôi lớp', group: 'Sửa', kbd: '⌘D', run: (ed) => ed.duplicateSelected() },
+    { label: 'Xóa lớp đã chọn', group: 'Sửa', kbd: '⌫', run: (ed) => ed.deleteSelected() },
+    { label: 'Sao chép kiểu', group: 'Sửa', kbd: '⌥⌘C', run: (ed) => ed.copyStyle() },
+    { label: 'Dán kiểu', group: 'Sửa', kbd: '⌥⌘V', run: (ed) => ed.pasteStyle() },
+    { label: 'Tìm và thay chữ', group: 'Sửa', kbd: '⌘F', run: (ed) => ed.ui.set({ findOpen: true }) },
+    { label: 'Chép lớp sang mọi trang', group: 'Trang', run: (ed) => ed.addToAllPages() },
+    { label: 'Nhóm lớp', group: 'Sắp xếp', kbd: '⌘G', run: (ed) => ed.group() },
+    { label: 'Bỏ nhóm', group: 'Sắp xếp', kbd: '⌘⇧G', run: (ed) => ed.ungroup() },
+    { label: 'Hợp nhất hình', group: 'Sắp xếp', run: (ed) => ed.combine('union') },
+    { label: 'Trừ hình', group: 'Sắp xếp', run: (ed) => ed.combine('subtract') },
+    { label: 'Lấy phần giao', group: 'Sắp xếp', run: (ed) => ed.combine('intersect') },
+    { label: 'Loại phần giao', group: 'Sắp xếp', run: (ed) => ed.combine('exclude') },
+    { label: 'Phối màu và phông', group: 'Trang', run: (ed) => ed.openPanel('styles') },
+    { label: 'Kiểm tra thiết kế', group: 'Tệp', run: (ed) => ed.openPanel('check') },
+    { label: 'Bút vẽ đường', group: 'Thêm', kbd: 'P', run: (ed) => ed.ui.set({ tool: 'pen', selection: [] }) },
+    { label: 'Sắp xếp theo lưới', group: 'Sắp xếp', run: (ed) => ed.tidy() },
+    { label: 'Căn trái', group: 'Sắp xếp', run: (ed) => ed.align('left') },
+    { label: 'Căn giữa ngang', group: 'Sắp xếp', run: (ed) => ed.align('hcenter') },
+    { label: 'Căn phải', group: 'Sắp xếp', run: (ed) => ed.align('right') },
+    { label: 'Căn trên', group: 'Sắp xếp', run: (ed) => ed.align('top') },
+    { label: 'Căn giữa dọc', group: 'Sắp xếp', run: (ed) => ed.align('vcenter') },
+    { label: 'Căn dưới', group: 'Sắp xếp', run: (ed) => ed.align('bottom') },
+    { label: 'Chia đều ngang', group: 'Sắp xếp', run: (ed) => ed.distribute('x') },
+    { label: 'Chia đều dọc', group: 'Sắp xếp', run: (ed) => ed.distribute('y') },
+    { label: 'Đưa lên trước', group: 'Sắp xếp', run: (ed) => ed.reorder('front') },
+    { label: 'Đưa ra sau', group: 'Sắp xếp', run: (ed) => ed.reorder('back') },
+    { label: 'Lật ngang', group: 'Sắp xếp', run: (ed) => ed.flip('x') },
+    { label: 'Lật dọc', group: 'Sắp xếp', run: (ed) => ed.flip('y') },
+    { label: 'Khóa hoặc mở khóa', group: 'Sắp xếp', run: (ed) => ed.toggleLock() },
+    { label: 'Thêm trang', group: 'Trang', run: (ed) => ed.addPage() },
+    { label: 'Nhân đôi trang', group: 'Trang', run: (ed) => ed.duplicatePage() },
+    { label: 'Xóa trang', group: 'Trang', run: (ed) => ed.deletePage() },
+    { label: 'Nền trang', group: 'Trang', run: (ed) => ed.openPanel('background') },
+    { label: 'Xuất tệp', group: 'Tệp', kbd: '⌘E', run: (ed) => ed.ui.set({ exportOpen: true }) },
+    { label: 'Trình chiếu', group: 'Tệp', kbd: '⌘⌥P', run: (ed) => ed.ui.set({ presenting: true }) },
+    { label: 'Đổi kích thước', group: 'Tệp', run: (ed) => ed.openPanel('resize') },
+    { label: 'Lịch sử phiên bản', group: 'Tệp', run: (ed) => ed.openPanel('history') },
+    { label: 'Dự án của tôi', group: 'Tệp', run: () => navigate('/projects') },
+    { label: 'Bật tắt thước', group: 'Hiển thị', kbd: '⌘⇧R', run: (ed) => ed.ui.set({ showRulers: !ed.state.showRulers }) },
+    { label: 'Bật tắt lưới', group: 'Hiển thị', kbd: "⌘'", run: (ed) => ed.ui.set({ showGrid: !ed.state.showGrid }) },
+    { label: 'Bật tắt bắt dính', group: 'Hiển thị', run: (ed) => ed.ui.set({ snap: !ed.state.snap }) },
+    { label: 'Vừa khung', group: 'Hiển thị', kbd: '⌘0', run: () => window.dispatchEvent(new Event('tavla:fit')) },
   ];
   const panels: [string, Parameters<Editor['openPanel']>[0]][] = [
-    ['Templates', 'templates'],
-    ['Elements', 'elements'],
-    ['Text', 'text'],
-    ['Photos', 'photos'],
-    ['Uploads', 'uploads'],
-    ['Draw', 'draw'],
-    ['Brand kit', 'brand'],
-    ['Layers', 'layers'],
-    ['Tools', 'apps'],
+    ['Kho mẫu', 'templates'],
+    ['Hình khối', 'elements'],
+    ['Văn bản', 'text'],
+    ['Hình ảnh', 'photos'],
+    ['Phối phong cách', 'styles'],
+    ['Bút vẽ', 'draw'],
+    ['Thương hiệu', 'brand'],
+    ['Các lớp', 'layers'],
+    ['QR và lệnh', 'apps'],
   ];
-  for (const [label, id] of panels) list.push({ label: `Open ${label}`, group: 'Panels', run: (ed) => ed.openPanel(id) });
+  for (const [label, id] of panels) list.push({ label: `Mở ${label}`, group: 'Công cụ', run: (ed) => ed.ui.set({panel:id,tool:id==='draw'?'draw':'select'}) });
   return list;
 }
 
 function score(q: string, s: string) {
   if (!q) return 1;
-  const a = s.toLowerCase();
-  const b = q.toLowerCase();
+  const a = normalize(s);
+  const b = normalize(q);
   if (a.includes(b)) return 2 + (a.startsWith(b) ? 1 : 0);
   // Fuzzy: all query letters in order.
   let i = 0;
@@ -132,13 +129,13 @@ export function CommandPalette() {
   };
   return (
     <div className="scrim" onPointerDown={(e) => e.target === e.currentTarget && close()}>
-      <div className="cmdk" role="dialog" aria-label="Command palette">
+      <div className="cmdk" role="dialog" aria-label="Bảng lệnh">
         <div className="cmdk-input">
           <Icon name="search" />
           <input
             ref={inputRef}
             value={q}
-            placeholder="Type a command, a shape, a tool"
+            placeholder="Tìm lệnh hoặc công cụ"
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
               e.stopPropagation();
@@ -163,7 +160,7 @@ export function CommandPalette() {
               {c.kbd ? <kbd>{c.kbd}</kbd> : null}
             </button>
           ))}
-          {!list.length ? <div className="hint" style={{ padding: 16 }}>Nothing matches. Try “chart”, “align” or “background”.</div> : null}
+          {!list.length ? <div className="hint" style={{ padding: 16 }}>Không tìm thấy lệnh phù hợp.</div> : null}
         </div>
       </div>
     </div>

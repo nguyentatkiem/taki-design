@@ -1,6 +1,13 @@
-# TAKI DESIGN · Phiên bản nội bộ 1.1
+# TAKI DESIGN · Phiên bản nội bộ 1.2
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Công cụ trình sửa trong bản 1.2
+
+- Mở dự án và chọn **Chèn mẫu**. Tìm trong 817 mẫu, chọn kiểu phối, điền các trường của mẫu, xem trước từng trang và bấm **Chèn vào thiết kế**. Có thể chèn một trang hoặc cả bộ. Các trang tự điều chỉnh theo khổ của dự án. Dùng **Hoàn tác** để hủy một lần chèn.
+- **Phối phong cách** áp bảng màu và cặp phông cho trang hiện tại hoặc toàn bộ thiết kế. **QR và lệnh** tạo mã QR từ nội dung người dùng nhập, mở **Tìm và thay chữ** hoặc **Bảng lệnh**. Phím tắt tương ứng là Ctrl/⌘+F và Ctrl/⌘+K.
+- Trong **Xuất ảnh**, chọn PDF để lưu trang đang chọn, kể cả thiết kế một trang. Có thêm SVG, WebP và tùy chọn nền trong suốt cho PNG, WebP và SVG. Khi có nhiều trang, mục **Phạm vi** cho phép xuất tất cả sang PDF hoặc ZIP.
+- Xem [phạm vi của năm giai đoạn](docs/ke-hoach-tich-hop.md). Chạy kiểm thử giao diện bản 1.2 với `python qa/studio-integration-browser.py` sau khi build, dùng Playwright, Pillow và pypdf.
 
 ## Bộ chiến dịch, giao mẫu cho nhân viên và bảng dữ liệu trong phiên bản 1.1
 

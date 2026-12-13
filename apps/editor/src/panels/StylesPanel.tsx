@@ -6,7 +6,8 @@ import { previewFont } from '../fonts/fonts';
 import { FONT_PAIRS, PALETTES, designColors, luminance, paletteFromImage, type FontPair } from '../tools/restyle';
 import { Icon } from '../ui/icons';
 import { Section } from './controls';
-import { useBrandState } from './brand';
+import type {BrandKit} from './brand';
+import {readBrandKits} from '../taki/Brands';
 
 // Styles: recolour the design with a palette and swap its fonts for a pair,
 // on this page or every page. Each click is one undo step.
@@ -15,7 +16,9 @@ export default function StylesPanel() {
   const [scope, setScope] = useState<'page' | 'all'>('all');
   const [fromPhoto, setFromPhoto] = useState<string[] | null>(null);
   const [busy, setBusy] = useState(false);
-  const kits = useBrandState().kits;
+  const [kits,setKits] = useState<BrandKit[]>([]);
+  const selection = useUI(s=>s.selection);
+  useEffect(()=>{let alive=true;readBrandKits().then(value=>{if(alive)setKits(value)}).catch(()=>{});return ()=>{alive=false}},[]);
   const pageId = useUI((s) => s.activePageId);
   const snap = useDoc((s) => s);
   const current = useMemo(() => designColors(snap, scope === 'all' ? snap.pageOrder : pageId ? [pageId] : []), [snap, scope, pageId]);
@@ -29,7 +32,7 @@ export default function StylesPanel() {
       .map((id) => snap.elements[id])
       .filter((e): e is ImageElement => e?.type === 'image' && !!e.assetId)
       .sort((a, b) => b.w * b.h - a.w * a.h)[0];
-  }, [editor, snap, pageId]);
+  }, [editor, snap, pageId, selection]);
 
   useEffect(() => FONT_PAIRS.forEach((p) => (previewFont(p.heading), previewFont(p.body))), []);
 
@@ -52,20 +55,20 @@ export default function StylesPanel() {
       <div className="row-between" style={{ marginBottom: 12 }}>
         <div className="seg">
           <button className={scope === 'page' ? 'is-on' : ''} onClick={() => setScope('page')}>
-            This page
+            Trang này
           </button>
           <button className={scope === 'all' ? 'is-on' : ''} onClick={() => setScope('all')}>
-            All pages
+            Mọi trang
           </button>
         </div>
-        <button className="btn btn-sm btn-ink" onClick={shuffle} disabled={busy} title="A random palette and font pair">
-          <Icon name="shuffle" size={14} /> Shuffle
+        <button className="btn btn-sm btn-ink" onClick={shuffle} disabled={busy} title="Chọn ngẫu nhiên bảng màu và cặp phông">
+          <Icon name="shuffle" size={14} /> Phối ngẫu nhiên
         </button>
       </div>
       <p className="hint" style={{ margin: '0 0 6px' }}>
-        Colours swap by brightness, darkest for darkest, so text keeps its contrast. ⌘Z takes a step back.
+        Màu mới được ghép theo độ sáng. Bấm Hoàn tác để trở về trước khi đổi.
       </p>
-      <div className="style-now" title="Colours in use now">
+      <div className="style-now" title="Màu hiện tại">
         {current
           .slice()
           .sort((a, b) => luminance(a) - luminance(b))
@@ -75,7 +78,7 @@ export default function StylesPanel() {
       </div>
 
       {kits.length ? (
-        <Section title="Your brand">
+        <Section title="Bộ nhận diện">
           {kits.map((k) => (
             <div key={k.id} className="brand-style">
               <PaletteRow name={k.name} colors={k.colors.slice(0, 6)} onClick={() => palette(k.colors)} />
@@ -85,14 +88,14 @@ export default function StylesPanel() {
                 onClick={() => fonts({ name: k.name, heading: k.fonts.heading, headingWeight: 700, body: k.fonts.body })}
                 title={`${k.fonts.heading} and ${k.fonts.body}`}
               >
-                Use its fonts
+                Áp dụng phông
               </button>
             </div>
           ))}
         </Section>
       ) : null}
 
-      <Section title="From a photo">
+      <Section title="Lấy màu từ ảnh">
         {photo ? (
           <>
             <button
@@ -102,18 +105,18 @@ export default function StylesPanel() {
                 if (url) setFromPhoto(await paletteFromImage(url));
               }}
             >
-              <Icon name="image" /> Take colours from {editor.selected().some((e) => e.id === photo.id) ? 'the selected photo' : 'the biggest photo here'}
+              <Icon name="image" /> Lấy màu từ {editor.selected().some((e) => e.id === photo.id) ? 'ảnh đang chọn' : 'ảnh lớn nhất trên trang'}
             </button>
-            {fromPhoto ? <PaletteRow name="From the photo" colors={fromPhoto} onClick={() => palette(fromPhoto)} /> : null}
+            {fromPhoto ? <PaletteRow name="Bảng màu từ ảnh" colors={fromPhoto} onClick={() => palette(fromPhoto)} /> : null}
           </>
         ) : (
           <p className="hint" style={{ margin: 0 }}>
-            Put a photo on the page, or select one, and OpenTempl pulls five colours out of it.
+            Chọn ảnh trên trang để trích năm màu.
           </p>
         )}
       </Section>
 
-      <Section title="Palettes">
+      <Section title="Bảng màu">
         <div className="palette-list">
           {PALETTES.map((p) => (
             <PaletteRow key={p.name} name={p.name} colors={p.colors} onClick={() => palette(p.colors)} />
@@ -121,7 +124,7 @@ export default function StylesPanel() {
         </div>
       </Section>
 
-      <Section title="Font pairs">
+      <Section title="Cặp phông">
         <div className="pair-grid">
           {FONT_PAIRS.map((p) => (
             <button key={p.name} className="pair" disabled={busy} onClick={() => fonts(p)} title={`${p.heading} with ${p.body}`}>

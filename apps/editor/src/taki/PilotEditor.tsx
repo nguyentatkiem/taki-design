@@ -10,16 +10,19 @@ import {useEditor} from '../editor/Editor'
 import {Icon} from '../ui/icons'
 import {persistDesignNow} from '../io/designs'
 import {writeTavlaFile} from '../export/tavlaFile'
-import {renderPageBlob} from '../export/render'
+import {pageSvg,renderPageBlob} from '../export/render'
 import {MotionExport} from './MotionExport'
 import {SlidesExport} from './SlidesExport'
 import {PublishStaff} from './StaffEdition'
 import {SaveTemplate} from './PersonalTemplates'
 import {Modal} from './Modal'
 
+type PageFormat = 'png'|'jpg'|'webp'|'svg'|'pdf'
+
 export function EditorHeader(){
  const editor=useEditor(),meta=useDoc(s=>s.meta),active=useUI(s=>s.activePageId),exportOpen=useUI(s=>s.exportOpen)
- const [dialog,setDialog]=useState<'save'|'export'|'batch'|'slides'|'motion'|'template'|'staff'|null>(null),[name,setName]=useState(meta.title),[scale,setScale]=useState(1),[format,setFormat]=useState<'png'|'jpg'>('png'),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
+ const [dialog,setDialog]=useState<'save'|'export'|'batch'|'slides'|'motion'|'template'|'staff'|null>(null),[name,setName]=useState(meta.title),[scale,setScale]=useState(1),[format,setFormat]=useState<PageFormat>('png'),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
+ const [transparent,setTransparent]=useState(false)
  const pageCount = useDoc(s => s.pageOrder.length)
  const [allPages, setAllPages] = useState<BatchFormat | ''>('')
  const [completed, setCompleted] = useState(0)
@@ -43,13 +46,18 @@ export function EditorHeader(){
   editor.toast(copy?'Đã tạo tệp dự án':'Đã lưu dự án trên thiết bị')
  }
  async function image(){
-  if (allPages) {
+  if (allPages || format==='pdf') {
     const controller = new AbortController()
     exporting.current = controller
     setCompleted(0)
     try {
-      const saved = await exportBatch(editor.doc, editor.doc.toSnapshot(), allPages, controller.signal, setCompleted)
-      if (saved) editor.toast('Đã xuất ' + pageCount + ' trang')
+      const snapshot = editor.doc.toSnapshot()
+      if (!allPages) {
+        if(!active)throw Error('Hãy chọn trang để xuất.')
+        snapshot.pageOrder=[active]
+      }
+      const saved = await exportBatch(editor.doc, snapshot, allPages || 'pdf', controller.signal, setCompleted)
+      if (saved) editor.toast('Đã xuất ' + snapshot.pageOrder.length + ' trang')
     } catch (e) {
       if (controller.signal.aborted) throw Error('Đã hủy xuất.')
       throw e
@@ -59,9 +67,14 @@ export function EditorHeader(){
     return
   }
   if(!active)throw Error('Hãy chọn trang để xuất.')
+  if(format==='svg'){
+    const svg=await pageSvg(editor.doc,editor.doc.toSnapshot(),active,{transparent})
+    if(await download(new Blob([svg],{type:'image/svg+xml'}),meta.title+'.svg')) editor.toast('Đã xuất SVG')
+    return
+  }
   const {width,height}=meta
   if(width*height*scale*scale>45000000||Math.max(width,height)*scale>14000)throw Error('Hãy chọn tỷ lệ nhỏ hơn.')
-  const blob=await renderPageBlob(editor.doc,editor.doc.toSnapshot(),active,{type:format,scale,quality:.92})
+  const blob=await renderPageBlob(editor.doc,editor.doc.toSnapshot(),active,{type:format,scale,transparent,quality:.92})
   if(!await download(blob,meta.title+'.'+format))return;editor.toast('Đã tạo ảnh '+format.toUpperCase())
  }
  return <><header className="topbar tk-editor-header"><a href={galleryReturn()} aria-label={'Về '+galleryLabel().toLocaleLowerCase('vi')} className="tk-mark">T</a><a className="tk-back" href={galleryReturn()}>{galleryLabel()}</a><span className="tk-divider"/><button className="tk-title" onClick={showSave}>{meta.title}</button><span className="tk-dim">{meta.width} × {meta.height}</span><span role="status" className={'save-status '+status}>{status==='saving'?'Đang lưu…':status==='error'?'Chưa lưu được':'Đã lưu trên máy'}</span><div className="tk-undo"><button aria-label="Hoàn tác" title="Hoàn tác" onClick={()=>editor.undo()}>↶</button><button aria-label="Làm lại" title="Làm lại" onClick={()=>editor.redo()}>↷</button></div><button className="pptx-open" onClick={()=>setDialog('slides')}><Icon name="present" size={16}/>PowerPoint</button><button className="batch-open" onClick={()=>setDialog('batch')}><Icon name="bulk" size={16}/>Hàng loạt</button><button onClick={showSave}>Lưu dự án</button><button className="tk-primary" onClick={()=>{setMsg('');setDialog('export')}}>Xuất ảnh</button></header>
@@ -85,15 +98,16 @@ export function EditorHeader(){
      </label>}
      {!allPages && <>
        <label>Định dạng
-         <select aria-label="Định dạng" value={format} onChange={e=>setFormat(e.target.value as 'png'|'jpg')}>
-           <option value="png">PNG</option><option value="jpg">JPEG</option>
+         <select aria-label="Định dạng" value={format} onChange={e=>setFormat(e.target.value as PageFormat)}>
+           <option value="png">PNG</option><option value="jpg">JPEG</option><option value="webp">WebP</option><option value="svg">SVG</option><option value="pdf">PDF</option>
          </select>
        </label>
-       <label>Độ phân giải
+       {(format==='png'||format==='webp'||format==='svg')&&<label><input type="checkbox" checked={transparent} onChange={e=>setTransparent(e.target.checked)}/>Nền trong suốt</label>}
+       {format!=='svg'&&format!=='pdf'&&<label>Độ phân giải
          <select value={scale} onChange={e=>setScale(+e.target.value)}>
            {[1,2,3].map(z=><option key={z} value={z}>{z}× · {meta.width*z} × {meta.height*z} px</option>)}
          </select>
-       </label>
+       </label>}
        <p>Xuất trang đang chọn.</p>
      </>}
      {msg && <p role="alert">{msg}</p>}
@@ -102,7 +116,7 @@ export function EditorHeader(){
        <span role="status">Đang xuất {completed} / {pageCount} trang</span>
        <button onClick={()=>exporting.current?.abort()}>Hủy xuất</button>
      </> : <button className="tk-primary" disabled={busy} onClick={()=>void act(image)}>
-       {busy?'Đang xuất…':allPages?'Xuất '+allPages.toUpperCase():'Tải ảnh '+format.toUpperCase()}
+       {busy?'Đang xuất…':allPages?'Xuất '+allPages.toUpperCase():format==='pdf'||format==='svg'?'Xuất '+format.toUpperCase():'Tải ảnh '+format.toUpperCase()}
      </button>}
    </div>
  </Modal>}</>

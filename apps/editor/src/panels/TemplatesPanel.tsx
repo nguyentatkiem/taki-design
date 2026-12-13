@@ -4,45 +4,20 @@ import { useEditor } from '../editor/Editor';
 import { useDoc } from '../editor/hooks';
 import { TEMPLATES, type Template } from '../templates';
 import { TemplatePreview } from '../templates/Preview';
-import { resizeSnapshot } from './ResizePanel';
+import {insertPages} from '../taki/insert-pages';
 import { Search } from './controls';
-import { ensureFont } from '../fonts/fonts';
 import { Icon } from '../ui/icons';
 import { Menu, Popover, usePopover } from '../ui/Popover';
 
-// Applying a template: the template is rescaled to this design's size, then its
-// pages either replace an empty current page or are added after it.
 async function applyTemplate(editor: ReturnType<typeof useEditor>, t: Template) {
-  editor.toast('Laying out the template');
-  const { snapshot, assets } = await t.build();
-  const W = editor.s.meta.width;
-  const H = editor.s.meta.height;
-  const sized = snapshot.meta.width === W && snapshot.meta.height === H ? snapshot : resizeSnapshot(snapshot, W, H, (id) => assets.find((a) => a.id === id));
-  for (const a of assets) if (!editor.doc.getAsset(a.id)) editor.doc.addAsset(a);
-  const active = editor.state.activePageId!;
-  const empty = editor.s.pages[active]?.elementIds.length === 0;
-  let index = editor.s.pageOrder.indexOf(active) + 1;
-  const fams = new Set<string>();
-  editor.doc.transact(() => {
-    sized.pageOrder.forEach((pid, i) => {
-      const p = sized.pages[pid];
-      let target: string;
-      if (i === 0 && empty) {
-        target = active;
-        editor.doc.updatePage(active, { background: p.background, transition: p.transition });
-      } else {
-        target = editor.doc.addPage({ background: p.background, transition: p.transition, name: p.name }, index++);
-      }
-      for (const eid of p.elementIds) {
-        const el = sized.elements[eid];
-        if ('fontFamily' in el) fams.add(el.fontFamily);
-        editor.doc.addElement(target, el);
-      }
-    });
-  });
-  editor.ui.set({ selection: [], toast: null });
-  await Promise.all([...fams].map((f) => ensureFont(f)));
-  editor.refitAllText();
+  const target=editor.state.activePageId;
+  if (!target) return;
+  try {
+    const {snapshot,assets}=await t.build();
+    insertPages(editor,snapshot,assets,target);
+  } catch (error) {
+    editor.toast(error instanceof Error ? error.message : 'Không chèn được mẫu.');
+  }
 }
 
 export default function TemplatesPanel() {

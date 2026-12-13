@@ -3,7 +3,7 @@ import {TemplatePreview} from '../templates/Preview'
 import {DesignDoc} from '../doc/design'
 import {BatchDialog} from './batch/BatchDialog'
 import {Icon} from '../ui/icons'
-import {loadPack, type Pack, buildCard,catalog,createFromCard,initialValues,isCanvix,labels,resolveCard,type Card,type Style} from './catalog'
+import {loadPack, type Pack, buildCard,catalog,createFromCard,initialValues,validateCardFields,isCanvix,labels,resolveCard,type Card,type Style} from './catalog'
 import {coverUrl} from './browse'
 import {Modal} from './Modal'
 
@@ -11,7 +11,7 @@ type Draft = {original:boolean;style:Style;page:number;values:Record<string,stri
 const previous = new Map<string,Draft>()
 const styles = [['base','Gốc'],['aurora','Aurora'],['ink','Ink']] as const
 
-type DetailProps = {card:Card; onClose:()=>void; onRelated:(c:Card)=>void; onCreate:(id:string)=>void}
+type DetailProps = {card:Card; onClose:()=>void; onRelated:(c:Card)=>void; onCreate:(id:string)=>void; onInsert?:(build:()=>ReturnType<typeof buildCard>, page?:number)=>Promise<void>}
 
 export function TemplateDetail(props: DetailProps) {
   const [pack,setPack] = useState<Pack>()
@@ -31,10 +31,11 @@ export function TemplateDetail(props: DetailProps) {
   </Modal>
 }
 
-function LoadedDetail({card,onClose,onRelated,onCreate,pack}: DetailProps & {pack:Pack}) {
+function LoadedDetail({card,onClose,onRelated,onCreate,onInsert,pack}: DetailProps & {pack:Pack}) {
   const [draft,setDraft]=useState<Draft>(()=>previous.get(card.key)??{original:false,style:'base',page:0,values:initialValues(card)})
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   const lock=useRef(false)
+  const [insertAll,setInsertAll]=useState(false)
   const {style,values,page,original}=draft
   const def=useMemo(()=>resolveCard(card,style,values,pack,original),[card,style,values,pack,original])
   const related = catalog.filter(c=>c.key!==card.key && c.group===card.group)
@@ -66,7 +67,13 @@ function LoadedDetail({card,onClose,onRelated,onCreate,pack}: DetailProps & {pac
   async function create(){
     if(lock.current)return
     lock.current=true;setBusy(true);setError('')
-    try{onCreate(await createFromCard(card,style,values,original))}
+    try{
+      if(onInsert) {
+        validateCardFields(card,values)
+        await onInsert(()=>buildCard(card,style,values,original),insertAll?undefined:page)
+      }
+      else onCreate(await createFromCard(card,style,values,original))
+    }
     catch(e){setError(e instanceof Error?e.message:'Chưa tạo được dự án.');lock.current=false;setBusy(false)}
   }
   return <Modal wide title={card.name} onClose={()=>{if(!lock.current)onClose()}}>
@@ -90,10 +97,11 @@ function LoadedDetail({card,onClose,onRelated,onCreate,pack}: DetailProps & {pac
             <img alt="" src={coverUrl(card,id)}/><span>{label}</span></button>)}</div></fieldset>}
         {card.fields.length>0&&<fieldset className="quick-fields"><legend>Điền nội dung</legend>{card.fields.map(k=><label key={k}>{labels[k]??k}
           <input required maxLength={500} value={values[k]??''} onChange={e=>change({values:{...values,[k]:e.target.value}})}/></label>)}</fieldset>}
-        {error&&<p role="alert">{error}</p>}<button className="tk-primary" disabled={busy}>{busy?'Đang tạo dự án…':'Dùng mẫu này'}</button>
-        <button className="batch-open" type="button" disabled={busy} onClick={openBatch}>
+        {onInsert && card.pages>1 && <label><input type="checkbox" checked={insertAll} onChange={e=>setInsertAll(e.target.checked)}/>Chèn tất cả {card.pages} trang</label>}
+        {error&&<p role="alert">{error}</p>}<button className="tk-primary" disabled={busy}>{busy?'Đang chuẩn bị…':onInsert?'Chèn vào thiết kế':'Dùng mẫu này'}</button>
+        {!onInsert&&<button className="batch-open" type="button" disabled={busy} onClick={openBatch}>
           <Icon name="bulk" size={17}/>Tạo hàng loạt
-        </button>
+        </button>}
       </form>
     </div>
     {related.length>0&&<section className="related-templates"><h3>Mẫu cùng loại</h3><div>{related.map(c=>

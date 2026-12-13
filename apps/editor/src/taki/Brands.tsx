@@ -14,6 +14,7 @@ import type {Editor} from '../editor/Editor'
 type Brands={kits:BrandKit[];active:string}
 const initial:Brands={kits:[{...DEFAULT_KIT,name:'TAKI Academy',colors:['#1756F5','#101D39','#FFFFFF']}],active:'default'}
 const valid=(s?:Brands)=>s?.kits?.length?s:initial
+export async function readBrandKits(){return valid(await db.get<Brands>('brand','state')).kits}
 export function parsePalette(value:string){
   const colors=value.split(/[\s,]+/).filter(Boolean)
   if(!colors.length||colors.length>12||colors.some(c=>!/^#[\da-f]{6}$/i.test(c)))throw Error('Nhập từ 1 đến 12 mã màu dạng #RRGGBB.')

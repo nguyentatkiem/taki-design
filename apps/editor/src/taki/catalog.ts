@@ -90,10 +90,14 @@ export function resolveCard(card:Card, style:Style, values:Record<string,string>
   return def
 }
 
-export async function createFromCard(card:Card, style:Style, values:Record<string,string>, original=false) {
+export function validateCardFields(card:Card,values:Record<string,string>){
   if (card.fields.some(k=>typeof values[k]!=='string'||!values[k].trim()||values[k].length>500)) {
     throw Error('Vui lòng điền đủ trường, tối đa 500 ký tự mỗi trường.')
   }
+}
+
+export async function createFromCard(card:Card, style:Style, values:Record<string,string>, original=false) {
+  validateCardFields(card,values)
   return createDesign(await buildCard(card, style, values, original))
 }
 

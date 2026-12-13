@@ -70,7 +70,9 @@ describe('chunks', () => {
     const r = new Reassembler();
     const out = blobs.map((b, i) => r.add(i + 1, b));
     expect(out.slice(0, -1).every((x) => x === null)).toBe(true);
-    expect(out.at(-1)).toEqual(big);
+    const restored = out.at(-1);
+    expect(restored).toBeInstanceOf(Uint8Array);
+    expect(Buffer.from(restored!).equals(big)).toBe(true);
   }, 30000);
 
   it('reassembles interleaved groups, in any order, and tracks the earliest open row', () => {
@@ -254,7 +256,9 @@ describe('relay provider', () => {
     for (let i = 0; i < image.length; i += 65536) crypto.getRandomValues(image.subarray(i, Math.min(i + 65536, image.length)));
     a.getMap('assets').set('photo', image);
     await until(() => (b.getMap('assets').get('photo') as Uint8Array | undefined)?.length === image.length);
-    expect(b.getMap('assets').get('photo')).toEqual(image);
+    const restored = b.getMap('assets').get('photo') as Uint8Array;
+    expect(restored).toBeInstanceOf(Uint8Array);
+    expect(Buffer.from(restored).equals(image)).toBe(true);
     expect(relay.rows.every((r) => r.blob.length <= PIECE_BYTES)).toBe(true);
     expect(relay.rows.length).toBeGreaterThan(2);
   }, 30000);

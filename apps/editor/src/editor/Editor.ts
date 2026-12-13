@@ -491,7 +491,7 @@ export class Editor {
     const patches = refont(this.s, this.scopePages(scope), pair, nearestWeight);
     this.doc.undo.stopCapturing();
     this.doc.updateElements(patches);
-    this.refitAllText();
+    for (const id of Object.keys(patches)) this.fitText(id, false);
   }
 
   // Any shape becomes pen points: built in ones are converted once, then edited like pen shapes.
@@ -679,6 +679,8 @@ export class Editor {
   }
 
   pruneSelection() {
+    if (this.state.activePageId && !this.s.pages[this.state.activePageId] && this.s.pageOrder.length)
+      this.setActivePage(this.s.pageOrder[0]);
     const sel = this.state.selection.filter((id) => this.s.elements[id]);
     if (sel.length !== this.state.selection.length) this.ui.set({ selection: sel });
   }
