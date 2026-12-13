@@ -92,8 +92,8 @@ export function fillTemplateFields(
  * Hard caps: 2 MB input, 500 rows, 40 columns (the bulk-fill UI only
  * ever needs a handful).
  */
-export function parseCsv(input: string): string[][] {
-  if (input.length > 2_000_000) throw new Error('CSV too large (2 MB max).')
+function parseDelimited(input: string, separator: string, bulkCsv: boolean): string[][] {
+  if (bulkCsv && input.length > 2_000_000) throw new Error('CSV too large (2 MB max).')
   const rows: string[][] = []
   let row: string[] = []
   let cell = ''
@@ -107,23 +107,32 @@ export function parseCsv(input: string): string[][] {
         if (input[i + 1] === '"') { cell += '"'; i++ }
         else inQuotes = false
       } else cell += ch
-    } else if (ch === '"') {
+    } else if (ch === '"' && (bulkCsv || cell.length === 0)) {
       inQuotes = true
-    } else if (ch === ',') {
+    } else if (ch === separator) {
       push()
     } else if (ch === '\n' || ch === '\r') {
       if (ch === '\r' && input[i + 1] === '\n') i++
       // skip fully empty trailing lines
-      if (cell === '' && row.length === 0 && rows.length > 0 && i === input.length - 1) continue
+      if (bulkCsv && cell === '' && row.length === 0 && rows.length > 0 && i === input.length - 1) continue
       endRow()
     } else {
       cell += ch
     }
-    if (rows.length > 500) throw new Error('CSV exceeds 500 rows.')
-    if (row.length > 40) throw new Error('CSV exceeds 40 columns.')
+    if (bulkCsv && rows.length > 500) throw new Error('CSV exceeds 500 rows.')
+    if (bulkCsv && row.length > 40) throw new Error('CSV exceeds 40 columns.')
   }
   if (cell !== '' || row.length > 0) endRow()
-  return rows.filter((r) => r.some((c) => c.trim() !== ''))
+  return rows
+}
+
+export function parseCsv(input: string): string[][] {
+  return parseDelimited(input, ',', true).filter(row => row.some(cell => cell.trim() !== ''))
+}
+
+/** Spreadsheet grids retain empty rows and cells so their coordinates stay intact. */
+export function parseSheetGrid(input: string, separator = '\t'): string[][] {
+  return parseDelimited(input, separator, false)
 }
 
 /** map a parsed CSV (header row + data rows) onto field values */

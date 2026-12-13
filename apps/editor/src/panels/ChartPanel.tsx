@@ -1,12 +1,40 @@
+import { useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
 import type { ChartElement } from '../doc/types';
 import { Section, Toggle, Slider } from './controls';
 import { Icon } from '../ui/icons';
 import {sheetNumber,tableChartData} from '../doc/chart-data';
+import { parseSheetGrid } from '../vendor/canvix/src/lib/templates/fields';
 import { COBALT } from '../doc/colors';
 
 const COLORS = [COBALT, '#FF4B39', '#FFE600', '#3EDD8A', '#FF3C8E', '#0AA0FF'];
+
+function ChartValue({value, change, invalid}: {value: number; change: (value: number) => void; invalid: () => void}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return <input className="num" style={{width: '100%'}} inputMode="decimal" value={draft ?? value}
+    onChange={event => {
+      const raw = event.target.value;
+      setDraft(raw);
+      const parsed = sheetNumber(raw);
+      if (raw.trim() && Number.isFinite(parsed) && parsed !== value) change(parsed);
+    }}
+    onBlur={() => {
+      if (draft !== null) {
+        if (!draft.trim()) change(0);
+        else if (!Number.isFinite(sheetNumber(draft))) invalid();
+      }
+      setDraft(null);
+    }}
+    onPaste={event => {
+      if (/[\t\r\n]/.test(event.clipboardData.getData('text/plain'))) setDraft(null);
+    }}
+    onKeyDown={event => {
+      event.stopPropagation();
+      if (event.key === 'Enter') event.currentTarget.blur();
+    }}
+  />;
+}
 
 export default function ChartPanel() {
   const editor = useEditor();
@@ -17,9 +45,8 @@ export default function ChartPanel() {
   const pie = el.kind === 'pie' || el.kind === 'donut' || el.kind === 'progress';
   const series = pie ? el.series.slice(0, 1) : el.series;
 
-  const setCell = (si: number, li: number, v: string) => {
-    const n = sheetNumber(v);
-    set({ series: el.series.map((s, i) => (i === si ? { ...s, values: el.labels.map((_, j) => (j === li ? (Number.isNaN(n) ? 0 : n) : s.values[j] ?? 0)) } : s)) });
+  const setCell = (si: number, li: number, value: number) => {
+    set({ series: el.series.map((s, i) => (i === si ? { ...s, values: el.labels.map((_, j) => (j === li ? value : s.values[j] ?? 0)) } : s)) });
   };
 
   // Paste rows straight from a spreadsheet: first column labels, first row names.
@@ -28,7 +55,7 @@ export default function ChartPanel() {
     if (!text.includes('\t') && !text.includes('\n')) return;
     e.preventDefault();
     const delimiter=text.includes('\t')?'\t':text.includes(';')?';':',';
-    const rows=text.trimEnd().split(/\r?\n/).map(row=>row.split(delimiter));
+    const rows=parseSheetGrid(text,delimiter).filter(row=>row.some(cell=>cell.trim()));
     const data=tableChartData(rows,el.series);
     if(!data){editor.toast('Cần một cột nhãn và ít nhất một cột số.');return}
     set(data);
@@ -72,7 +99,8 @@ export default function ChartPanel() {
                 </td>
                 {series.map((s, si) => (
                   <td key={si} style={{ padding: 4 }}>
-                    <input className="num" style={{ width: '100%' }} value={s.values[li] ?? 0} onChange={(e) => setCell(si, li, e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
+                    <ChartValue key={el.id} value={s.values[li] ?? 0} change={value => setCell(si, li, value)}
+                      invalid={() => editor.toast('Giá trị chưa hợp lệ. Đã giữ số hợp lệ gần nhất.')} />
                   </td>
                 ))}
               </tr>

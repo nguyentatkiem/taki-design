@@ -3,6 +3,7 @@ import { useDoc, useUI } from '../editor/hooks';
 import type { TableElement } from '../doc/types';
 import { Section, Slider } from './controls';
 import { Icon } from '../ui/icons';
+import { parseSheetGrid } from '../vendor/canvix/src/lib/templates/fields';
 
 export default function TablePanel() {
   const editor = useEditor();
@@ -10,13 +11,26 @@ export default function TablePanel() {
   const el = useDoc((s) => s.elements[sel[0]]) as TableElement | undefined;
   if (!el || el.type !== 'table') return <div className="hint">Chọn một bảng để sửa.</div>;
   const set = (p: Partial<TableElement>) => editor.update(el.id, p);
-  const resize = (rows: number, cols: number) => {
-    const cells = Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => el.cells[r]?.[c] ?? ''));
+  const resize = (rows: number, cols: number, pasted?: string[][], top = 0, left = 0, replace = false) => {
+    const cells = Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) =>
+      pasted?.[r - top]?.[c - left] ?? (replace ? '' : el.cells[r]?.[c] ?? '')));
     // Grow the table while it fits; past the page edge, squeeze the cells instead.
     const room = { w: editor.s.meta.width - el.x, h: editor.s.meta.height - el.y };
     const w = (el.w / el.cols) * cols;
     const h = (el.h / el.rows) * rows;
     set({ rows, cols, cells, w: w > room.w ? Math.max(el.w, room.w) : w, h: h > room.h ? Math.max(el.h, room.h) : h });
+  };
+  const pasteAt = (event: React.ClipboardEvent, top: number, left: number) => {
+    const text = event.clipboardData.getData('text/plain');
+    if (!/[\t\r\n]/.test(text)) return;
+    event.preventDefault();
+    const grid = parseSheetGrid(text);
+    if (!grid.length) return;
+    const width = grid.reduce((max, row) => Math.max(max, row.length), 0);
+    const replace = top === 0 && left === 0;
+    const rows = replace ? grid.length : Math.max(el.rows, top + grid.length);
+    const cols = replace ? width : Math.max(el.cols, left + width);
+    resize(rows, cols, grid, top, left, replace);
   };
   const color = (label: string, key: keyof TableElement) => (
     <div className="row-between" style={{ marginBottom: 8 }}>
@@ -25,18 +39,9 @@ export default function TablePanel() {
     </div>
   );
   return (
-    <div
-      onPaste={(e) => {
-        const text = e.clipboardData.getData('text/plain');
-        if (!text.includes('\t')) return;
-        e.preventDefault();
-        const rows = text.trim().split(/\r?\n/).map((r) => r.split('\t'));
-        const cols = Math.max(...rows.map((r) => r.length));
-        set({ rows: rows.length, cols, cells: rows.map((r) => Array.from({ length: cols }, (_, i) => r[i] ?? '')), h: (el.h / el.rows) * rows.length, w: (el.w / el.cols) * cols });
-      }}
-    >
+    <div>
       <p className="hint" style={{ margin: '0 0 10px' }}>
-        Sửa từng ô hoặc dán vùng ô từ Excel.
+        Dán vào ô đầu tiên để thay cả bảng. Chọn ô khác để chỉ cập nhật vùng được dán.
       </p>
       <div className="table-grid">
         <table style={{ borderCollapse: 'collapse', tableLayout: 'fixed', width: '100%', minWidth: el.cols * 56 }}>
@@ -49,6 +54,7 @@ export default function TablePanel() {
                       className="num"
                       style={{ width: '100%', fontWeight: r === 0 ? 600 : 400, padding: '0 6px' }}
                       value={cell}
+                      onPaste={(event) => pasteAt(event, r, c)}
                       onChange={(e) => set({ cells: el.cells.map((rr, i) => (i === r ? rr.map((cc, j) => (j === c ? e.target.value : cc)) : rr)) })}
                       onKeyDown={(e) => e.stopPropagation()}
                     />

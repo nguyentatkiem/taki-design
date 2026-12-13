@@ -60,6 +60,7 @@ export function StaffWorkspace(){
   }
   return <main className="staff-room"><header><a href="#/projects">← Dự án</a><strong>Mẫu nhân viên · v{edition.revision}</strong>
     <span role="status">{status==='error'?'Chưa lưu được':status==='saving'?'Đang lưu…':'Đã lưu trên máy'}</span></header>
+    {status==='error'&&<div className="save-error" role="alert">Thay đổi vẫn còn trong cửa sổ này. Có thể tải bản đã điền để sao lưu. <button disabled={!!busy} onClick={()=>void act('Đang lưu…',()=>session.flush())}>Thử lưu lại</button></div>}
     <h1>{snap.meta.title}</h1><div className="staff-layout"><section className="staff-sheet"><DesignPreview doc={editor.doc} page={page} revision={snap.version} label={'Bản xem trước trang '+(index+1)}/>
       <nav><button disabled={!index||!!busy} onClick={()=>setIndex(index-1)}>Trang trước</button><span>Trang {index+1} / {snap.pageOrder.length}</span><button disabled={index===snap.pageOrder.length-1||!!busy} onClick={()=>setIndex(index+1)}>Trang sau</button></nav></section>
       <section className="tk-form staff-form"><h2>Nội dung được thay</h2>

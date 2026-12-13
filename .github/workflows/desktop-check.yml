@@ -3,7 +3,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['qa/native-host-smoke.mjs']
+    paths:
+      - 'apps/editor/**'
+      - 'apps/desktop/**'
+      - 'scripts/**'
+      - 'resources/**'
+      - 'package*.json'
+      - '.github/workflows/desktop-check.yml'
+      - 'qa/native-host-smoke.mjs'
 permissions:
   contents: read
 jobs:
