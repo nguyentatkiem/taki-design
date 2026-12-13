@@ -12,6 +12,7 @@ import {CutoutButton} from './CutoutDialog'
 import AdjustPanel from '../panels/AdjustPanel'
 import { shapeNames } from './shape-names'
 
+const PhotoDialog=lazy(()=>import('./retouch/PhotoDialog'))
 const OcrDialog=lazy(()=>import('./ocr/ImportDialog'))
 
 type Props = { active: Element[], current?: Element }
@@ -231,6 +232,7 @@ export function PhotoPanel(props: Props) {
 export function PhotoAdjust({el}: {el: Element}) {
   const editor = useEditor()
   const [ocr,setOcr]=useState(false)
+  const [retouch,setRetouch]=useState<'erase'|'enlarge'|null>(null)
   return <>
     <div className="studio-options">
       <button onClick={()=>editor.ui.set({cropId:el.id})}><Icon name="crop" size={15}/>Cắt ảnh</button>
@@ -238,6 +240,9 @@ export function PhotoAdjust({el}: {el: Element}) {
       <button onClick={()=>editor.flip('y')}>Lật dọc</button>
     </div>
     {el.type==='image' && <><CutoutButton photo={el}/>
+      <div className="studio-options"><button onClick={()=>setRetouch('erase')}>Xóa vật thể</button>
+        <button onClick={()=>setRetouch('enlarge')}>Phóng ảnh</button></div>
+      {retouch&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><PhotoDialog key={el.id} photo={el} kind={retouch} close={()=>setRetouch(null)}/></Suspense>}
       <button className="btn btn-outline" onClick={()=>setOcr(true)}>Tách chữ từ ảnh</button>
       {ocr&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><OcrDialog source={{editor,photo:el}} close={()=>setOcr(false)}/></Suspense>}</>}
     <Opacity el={el}/>

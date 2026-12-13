@@ -1,6 +1,12 @@
-# TAKI DESIGN · Phiên bản nội bộ 1.6
+# TAKI DESIGN · Phiên bản nội bộ 1.7
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Xóa vật thể và phóng ảnh trong bản 1.7
+
+- Chọn một lớp ảnh rồi mở **Chỉnh ảnh → Xóa vật thể**. Tô lên vật thể và bóng của nó, bấm **Xem kết quả**, so với ảnh gốc rồi **Áp dụng kết quả**. Dùng **Bỏ vùng tô** để bảo vệ chi tiết. Nền ít họa tiết thường cho kết quả tốt nhất.
+- Chọn **Chỉnh ảnh → Phóng ảnh** để tăng kích thước ảnh nguồn 2×, 3× hoặc 4× bằng Lanczos. Giới hạn đầu ra là 8.192 px mỗi cạnh và 40 triệu điểm ảnh. Khung, vùng cắt và bộ lọc của lớp ảnh giữ nguyên. Cả hai thao tác chạy trên máy, hỗ trợ hoàn tác và được lưu cùng dự án.
+- Chạy `python qa/photo-retouch-browser.py` sau khi build để thử hai công cụ với ảnh thật và kiểm tra bản lưu.
 
 ## OCR tiếng Việt trên thiết bị trong bản 1.6
 

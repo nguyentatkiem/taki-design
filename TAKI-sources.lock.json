@@ -8,8 +8,12 @@
     "commit": "d0c249ab82e15f202b70db525a7e14bac2bd8b07",
     "files": {
       "LICENSE": "e3628fcc1dfb1c17a5df5fac54c31f69c169b9d03f4b3afbddccd071d4495a3b",
+      "src/lib/agent/brief.ts": "66181cbe9aa839f90c35a181aa6938a5976addd71ee288a0c31d08b885f9ed6c",
       "src/lib/editor-utils.ts": "580469d65f144828c2432f10c02793a7844cab221f4905afbb86142cd2d4a92a",
       "src/lib/fonts/catalog.ts": "d46a3b0b82180cdb47f1c589cc82f671021f1859f40e8e91276b79ed6dd5f908",
+      "src/lib/inpaint.test.ts": "e7191c44e46c1a89aa97e7b28831324ab3620f3a3261da2aae630151ecb6d9ff",
+      "src/lib/inpaint.ts": "08bf4a2a4b7025c87e081cc6af4f33d72bafcdd8b699c361cf547375a040b525",
+      "src/lib/magic-layers/types.ts": "45c06c9210ff188d91f03d920f5e06cfb8cf880e3364fbcaa1f2ea2ebe6d098d",
       "src/lib/shapes.ts": "8a0b21f36df879fa99214ac30f799967d88b641b452b570cf64934643cff7a72",
       "src/lib/templates/collection-v07.ts": "130208d46baea006cbb59b8d69c1b651043ace42733f7ab0ee0749031ebdb4d3",
       "src/lib/templates/collection-v08-decks.ts": "e35654cde775a1df2fb0f984fd53d30c17c9367bc21d68158d6e9f3859e006dc",
@@ -27,8 +31,8 @@
       "src/lib/templates/variants.test.ts": "192e4bc62bc8e44bdb9ae72754b717b63ba2469227adb405ff9b10e4decb3bb0",
       "src/lib/templates/variants.ts": "2c29d6b4e4ce530e2c3f5096b85e19631af3d065f9eff244f2ae0d41a2fa9f75",
       "src/lib/types.ts": "d3be649dd434921f170225a756e5f1c47236a4f539449c50b42b1a256c28fc6c",
-      "src/lib/agent/brief.ts": "66181cbe9aa839f90c35a181aa6938a5976addd71ee288a0c31d08b885f9ed6c",
-      "src/lib/magic-layers/types.ts": "45c06c9210ff188d91f03d920f5e06cfb8cf880e3364fbcaa1f2ea2ebe6d098d"
+      "src/lib/upscale.test.ts": "d57063c149b06ce6a38989f96b0639ab491bc455a791583f7a7f05c0be422ffe",
+      "src/lib/upscale.ts": "aec39cc4ef1a36fef4fa922f3e912a888e7cee7cf07afdf21ff3f4b756a9ab0e"
     },
     "adaptations": [
       {
