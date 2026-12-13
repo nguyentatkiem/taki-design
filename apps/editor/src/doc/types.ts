@@ -329,6 +329,14 @@ export type ElementType = Element['type'];
 
 export type PageTransition = 'none' | 'fade' | 'slide' | 'zoom' | 'flip' | 'circle';
 
+export interface CaptionCue {
+  id: Id;
+  startMs: number;
+  endMs: number;
+  text: string;
+  continued?: boolean; // A cue imported across a scene boundary retains its ID.
+}
+
 export interface Page {
   id: Id;
   name: string;
@@ -336,6 +344,7 @@ export interface Page {
   elementIds: Id[]; // bottom to top
   notes: string;
   audioTracks?: SceneAudio[];
+  captions?: CaptionCue[];
   transition: PageTransition;
   duration: number; // seconds a page shows when playing as a video or autoplay
   hidden?: boolean; // skipped when presenting and exporting

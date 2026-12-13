@@ -13,7 +13,7 @@ export function insertPages(editor:Editor, snapshot:DesignSnapshot, assets:Asset
     resizeSnapshot(snapshot,width,height,id=>assets.find(asset=>asset.id===id))
   const ids = page === undefined ? sized.pageOrder : [sized.pageOrder[page]]
   if (!ids.length || ids.some(id=>!sized.pages[id])) throw Error('Trang mẫu không hợp lệ.')
-  const empty = destination.elementIds.length === 0 && !destination.audioTracks?.length && !destination.notes && !destination.name && destination.transition==='none' && destination.duration===5 && !destination.hidden &&
+  const empty = destination.elementIds.length === 0 && !destination.audioTracks?.length && !destination.captions?.length && !destination.notes && !destination.name && destination.transition==='none' && destination.duration===5 && !destination.hidden &&
     destination.background.type === 'solid' && destination.background.color.toLowerCase() === '#ffffff'
   if (editor.s.pageOrder.length + ids.length - Number(empty) > 250 ||
       Object.keys(editor.s.elements).length + ids.reduce((n,id)=>n+sized.pages[id].elementIds.length,0)>100000)

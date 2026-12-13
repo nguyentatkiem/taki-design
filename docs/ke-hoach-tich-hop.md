@@ -12,6 +12,10 @@ Mốc đối chiếu là bản 1.1 trên GitHub tại `85391e5`. Giai đoạn 1 
 
 Điểm nhập liệu là DesignDoc của TAKI. Chức năng cần máy chủ chạy theo cấu hình riêng. Quyết định về giấy phép HyCanvas áp dụng trước khi lấy mã hoặc nội dung từ nguồn này. Bản 1.2 sử dụng các nguồn đã duyệt của phương án A.
 
+## Bàn giao 2.2 cho phụ đề ở bước 8
+
+TAKI đọc và xuất SRT/VTT trên máy, gắn các câu vào trang OpenTempl, lưu trong dự án và hiển thị khi trình chiếu hoặc xuất MP4. Kiểm tra tệp và khung hình bằng `qa/captions-browser.py`. Phần video còn lại ở bước 8 là keyframe cho các lớp.
+
 ## Bàn giao 2.1 cho âm thanh nhiều rãnh ở bước 8
 
 Trình sửa phối nhạc nền toàn dự án với các rãnh lời đọc, hiệu ứng theo từng trang và tiếng có sẵn của clip. Bộ thu micro dựa trên luồng MediaRecorder của Canvix. Bảng nhạc, bộ trộn và tệp dự án dùng lại nền OpenTempl. Phụ đề và keyframe cho từng lớp là hai hạng mục video tiếp theo.

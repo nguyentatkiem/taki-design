@@ -1,6 +1,12 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.1
+# TAKI DESIGN · Phiên bản nội bộ 2.2
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Phụ đề SRT và WebVTT trong bản 2.2
+
+Mở **Phụ đề**, chọn toàn bộ các cảnh đang hiện hoặc một cảnh, rồi nhập tệp SRT/VTT. Bảng nhập cho biết số câu vượt thời lượng trước khi thay nội dung. Câu đi qua hai cảnh được chia tại ranh giới. Có thể sửa chữ, điểm vào và điểm ra theo giây hoặc thêm câu ngay trong trình sửa. Khi đổi thứ tự, nhân đôi hoặc ẩn cảnh, phụ đề đi cùng cảnh.
+
+Khi trình chiếu, phụ đề chạy theo đồng hồ của cảnh. Chọn **Xuất ảnh → Xuất MP4 hoặc GIF → In phụ đề lên video** để ghi chữ vào khung hình MP4. **Tải SRT** và **Tải VTT** trong bảng Phụ đề xuất tệp chữ riêng cho phạm vi đang chọn. Bản 2.2 giữ chữ, xuống dòng và thời gian của câu, dùng kiểu hiển thị chung cho phụ đề.
 
 ## Phối nhạc nền với lời đọc theo cảnh trong bản 2.1
 

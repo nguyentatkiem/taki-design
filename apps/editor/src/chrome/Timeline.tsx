@@ -37,6 +37,8 @@ export function Timeline() {
   const music = meta.soundtrack;
   const voiceRows = Math.max(0, ...shown.map(id => pages[id].audioTracks?.length ?? 0));
   const firstVoiceRow = music ? 1 : 0;
+  const captionTop = 64 + (firstVoiceRow + voiceRows)*30;
+  const hasCaptions = shown.some(id => pages[id].captions?.length);
 
   const retime = (id: string) => (e: React.PointerEvent) => {
     e.preventDefault();
@@ -92,7 +94,7 @@ export function Timeline() {
         <input type="range" min={12} max={120} value={pps} onChange={(e) => setPps(+e.target.value)} aria-label="Thu phóng dòng thời gian" style={{ width: 110, ['--fill' as string]: `${((pps - 12) / 108) * 100}%` }} />
       </div>
       <div className="tl-scroll">
-        <div className="tl-track" style={{ width: Math.max(total * pps + 40, 200), height: 64 + (firstVoiceRow + voiceRows) * 30 }}>
+        <div className="tl-track" style={{ width: Math.max(total * pps + 40, 200), height: captionTop + (hasCaptions ? 28 : 0) }}>
           <RenderContext.Provider value={env}>
             {scenes.map(({id, seconds:d, start}, i) => {
               const left = start * pps;
@@ -123,6 +125,12 @@ export function Timeline() {
               );
             })}
           </RenderContext.Provider>
+          {hasCaptions && scenes.map(({id,start,seconds},i) => !!pages[id].captions?.length &&
+            <button key={id} className="tl-caption" style={{left:start*pps,width:seconds*pps,top:captionTop}}
+              title={`Phụ đề cảnh ${i+1}`} aria-label={`Phụ đề cảnh ${i+1}`}
+              onClick={() => { editor.setActivePage(id);editor.ui.set({panel:'captions'}); }}>
+              {pages[id].captions!.length} câu
+            </button>)}
           {music && <AudioLane track={music} start={0} limit={total} row={0} pps={pps} title={`Nhạc nền · ${music.name}`}
             open={() => editor.ui.set({panel:'audio',audioScope:'music'})}/>}
           {scenes.map(({id, seconds, start},i) => pages[id].audioTracks?.map((layer,j) =>

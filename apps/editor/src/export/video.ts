@@ -2,7 +2,8 @@ import { ArrayBufferTarget, Muxer } from 'mp4-muxer';
 import type { DesignDoc } from '../doc/design';
 import type { DesignSnapshot, Id, VideoElement } from '../doc/types';
 import { pageAnimationLength } from '../render/animate';
-import { sceneSeconds } from '../io/soundtrack';
+import { captionText, sceneMs } from '../io/captions';
+import { drawCaption } from '../render/captions';
 import { clipTime, frameDataUrl, loadVideo, mediaUrl } from '../io/media';
 import { encodeSound, mixSound, pickAudioCodec } from './audio';
 import { pageSvg, rasterize } from './render';
@@ -17,7 +18,7 @@ export async function renderAnimationVideo(
   doc: DesignDoc,
   snap: DesignSnapshot,
   pageIds: Id[],
-  opts: { scale: number; audio?: boolean; signal?: AbortSignal; onProgress?: (done: number, total: number) => void },
+  opts: { scale: number; audio?: boolean; captions?: boolean; signal?: AbortSignal; onProgress?: (done: number, total: number) => void },
 ): Promise<Blob> {
   if (typeof VideoEncoder === 'undefined') throw new Error('Trình duyệt này thiếu bộ mã hóa video. Hãy dùng bản desktop hoặc trình duyệt hỗ trợ WebCodecs.');
   const long = Math.max(snap.meta.width, snap.meta.height) * opts.scale;
@@ -28,11 +29,18 @@ export async function renderAnimationVideo(
 
   const clipsOf = (id: Id) =>
     snap.pages[id].elementIds.map((e) => snap.elements[e]).filter((e): e is VideoElement => e?.type === 'video' && !e.hidden);
+  let elapsedMs = 0, assignedFrames = 0;
   const plans = pageIds.map((id) => {
     const page = snap.pages[id];
     const animLen = pageAnimationLength(page.elementIds.map((e) => snap.elements[e]?.anim));
     const clips = clipsOf(id);
-    return { id, frames: Math.max(1, Math.round(sceneSeconds(page.duration) * FPS)), animLen, transition: page.transition, clips };
+    const startMs = elapsedMs;
+    elapsedMs += sceneMs(page);
+    // Quantize absolute boundaries so repeated fractional scenes cannot accumulate drift.
+    const endFrame = Math.max(assignedFrames+1, Math.ceil(elapsedMs*FPS/1000));
+    const frames = endFrame-assignedFrames;
+    assignedFrames = endFrame;
+    return { id, frames, startMs, animLen, transition: page.transition, clips };
   });
 
   let start = 0;
@@ -90,6 +98,8 @@ export async function renderAnimationVideo(
     out.width = width;
     out.height = height;
     const ctx = out.getContext('2d')!;
+    let overlay: HTMLCanvasElement | undefined;
+    let lastCaption = '';
 
     for (const plan of plans) {
       let finalFrame:HTMLCanvasElement|null=null;
@@ -97,7 +107,7 @@ export async function renderAnimationVideo(
       for (let f = 0; f < plan.frames; f++) {
         opts.signal?.throwIfAborted();
         if (failed) throw failed;
-        const t = (f / FPS) * 1000;
+        const t = Math.max(0, n*1000/FPS - plan.startMs);
         let canvas: HTMLCanvasElement;
         if (still && t > plan.animLen + 50) canvas = still;
         else {
@@ -121,6 +131,23 @@ export async function renderAnimationVideo(
           ctx.globalAlpha = 1 - t / 450;
           ctx.drawImage(previous, 0, 0, width, height);
           ctx.globalAlpha = 1;
+        }
+        if (opts.captions !== false) {
+          const text = captionText(snap.pages[plan.id].captions, t);
+          if (text) {
+            if (!overlay) {
+              overlay = document.createElement('canvas');
+              overlay.width = width;
+              overlay.height = height;
+            }
+            if (text !== lastCaption) {
+              const layer = overlay.getContext('2d')!;
+              layer.clearRect(0,0,width,height);
+              drawCaption(layer,text,width,height);
+              lastCaption = text;
+            }
+            ctx.drawImage(overlay,0,0);
+          }
         }
         const frame = new VideoFrame(out, { timestamp: Math.round((n * 1e6) / FPS), duration: Math.round(1e6 / FPS) });
         encoder.encode(frame, { keyFrame: n % (FPS * 2) === 0 });

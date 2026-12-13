@@ -16,6 +16,7 @@ export type PanelId =
   | 'graphics'
   | 'apps'
   | 'audio'
+  | 'captions'
   | 'styles'
   | 'check'
   // contextual panels opened from the selection toolbar

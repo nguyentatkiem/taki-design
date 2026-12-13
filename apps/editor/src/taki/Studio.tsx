@@ -4,6 +4,7 @@ import {useDoc,useUI} from '../editor/hooks'
 import type {PanelId} from '../editor/state'
 import {Icon} from '../ui/icons'
 import {CropControls} from '../canvas/CropOverlay'
+import {CaptionsPanel} from '../panels/CaptionsPanel'
 import AudioPanel from '../panels/AudioPanel'
 import {Timeline} from '../chrome/Timeline'
 import {PageStrip} from '../chrome/PageStrip'
@@ -28,7 +29,7 @@ const tools: [PanelId,string,string][] = [
   ['templates','grid','Chèn mẫu'],['styles','effects','Phối phong cách'],['apps','qr','QR và lệnh'],
   ['layers','nav-layers','Các lớp'],['text','nav-text','Văn bản'],['photos','nav-photos','Hình ảnh'],
   ['frames','grid','Khung ảnh'],['elements','nav-elements','Hình khối'],['effects','effects','Hiệu ứng'],
-  ['graphics','sparkle','Đồ họa'],['animate','animate','Chuyển động'],['audio','music','Âm thanh'],
+  ['graphics','sparkle','Đồ họa'],['animate','animate','Chuyển động'],['audio','music','Âm thanh'],['captions','nav-text','Phụ đề'],
   ['resize','resize','Đổi cỡ'],['position','position','Vị trí'],['draw','nav-draw','Bút vẽ'],
   ['background','background','Nền trang'],['brand','nav-brand','Thương hiệu'],['check','eye','Kiểm tra thiết kế'],['chart','chart','Bảng và biểu đồ'],['history','history','Lịch sử phiên bản'],
 ]
@@ -85,6 +86,7 @@ export function PilotTools(){
         {panel==='elements' && <Shapes {...props}/>}
         {panel==='frames' && <FramePanel el={current?.type==='image'?current:undefined}/>}
         {panel==='effects' && <EffectsPanel/>}
+        {panel==='captions' && <CaptionsPanel/>}
         {panel==='audio' && <AudioPanel/>}
         {panel==='animate' && <AnimatePanel/>}
         {panel==='graphics' && <Graphics/>}

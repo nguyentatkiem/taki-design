@@ -5,6 +5,7 @@ import { PageView } from '../render/PageView';
 import { RenderContext, type RenderEnv } from '../render/RenderContext';
 import { pageAnimationLength } from '../render/animate';
 import { Icon } from '../ui/icons';
+import { CaptionOverlay } from './CaptionOverlay';
 import { presentChannel } from './Presenter';
 import { getMedia } from '../io/media';
 import { playMusic, playSceneTrack, sceneSeconds, sceneStart } from '../io/soundtrack';
@@ -27,6 +28,7 @@ export function Present() {
   const [size, setSize] = useState({ w: window.innerWidth, h: window.innerHeight });
   const root = useRef<HTMLDivElement>(null);
   const page = pages[order[index]];
+  const pageStarted = useMemo(() => performance.now(), [page?.id]);
 
   const exit = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -67,7 +69,7 @@ export function Present() {
     for (const id of buffers.current.keys()) if (!activeMedia.has(id)) buffers.current.delete(id);
     if (!music && !voices.length) return;
     const ctx = sound.current ??= new AudioContext();
-    const began = performance.now();
+    const began = pageStarted;
     const ready = ctx.resume();
     let live = true;
     const sources: AudioBufferSourceNode[] = [];
@@ -95,7 +97,7 @@ export function Present() {
     for (const voice of voices)
       void schedule(voice.mediaId, voice.name, (buffer, elapsed) => playSceneTrack(ctx, buffer, voice, elapsed, length));
     return () => { live = false; for (const source of sources) source.stop(); };
-  }, [editor, track, page]);
+  }, [editor, track, page, pageStarted]);
 
   useEffect(() => {
     root.current?.requestFullscreen?.().catch(() => {});
@@ -181,6 +183,9 @@ export function Present() {
         <RenderContext.Provider value={env}>
           <PageView page={page} elements={elements} width={meta.width} height={meta.height} displayWidth={meta.width * scale} displayHeight={meta.height * scale} />
         </RenderContext.Provider>
+        {!!page.captions?.length && <CaptionOverlay cues={page.captions} started={pageStarted}
+          duration={sceneSeconds(page.duration)*1000} width={Math.max(1,Math.round(meta.width*scale))}
+          height={Math.max(1,Math.round(meta.height*scale))}/>}
       </div>
       <div className="present-controls" onClick={(e) => e.stopPropagation()}>
         <button onClick={() => go(-1)} aria-label="Trang trình chiếu trước" title="Quay lại">

@@ -22,7 +22,7 @@ type Save=(blob:Blob,title:string,signal:AbortSignal)=>Promise<{path:string;uri:
 const edits=z.array(z.object({id:z.string().regex(/^p[1-9]\d*-e[1-9]\d*$/),text:z.string().trim().min(1).max(2000)}).strict()).max(150)
 const fields=z.record(z.string().max(80),z.string().trim().min(1).max(500))
 export function localServer(save:Save){
-  const server=new McpServer({name:'taki-design',version:'2.1.0'},{instructions:'Search the local TAKI catalogue, inspect a template, then create a fresh editable project. Report its local path. Use field keys for bound text and layer IDs for fixed copy.'})
+  const server=new McpServer({name:'taki-design',version:'2.2.0'},{instructions:'Search the local TAKI catalogue, inspect a template, then create a fresh editable project. Report its local path. Use field keys for bound text and layer IDs for fixed copy.'})
   server.registerTool('search_templates',{
     title:'Tìm mẫu TAKI',description:'Search the local design catalogue in Vietnamese or English. Empty query lists the catalogue. Results are paginated.',
     inputSchema:{query:z.string().max(200).default(''),source:z.enum(['vn','ot','cv']).optional(),offset:z.number().int().min(0).max(817).default(0),limit:z.number().int().min(1).max(30).default(8)},
