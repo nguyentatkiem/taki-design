@@ -4,6 +4,8 @@ import {useDoc,useUI} from '../editor/hooks'
 import type {PanelId} from '../editor/state'
 import {Icon} from '../ui/icons'
 import {CropControls} from '../canvas/CropOverlay'
+import AudioPanel from '../panels/AudioPanel'
+import {Timeline} from '../chrome/Timeline'
 import {PageStrip} from '../chrome/PageStrip'
 import {CatalogPanel} from './CatalogPanel'
 import {StudioCommands} from './StudioCommands'
@@ -26,7 +28,7 @@ const tools: [PanelId,string,string][] = [
   ['templates','grid','Chèn mẫu'],['styles','effects','Phối phong cách'],['apps','qr','QR và lệnh'],
   ['layers','nav-layers','Các lớp'],['text','nav-text','Văn bản'],['photos','nav-photos','Hình ảnh'],
   ['frames','grid','Khung ảnh'],['elements','nav-elements','Hình khối'],['effects','effects','Hiệu ứng'],
-  ['graphics','sparkle','Đồ họa'],['animate','animate','Chuyển động'],
+  ['graphics','sparkle','Đồ họa'],['animate','animate','Chuyển động'],['audio','music','Âm thanh'],
   ['resize','resize','Đổi cỡ'],['position','position','Vị trí'],['draw','nav-draw','Bút vẽ'],
   ['background','background','Nền trang'],['brand','nav-brand','Thương hiệu'],['check','eye','Kiểm tra thiết kế'],['chart','chart','Bảng và biểu đồ'],['history','history','Lịch sử phiên bản'],
 ]
@@ -83,6 +85,7 @@ export function PilotTools(){
         {panel==='elements' && <Shapes {...props}/>}
         {panel==='frames' && <FramePanel el={current?.type==='image'?current:undefined}/>}
         {panel==='effects' && <EffectsPanel/>}
+        {panel==='audio' && <AudioPanel/>}
         {panel==='animate' && <AnimatePanel/>}
         {panel==='graphics' && <Graphics/>}
         {panel==='resize' && <ResizePanel/>}
@@ -144,12 +147,13 @@ export function CanvasBar(){
   const editor = useEditor()
   const pg = useUI(s=>s.activePageId), order = useDoc(s=>s.pageOrder)
   const zoom = Math.round(useUI(s=>s.zoom)*100)
-  const [strip,setStrip] = useState(false)
+  const [strip,setStrip] = useState<'pages'|'time'|null>(null)
   const index = order.indexOf(pg??'')
   const snap = useUI(s=>s.snap), grid = useUI(s=>s.showGrid), rulers = useUI(s=>s.showRulers)
   const levels = [...new Set([25,50,75,100,125,150,200,zoom])].sort((a,b)=>a-b)
-  return <>{strip && <PageStrip/>}<footer className="tk-canvas-bar">
-    <button onClick={()=>setStrip(!strip)} aria-pressed={strip}>Các trang</button>
+  return <>{strip==='time' && <Timeline/>}{strip==='pages' && <PageStrip/>}<footer className="tk-canvas-bar">
+    <button onClick={()=>setStrip(strip==='pages'?null:'pages')} aria-pressed={strip==='pages'}>Các trang</button>
+    <button onClick={()=>setStrip(strip==='time'?null:'time')} aria-pressed={strip==='time'}><Icon name="video" size={14}/>Dòng thời gian</button>
     <button disabled={index<1} aria-label="Trang trước" onClick={()=>editor.setActivePage(order[index-1])}>‹</button>
     <span>Trang {index+1} / {order.length}</span>
     <button disabled={index>=order.length-1} aria-label="Trang sau" onClick={()=>editor.setActivePage(order[index+1])}>›</button>

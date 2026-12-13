@@ -8,6 +8,7 @@ export function MotionExport({close}:{close:()=>void}){
   const editor=useEditor(),active=useUI(s=>s.activePageId)
   const [format,setFormat]=useState('mp4'),[scope,setScope]=useState('visible')
   const [quality,setQuality]=useState(720),[progress,setProgress]=useState<number|null>(null),[error,setError]=useState('')
+  const [audio,setAudio]=useState(true)
   const pending=useRef<AbortController|null>(null)
   useEffect(()=>()=>pending.current?.abort(),[])
   async function save(){
@@ -21,7 +22,7 @@ export function MotionExport({close}:{close:()=>void}){
       const onProgress=(done:number,total:number)=>setProgress(Math.round(100*done/total))
       const options={onProgress,signal:job.signal}
       const blob=format==='gif'?await (await import('../export/gif')).renderGif(editor.doc,snap,ids,options):
-        await (await import('../export/video')).renderAnimationVideo(editor.doc,snap,ids,{...options,scale:Math.min(1,quality/Math.max(snap.meta.width,snap.meta.height))})
+        await (await import('../export/video')).renderAnimationVideo(editor.doc,snap,ids,{...options,audio,scale:Math.min(1,quality/Math.max(snap.meta.width,snap.meta.height))})
       job.signal.throwIfAborted()
       if(await download(blob,snap.meta.title+'.'+format)){editor.toast('Đã xuất '+format.toUpperCase());close()}
     }catch(err){setError(job.signal.aborted?'Đã hủy xuất.':err instanceof Error?err.message:'Chưa tạo được tệp.')}
@@ -34,6 +35,7 @@ export function MotionExport({close}:{close:()=>void}){
     <label>Trang xuất<select value={scope} disabled={busy} onChange={e=>setScope(e.target.value)}><option value="visible">Các trang đang hiện</option><option value="current">Trang đang chọn</option></select></label>
     {format==='mp4'&&<label>Cạnh dài tối đa<select value={quality} disabled={busy} onChange={e=>setQuality(Number(e.target.value))}>
       {[720,1280,1920].map(v=><option value={v} key={v}>{v} px</option>)}</select></label>}
+    {format==='mp4'&&<label><input type="checkbox" checked={audio} disabled={busy} onChange={e=>setAudio(e.target.checked)}/> Xuất kèm âm thanh</label>}
     <p>{format==='gif'?'GIF giữ chuyển động lớp và thời lượng trang, cạnh dài tối đa 720 px.':'MP4 giữ chuyển động lớp. Các kiểu chuyển trang dùng hiệu ứng mờ dần.'}</p>
     {error&&<p role="alert">{error}</p>}
     {busy?<><progress value={progress} max={100}/><button onClick={()=>pending.current?.abort()}>Hủy xuất</button></>:

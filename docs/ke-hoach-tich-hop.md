@@ -12,6 +12,10 @@ Mốc đối chiếu là bản 1.1 trên GitHub tại `85391e5`. Giai đoạn 1 
 
 Điểm nhập liệu là DesignDoc của TAKI. Chức năng cần máy chủ chạy theo cấu hình riêng. Quyết định về giấy phép HyCanvas áp dụng trước khi lấy mã hoặc nội dung từ nguồn này. Bản 1.2 sử dụng các nguồn đã duyệt của phương án A.
 
+## Bàn giao 2.0 cho video và âm thanh ở bước 5
+
+Timeline, bảng nhạc, bốn giai điệu tạo tại máy và bộ trộn MP4 dùng lại mã OpenTempl. TAKI nối chúng vào trình sửa, thêm điểm kết thúc, tùy chọn phát lặp và đồng bộ vị trí nhạc khi trình chiếu hoặc xuất riêng một cảnh. Kiểm thử trình duyệt tại `qa/video-audio-browser.py` giải mã MP4 bằng FFmpeg để kiểm tra hình và tiếng. Các phần nhiều rãnh độc lập, keyframe và nhập phụ đề còn ở bước 8.
+
 ## Bàn giao 1.9 cho phần Agent/MCP ở bước 4
 
 Trợ lý chạy trên Mac có thể tìm trong 817 mẫu, đọc trường dữ liệu, thay chữ và tạo tệp thiết kế bằng MCP stdio. Bộ dựng mẫu TAKI, thao tác `set_text` của OpenTempl và bộ xuất Yjs được dùng trên cùng một quy trình. Bản 1.9 tập trung vào tạo dự án từ mẫu. Mốc tiếp theo là kiểm thử và nối timeline video, âm thanh và xuất video ở bước 5. Các hạng mục cộng tác và quyền sử dụng 140 mẫu HyCanvas tiếp tục được theo dõi riêng.

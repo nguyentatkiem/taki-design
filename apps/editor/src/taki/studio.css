@@ -146,3 +146,13 @@
 .tk-insert-grid button{display:grid;align-content:start;gap:5px;text-align:left;overflow:hidden}
 .tk-insert-grid img{width:100%;height:85px;object-fit:contain;background:#f1f4f7}
 .tk-insert-grid span{line-height:1.3;font-size:12px}
+
+.seconds-field { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.seconds-field input { width: 5.4em; padding: 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); color: inherit; }
+.audio-bounds { display: flex; gap: 12px; margin: 12px 0; flex-wrap: wrap; }
+.audio-bounds label { display: grid; }
+.timeline { min-width: 0; }
+.tl-head { flex-wrap: wrap; }
+.tk-canvas-bar { overflow-x: auto; }
+.tk-canvas-bar > * { flex-shrink: 0; }
+@media (max-width: 760px) { .tl-head .hint { display: none; } }

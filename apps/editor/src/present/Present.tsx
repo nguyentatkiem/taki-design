@@ -6,7 +6,8 @@ import { RenderContext, type RenderEnv } from '../render/RenderContext';
 import { pageAnimationLength } from '../render/animate';
 import { Icon } from '../ui/icons';
 import { presentChannel } from './Presenter';
-import { mediaUrl } from '../io/media';
+import { getMedia } from '../io/media';
+import { playMusic, sceneSeconds, sceneStart } from '../io/soundtrack';
 import { safeLink } from '../render/safe';
 
 export function Present() {
@@ -48,39 +49,33 @@ export function Present() {
     ch.close();
   }, [editor, index]);
 
-  // The soundtrack runs under the whole presentation, looping from its start point.
   const track = meta.soundtrack;
+  const sound = useRef<{ ctx: AudioContext; buffer: Promise<AudioBuffer> } | null>(null);
   useEffect(() => {
     if (!track) return;
-    const a = new Audio();
-    let live = true;
-    mediaUrl(track.mediaId).then((src) => {
-      if (!live || !src) return;
-      a.src = src;
-      a.volume = track.volume;
-      a.currentTime = track.trimStart;
-      a.play().catch(() => {});
+    const ctx = new AudioContext();
+    void ctx.resume().catch(() => {});
+    const buffer = getMedia(track.mediaId).then(async blob => {
+      if (!blob) throw Error('Thiếu tệp âm thanh');
+      return ctx.decodeAudioData(await blob.arrayBuffer());
     });
-    a.onended = () => {
-      a.currentTime = track.trimStart;
-      a.play().catch(() => {});
-    };
-    return () => {
-      live = false;
-      // A short fade instead of a hard stop when the presentation ends.
-      const v0 = a.volume;
-      let k = 0;
-      const t = setInterval(() => {
-        k++;
-        a.volume = Math.max(0, v0 * (1 - k / 10));
-        if (k >= 10) {
-          clearInterval(t);
-          a.pause();
-          a.removeAttribute('src');
-        }
-      }, 40);
-    };
-  }, [track?.mediaId, track?.trimStart]); // eslint-disable-line react-hooks/exhaustive-deps
+    sound.current = { ctx, buffer };
+    return () => { sound.current = null; void ctx.close(); };
+  }, [track?.mediaId]);
+
+  useEffect(() => {
+    const player = sound.current;
+    if (!player || !track || !page) return;
+    const began = performance.now();
+    const offset = sceneStart(editor.s, page.id);
+    const end = sceneStart(editor.s);
+    let live = true;
+    let source: AudioBufferSourceNode | null = null;
+    player.buffer.then(buffer => {
+      if (live) source = playMusic(player.ctx, buffer, track, offset + (performance.now() - began) / 1000, end, end - offset);
+    }).catch(() => { if (live) editor.toast('Không phát được nhạc. Hãy kiểm tra tệp âm thanh của dự án.'); });
+    return () => { live = false; source?.stop(); };
+  }, [editor, track, page?.id]);
 
   useEffect(() => {
     root.current?.requestFullscreen?.().catch(() => {});
@@ -107,7 +102,7 @@ export function Present() {
     };
     raf = requestAnimationFrame(tick);
     let timer = 0;
-    if (auto) timer = window.setTimeout(() => (index < order.length - 1 ? go(1) : setAuto(false)), Math.max(page.duration * 1000, len + 600));
+    if (auto) timer = window.setTimeout(() => (index < order.length - 1 ? go(1) : setAuto(false)), sceneSeconds(page.duration) * 1000);
     return () => {
       cancelAnimationFrame(raf);
       window.clearTimeout(timer);

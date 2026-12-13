@@ -2,7 +2,8 @@ import { ArrayBufferTarget, Muxer } from 'mp4-muxer';
 import type { DesignDoc } from '../doc/design';
 import type { DesignSnapshot, Id, VideoElement } from '../doc/types';
 import { pageAnimationLength } from '../render/animate';
-import { clipLength, clipTime, frameDataUrl, loadVideo, mediaUrl } from '../io/media';
+import { sceneSeconds } from '../io/soundtrack';
+import { clipTime, frameDataUrl, loadVideo, mediaUrl } from '../io/media';
 import { encodeSound, mixSound, pickAudioCodec } from './audio';
 import { pageSvg, rasterize } from './render';
 
@@ -16,7 +17,7 @@ export async function renderAnimationVideo(
   doc: DesignDoc,
   snap: DesignSnapshot,
   pageIds: Id[],
-  opts: { scale: number; signal?: AbortSignal; onProgress?: (done: number, total: number) => void },
+  opts: { scale: number; audio?: boolean; signal?: AbortSignal; onProgress?: (done: number, total: number) => void },
 ): Promise<Blob> {
   if (typeof VideoEncoder === 'undefined') throw new Error('Trình duyệt này thiếu bộ mã hóa video. Hãy dùng bản desktop hoặc trình duyệt hỗ trợ WebCodecs.');
   const long = Math.max(snap.meta.width, snap.meta.height) * opts.scale;
@@ -31,9 +32,7 @@ export async function renderAnimationVideo(
     const page = snap.pages[id];
     const animLen = pageAnimationLength(page.elementIds.map((e) => snap.elements[e]?.anim));
     const clips = clipsOf(id);
-    const clipMs = Math.max(0, ...clips.map((c) => clipLength(c) * 1000));
-    const ms = Math.max(page.duration * 1000, animLen + 800, clipMs);
-    return { id, frames: Math.round((ms / 1000) * FPS), animLen, transition: page.transition, clips };
+    return { id, frames: Math.max(1, Math.round(sceneSeconds(page.duration) * FPS)), animLen, transition: page.transition, clips };
   });
 
   let start = 0;
@@ -42,8 +41,12 @@ export async function renderAnimationVideo(
     start += s.length;
     return s;
   });
-  const sound = await mixSound(snap, spans).catch(() => null);
+  opts.signal?.throwIfAborted();
+  const sound = opts.audio === false ? null : await mixSound(snap, spans);
+  opts.signal?.throwIfAborted();
   const codec = sound ? await pickAudioCodec() : null;
+
+  if (sound && !codec) throw Error('Trình duyệt thiếu bộ mã hóa âm thanh. Hãy dùng Chrome hoặc bỏ chọn Xuất kèm âm thanh.');
 
   const baseConfig = {width, height, framerate:FPS, bitrate:Math.max(64000,Math.round(width*height*6))};
   const codecs = [
@@ -60,12 +63,13 @@ export async function renderAnimationVideo(
     target,
     video: { codec: selected.mux, width, height, frameRate: FPS },
     audio: sound && codec ? { codec: codec.muxer, numberOfChannels: 2, sampleRate: sound.sampleRate } : undefined,
+    firstTimestampBehavior: 'offset',
     fastStart: 'in-memory',
   });
-  if (sound && codec) await encodeSound(sound, codec.config, (chunk, meta) => muxer.addAudioChunk(chunk, meta));
+  if (sound && codec) await encodeSound(sound, codec.config, (chunk, meta) => muxer.addAudioChunk(chunk, meta), opts.signal);
   let failed: unknown = null;
   const encoder = new VideoEncoder({
-    output: (chunk, meta) => muxer.addVideoChunk(chunk, meta ?? undefined),
+    output: (chunk, meta) => { try { muxer.addVideoChunk(chunk, meta); } catch (err) { failed = err; } },
     error: (e) => (failed = e),
   });
   const players = new Map<Id, HTMLVideoElement>();
@@ -75,7 +79,8 @@ export async function renderAnimationVideo(
       for (const c of p.clips) {
         if (players.has(c.mediaId)) continue;
         const src = await mediaUrl(c.mediaId);
-        if (src) players.set(c.mediaId, await loadVideo(src));
+        if (!src) throw Error('Thiếu tệp video trong dự án.');
+        players.set(c.mediaId, await loadVideo(src));
       }
 
     const total = plans.reduce((a, p) => a + p.frames, 0);
@@ -128,6 +133,8 @@ export async function renderAnimationVideo(
       previous = finalFrame;
     }
     await encoder.flush();
+    if (failed) throw failed;
+    opts.signal?.throwIfAborted();
     muxer.finalize();
     opts.onProgress?.(total, total);
     return new Blob([target.buffer], { type: 'video/mp4' });

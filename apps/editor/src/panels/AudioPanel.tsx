@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { Soundtrack } from '../doc/types';
 import { useEditor } from '../editor/Editor';
 import { startDrag, useDoc } from '../editor/hooks';
+import { SecondsField } from '../ui/SecondsField';
+import { musicWindow } from '../io/soundtrack';
 import { formatTime, mediaUrl } from '../io/media';
 import { importSoundtrack, pickFiles } from '../io/upload';
 import { Icon } from '../ui/icons';
@@ -24,7 +26,7 @@ export default function AudioPanel() {
   return (
     <>
       {track ? (
-        <TrackCard track={track} onReplace={choose} />
+        <TrackCard key={track.mediaId} track={track} onReplace={choose} />
       ) : (
         <div
           className={`dropzone ${over ? 'is-over' : ''}`}
@@ -40,18 +42,18 @@ export default function AudioPanel() {
             if (f) await importSoundtrack(editor, f);
           }}
         >
-          <div style={{ fontWeight: 600, margin: '8px 0 2px' }}>Drop a song or a voice over</div>
+          <div style={{ fontWeight: 600, margin: '8px 0 2px' }}>Thêm nhạc hoặc lời thuyết minh</div>
           <div className="hint" style={{ marginBottom: 12 }}>
-            MP3, M4A, WAV, OGG or FLAC. It plays under every page when you present, and goes into MP4 exports.
+            Kéo tệp MP3, M4A, WAV, OGG hoặc FLAC vào đây. Âm thanh sẽ phát cùng các cảnh khi trình chiếu và xuất MP4.
           </div>
           <button className="btn btn-ink" onClick={choose}>
-            <Icon name="music" /> Choose a sound file
+            <Icon name="music" /> Chọn tệp âm thanh
           </button>
         </div>
       )}
-      <Section title="OpenTempl tones">
+      <Section title="Nhạc có sẵn">
         <p className="hint" style={{ margin: '0 0 10px' }}>
-          Four little loops OpenTempl plays itself, made on your machine when you pick one. Free to use anywhere.
+          Chọn một bản nhạc để tạo ngay trên máy.
         </p>
         <div className="tones">
           {TONES.map((t) => (
@@ -72,15 +74,15 @@ export default function AudioPanel() {
               <ToneMark id={t.id} />
               <span>
                 <b>{t.name}</b>
-                <i>{busy === t.id ? 'Playing it into a file' : t.note}</i>
+                <i>{busy === t.id ? 'Đang tạo nhạc…' : t.note}</i>
               </span>
             </button>
           ))}
         </div>
       </Section>
-      <Section title="How it mixes">
+      <Section title="Phối âm">
         <p className="hint" style={{ margin: 0 }}>
-          The soundtrack starts on page one and loops if the design runs longer. Sound from video clips plays on top. Use your own music or something you have the rights to.
+          Nhạc chạy xuyên các cảnh và được phối cùng tiếng của clip. Tắt phát lặp khi thêm lời thuyết minh.
         </p>
       </Section>
     </>
@@ -95,50 +97,52 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
   const wave = useRef<HTMLDivElement>(null);
   const set = (p: Partial<Soundtrack>) => editor.doc.setMeta({ soundtrack: { ...track, ...p } });
 
-  useEffect(() => () => audio.current?.pause(), []);
+  const region = musicWindow(track);
+  const [preview, setPreview] = useState(false);
   useEffect(() => {
-    if (audio.current) audio.current.volume = track.volume;
-  }, [track.volume]);
-
-  const play = async () => {
-    if (playing) {
-      audio.current?.pause();
+    if (!preview) return;
+    let live = true;
+    let frame = 0;
+    const a = new Audio();
+    audio.current = a;
+    const tick = () => {
+      if (!live) return;
+      if (a.ended || a.currentTime >= region.end) { setPreview(false); return; }
+      setHead(a.currentTime);
+      frame = requestAnimationFrame(tick);
+    };
+    void mediaUrl(track.mediaId).then(async url => {
+      if (!live) return;
+      if (!url) throw Error();
+      a.src = url;
+      a.currentTime = region.start;
+      await a.play();
+      if (live) { setPlaying(true); tick(); }
+    }).catch(() => { if (live) { setPreview(false); editor.toast('Không mở được tệp âm thanh.'); } });
+    return () => {
+      live = false;
+      cancelAnimationFrame(frame);
+      a.pause();
+      a.removeAttribute('src');
+      a.load();
+      audio.current = null;
       setPlaying(false);
       setHead(null);
-      return;
-    }
-    const src = await mediaUrl(track.mediaId);
-    if (!src) return editor.toast('This sound file is not on this device');
-    const a = audio.current ?? new Audio();
-    audio.current = a;
-    a.src = src;
-    a.volume = track.volume;
-    a.currentTime = track.trimStart;
-    await a.play().catch(() => {});
-    setPlaying(true);
-    const tick = () => {
-      if (a.paused) {
-        setPlaying(false);
-        setHead(null);
-        return;
-      }
-      setHead(a.currentTime);
-      requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
-  };
+  }, [preview, track.mediaId, region.start, region.end, editor]);
+  useEffect(() => { if (audio.current) audio.current.volume = track.volume; }, [preview, track.volume, region.start, region.end]);
 
   const onTrim = (e: React.PointerEvent) => {
     e.preventDefault();
     const r = wave.current!.getBoundingClientRect();
-    const at = (x: number) => Math.max(0, Math.min(track.duration - 1, ((x - r.left) / r.width) * track.duration));
+    const at = (x: number) => Math.max(0, Math.min(Math.max(0, region.end - 0.1), ((x - r.left) / r.width) * track.duration));
     let t = at(e.clientX);
-    set({ trimStart: round(t) });
+    set({ trimStart: Math.min(round(t), Math.max(0,region.end-0.1)) });
     startDrag(
       e,
       (ev) => {
         t = at(ev.clientX);
-        set({ trimStart: round(t) });
+        set({ trimStart: Math.min(round(t), Math.max(0,region.end-0.1)) });
       },
       () => {
         if (audio.current && playing) audio.current.currentTime = t;
@@ -152,7 +156,7 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
   return (
     <div className="track">
       <div className="track-head">
-        <button className="track-play" onClick={play} title={playing ? 'Pause' : 'Play from the start point'}>
+        <button className="track-play" onClick={() => setPreview(v => !v)} title={playing ? 'Dừng nghe thử' : 'Nghe thử đoạn đã chọn'}>
           <Icon name={playing ? 'pause' : 'play'} />
         </button>
         <div style={{ minWidth: 0, flex: 1 }}>
@@ -160,33 +164,40 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
             {track.name}
           </div>
           <div className="hint" style={{ margin: 0 }}>
-            Starts at {formatTime(track.trimStart)} of {formatTime(track.duration)}
+            {formatTime(region.start)} – {formatTime(region.end)} / {formatTime(track.duration)}
           </div>
         </div>
       </div>
-      <div className="track-wave" ref={wave} onPointerDown={onTrim} title="Drag to choose where the music starts">
+      <div className="track-wave" ref={wave} onPointerDown={onTrim} title="Kéo để chọn điểm bắt đầu">
         <svg viewBox={`0 0 ${n} 100`} preserveAspectRatio="none" aria-hidden="true">
           {track.peaks.map((p, i) => {
             const h = Math.max(4, p * 96);
-            return <rect key={i} x={i + 0.18} y={50 - h / 2} width={0.64} height={h} rx={0.3} className={(i / n) * 100 < cut ? 'is-cut' : ''} />;
+            return <rect key={i} x={i + 0.18} y={50 - h / 2} width={0.64} height={h} rx={0.3} className={(i / n) * 100 < cut || (i/n)*track.duration >= region.end ? 'is-cut' : ''} />;
           })}
         </svg>
-        <span className="track-cut" style={{ left: `${cut}%` }} />
+        <span className="track-cut" style={{ left: `${cut}%` }} /><span className="track-cut" style={{ left: `${region.end/track.duration*100}%` }} />
         {head !== null ? <span className="track-head-line" style={{ left: `${(head / track.duration) * 100}%` }} /> : null}
       </div>
-      <div className="label" style={{ marginTop: 14 }}>
-        Volume
+      <div className="audio-bounds">
+        <SecondsField label="Bắt đầu (giây)" value={region.start} min={0} max={Math.max(0,region.end-0.1)} onChange={trimStart => set({trimStart})}/>
+        <SecondsField label="Kết thúc (giây)" value={region.end} min={Math.min(track.duration,region.start+0.1)} max={track.duration} onChange={trimEnd => set({trimEnd})}/>
       </div>
-      <Slider value={Math.round(track.volume * 100)} min={0} max={100} unit="%" onChange={(v) => set({ volume: v / 100 })} />
+      <div className="row-between"><span className="label">Phát lặp đoạn đã chọn</span>
+        <button className={`switch ${track.loop !== false ? 'is-on' : ''}`} aria-label="Phát lặp đoạn đã chọn" aria-pressed={track.loop !== false} onClick={() => set({loop:track.loop === false})}/>
+      </div>
+      <div className="label" style={{ marginTop: 14 }}>
+        Âm lượng
+      </div>
+      <Slider label="Âm lượng nhạc" value={Math.round(track.volume * 100)} min={0} max={100} unit="%" onChange={(v) => set({ volume: v / 100 })} />
       <div className="row-between" style={{ margin: '4px 0 14px' }}>
         <span className="label" style={{ margin: 0 }}>
-          Fade out at the end
+          Nhỏ dần ở cuối
         </span>
-        <button className={`switch ${track.fadeOut ? 'is-on' : ''}`} onClick={() => set({ fadeOut: !track.fadeOut })} aria-label="Fade out at the end" />
+        <button className={`switch ${track.fadeOut ? 'is-on' : ''}`} onClick={() => set({ fadeOut: !track.fadeOut })} aria-pressed={track.fadeOut} aria-label="Nhỏ dần ở cuối" />
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
         <button className="btn btn-outline" onClick={onReplace}>
-          <Icon name="upload" /> Replace
+          <Icon name="upload" /> Thay tệp
         </button>
         <button
           className="btn btn-outline"
@@ -195,7 +206,7 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
             editor.doc.setMeta({ soundtrack: null });
           }}
         >
-          <Icon name="trash" /> Remove
+          <Icon name="trash" /> Gỡ nhạc
         </button>
       </div>
     </div>

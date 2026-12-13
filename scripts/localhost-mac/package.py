@@ -23,7 +23,7 @@ def add_executable(bundle, source, destination):
         shutil.copyfileobj(data, entry)
 
 
-def package(output):
+def package(output, video_example=None):
     web = DIST / "app"
     if web in output.parents:
         raise SystemExit("Chọn nơi lưu ZIP bên ngoài dist/app.")
@@ -41,6 +41,10 @@ def package(output):
             for name in ("Chay_Web.py", "BAT_DAU.txt"):
                 bundle.write(SOURCE / name, f"{PREFIX}/{name}")
             bundle.write(SOURCE / "AI_Sales_2027.takidesign", f"{PREFIX}/Vi_du/AI_Sales_2027.takidesign")
+            if video_example:
+                for suffix in (".mp4", ".takidesign"):
+                    file = video_example / ("TAKI_AI_Sales_Ba_Canh" + suffix)
+                    bundle.write(file, f"{PREFIX}/Vi_du/{file.name}")
             for arch in ("arm64", "amd64"):
                 binary = staging / f"server-{arch}"
                 env = dict(os.environ, GOOS="darwin", GOARCH=arch, CGO_ENABLED="0", GO111MODULE="off")
@@ -62,4 +66,6 @@ def package(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", nargs="?", type=Path, default=DIST / "TAKI_Design_Localhost_Mac.zip")
-    package(parser.parse_args().output.resolve())
+    parser.add_argument("--video-example", type=Path, help="Thư mục chứa dự án ba cảnh và MP4 đã kiểm thử")
+    args = parser.parse_args()
+    package(args.output.resolve(), args.video_example)

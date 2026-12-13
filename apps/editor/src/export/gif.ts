@@ -2,6 +2,7 @@
 import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import type { DesignDoc } from '../doc/design';
 import type { DesignSnapshot, Id } from '../doc/types';
+import { sceneSeconds } from '../io/soundtrack';
 import { pageAnimationLength } from '../render/animate';
 import { pageSvg, rasterize } from './render';
 
@@ -23,22 +24,24 @@ export async function renderGif(
   const plans = pageIds.map((id) => {
     const page = snap.pages[id];
     const animLen = pageAnimationLength(page.elementIds.map((e) => snap.elements[e]?.anim));
-    return { id, animLen, hold: Math.max(page.duration * 1000, animLen + 600) };
+    const hold = Math.max(10, Math.round(sceneSeconds(page.duration) * 100) * 10);
+    const frames = Math.min(Math.ceil(hold / 1000 * FPS), Math.ceil(animLen / 1000 * FPS) + 1);
+    return { id, hold, frames };
   });
-  const total = plans.reduce((a, p) => a + Math.ceil((Math.min(p.animLen, p.hold) / 1000) * FPS) + 1, 0);
+  const total = plans.reduce((a, p) => a + p.frames, 0);
   let n = 0;
   for (const plan of plans) {
-    const frames = Math.ceil((plan.animLen / 1000) * FPS);
-    for (let f = 0; f <= frames; f++) {
+    for (let f = 0; f < plan.frames; f++) {
       opts.signal?.throwIfAborted();
-      const t = f === frames ? plan.animLen + 100 : (f / FPS) * 1000;
+      const t = Math.round(f * 100 / FPS) * 10;
       const svg = await pageSvg(doc, snap, plan.id, { time: t, idPrefix: `g${n}-` });
       const canvas = await rasterize(svg, snap.meta.width, snap.meta.height, scale, '#FFFFFF');
       const data = canvas.getContext('2d')!.getImageData(0, 0, width, height).data;
       const palette = quantize(data, 256);
       const index = applyPalette(data, palette);
       // The last frame of a page holds for the rest of its duration.
-      const delay = f === frames ? Math.max(100, plan.hold - plan.animLen) : 1000 / FPS;
+      const next = f === plan.frames - 1 ? plan.hold : Math.round((f + 1) * 100 / FPS) * 10;
+      const delay = next - t;
       gif.writeFrame(index, width, height, { palette, delay, repeat: opts.loop === false ? -1 : 0 });
       n++;
       opts.onProgress?.(n, total);

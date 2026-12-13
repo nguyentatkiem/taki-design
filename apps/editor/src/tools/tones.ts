@@ -12,10 +12,10 @@ export interface Tone {
 }
 
 export const TONES: Tone[] = [
-  { id: 'lantern', name: 'Lantern', note: 'Slow warm chords', bpm: 72, parts: ['pad', 'bass'] },
-  { id: 'tram', name: 'Tram', note: 'A bright little arpeggio', bpm: 96, parts: ['pad', 'arp', 'bass'] },
-  { id: 'kettle', name: 'Kettle', note: 'Dusty bass and brushes', bpm: 84, parts: ['pump', 'bass', 'ticks'] },
-  { id: 'skerry', name: 'Skerry', note: 'Bells over the water', bpm: 66, parts: ['pad', 'bells'] },
+  { id: 'lantern', name: 'Lantern', note: 'Hợp âm chậm, ấm', bpm: 72, parts: ['pad', 'bass'] },
+  { id: 'tram', name: 'Tram', note: 'Giai điệu rải sáng', bpm: 96, parts: ['pad', 'arp', 'bass'] },
+  { id: 'kettle', name: 'Kettle', note: 'Tiếng bass và chổi trống', bpm: 84, parts: ['pump', 'bass', 'ticks'] },
+  { id: 'skerry', name: 'Skerry', note: 'Tiếng chuông ngân', bpm: 66, parts: ['pad', 'bells'] },
 ];
 
 const SR = 48000;

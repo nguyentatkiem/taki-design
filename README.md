@@ -1,6 +1,12 @@
-# TAKI DESIGN · Phiên bản nội bộ 1.9
+# TAKI DESIGN · Phiên bản nội bộ 2.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Video và âm thanh trong bản 2.0
+
+Trong trình sửa, mở **Dòng thời gian** để chọn cảnh, chỉnh số giây hoặc kéo mép phải. Mở **Âm thanh** để chọn nhạc trên máy, bản thu giọng nói hoặc một trong bốn bản nhạc có sẵn. Đặt điểm đầu, điểm cuối, âm lượng, phát lặp và nhỏ dần. Nhấn nút phát trên dòng thời gian để xem từ cảnh đang chọn.
+
+Chọn **Xuất ảnh → Xuất MP4 hoặc GIF → Tải MP4**. Có thể xuất tất cả các trang hiện hoặc riêng một trang, có tiếng hoặc tắt tiếng. Khi xuất riêng một cảnh, nhạc bắt đầu đúng vị trí của cảnh trong thiết kế. Tệp dự án mang theo âm thanh khi chuyển sang máy khác. MP4 dùng bộ mã hóa có sẵn của trình duyệt.
 
 ## Trợ lý thiết kế qua MCP trong bản 1.9
 

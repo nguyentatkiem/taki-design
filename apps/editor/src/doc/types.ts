@@ -367,6 +367,8 @@ export interface Soundtrack {
   mime: string;
   duration: number; // seconds
   trimStart: number;
+  trimEnd?: number;
+  loop?: boolean; // Earlier files looped to the end of the recording.
   volume: number; // 0..1
   fadeOut: boolean;
   peaks: number[]; // waveform, 0..1, for drawing without decoding

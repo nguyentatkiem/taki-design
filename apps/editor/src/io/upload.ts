@@ -111,7 +111,7 @@ const PEAKS = 160;
 
 // A song or voice over becomes the design's soundtrack (one per design).
 export async function importSoundtrack(editor: Editor, file: File) {
-  if (file.size > MAX_VIDEO) return editor.toast(`${file.name} is over 500 MB`);
+  if (file.size > MAX_VIDEO) return editor.toast(`${file.name} vượt quá 500 MB`);
   try {
     const ctx = new OfflineAudioContext(1, 1, 44100);
     const buf = await ctx.decodeAudioData(await file.arrayBuffer());
@@ -140,9 +140,9 @@ export async function importSoundtrack(editor: Editor, file: File) {
       },
     });
     editor.ui.set({ panel: 'audio' });
-    editor.toast(`${file.name} now plays under the design`);
+    editor.toast(`${file.name} đã được thêm vào thiết kế`);
   } catch {
-    editor.toast(`Could not read ${file.name} as sound`);
+    editor.toast(`Không đọc được tệp âm thanh ${file.name}`);
   }
 }
 

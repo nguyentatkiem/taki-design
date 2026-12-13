@@ -5,6 +5,8 @@ import { clipLength, formatTime } from '../io/media';
 import { pageAnimationLength } from '../render/animate';
 import { PageView } from '../render/PageView';
 import { RenderContext, type RenderEnv } from '../render/RenderContext';
+import { musicWindow, sceneSeconds } from '../io/soundtrack';
+import { SecondsField } from '../ui/SecondsField';
 import { Icon } from '../ui/icons';
 
 // The design as a video: each page is a block as long as it plays, with its
@@ -28,17 +30,20 @@ export function Timeline() {
   );
 
   const shown = order.filter((id) => pages[id] && !pages[id].hidden);
-  const length = (id: string) => (live?.id === id ? live.d : pages[id].duration);
+  const length = (id: string) => (live?.id === id ? live.d : sceneSeconds(pages[id].duration));
   const total = shown.reduce((a, id) => a + length(id), 0);
   const thumbH = 44;
   const thumbW = (meta.width / meta.height) * thumbH;
   const track_ = meta.soundtrack;
-  const peaks = track_ ? track_.peaks.slice(Math.floor((track_.trimStart / track_.duration) * track_.peaks.length)) : [];
+  const region = track_ ? musicWindow(track_) : null;
+  const peaks = track_ && region ? track_.peaks.slice(Math.floor(region.start / track_.duration * track_.peaks.length),
+    Math.ceil(region.end / track_.duration * track_.peaks.length)) : [];
+  const soundWidth = (track_?.loop === false ? Math.min(total, region?.length ?? 0) : total) * pps;
 
   const retime = (id: string) => (e: React.PointerEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const d0 = pages[id].duration;
+    const d0 = sceneSeconds(pages[id].duration);
     let d = d0;
     startDrag(
       e,
@@ -68,19 +73,20 @@ export function Timeline() {
       <div className="tl-head">
         <button
           className="track-play"
-          title="Play from this page"
+          disabled={!shown.length} title="Phát từ cảnh đang chọn"
           onClick={() => editor.ui.set({ presenting: true, presentAuto: true, presentStart: Math.max(0, shown.indexOf(active ?? '')) })}
         >
           <Icon name="play" />
         </button>
         <span className="tl-total">
-          {shown.length} {shown.length === 1 ? 'page' : 'pages'} · {formatTime(total)}
+          {shown.length} cảnh · {Number.isInteger(total) ? formatTime(total) : total.toLocaleString('vi-VN',{maximumFractionDigits:2})+' s'}
         </span>
+        {active && shown.includes(active) && <SecondsField key={active} label="Thời lượng cảnh (giây)" min={0.5} value={length(active)} onChange={duration => editor.doc.updatePage(active, { duration })}/>}
         <div style={{ flex: 1 }} />
         <span className="hint" style={{ margin: 0 }}>
-          Drag the end of a page to change how long it plays
+          Kéo mép phải để đổi thời lượng
         </span>
-        <input type="range" min={12} max={120} value={pps} onChange={(e) => setPps(+e.target.value)} aria-label="Timeline zoom" style={{ width: 110, ['--fill' as string]: `${((pps - 12) / 108) * 100}%` }} />
+        <input type="range" min={12} max={120} value={pps} onChange={(e) => setPps(+e.target.value)} aria-label="Thu phóng dòng thời gian" style={{ width: 110, ['--fill' as string]: `${((pps - 12) / 108) * 100}%` }} />
       </div>
       <div className="tl-scroll">
         <div className="tl-track" ref={track} style={{ width: Math.max(total * pps + 40, 200) }}>
@@ -96,8 +102,10 @@ export function Timeline() {
                   key={id}
                   className={`tl-page ${id === active ? 'is-on' : ''}`}
                   style={{ left, width: d * pps }}
-                  onClick={() => editor.ui.set({ activePageId: id, selection: [] })}
-                  title={`Page ${order.indexOf(id) + 1}, ${d.toFixed(1)} s`}
+                  role="button" tabIndex={0} aria-label={`Chọn cảnh ${i+1}`} aria-pressed={active === id}
+                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); editor.setActivePage(id); } }}
+                  onClick={() => editor.setActivePage(id)}
+                  title={`Cảnh ${order.indexOf(id) + 1}, ${d.toFixed(1)} s`}
                 >
                   <div className="tl-thumb" style={{ width: Math.min(thumbW, d * pps - 10), height: thumbH }}>
                     <PageView page={pages[id]} elements={elements} width={meta.width} height={meta.height} displayWidth={thumbW} displayHeight={thumbH} />
@@ -107,19 +115,20 @@ export function Timeline() {
                     {clips ? <Icon name="video" size={12} /> : null}
                     <b>{d.toFixed(1)} s</b>
                   </span>
-                  {min > d + 0.05 ? <span className="tl-short" style={{ left: d * pps - 3 }} title={`Its animations and clips need ${min.toFixed(1)} s`} /> : null}
-                  {i > 0 && pages[id].transition !== 'none' ? <span className="tl-seam" title={`${pages[id].transition} transition`} /> : null}
+                  {min > d + 0.05 ? <span className="tl-short" style={{ left: d * pps - 3 }} title={`Chuyển động và clip dài ${min.toFixed(1)} s`} /> : null}
+                  {i > 0 && pages[id].transition !== 'none' ? <span className="tl-seam" title={`Chuyển cảnh ${pages[id].transition}`} /> : null}
                   <span className="tl-grip" onPointerDown={retime(id)} />
                 </div>
               );
             })}
           </RenderContext.Provider>
           {track_ ? (
-            <div className="tl-sound" style={{ width: total * pps }} title={track_.name}>
-              <svg viewBox={`0 0 ${Math.max(1, peaks.length)} 100`} preserveAspectRatio="none" style={{ width: ((track_.duration - track_.trimStart) / Math.max(0.1, total)) * 100 + '%' }}>
-                {peaks.map((p, i) => (
-                  <rect key={i} x={i + 0.2} y={50 - Math.max(3, p * 90) / 2} width={0.6} height={Math.max(3, p * 90)} />
-                ))}
+            <div className="tl-sound" style={{ width: soundWidth }} title={track_.name}>
+              <svg width="100%" aria-hidden="true">
+                <defs><pattern id="timeline-peaks" patternUnits="userSpaceOnUse" width={Math.max(1,(region?.length ?? 0)*pps)} height="26" viewBox={`0 0 ${Math.max(1,peaks.length)} 100`} preserveAspectRatio="none">
+                  {peaks.map((p,i) => <rect key={i} x={i} y={50-Math.max(3,p*90)/2} width={0.68} height={Math.max(3,p*90)} />)}
+                </pattern></defs>
+                <rect width="100%" height="26" fill="url(#timeline-peaks)"/>
               </svg>
               <span>
                 <Icon name="music" size={12} /> {track_.name}

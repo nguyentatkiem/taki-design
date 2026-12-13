@@ -1,4 +1,5 @@
 import type { DesignSnapshot, Id, VideoElement } from '../doc/types';
+import { playMusic, sceneStart } from '../io/soundtrack';
 import { clipLength, getMedia } from '../io/media';
 
 // The sound of an exported video: the design's soundtrack underneath, then
@@ -22,7 +23,7 @@ export async function mixSound(snap: DesignSnapshot, spans: PageSpan[]): Promise
     }
   }
   const track = snap.meta.soundtrack;
-  if (!clips.length && !track) return null;
+  if (!clips.length && (!track || track.volume <= 0)) return null;
   const total = spans.reduce((a, s) => Math.max(a, s.start + s.length), 0);
   const ctx = new OfflineAudioContext(2, Math.ceil(total * SAMPLE_RATE), SAMPLE_RATE);
   const decoded = new Map<Id, AudioBuffer | null>();
@@ -30,23 +31,23 @@ export async function mixSound(snap: DesignSnapshot, spans: PageSpan[]): Promise
 
   if (track && track.volume > 0) {
     const blob = await getMedia(track.mediaId);
-    const buf = blob ? await ctx.decodeAudioData(await blob.arrayBuffer()).catch(() => null) : null;
-    if (buf) {
-      any = true;
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-      src.loopStart = track.trimStart;
-      src.loopEnd = buf.duration;
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(track.volume, 0);
-      if (track.fadeOut && total > 3) {
-        gain.gain.setValueAtTime(track.volume, total - 2);
-        gain.gain.linearRampToValueAtTime(0, total);
-      }
-      src.connect(gain).connect(ctx.destination);
-      src.start(0, track.trimStart);
-      src.stop(total);
+    if (!blob) throw Error('Thiếu tệp nhạc. Hãy chọn lại tệp trong mục Âm thanh.');
+    const buf = await ctx.decodeAudioData(await blob.arrayBuffer()).catch(() => {
+      throw Error('Không đọc được nhạc trong dự án. Hãy thay tệp âm thanh.');
+    });
+    const projectEnd = sceneStart(snap);
+    // Keep adjacent scenes on one source. A jump in the selection seeks the music.
+    const sections: { position: number; start: number; length: number }[] = [];
+    for (const span of spans) {
+      const position = sceneStart(snap, span.id);
+      const last = sections[sections.length - 1];
+      if (last && Math.abs(last.position + last.length - position) < 1 / 30)
+        last.length += span.length;
+      else sections.push({ position, start: span.start, length: span.length });
+    }
+    for (const section of sections) {
+      const end = Math.max(projectEnd, section.position + section.length);
+      if (playMusic(ctx, buf, track, section.position, end, section.length, section.start)) any = true;
     }
   }
   for (const { el, span } of clips) {
@@ -92,23 +93,37 @@ export async function pickAudioCodec(): Promise<{ muxer: 'aac' | 'opus'; config:
   return null;
 }
 
-export async function encodeSound(buffer: AudioBuffer, config: AudioEncoderConfig, onChunk: (c: EncodedAudioChunk, m?: EncodedAudioChunkMetadata) => void) {
+export async function encodeSound(buffer: AudioBuffer, config: AudioEncoderConfig, onChunk: (c: EncodedAudioChunk, m?: EncodedAudioChunkMetadata) => void, signal?: AbortSignal) {
   let failed: unknown = null;
-  const enc = new AudioEncoder({ output: onChunk, error: (e) => (failed = e) });
-  enc.configure(config);
-  const block = 4096;
-  const left = buffer.getChannelData(0);
-  const right = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : left;
-  for (let i = 0; i < buffer.length; i += block) {
+  const enc = new AudioEncoder({
+    output: (chunk, meta) => { try { onChunk(chunk, meta); } catch (err) { failed = err; } },
+    error: err => { failed = err; },
+  });
+  try {
+    enc.configure(config);
+    const block = 4096;
+    const left = buffer.getChannelData(0);
+    const right = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : left;
+    for (let i = 0; i < buffer.length; i += block) {
+      signal?.throwIfAborted();
+      if (failed) throw failed;
+      const n = Math.min(block, buffer.length - i);
+      const planes = new Float32Array(n * 2);
+      planes.set(left.subarray(i, i + n), 0);
+      planes.set(right.subarray(i, i + n), n);
+      const data = new AudioData({ format: 'f32-planar', sampleRate: SAMPLE_RATE, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round((i / SAMPLE_RATE) * 1e6), data: planes });
+      enc.encode(data);
+      data.close();
+      // Flushing midstream can pad an Opus packet past the next input timestamp.
+      while (enc.encodeQueueSize > 16) {
+        signal?.throwIfAborted();
+        if (failed) throw failed;
+        await new Promise(resolve => setTimeout(resolve, 2));
+      }
+    }
+    await enc.flush();
     if (failed) throw failed;
-    const n = Math.min(block, buffer.length - i);
-    const planes = new Float32Array(n * 2);
-    planes.set(left.subarray(i, i + n), 0);
-    planes.set(right.subarray(i, i + n), n);
-    const data = new AudioData({ format: 'f32-planar', sampleRate: SAMPLE_RATE, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round((i / SAMPLE_RATE) * 1e6), data: planes });
-    enc.encode(data);
-    data.close();
+  } finally {
+    if (enc.state !== 'closed') enc.close();
   }
-  await enc.flush();
-  enc.close();
 }
