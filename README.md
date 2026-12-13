@@ -107,6 +107,10 @@ Mở địa chỉ hiện trên màn hình. Khi phát triển giao diện, dùng 
 
 Để chạy lại kiểm thử giao diện cho 30 mẫu, cài Python với `python3 -m pip install playwright Pillow`, tải Chromium bằng `python3 -m playwright install chromium`, build web rồi chạy `python3 qa/pilot-browser.py`. Dữ liệu thử ghi trong thư mục `qa-output` của tiến trình. Có thể chỉ định Chromium có sẵn qua `PLAYWRIGHT_CHROMIUM_EXECUTABLE`.
 
+### Gói localhost cho Mac
+
+Sau khi chạy `npm run build`, dùng `python3 scripts/localhost-mac/package.py` để tạo `dist/TAKI_Design_Localhost_Mac.zip`. Máy đóng gói cần Go 1.24 trở lên. Người dùng giải nén rồi nhấp đúp **Mo_TAKI.command** để mở [TAKI DESIGN trên máy](http://127.0.0.1:4187/). Gói bao gồm trình khởi chạy cho Apple Silicon và Intel, không cần cài công cụ lập trình trên máy dùng thử.
+
 ## Các điểm tích hợp
 
 | Vị trí | Vai trò |
