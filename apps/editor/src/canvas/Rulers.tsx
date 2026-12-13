@@ -146,9 +146,9 @@ export function Rulers() {
 
   return (
     <>
-      <canvas ref={top} className="ruler ruler-top" onPointerDown={startGuide('y')} title="Drag down to add a guide" />
-      <canvas ref={left} className="ruler ruler-left" onPointerDown={startGuide('x')} title="Drag right to add a guide" />
-      <button className="ruler-corner" title="Clear guides on this page" onClick={() => active && editor.ui.set({ pageGuides: { ...editor.state.pageGuides, [active]: { x: [], y: [] } } })} />
+      <canvas ref={top} className="ruler ruler-top" onPointerDown={startGuide('y')} title="Kéo xuống để thêm đường ngang" />
+      <canvas ref={left} className="ruler ruler-left" onPointerDown={startGuide('x')} title="Kéo sang phải để thêm đường dọc" />
+      <button className="ruler-corner" title="Xóa đường gióng trên trang" onClick={() => active && editor.ui.set({ pageGuides: { ...editor.state.pageGuides, [active]: { x: [], y: [] } } })} />
     </>
   );
 }

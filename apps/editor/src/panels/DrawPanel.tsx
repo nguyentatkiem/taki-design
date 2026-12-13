@@ -8,11 +8,11 @@ import { useBrand } from './brand';
 import { COBALT } from '../doc/colors';
 
 const TOOLS: { id: DrawSettings['tool']; label: string; icon: string }[] = [
-  { id: 'pen', label: 'Pen', icon: 'pen' },
-  { id: 'marker', label: 'Marker', icon: 'marker' },
-  { id: 'highlighter', label: 'Highlighter', icon: 'highlighter' },
-  { id: 'glow', label: 'Glow pen', icon: 'glow' },
-  { id: 'eraser', label: 'Eraser', icon: 'eraser' },
+  { id: 'pen', label: 'Bút', icon: 'pen' },
+  { id: 'marker', label: 'Dạ', icon: 'marker' },
+  { id: 'highlighter', label: 'Nhớ', icon: 'highlighter' },
+  { id: 'glow', label: 'Sáng', icon: 'glow' },
+  { id: 'eraser', label: 'Tẩy', icon: 'eraser' },
 ];
 const COLORS = ['#0B0B0D', '#FFFFFF', COBALT, '#0AA0FF', '#FF4B39', '#FF3C8E', '#FFE600', '#3EDD8A', '#9AA2EA', '#7B5CFF', '#FF9F1A', '#8A8A96', '#123B2C', '#F3E2C7'];
 
@@ -44,15 +44,15 @@ export default function DrawPanel() {
       </div>
       {draw.tool !== 'eraser' ? (
         <>
-          <Section title="Ink">
+          <Section title="Màu mực">
             <div className="swatches">
               {[...new Set([...brand.colors, ...COLORS])].slice(0, 21).map((c) => (
                 <button key={c} className={`swatch ${draw.color === c ? 'is-on' : ''}`} style={{ background: c }} onClick={() => set({ color: c })} />
               ))}
             </div>
           </Section>
-          <Section title="Weight">
-            <Slider value={draw.width} min={1} max={60} onChange={(width) => set({ width })} />
+          <Section title="Độ dày">
+            <Slider label="Độ dày" value={draw.width} min={1} max={60} onChange={(width) => set({ width })} />
             <div style={{ height: 48, display: 'grid', placeItems: 'center', background: 'var(--paper)', borderRadius: 12 }}>
               <svg width="220" height="40" viewBox="0 0 220 40">
                 <path
@@ -68,11 +68,11 @@ export default function DrawPanel() {
           </Section>
         </>
       ) : (
-        <p className="hint">Drag over drawings to erase them. Other elements stay put.</p>
+        <p className="hint">Kéo qua nét vẽ để xóa.</p>
       )}
-      <Section title="Tips">
+      <Section title="Mẹo">
         <p className="hint" style={{ margin: 0 }}>
-          Every stroke becomes its own element you can move, recolour or animate. Press <kbd>Esc</kbd> to stop drawing.
+          Mỗi nét vẽ là một lớp riêng. Nhấn <kbd>Esc</kbd> để dừng vẽ.
         </p>
       </Section>
     </>

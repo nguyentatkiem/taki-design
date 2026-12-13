@@ -43,7 +43,7 @@ export function PageStrip() {
               setDrag(null);
             }}
             onDragEnd={() => setDrag(null)}
-            onClick={() => editor.ui.set({ activePageId: id, selection: [] })}
+            onClick={() => editor.setActivePage(id)}
           >
             {pages[id] ? <PageView page={pages[id]} elements={elements} width={meta.width} height={meta.height} displayWidth={w} displayHeight={h} /> : null}
             <span className="n">{i + 1}</span>

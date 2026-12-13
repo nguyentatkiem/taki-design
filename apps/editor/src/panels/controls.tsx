@@ -6,6 +6,7 @@ export function Slider({
   value,
   min,
   max,
+  label,
   step = 1,
   unit,
   onChange,
@@ -13,6 +14,7 @@ export function Slider({
   value: number;
   min: number;
   max: number;
+  label?: string;
   step?: number;
   unit?: string;
   onChange: (v: number) => void;
@@ -23,7 +25,7 @@ export function Slider({
   return (
     <div className="slider-row">
       <input
-        type="range"
+        type="range" aria-label={label}
         min={min}
         max={max}
         step={step}
@@ -47,7 +49,8 @@ export function Slider({
             onChange(Math.max(min, Math.min(max, Math.round((value + d) * 1000) / 1000)));
           }
         }}
-        aria-label="Value"
+        onBlur={() => setText(String(Math.round(value * 100) / 100))}
+        aria-label={label ? 'Giá trị ' + label : 'Giá trị'}
       />
     </div>
   );

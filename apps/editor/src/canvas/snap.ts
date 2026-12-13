@@ -55,8 +55,8 @@ export type Targets = ReturnType<typeof collectTargets>;
 
 export function snapBox(box: Rect, t: Targets, threshold: number, axes: { x?: boolean; y?: boolean } = { x: true, y: true }): SnapResult {
   const guides: Guide[] = [];
-  let dx = 0;
-  let dy = 0;
+  let dx = 0, dy = 0;
+  let alignedX = false, alignedY = false;
 
   const best = (edges: number[], targets: Target[]) => {
     let hit: { d: number; target: Target; edge: number } | null = null;
@@ -70,18 +70,18 @@ export function snapBox(box: Rect, t: Targets, threshold: number, axes: { x?: bo
 
   if (axes.x !== false) {
     const hx = best([box.x, box.x + box.w / 2, box.x + box.w], t.xs);
-    if (hx) dx = hx.d;
+    if (hx) { dx = hx.d; alignedX = true; }
   }
   if (axes.y !== false) {
     const hy = best([box.y, box.y + box.h / 2, box.y + box.h], t.ys);
-    if (hy) dy = hy.d;
+    if (hy) { dy = hy.d; alignedY = true; }
   }
 
   // Equal spacing: if the box sits between two neighbours on an axis, snap so
   // the gaps match, and also match an existing gap between other neighbours.
   const gap = equalGap(box, t.boxes, threshold);
-  if (gap.dx !== null && (dx === 0 || Math.abs(gap.dx) < Math.abs(dx))) dx = gap.dx;
-  if (gap.dy !== null && (dy === 0 || Math.abs(gap.dy) < Math.abs(dy))) dy = gap.dy;
+  if (axes.x !== false && gap.dx !== null && (!alignedX || Math.abs(gap.dx) < Math.abs(dx))) dx = gap.dx;
+  if (axes.y !== false && gap.dy !== null && (!alignedY || Math.abs(gap.dy) < Math.abs(dy))) dy = gap.dy;
 
   const moved = { x: box.x + dx, y: box.y + dy, w: box.w, h: box.h };
   // Draw every guide that now lines up exactly.

@@ -7,3 +7,4 @@ import './taki/catalog-02.css'
 createRoot(document.getElementById('root')!).render(<App />)
 
 import './taki/projects-03.css'
+import './taki/studio.css'

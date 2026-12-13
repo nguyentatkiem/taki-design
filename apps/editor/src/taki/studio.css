@@ -1,0 +1,118 @@
+/* TAKI DESIGN · Trình biên tập */
+.tk-editor {
+  --bar-size: 50px;
+  --panel: 312px;
+  --cobalt: #1756f5;
+  --cobalt-soft: #edf3ff;
+  --sheet: #fff;
+  --paper: #f2f5fa;
+  --ink: #182745;
+  color: var(--ink);
+  grid-template-rows: var(--top) minmax(0,1fr);
+}
+.tk-editor button:disabled { cursor: default; opacity: .5 }
+.tk-editor button:focus-visible, .tk-editor .layer-row:focus-visible {
+  outline: 2px solid var(--cobalt); outline-offset: -2px;
+}
+.tk-editor .viewport { background: #eef2f8 }
+.tk-editor .tk-context, .tk-editor .tk-canvas-bar {
+  flex: 0 0 var(--bar-size); min-width: 0; overflow-x: auto; white-space: nowrap;
+  padding: 6px 15px; scrollbar-width: thin; gap: 6px;
+}
+.tk-editor :is(.tk-context,.tk-canvas-bar)>* { flex: none }
+.tk-context strong { margin-right: 6px; font-size: 13px }
+.tk-context button, .tk-canvas-bar button,.studio-options button,.studio-types button {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 8px; background: transparent; color: #354764; min-height: 32px;
+}
+.tk-context .studio-main,.tk-context button[aria-pressed=true],.tk-canvas-bar button[aria-pressed=true],
+.studio-options button[aria-pressed=true],.studio-locked {
+  background: #eaf1ff; color: #154ccf;
+}
+.tk-context .studio-delete { color: #b72b50 }
+.studio-tip { margin-left: auto; color: #5d6e88; font-size: 12px }
+.tk-canvas-bar select { padding: 6px; background: var(--paper); border: 0; border-radius: 6px; font-weight: 600 }
+.tk-editor :is(.tk-canvas-bar,.tk-context,.tk-rail) button:not(.tk-primary):enabled:hover,
+.tk-panel-body .tk-item:hover, .studio-options button:hover { background: #e5edfc; color: #1345b5 }
+.tk-editor .ruler-top,.tk-editor .ruler-corner { top: var(--bar-size) }
+.tk-editor .ruler-left { top: calc(var(--bar-size) + 22px); height: calc(100% - 2 * var(--bar-size) - 22px) }
+.tk-rail { padding-inline: 5px; overflow: auto; scrollbar-width: none }
+.tk-rail button { flex: none; padding: 6px 2px; line-height: 1.2 }
+.tk-panel .panel-head { padding: 14px 16px 10px; font-size: 15px }
+.tk-panel-body { gap: 12px; padding-bottom: 28px; overflow-x: hidden }
+.tk-panel-body > * { flex-shrink: 0; min-width: 0 }
+.tk-panel-body p { font-size: 12px; line-height: 1.55 }
+.tk-panel-body h4, .tk-panel-body .panel-section h3 { font-size: 13px; letter-spacing: -.01em; font-weight: 650 }
+.tk-panel-body .panel-section { margin: 5px 0 0; padding-top: 12px; border-top: 1px solid #e2e9f3 }
+.tk-panel-body .panel-section button,.studio-line button { font-size: 12px; color: #134acb; font-weight: 550 }
+.tk-panel-body .layer-row { height: 48px; font-size: 13px; gap: 6px; margin-block: 2px }
+.tk-panel-body .layer-row .icon-btn { opacity: .64 }
+.tk-panel-body .layer-row .icon-btn.is-on,.tk-panel-body .layer-row .icon-btn:hover { opacity: 1; color: #1756f5 }
+.tk-panel-body .layer-row[draggable=true], .studio-types button,.studio-shapes button,.studio-images button { cursor: grab }
+.tk-panel-body .layer-row input.num { padding: 3px; width: 100px }
+.tk-panel-body :is(.grid-2,.grid-3) { gap: 6px }
+.tk-panel-body .btn { padding-inline: 5px; gap: 4px; font-size: 12px; min-height: 34px }
+.tk-panel-body .grid-3 .btn { display: flex; flex-direction: column; height: 48px }
+.tk-panel-body .field { display: flex; min-width: 0 }
+.tk-panel-body .field input:not([type=file]) { border: 0; padding: 0; width: 100% }
+.tk-panel-body .slider-row { margin: 4px 0 0 }
+.tk-panel-body .slider-row input[type=range] { padding: 0; border: none; background: transparent; width: 100%; accent-color: #1756f5 }
+.tk-panel-body .slider-row .num { padding: 3px; font: 12px Inter,sans-serif }
+.tk-panel-body input[type=color] { padding: 3px; width: 100%; height: 34px }
+.tk-panel-body select { max-width: 100%; min-width: 0 }
+.tk-panel-body .effect-tile .face { margin: 2px }
+.tk-panel-body :is(.tk-primary,.studio-locked) { min-height: 36px; font-size: 13px; border-radius: 8px }
+.studio-types,.studio-shapes,.studio-images,.studio-list { display: grid; gap: 6px }
+.studio-list { grid-template-columns: minmax(0,1fr); max-height: 188px; overflow-y: auto; scrollbar-width: thin }
+.studio-list .tk-item { padding: 9px; min-height: 34px }
+.studio-types button { padding: 9px 12px; justify-content: space-between; font-size: 13px }
+.studio-types button:first-child { font-size: 21px; font-weight: 730; letter-spacing: -.035em }
+.studio-types button:nth-child(2) { font-size: 16px; font-weight: 560 }
+.studio-types button,.studio-shapes button,.studio-images button {
+  background: #f4f7fc; border: 1px solid #e6ecf6; border-radius: 9px; color: #233b63;
+}
+.studio-types button:hover, .studio-shapes button:hover, .studio-images button:hover {
+  color: var(--cobalt); border-color: var(--cobalt); background: #eaf1ff;
+}
+.studio-shapes { grid-template-columns: repeat(5,1fr) }
+.studio-images { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.studio-shapes button,.studio-images button { aspect-ratio: 1; overflow: hidden; padding: 0 }
+.studio-shapes button { display: grid; place-items: center; color: #35558b }
+.studio-shapes svg { width: 63%; pointer-events: none }
+.studio-images img { width: 100%; height: 100%; object-fit: cover; pointer-events: none }
+.studio-line,.studio-options { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 12px }
+.studio-line h4 { margin: 0 }
+.studio-options { padding: 3px; background: var(--paper); border-radius: 10px }
+.studio-options button { flex: 1; font-weight: 580; padding-inline: 3px }
+.studio-options button[aria-pressed=true] { box-shadow: 0 1px 4px #142c541a; background: white }
+@media(max-width:1100px) {
+  .tk-editor { --rail: 72px; --panel: 284px }
+  .tk-editor-header .tk-dim,.studio-tip { display: none }
+  .tk-editor-header { gap: 4px!important }
+  .tk-editor-header button,.tk-canvas-bar button,.tk-context button { padding-inline: 6px }
+  .tk-editor-header .tk-title { max-width: 18vw }
+  .tk-editor .tk-context,.tk-editor .tk-canvas-bar { gap: 3px; padding-inline: 8px }
+}
+@media(max-width:900px) {
+  .tk-editor-header .save-status { display: none }
+}
+@media(max-width:760px) {
+  .tk-editor { --top: 54px; --bar-size: 46px; grid-template-rows: var(--top) minmax(0,1fr) 64px; height: 100dvh }
+  .tk-editor-header { overflow-x: auto; scrollbar-width: none }
+  .tk-editor-header > * { flex: none; white-space: nowrap }
+  .tk-editor-header .tk-back,.tk-editor-header .tk-divider { display: none }
+  .tk-editor-header button { font-size: 12px }
+  .tk-editor-header .tk-title { max-width: 20vw }
+  .tk-editor-header .tk-undo { display: flex; gap: 2px }
+  .tk-editor-header .tk-undo button { font-size: 15px; padding: 5px }
+  .tk-editor-header .tk-title:empty { display:none }
+  .tk-editor-header button.tk-primary { padding: 8px }
+  .tk-editor-header .batch-open { font-size: 11px }
+  .tk-editor-header .tk-mark { margin-left: 6px }
+  .tk-rail { padding: 4px!important }
+  .tk-rail button { min-width: 65px; width: auto; padding-inline: 6px }
+  .tk-editor .panel { bottom: 64px }
+  .tk-editor .panel.is-open { height: min(49dvh,465px) }
+  .studio-shapes { grid-template-columns: repeat(6,1fr) }
+  .studio-images { grid-template-columns: repeat(4,1fr) }
+}

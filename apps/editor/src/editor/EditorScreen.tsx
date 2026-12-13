@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {Editor,EditorContext,useEditor} from './Editor'
+import {Editor,EditorContext} from './Editor'
 import {watchDocument} from '../taki/save-guard'
 import {ProjectBusy} from '../io/document-store'
 import {openDesign,duplicateDesign,type OpenDesign} from '../io/designs'
@@ -10,10 +10,11 @@ import {ContextMenu} from '../chrome/ContextMenu'
 import {Toast} from '../chrome/Toast'
 import {Present} from '../present/Present'
 import {useShortcuts} from './shortcuts'
-import {useUI,useDoc} from './hooks'
+import {useUI} from './hooks'
 import {preloadFonts} from '../fonts/fonts'
 import {startAutoVersions} from '../io/versions'
-import {EditorHeader,PilotTools,CanvasBar} from '../taki/PilotEditor'
+import {EditorHeader} from '../taki/PilotEditor'
+import {PilotTools,CanvasBar,ContextTools} from '../taki/Studio'
 
 export function EditorScreen({id}:{id:string}){
  const [locked,setLocked]=useState(false)
@@ -39,11 +40,8 @@ export function EditorScreen({id}:{id:string}){
 }
 function Layout(){
  useShortcuts()
- const editor=useEditor(),presenting=useUI(s=>s.presenting),selection=useUI(s=>s.selection),els=useDoc(s=>s.elements)
- const focused=els[selection[0]]
+ const presenting=useUI(s=>s.presenting)
  return <div className="editor tk-editor"><EditorHeader/><PilotTools/><main className="workspace">
- <div className="tk-context">{focused?<><strong>{{text:'Văn bản',image:'Hình ảnh',shape:'Hình khối',line:'Đường kẻ'}[focused.type as 'text']??'Phần tử'}</strong>
- <button onClick={()=>editor.ui.set({panel:focused.type==='text'?'text':focused.type==='image'?'photos':'position'})}>Chỉnh sửa</button>
- <button onClick={()=>editor.duplicateSelected()}>Nhân đôi</button><button onClick={()=>editor.toggleLock()}>{focused.locked?'Mở khóa':'Khóa'}</button><button disabled={focused.locked} onClick={()=>editor.deleteSelected()}>Xóa</button></>:<><strong>Trang thiết kế</strong><button onClick={()=>editor.ui.set({panel:'layers'})}>Các lớp</button><button onClick={()=>editor.ui.set({presenting:true,presentStart:0})}>Trình chiếu</button></>}</div>
+ <ContextTools/>
  <Rulers/><Viewport/><CanvasBar/></main><ContextMenu/>{presenting&&<Present/>}<Toast/></div>
 }

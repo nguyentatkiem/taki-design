@@ -35,7 +35,7 @@ export function SelectionOverlay({ pageId, zoom, toLocal }: Props) {
 
   const single = els.length === 1 ? els[0] : null;
   const grouped = els.length > 1 && els.every((e) => e.groupId && e.groupId === els[0].groupId);
-  const locked = els.every((e) => e.locked);
+  const locked = els.some((e) => e.locked);
   const box = single ? { x: single.x, y: single.y, w: single.w, h: single.h, rotation: single.rotation } : { ...unionRects(els.map((e) => aabb(e)))!, rotation: 0 };
 
   const others = () =>
@@ -253,7 +253,7 @@ export function SelectionOverlay({ pageId, zoom, toLocal }: Props) {
             <div key={h} data-overlay-control className={`handle handle-${h}`} onPointerDown={onHandle(h)} />
           ))}
         {!locked && !isLine ? (
-          <div data-overlay-control className="rotate-handle" onPointerDown={onRotate} title="Rotate">
+          <div data-overlay-control className="rotate-handle" onPointerDown={onRotate} title="Xoay">
             <Icon name="rotate" size={14} />
           </div>
         ) : null}
@@ -326,7 +326,7 @@ function QuickBar({ box, zoom, locked, lifted }: { box: { x: number; y: number; 
     const el = ref.current;
     const origin = el?.offsetParent?.getBoundingClientRect();
     if (!el || !origin) return;
-    const toolbar = document.querySelector('.ctxbar')?.getBoundingClientRect();
+    const toolbar = document.querySelector('.tk-context')?.getBoundingClientRect();
     const limit = Math.max(toolbar?.bottom ?? 0, 0) + 8;
     const top = origin.top + b.y * zoom - gap - el.offsetHeight;
     setBelow(top < limit);
@@ -341,18 +341,18 @@ function QuickBar({ box, zoom, locked, lifted }: { box: { x: number; y: number; 
       onPointerDown={(e) => e.stopPropagation()}
     >
       {locked ? (
-        <button onClick={() => editor.toggleLock()} title="Unlock">
+        <button onClick={() => editor.toggleLock()} title="Mở khóa lớp">
           <Icon name="unlock" size={15} />
         </button>
       ) : (
         <>
-          <button onClick={() => editor.duplicateSelected()} title="Duplicate (⌘D)">
+          <button onClick={() => editor.duplicateSelected()} title="Nhân đôi lớp">
             <Icon name="duplicate" size={15} />
           </button>
-          <button onClick={() => editor.toggleLock()} title="Lock">
+          <button onClick={() => editor.toggleLock()} title="Khóa lớp">
             <Icon name="lock" size={15} />
           </button>
-          <button onClick={() => editor.deleteSelected()} title="Delete">
+          <button onClick={() => editor.deleteSelected()} title="Xóa lớp">
             <Icon name="trash" size={15} />
           </button>
           <button
@@ -360,7 +360,7 @@ function QuickBar({ box, zoom, locked, lifted }: { box: { x: number; y: number; 
               const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
               window.dispatchEvent(new CustomEvent('tavla:contextmenu', { detail: { x: r.left, y: r.bottom + 6, pageId: editor.state.activePageId } }));
             }}
-            title="More"
+            title="Tùy chọn khác"
           >
             <Icon name="more" size={15} />
           </button>

@@ -17,57 +17,60 @@ export function ContextMenu() {
   const sel = editor.selected();
   const one = sel.length === 1 ? sel[0] : null;
   const close = () => setAt(null);
-  const items: MenuItem[] = sel.length
+  const items: MenuItem[] = sel.some(el=>el.locked) ? [
+    {label:'Mở khóa',icon:'unlock',onClick:()=>editor.toggleLock()},
+    {label:'Sao chép',onClick:()=>editor.copy()},
+  ] : sel.length
     ? [
-        { label: 'Copy', kbd: '⌘C', onClick: () => editor.copy() },
-        { label: 'Paste', kbd: '⌘V', onClick: () => editor.paste() },
-        { label: 'Duplicate', kbd: '⌘D', onClick: () => editor.duplicateSelected() },
-        { label: 'Copy style', kbd: '⌥⌘C', onClick: () => editor.copyStyle() },
-        { label: 'Paste style', kbd: '⌥⌘V', onClick: () => editor.pasteStyle() },
-        { label: 'Delete', icon: 'trash', kbd: '⌫', danger: true, onClick: () => editor.deleteSelected() },
+        { label: 'Sao chép', kbd: '⌘C', onClick: () => editor.copy() },
+        { label: 'Dán', kbd: '⌘V', onClick: () => editor.paste() },
+        { label: 'Nhân đôi', kbd: '⌘D', onClick: () => editor.duplicateSelected() },
+        { label: 'Sao chép kiểu', kbd: '⌥⌘C', onClick: () => editor.copyStyle() },
+        { label: 'Dán kiểu', kbd: '⌥⌘V', onClick: () => editor.pasteStyle() },
+        { label: 'Xóa', icon: 'trash', kbd: '⌫', danger: true, onClick: () => editor.deleteSelected() },
         { separator: true },
         {
-          label: 'Layer',
+          label: 'Xếp lớp',
           row: [
-            { icon: 'front', title: 'Bring to front (⌥⌘])', onClick: () => editor.reorder('front') },
-            { icon: 'forward', title: 'Bring forward (⌘])', onClick: () => editor.reorder('forward') },
-            { icon: 'backward', title: 'Send backward (⌘[)', onClick: () => editor.reorder('backward') },
-            { icon: 'back', title: 'Send to back (⌥⌘[)', onClick: () => editor.reorder('back') },
+            { icon: 'front', title: 'Đưa lên đầu', onClick: () => editor.reorder('front') },
+            { icon: 'forward', title: 'Tiến một lớp', onClick: () => editor.reorder('forward') },
+            { icon: 'backward', title: 'Lùi một lớp', onClick: () => editor.reorder('backward') },
+            { icon: 'back', title: 'Đưa xuống cuối', onClick: () => editor.reorder('back') },
           ],
         },
         { separator: true },
         sel.length > 1
           ? editor.isGrouped()
-            ? { label: 'Ungroup', kbd: '⇧⌘G', onClick: () => editor.ungroup() }
-            : { label: 'Group', kbd: '⌘G', onClick: () => editor.group() }
-          : { label: sel[0].locked ? 'Unlock' : 'Lock', kbd: '⇧⌘L', onClick: () => editor.toggleLock() },
+            ? { label: 'Bỏ nhóm', kbd: '⇧⌘G', onClick: () => editor.ungroup() }
+            : { label: 'Nhóm', kbd: '⌘G', onClick: () => editor.group() }
+          : { label: sel[0].locked ? 'Mở khóa' : 'Khóa', kbd: '⇧⌘L', onClick: () => editor.toggleLock() },
         ...(editor.canCombine()
           ? [
               {
-                label: 'Combine',
+                label: 'Ghép hình',
                 row: [
-                  { icon: 'union', title: 'Union', onClick: () => editor.combine('union') },
-                  { icon: 'subtract', title: 'Subtract', onClick: () => editor.combine('subtract') },
-                  { icon: 'intersect', title: 'Intersect', onClick: () => editor.combine('intersect') },
-                  { icon: 'exclude', title: 'Exclude', onClick: () => editor.combine('exclude') },
+                  { icon: 'union', title: 'Hợp nhất', onClick: () => editor.combine('union') },
+                  { icon: 'subtract', title: 'Trừ', onClick: () => editor.combine('subtract') },
+                  { icon: 'intersect', title: 'Giao nhau', onClick: () => editor.combine('intersect') },
+                  { icon: 'exclude', title: 'Loại giao', onClick: () => editor.combine('exclude') },
                 ],
               },
             ]
           : []),
         {
-          label: 'Align',
+          label: 'Căn chỉnh',
           row: [
-            { icon: 'align-left-obj', title: 'Align left', onClick: () => editor.align('left') },
-            { icon: 'align-hcenter-obj', title: 'Align centre', onClick: () => editor.align('hcenter') },
-            { icon: 'align-top-obj', title: 'Align top', onClick: () => editor.align('top') },
-            { icon: 'align-vcenter-obj', title: 'Align middle', onClick: () => editor.align('vcenter') },
+            { icon: 'align-left-obj', title: 'Căn trái', onClick: () => editor.align('left') },
+            { icon: 'align-hcenter-obj', title: 'Căn giữa ngang', onClick: () => editor.align('hcenter') },
+            { icon: 'align-top-obj', title: 'Căn trên', onClick: () => editor.align('top') },
+            { icon: 'align-vcenter-obj', title: 'Căn giữa dọc', onClick: () => editor.align('vcenter') },
           ],
         },
         ...(one?.type === 'image' && (one as ImageElement).assetId
           ? [
               { separator: true },
               {
-                label: 'Set image as background',
+                label: 'Đặt ảnh làm nền',
                 onClick: () => {
                   const img = one as ImageElement;
                   editor.doc.transact(() => {
@@ -76,20 +79,19 @@ export function ContextMenu() {
                   });
                 },
               },
-              { label: 'Crop', onClick: () => editor.ui.set({ cropId: one.id }) },
+              { label: 'Cắt ảnh', onClick: () => editor.ui.set({ cropId: one.id }) },
             ]
           : []),
-        { label: 'Add link', onClick: () => promptLink(editor) },
-        ...(editor.s.pageOrder.length > 1 ? [{ label: 'Add to every page', onClick: () => editor.addToAllPages() }] : []),
+        ...(editor.s.pageOrder.length > 1 ? [{ label: 'Thêm vào mọi trang', onClick: () => editor.addToAllPages() }] : []),
       ]
     : [
-        { label: 'Paste', kbd: '⌘V', onClick: () => editor.paste() },
-        { label: 'Select all', kbd: '⌘A', onClick: () => editor.selectAll() },
+        { label: 'Dán', kbd: '⌘V', onClick: () => editor.paste() },
+        { label: 'Chọn tất cả', kbd: '⌘A', onClick: () => editor.selectAll() },
         { separator: true },
-        { label: 'Page background', onClick: () => editor.openPanel('background') },
-        { label: 'Add page', onClick: () => editor.addPage(at.pageId) },
-        { label: 'Duplicate page', onClick: () => editor.duplicatePage(at.pageId) },
-        { label: 'Delete page', icon: 'trash', danger: true, disabled: editor.s.pageOrder.length < 2, hint: 'A design needs at least one page', onClick: () => editor.deletePage(at.pageId) },
+        { label: 'Nền trang', onClick: () => editor.openPanel('background') },
+        { label: 'Thêm trang', onClick: () => editor.addPage(at.pageId) },
+        { label: 'Nhân đôi trang', onClick: () => editor.duplicatePage(at.pageId) },
+        { label: 'Xóa trang', icon: 'trash', danger: true, disabled: editor.s.pageOrder.length < 2, hint: 'Thiết kế cần ít nhất một trang', onClick: () => editor.deletePage(at.pageId) },
       ];
 
   return (
@@ -97,11 +99,4 @@ export function ContextMenu() {
       <Menu items={items} onClose={close} />
     </Popover>
   );
-}
-
-function promptLink(editor: ReturnType<typeof useEditor>) {
-  const current = editor.selected()[0]?.link ?? '';
-  const url = window.prompt('Link (shows in exported PDFs and presentations)', current || 'https://');
-  if (url === null) return;
-  editor.updateSelected({ link: url.trim() && url !== 'https://' ? url.trim() : undefined });
 }

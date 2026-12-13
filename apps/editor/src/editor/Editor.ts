@@ -1,3 +1,4 @@
+import {fitGrid} from '../canvas/grid';
 import { createContext, useContext } from 'react';
 import { DesignDoc, LOCAL, cloneElements, newId } from '../doc/design';
 import { staleConnectors } from '../canvas/connectors';
@@ -48,7 +49,7 @@ export class Editor {
     doc.subscribe(() => {
       const order = doc.snapshot.pageOrder;
       const active = this.ui.get().activePageId;
-      if (!active || !order.includes(active)) this.ui.set({ activePageId: order[0] ?? null });
+      if (!active || !order.includes(active)) this.ui.set({ activePageId: order[0] ?? null, selection: [], cropId: null, editingTextId: null });
     });
     // Undo and redo bring back what was selected when the step was made, so
     // "try union, undo, try subtract" needs no reselecting.
@@ -57,7 +58,7 @@ export class Editor {
     });
     doc.undo.on('stack-item-popped', (e: { stackItem: { meta: Map<string, unknown> } }) => {
       const sel = (e.stackItem.meta.get('selection') as Id[] | undefined) ?? [];
-      queueMicrotask(() => this.ui.set({ selection: sel.filter((id) => this.s.elements[id]) }));
+      queueMicrotask(() => this.select(sel.filter(id=>this.s.elements[id]), {expandGroups:false}));
     });
     // Connectors follow the elements they are stuck to. Only our own edits
     // trigger this; a collaborator's editor moves their connectors itself.
@@ -124,7 +125,7 @@ export class Editor {
   selectAll() {
     const page = this.state.activePageId && this.s.pages[this.state.activePageId];
     if (!page) return;
-    this.ui.set({ selection: page.elementIds.filter((id) => !this.s.elements[id]?.locked), editingTextId: null });
+    this.ui.set({ selection: page.elementIds.filter((id) => !this.s.elements[id]?.locked && !this.s.elements[id]?.hidden), editingTextId: null, cropId: null });
   }
 
   // Close contextual panels that no longer apply to the selection.
@@ -134,7 +135,9 @@ export class Editor {
   }
 
   setActivePage(id: Id) {
-    if (this.state.activePageId !== id) this.ui.set({ activePageId: id });
+    if (this.state.activePageId !== id && this.s.pages[id]) {
+      this.ui.set({ activePageId: id, selection: [], editingTextId: null, cropId: null, hoverId: null });
+    }
   }
 
   openPanel(panel: PanelId, colorTarget?: string) {
@@ -182,7 +185,7 @@ export class Editor {
     const placed = els.map((e) => ({ ...e, x: e.x + dx, y: e.y + dy }) as Element);
     this.doc.undo.stopCapturing();
     this.doc.addElements(pageId, placed);
-    if (opts.select !== false) this.ui.set({ selection: placed.map((e) => e.id), activePageId: pageId, editingTextId: null });
+    if (opts.select !== false) this.ui.set({ selection: placed.map((e) => e.id), activePageId: pageId, editingTextId: null, cropId: null });
     for (const e of placed) if (e.type === 'text') ensureFont(e.fontFamily, e.fontWeight, e.italic).then(() => this.fitText(e.id, false));
     return placed;
   }
@@ -194,11 +197,11 @@ export class Editor {
     return { ...el, w: el.w * s, h: el.h * s };
   }
 
-  addImageAsset(assetId: Id, iw: number, ih: number, at?: { x: number; y: number }) {
+  addImageAsset(assetId: Id, iw: number, ih: number, at?: { x: number; y: number }, fillFrame = true) {
     // A selected empty frame takes the photo instead. With a whole collage
     // selected, each photo fills the next empty cell.
-    const frames = this.selected().filter((e): e is ImageElement => e.type === 'image' && !e.assetId);
-    if (frames.length && (this.state.selection.length === 1 || this.isGrouped())) {
+    const frames = this.selected().filter((e): e is ImageElement => e.type === 'image' && !e.assetId && !e.locked);
+    if (fillFrame && frames.length && (this.state.selection.length === 1 || this.isGrouped())) {
       const order = this.s.pages[this.s.elementPage[frames[0].id]].elementIds;
       frames.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
       this.replaceImage(frames[0].id, assetId, iw, ih);
@@ -210,21 +213,31 @@ export class Editor {
 
   replaceImage(id: Id, assetId: Id, iw: number, ih: number) {
     const el = this.s.elements[id] as ImageElement;
-    if (!el || el.type !== 'image') return;
+    if (!el || el.locked || el.type !== 'image') return;
+    this.doc.undo.stopCapturing();
     this.doc.updateElement(id, { assetId, crop: coverCrop(iw, ih, el.w, el.h) } as Partial<Element>);
   }
 
   // ---------- updating ----------
   update(id: Id, patch: Partial<Element>) {
+    const el = this.s.elements[id];
+    if (!el) return;
+    const stateOnly = Object.keys(patch).every(k => k === 'locked' || k === 'hidden');
+    if (!stateOnly && el.locked) return;
+    if (stateOnly) {
+      this.doc.undo.stopCapturing();
+      if ((patch.locked || patch.hidden) && (this.state.cropId === id || this.state.editingTextId === id))
+        this.ui.set({ cropId: null, editingTextId: null });
+    }
     this.doc.updateElement(id, patch);
-    if (this.s.elements[id]?.type === 'text') this.fitText(id);
+    if (!stateOnly && el.type === 'text') this.fitText(id);
   }
 
   updateSelected(patch: Partial<Element> | ((el: Element) => Partial<Element> | null)) {
     const patches: Record<Id, Partial<Element>> = {};
     for (const el of this.selected()) {
       const p = typeof patch === 'function' ? patch(el) : patch;
-      if (p) patches[el.id] = p;
+      if (p && !el.locked) patches[el.id] = p;
     }
     this.doc.updateElements(patches);
     for (const id of Object.keys(patches)) if (this.s.elements[id]?.type === 'text') this.fitText(id);
@@ -233,7 +246,7 @@ export class Editor {
   // Keep a text box's height (and size, for curved text) in sync with its content.
   fitText(id: Id, tracked = true) {
     const el = this.s.elements[id] as TextElement | undefined;
-    if (!el || el.type !== 'text') return;
+    if (!el || el.locked || el.type !== 'text') return;
     let patch: Partial<TextElement> | null = null;
     if (el.curve) {
       const single = layoutText({ ...el, w: 100000, list: 'none' }, fontsVersion());
@@ -261,15 +274,17 @@ export class Editor {
 
   // ---------- structure ----------
   deleteSelected() {
-    const ids = this.state.selection.filter((id) => !this.s.elements[id]?.locked);
+    if (this.selected().some(e=>e.locked)) return;
+    const ids = this.state.selection;
     if (!ids.length) return;
+    this.doc.undo.stopCapturing();
     this.doc.deleteElements(ids);
     this.ui.set({ selection: [], editingTextId: null, cropId: null });
   }
 
   duplicateSelected(offset = 24) {
     const els = this.selected();
-    if (!els.length) return;
+    if (!els.length || els.some(e => e.locked)) return;
     const pageId = this.s.elementPage[els[0].id];
     const order = this.s.pages[pageId].elementIds;
     const groups = new Map<Id, Id>();
@@ -278,12 +293,12 @@ export class Editor {
     );
     this.doc.undo.stopCapturing();
     this.doc.addElements(pageId, copies);
-    this.ui.set({ selection: copies.map((c) => c.id) });
+    this.ui.set({ selection: copies.map((c) => c.id), cropId: null, editingTextId: null });
   }
 
   copy(cut = false) {
     const els = this.selected();
-    if (!els.length) return;
+    if (!els.length || (cut && els.some(e => e.locked))) return;
     this.clipboard = structuredClone(els);
     clipboardAssets.clear();
     for (const e of els) {
@@ -374,12 +389,12 @@ export class Editor {
     const style: Record<string, unknown> = { opacity: el.opacity, shadow: el.shadow ?? null, blur: el.blur, blend: el.blend };
     for (const k of keys[el.type] ?? []) style[k] = structuredClone((el as unknown as Record<string, unknown>)[k]);
     this.styleClipboard = { type: el.type, style };
-    this.toast('Style copied. Select something and paste it with ⌥⌘V.');
+    this.toast('Đã sao chép kiểu. Chọn lớp khác để dán.');
   }
 
   pasteStyle() {
     const clip = this.styleClipboard;
-    if (!clip) return this.toast('Copy a style first with ⌥⌘C');
+    if (!clip) return this.toast('Hãy sao chép kiểu trước.');
     this.updateSelected((el) => {
       const common = { opacity: clip.style.opacity, shadow: clip.style.shadow, blur: clip.style.blur, blend: clip.style.blend } as Partial<Element>;
       if (el.type !== clip.type) {
@@ -395,8 +410,9 @@ export class Editor {
 
   // Put copies of the selection on every other page, at the same spot.
   addToAllPages() {
+    this.doc.undo.stopCapturing();
     const els = this.selected();
-    if (!els.length) return;
+    if (!els.length || els.some(e => e.locked)) return;
     const from = this.s.elementPage[els[0].id];
     this.doc.transact(() => {
       for (const pid of this.s.pageOrder) {
@@ -405,22 +421,26 @@ export class Editor {
         this.doc.addElements(pid, cloneElements(els, groups));
       }
     });
-    this.toast(`Added to ${this.s.pageOrder.length - 1} other pages`);
+    this.toast(`Đã thêm vào ${this.s.pageOrder.length - 1} trang còn lại`);
   }
 
   group() {
+    if (this.selected().some(e => e.locked)) return;
+    this.doc.undo.stopCapturing();
     const ids = this.state.selection;
     if (ids.length < 2) return;
     const gid = newId();
     this.doc.updateElements(Object.fromEntries(ids.map((id) => [id, { groupId: gid }])));
-    this.toast('Grouped');
+    this.toast('Đã nhóm các lớp');
   }
 
   ungroup() {
+    if (this.selected().some(e => e.locked)) return;
+    this.doc.undo.stopCapturing();
     const ids = this.state.selection.filter((id) => this.s.elements[id]?.groupId);
     if (!ids.length) return;
     this.doc.updateElements(Object.fromEntries(ids.map((id) => [id, { groupId: undefined }])));
-    this.toast('Ungrouped');
+    this.toast('Đã bỏ nhóm');
   }
 
   // Typing into a shape: a centred label grouped with it, in a colour that
@@ -493,14 +513,16 @@ export class Editor {
 
   // The polygon maths loads the first time someone combines shapes.
   async combine(op: BooleanOp) {
-    if (!this.canCombine()) return this.toast('Select two or more shapes to combine');
-    if (this.selected().some((e) => e.locked)) return this.toast('Unlock the shapes first, then combine them');
+    if (!this.canCombine()) return this.toast('Chọn ít nhất hai hình để kết hợp.');
+    if (this.selected().some((e) => e.locked)) return this.toast('Mở khóa hình trước khi kết hợp.');
+    const original = this.state.selection;
     const { combineShapes } = await import('../lib/pathops');
+    if (original !== this.state.selection || !this.canCombine() || this.selected().some(el=>el.locked)) return;
     const pageId = this.s.elementPage[this.state.selection[0]];
     const order = this.s.pages[pageId].elementIds;
     const shapes = (this.selected() as ShapeElement[]).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
     const result = combineShapes(shapes, op);
-    if (!result) return this.toast('Those shapes leave nothing behind');
+    if (!result) return this.toast('Kết quả không có phần hình nào.');
     const at = order.indexOf(shapes[0].id);
     this.doc.undo.stopCapturing();
     this.doc.transact(() => {
@@ -517,31 +539,39 @@ export class Editor {
 
   toggleLock() {
     const sel = this.selected();
-    const lock = !sel.every((e) => e.locked);
+    this.doc.undo.stopCapturing();
+    const lock = !sel.some((e) => e.locked);
     this.doc.updateElements(Object.fromEntries(sel.map((e) => [e.id, { locked: lock }])));
-    this.toast(lock ? 'Locked' : 'Unlocked');
+    this.ui.set({ editingTextId: null, cropId: null });
+    this.toast(lock ? 'Đã khóa lớp' : 'Đã mở khóa');
   }
 
   reorder(mode: 'front' | 'back' | 'forward' | 'backward') {
+    if (this.selected().some(el => el.locked)) return;
+    this.doc.undo.stopCapturing();
     this.doc.reorder(this.state.selection, mode);
   }
 
   nudge(dx: number, dy: number) {
+    if (this.selected().some(e => e.locked)) return;
     this.doc.undo.stopCapturing();
     this.updateSelected((el) => (el.locked ? null : { x: el.x + dx, y: el.y + dy }));
   }
 
   flip(axis: 'x' | 'y') {
+    if (this.selected().some(e => e.locked)) return;
+    this.doc.undo.stopCapturing();
     this.updateSelected((el) => (axis === 'x' ? { flipX: !el.flipX } : { flipY: !el.flipY }));
   }
 
-  align(mode: 'left' | 'hcenter' | 'right' | 'top' | 'vcenter' | 'bottom') {
-    const sel = this.selected().filter((e) => !e.locked);
-    if (!sel.length) return;
-    const multi = this.state.selection.length > 1 && !this.isGrouped();
+  align(mode: 'left' | 'hcenter' | 'right' | 'top' | 'vcenter' | 'bottom', scope: 'selection' | 'page' = 'selection') {
+    const sel = this.selected();
+    if (!sel.length || sel.some(e => e.locked)) return;
+    this.doc.undo.stopCapturing();
+    const multi = scope === 'selection' && sel.length > 1 && !this.isGrouped();
     const target: Rect = multi ? this.bounds()! : { x: 0, y: 0, w: this.s.meta.width, h: this.s.meta.height };
     // A group aligns as one unit.
-    const units = multi ? sel.map((e) => [e]) : [sel];
+    const units = multi ? this.layoutUnits() : [sel];
     const patches: Record<Id, Partial<Element>> = {};
     for (const unit of units) {
       const b = unionRects(unit.map((e) => aabb(e)))!;
@@ -558,10 +588,23 @@ export class Editor {
     this.doc.updateElements(patches);
   }
 
+  // A group moves as one box, even alongside independent layers.
+  layoutUnits() {
+    const groups = new Map<string, Element[]>();
+    for (const el of this.selected()) {
+      const key = el.groupId || el.id;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key)!.push(el);
+    }
+    return [...groups.values()];
+  }
+
   distribute(axis: 'x' | 'y') {
-    const sel = this.selected().filter((e) => !e.locked);
+    if (this.selected().some(e => e.locked)) return;
+    this.doc.undo.stopCapturing();
+    const sel = this.layoutUnits();
     if (sel.length < 3) return;
-    const boxes = sel.map((e) => ({ e, b: aabb(e) }));
+    const boxes = sel.map((unit) => ({ unit, b: unionRects(unit.map(e => aabb(e)))! }));
     boxes.sort((a, b) => (axis === 'x' ? a.b.x - b.b.x : a.b.y - b.b.y));
     const first = boxes[0].b;
     const last = boxes[boxes.length - 1].b;
@@ -570,9 +613,9 @@ export class Editor {
     const gap = (span - total) / (boxes.length - 1);
     let cursor = axis === 'x' ? first.x : first.y;
     const patches: Record<Id, Partial<Element>> = {};
-    for (const { e, b } of boxes) {
+    for (const { unit, b } of boxes) {
       const d = cursor - (axis === 'x' ? b.x : b.y);
-      patches[e.id] = axis === 'x' ? { x: e.x + d } : { y: e.y + d };
+      for (const e of unit) patches[e.id] = axis === 'x' ? { x: e.x + d } : { y: e.y + d };
       cursor += (axis === 'x' ? b.w : b.h) + gap;
     }
     this.doc.updateElements(patches);
@@ -580,47 +623,45 @@ export class Editor {
 
   // Arrange the selection into a tidy grid (something Canva calls "Tidy up").
   tidy() {
-    const sel = this.selected().filter((e) => !e.locked);
+    if (this.selected().some(e => e.locked)) return;
+    this.doc.undo.stopCapturing();
+    const sel = this.layoutUnits().map(unit => ({ ...unionRects(unit.map(e => aabb(e)))!, unit }));
     if (sel.length < 2) return;
-    const b = this.bounds(sel.map((e) => e.id))!;
-    const cols = Math.ceil(Math.sqrt(sel.length));
-    const sorted = sel.slice().sort((a, c) => (Math.abs(a.y - c.y) > 40 ? a.y - c.y : a.x - c.x));
-    const cellW = Math.max(...sel.map((e) => aabb(e).w));
-    const cellH = Math.max(...sel.map((e) => aabb(e).h));
-    const gap = Math.min(cellW, cellH) * 0.12;
+    const sorted = sel.slice().sort((a,b) => a.y-b.y || a.x-b.x);
+    const positions = fitGrid(sorted, this.bounds()!, this.pageSize());
+    if (!positions) return this.toast('Không đủ chỗ xếp lưới. Hãy thu nhỏ hoặc chọn ít lớp hơn.');
     const patches: Record<Id, Partial<Element>> = {};
-    sorted.forEach((e, i) => {
-      const box = aabb(e);
-      const col = i % cols;
-      const row = Math.floor(i / cols);
-      const tx = b.x + col * (cellW + gap) + (cellW - box.w) / 2;
-      const ty = b.y + row * (cellH + gap) + (cellH - box.h) / 2;
-      patches[e.id] = { x: e.x + (tx - box.x), y: e.y + (ty - box.y) };
+    sorted.forEach((box, i) => {
+      const {x:tx, y:ty} = positions[i];
+      for (const e of box.unit) patches[e.id] = { x: e.x + (tx - box.x), y: e.y + (ty - box.y) };
     });
     this.doc.updateElements(patches);
   }
 
   // ---------- pages ----------
   addPage(afterId = this.state.activePageId) {
+    this.doc.undo.stopCapturing();
     const idx = afterId ? this.s.pageOrder.indexOf(afterId) + 1 : this.s.pageOrder.length;
     const bg = afterId ? this.s.pages[afterId]?.background : undefined;
     const id = this.doc.addPage(bg && bg.type !== 'image' ? { background: bg } : {}, idx);
-    this.ui.set({ activePageId: id, selection: [] });
+    this.setActivePage(id);
     return id;
   }
 
   duplicatePage(id = this.state.activePageId) {
+    this.doc.undo.stopCapturing();
     if (!id) return;
     const nid = this.doc.duplicatePage(id);
-    if (nid) this.ui.set({ activePageId: nid, selection: [] });
+    if (nid) this.setActivePage(nid);
   }
 
   deletePage(id = this.state.activePageId) {
+    this.doc.undo.stopCapturing();
     if (!id || this.s.pageOrder.length <= 1) return;
     const idx = this.s.pageOrder.indexOf(id);
     this.doc.deletePage(id);
     const next = this.s.pageOrder[Math.max(0, idx - 1)];
-    this.ui.set({ activePageId: next, selection: [] });
+    this.ui.set({ activePageId: next, selection: [], cropId: null, editingTextId: null });
   }
 
   undo() {
@@ -630,6 +671,7 @@ export class Editor {
   }
 
   redo() {
+    this.ui.set({ editingTextId: null, cropId: null });
     this.doc.undo.redo();
     this.pruneSelection();
   }

@@ -1,3 +1,5 @@
+import { normalize } from '../taki/browse';
+import { shapeNames } from '../taki/shape-names';
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useEditor } from "../editor/Editor";
 import { useDoc, useFontsVersion, useUI } from "../editor/hooks";
@@ -10,23 +12,25 @@ function describe(el: Element) {
   if (el.name) return el.name;
   switch (el.type) {
     case "text":
-      return el.text.replace(/\s+/g, " ").trim().slice(0, 80) || "Empty text";
+      return el.text.replace(/\s+/g, " ").trim().slice(0, 80) || "Văn bản trống";
     case "shape":
-      return el.shape[0].toUpperCase() + el.shape.slice(1);
+      return shapeNames[el.shape];
     case "image":
-      return el.assetId ? "Photo" : "Empty frame";
+      return el.assetId ? "Hình ảnh" : "Khung trống";
     case "line":
-      return el.end !== "none" ? "Arrow" : "Line";
+      return el.end !== "none" ? "Mũi tên" : "Đường kẻ";
     case "svg":
-      return el.source?.split(":").pop() ?? "Graphic";
+      return el.source?.split(":").pop() ?? "Đồ họa";
     case "draw":
-      return "Drawing";
+      return "Nét vẽ";
     case "chart":
-      return `${el.kind[0].toUpperCase() + el.kind.slice(1)} chart`;
+      return "Biểu đồ";
     case "qr":
-      return "QR code";
+      return "Mã QR";
     case "table":
-      return `Table ${el.rows} × ${el.cols}`;
+      return "Bảng";
+    default:
+      return "Phần tử";
   }
 }
 
@@ -47,7 +51,9 @@ export default function LayersPanel() {
     pos: "above" | "below";
   } | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
-  const top = [...ids].reverse();
+  const [query, setQuery] = useState('');
+  const needle = normalize(query);
+  const top = [...ids].reverse().filter(id => elements[id] && (!needle || normalize(describe(elements[id])).includes(needle)));
   const pageNo = pageId ? pageOrder.indexOf(pageId) + 1 : 0;
 
   // Picking something on the page brings its row into view, so the list follows the canvas.
@@ -71,9 +77,7 @@ export default function LayersPanel() {
     return (
       <div className="empty">
         <h4>
-          {pageOrder.length > 1
-            ? `Page ${pageNo} is empty`
-            : "This page is empty"}
+          Trang {pageNo} chưa có lớp
         </h4>
         <span className="hint">
           Các lớp sẽ xuất hiện tại đây.
@@ -83,10 +87,12 @@ export default function LayersPanel() {
 
   return (
     <RenderContext.Provider value={env}>
-      <p className="hint" style={{ margin: "0 0 8px" }}>
-        {pageOrder.length > 1 ? `Page ${pageNo} of ${pageOrder.length}. ` : ""}
-        Lớp trên cùng nằm phía trước. Kéo để đổi thứ tự.
-      </p>
+      <input type="search" placeholder="Tìm lớp theo tên hoặc nội dung" aria-label="Tìm lớp"
+        value={query} onChange={e=>setQuery(e.target.value)}/>
+      <div className="studio-line"><strong>{top.length} lớp · Trang {pageNo}</strong>
+        <button onClick={()=>editor.select(top.filter(id=>!elements[id].locked && !elements[id].hidden),{expandGroups:false})}>{needle?'Chọn kết quả':'Chọn tất cả'}</button></div>
+      <p className="hint">Kéo để xếp lớp. Nhấp đúp để đổi tên. Giữ Shift để chọn nhiều lớp.</p>
+      {!top.length && <p>Không có lớp phù hợp.</p>}
       <div ref={list}>
         {top.map((id, i) => {
           const el = elements[id];
@@ -96,7 +102,18 @@ export default function LayersPanel() {
             <div
               key={id}
               className={`layer-row ${on ? "is-on" : ""} ${drag?.id === id ? "is-dragging" : ""} ${drag && drag.over === i && drag.id !== id ? `drop-${drag.pos}` : ""}`}
-              draggable
+              data-layer={id}
+              tabIndex={0}
+              aria-label={describe(el)}
+              onKeyDown={e=>{
+                if (e.target!==e.currentTarget) return;
+                if (e.key==='Enter' || e.key===' ') {
+                  e.stopPropagation();e.preventDefault();
+                  editor.select([id],{additive:e.shiftKey,expandGroups:false});
+                }
+                if (e.key==='F2' && !el.locked) setRenaming(id);
+              }}
+              draggable={!el.locked && renaming!==id}
               onDragStart={(e) => {
                 e.dataTransfer.effectAllowed = "move";
                 setDrag({ id, over: i, pos: "above" });
@@ -113,12 +130,13 @@ export default function LayersPanel() {
               }}
               onDrop={(e) => {
                 e.preventDefault();
-                if (!drag) return;
+                if (!drag || editor.s.elements[drag.id]?.locked || !ids.includes(drag.id)) return;
                 // List is top first; stacking order is bottom first. Dropping above a row
                 // puts the layer in front of it, below puts it behind.
-                const stack = top.length - 1 - drag.over;
+                const stack = ids.indexOf(id);
                 let target = drag.pos === "above" ? stack + 1 : stack;
                 if (ids.indexOf(drag.id) < target) target -= 1;
+                editor.doc.undo.stopCapturing();
                 editor.doc.setPageOrderForElement(drag.id, Math.max(0, target));
                 setDrag(null);
               }}
@@ -129,7 +147,7 @@ export default function LayersPanel() {
                   expandGroups: false,
                 })
               }
-              onDoubleClick={() => setRenaming(id)}
+              onDoubleClick={e => { if (!el.locked && !(e.target as HTMLElement).closest("button")) setRenaming(id) }}
             >
               <span className="thumb">
                 <svg
@@ -143,11 +161,14 @@ export default function LayersPanel() {
               </span>
               {renaming === id ? (
                 <input
+                  aria-label="Tên lớp"
                   autoFocus
+                  onClick={e=>e.stopPropagation()}
                   className="num"
                   style={{ flex: 1, width: "auto" }}
                   defaultValue={describe(el)}
                   onBlur={(e) => {
+                    if (e.currentTarget.dataset.cancel) return;
                     editor.update(id, {
                       name: e.target.value.trim() || undefined,
                     });
@@ -157,7 +178,7 @@ export default function LayersPanel() {
                     e.stopPropagation();
                     if (e.key === "Enter")
                       (e.target as HTMLInputElement).blur();
-                    if (e.key === "Escape") setRenaming(null);
+                    if (e.key === "Escape") { e.currentTarget.dataset.cancel = "1"; setRenaming(null); }
                   }}
                 />
               ) : (
@@ -167,13 +188,13 @@ export default function LayersPanel() {
                   style={{ opacity: el.hidden ? 0.45 : 1 }}
                 >
                   {describe(el)}
-                  {el.groupId ? <span className="muted"> · group</span> : null}
-                  {el.hidden ? <span className="muted"> · hidden</span> : null}
+                  {el.groupId ? <span className="muted"> · nhóm</span> : null}
+                  {el.hidden ? <span className="muted"> · ẩn</span> : null}
                 </span>
               )}
               <button
                 className={`icon-btn ${el.locked ? "is-on" : ""}`}
-                title={el.locked ? "Mở khóa" : "Khóa"}
+                title={el.locked ? "Mở khóa lớp" : "Khóa lớp"}
                 onClick={(e) => {
                   e.stopPropagation();
                   editor.update(id, { locked: !el.locked });
@@ -183,7 +204,7 @@ export default function LayersPanel() {
               </button>
               <button
                 className={`icon-btn ${el.hidden ? "is-on" : ""}`}
-                title={el.hidden ? "Show" : "Hide"}
+                title={el.hidden ? "Hiện lớp" : "Ẩn lớp"}
                 onClick={(e) => {
                   e.stopPropagation();
                   editor.update(id, { hidden: !el.hidden });

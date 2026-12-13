@@ -1,6 +1,15 @@
-# TAKI DESIGN · Phiên bản nội bộ 0.5
+# TAKI DESIGN · Phiên bản nội bộ 0.6
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 505 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Trình biên tập 0.6
+
+1. Mở mẫu NORD, vào **Hình ảnh**, chọn ảnh trên trang và bấm **Chỉnh ảnh**. Chọn bộ lọc, kéo thanh Độ sáng hoặc chọn **Cắt ảnh**. Phóng ảnh, kéo để chọn vùng hiển thị rồi bấm **Xong**. Dùng Hoàn tác để lùi một bước.
+2. **Thêm ảnh mới** tạo lớp riêng. **Thay ảnh đã chọn** giữ vị trí, kích thước khung và hiệu ứng, căn lại ảnh theo tỷ lệ mới. Ảnh từ máy hỗ trợ PNG, JPEG, WebP tối đa 8 MiB, 40 triệu điểm ảnh.
+3. Bấm hoặc kéo một kiểu **Văn bản** hay **Hình khối** vào trang. Trong **Các lớp**, nhấp đúp để đổi tên, kéo để xếp lớp, dùng biểu tượng mắt để ẩn và ổ khóa để chặn sửa. Giữ Shift chọn thêm các lớp. Dùng **Nhóm**, **Căn chỉnh** hoặc **Đều ngang** từ ba đối tượng trở lên.
+4. Bật **Thước**, kéo từ thước để tạo đường gióng. Bấm ô giao giữa hai thước để xóa các đường gióng trên trang. Ctrl hoặc ⌘ khi kéo tạm tắt bắt dính. Shift giữ hướng ngang hoặc dọc.
+
+Chạy `python3 qa/studio-browser.py` sau khi dựng ứng dụng để thử các thao tác trên Chromium. Bản 0.6 tiếp tục sử dụng bộ công cụ OpenTempl, định dạng dự án cũ và kho mẫu 0.5.
 
 ## Kho mẫu 0.5
 

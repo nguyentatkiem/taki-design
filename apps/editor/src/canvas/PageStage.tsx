@@ -177,7 +177,7 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
       const erase = (ev: { clientX: number; clientY: number; target: EventTarget | null }) => {
         const node = document.elementFromPoint(ev.clientX, ev.clientY);
         const id = hitId(node);
-        if (id && editor.s.elements[id]?.type === 'draw') editor.doc.deleteElements([id]);
+        if (id && editor.s.elements[id]?.type === 'draw' && !editor.s.elements[id].locked) editor.doc.deleteElements([id]);
       };
       erase(e);
       startDrag(e, (ev) => erase(ev), undefined, 0);
@@ -291,7 +291,7 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
     if (!already) editor.select([id]);
     const ids = editor.state.selection;
     const movable = ids.filter((i) => !editor.s.elements[i]?.locked);
-    if (!movable.length) return;
+    if (!movable.length || movable.length !== ids.length) return;
     beginMove(e, p, movable, e.altKey, already && ids.length === 1 ? id : null);
   };
 
@@ -397,14 +397,14 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
     }
     if (el.type === 'text') editor.ui.set({ selection: [id], editingTextId: id });
     else if (el.type === 'image' && el.assetId) editor.ui.set({ selection: [id], cropId: id });
-    else if (el.type === 'chart') editor.openPanel('chart');
-    else if (el.type === 'table') editor.openPanel('table');
+    else if (el.type === 'chart' || el.type === 'table') editor.openPanel('position');
     else if (el.type === 'shape' && el.nodes?.length) editor.editPoints(id);
     else if (el.type === 'shape') editor.textInShape(id);
   };
 
   const onContextMenu = (e: React.MouseEvent) => {
     e.preventDefault();
+    editor.setActivePage(pageId);
     // A right click inside the selection box keeps the whole selection.
     const onBox = !!(e.target as HTMLElement).closest?.('[data-selection-body]') && editor.state.selection.length > 0;
     const id = onBox ? editor.state.selection[0] : pickId(e.clientX, e.clientY, e.target);
@@ -425,10 +425,11 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
     e.preventDefault();
     const p = toLocal(e.clientX, e.clientY);
     editor.setActivePage(pageId);
+    editor.ui.set({cropId:null,editingTextId:null});
     const upload = e.dataTransfer.getData('application/x-tavla-upload');
     if (upload) {
       const a = (await listUploads()).find((x) => x.id === upload);
-      if (a) {
+      if (a && editor.state.activePageId === pageId) {
         if (!editor.doc.getAsset(a.id)) editor.doc.addAsset(a);
         const overId = pickId(e.clientX, e.clientY, document.elementFromPoint(e.clientX, e.clientY));
         const over = overId ? editor.s.elements[overId] : null;
@@ -440,12 +441,16 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
     const lib = e.dataTransfer.getData(LIBRARY_MIME);
     if (lib) {
       const overId = pickId(e.clientX, e.clientY, document.elementFromPoint(e.clientX, e.clientY));
-      dropLibraryItem(editor, JSON.parse(lib), p, overId);
+      try { dropLibraryItem(editor, JSON.parse(lib), p, overId); }
+      catch { editor.toast('Không đọc được mục vừa thả.'); }
       return;
     }
     if (e.dataTransfer.files.length) {
       const overId = pickId(e.clientX, e.clientY, document.elementFromPoint(e.clientX, e.clientY));
-      await importFiles(editor, [...e.dataTransfer.files], { at: p, replaceId: overId });
+      const files = [...e.dataTransfer.files];
+      if (files.some(f=>!['image/png','image/jpeg','image/webp'].includes(f.type)))
+        return editor.toast('Hãy thả tệp ảnh PNG, JPEG hoặc WebP.');
+      await importFiles(editor, files, { at: p, replaceId: overId });
     }
   };
 
@@ -475,7 +480,7 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
       <div className="page-overlay">
         {page.elementIds.length === 0 && tool === 'select' && page.background.type === 'solid' ? (
           <div className="empty-sheet" style={{ fontSize: Math.max(13, Math.min(16, W * zoom * 0.024)) }}>
-            <span>Empty page. Add a template, drop in a photo, or press T to type.</span>
+            <span>Kéo ảnh vào trang hoặc nhấn T để thêm chữ.</span>
           </div>
         ) : null}
         {showGrid ? <div className="page-grid" style={{ backgroundSize: `${(W / 12) * zoom}px ${(W / 12) * zoom}px` }} /> : null}

@@ -67,6 +67,11 @@ export function useShortcuts() {
       if (e.isComposing || document.querySelector('dialog[open]') || isTyping(e) || editor.state.presenting) return;
       const mod = e.metaKey || e.ctrlKey;
       const k = e.key.toLowerCase();
+      if (e.target instanceof HTMLButtonElement && (k === 'enter' || k === ' ')) return;
+      if (editor.state.cropId && k === 'enter') {
+        e.preventDefault();
+        return editor.ui.set({ cropId: null });
+      }
       const sel = editor.state.selection;
       const stop = () => {
         e.preventDefault();
@@ -110,7 +115,7 @@ export function useShortcuts() {
       if (mod && k === '0') return stop(), window.dispatchEvent(new Event('tavla:fit'));
       if (mod && k === '1') return stop(), editor.ui.set({ zoom: 1, autoFit: false });
       if (mod && k === 'e') return stop(), editor.ui.set({ exportOpen: true });
-      if (mod && k === 's') return stop(), editor.toast('Saved on this device. OpenTempl saves as you go.');
+      if (mod && k === 's') return stop();
       if (e.altKey && e.shiftKey && k === 'h') return stop(), editor.flip('x');
       if (e.altKey && e.shiftKey && k === 'v') return stop(), editor.flip('y');
 
@@ -131,6 +136,7 @@ export function useShortcuts() {
       }
       if (k === 'enter' && sel.length === 1) {
         const el = editor.s.elements[sel[0]];
+        if (el?.locked || el?.hidden) return;
         if (el?.type === 'text') return stop(), editor.ui.set({ editingTextId: el.id });
         if (el?.type === 'image') return stop(), editor.ui.set({ cropId: el.id });
       }
@@ -149,14 +155,14 @@ export function useShortcuts() {
         const order = editor.s.pageOrder;
         const i = order.indexOf(editor.state.activePageId ?? '');
         const n = order[Math.max(0, Math.min(order.length - 1, i + (k === 'pagedown' ? 1 : -1)))];
-        if (n) editor.ui.set({ activePageId: n, selection: [] });
+        if (n) editor.setActivePage(n);
         return;
       }
       if (mod || e.altKey) return;
       const tools: Record<string, typeof editor.state.tool> = { v: 'select', h: 'hand', t: 'text', r: 'rect', c: 'ellipse', l: 'line', s: 'sticky', p: 'pen', d: 'draw' };
       if (tools[k]) {
         stop();
-        editor.ui.set({ tool: tools[k], selection: tools[k] === 'select' ? editor.state.selection : [] });
+        editor.ui.set({ tool: tools[k], cropId: null, editingTextId: null, selection: tools[k] === 'select' ? editor.state.selection : [] });
         if (tools[k] === 'draw') editor.ui.set({ panel: 'draw' });
         return;
       }

@@ -195,12 +195,14 @@ export function TextEditor({ el, zoom }: { el: TextElement; zoom: number }) {
       savedRange = null;
       // Leaving edit mode with an empty box removes it, like most editors.
       const cur = editor.s.elements[id] as TextElement | undefined;
-      if (cur && !cur.text.trim()) editor.doc.deleteElements([id]);
+      if (cur && !cur.locked && !cur.text.trim()) editor.doc.deleteElements([id]);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [el.id]);
 
+  const composing = useRef(false);
   const onInput = () => {
+    if (composing.current) return;
     const cur = editor.s.elements[el.id] as TextElement | undefined;
     if (!cur) return;
     const { text, runs } = fromDom(ref.current!, cur);
@@ -209,6 +211,7 @@ export function TextEditor({ el, zoom }: { el: TextElement; zoom: number }) {
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     e.stopPropagation();
+    if (composing.current || e.nativeEvent.isComposing) return;
     if (e.key === 'Escape') {
       e.preventDefault();
       editor.ui.set({ editingTextId: null });
@@ -241,6 +244,8 @@ export function TextEditor({ el, zoom }: { el: TextElement; zoom: number }) {
       contentEditable
       suppressContentEditableWarning
       spellCheck
+      onCompositionStart={() => { composing.current = true; }}
+      onCompositionEnd={() => { composing.current = false; onInput(); }}
       onInput={onInput}
       onKeyDown={onKeyDown}
       onPointerDown={(e) => e.stopPropagation()}

@@ -35,6 +35,9 @@ export function dragProps(item: LibraryItem | (() => LibraryItem)) {
 const photoCache = new Map<string, Promise<import('../doc/types').Asset>>();
 
 export async function placePhoto(editor: Editor, item: Extract<LibraryItem, { kind: 'photo' }>, at?: Point, replaceId?: Id | null) {
+  const page = editor.state.activePageId;
+  const over = replaceId ? editor.s.elements[replaceId] : null;
+  const frame = over?.type === 'image' && !over.locked ? over.id : null;
   let p = photoCache.get(item.url);
   if (!p) {
     p = assetFromUrl(item.url, item.name, item.credit);
@@ -42,19 +45,22 @@ export async function placePhoto(editor: Editor, item: Extract<LibraryItem, { ki
     photoCache.set(item.url, p);
   }
   try {
-    editor.toast('Placing photo');
+    editor.toast('Đang mở ảnh…');
     const asset = await p;
+    const target = frame ? editor.s.elements[frame] : null;
+    if (!page || page !== editor.state.activePageId ||
+        (frame && (target?.type !== 'image' || target.locked || editor.s.elementPage[frame] !== page)))
+      return editor.toast('Trang hoặc khung đã thay đổi. Vui lòng chọn lại ảnh.');
     if (!editor.doc.getAsset(asset.id)) editor.doc.addAsset(asset);
-    const target = replaceId ? editor.s.elements[replaceId] : null;
     if (target?.type === 'image') {
       editor.replaceImage(target.id, asset.id, asset.width, asset.height);
-      editor.select([target.id]);
-    } else editor.addImageAsset(asset.id, asset.width, asset.height, at);
+      editor.select([target.id], {expandGroups:false});
+    } else editor.addImageAsset(asset.id, asset.width, asset.height, at, false);
     track('photo_placed');
-    editor.ui.set({ toast: null });
+    editor.toast(target ? 'Đã thay ảnh trong khung' : 'Đã thêm ảnh mới');
   } catch {
     photoCache.delete(item.url);
-    editor.toast('That photo could not be downloaded. Check your connection.');
+    editor.toast('Không mở được ảnh trong thư viện.');
   }
 }
 

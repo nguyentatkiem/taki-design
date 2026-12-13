@@ -5,7 +5,6 @@ import { makeSvg, makeVideo } from '../doc/factory';
 import { grabFrame, loadVideo, putMedia } from './media';
 import { parseSvg } from '../render/ElementView';
 import type { Point } from '../lib/geom';
-import { addUpload } from './uploads';
 import { sanitizeSvg as cleanSvg } from '../render/safe';
 
 const MAX_SIDE = 3200;
@@ -14,14 +13,18 @@ const MAX_SIDE = 3200;
 export async function prepareImage(blob: Blob, name = 'image'): Promise<Asset> {
   const bitmap = await createImageBitmap(blob);
   const { width, height } = bitmap;
+  if (width * height > 40_000_000) {
+    bitmap.close();
+    throw Error('Ảnh vượt 40 triệu điểm ảnh.');
+  }
   const scale = Math.min(1, MAX_SIDE / Math.max(width, height));
   let bytes: Uint8Array;
   let mime = blob.type || 'image/png';
   let w = width;
   let h = height;
   if (scale < 1 || !/^image\/(png|jpeg|webp|gif)$/.test(mime)) {
-    w = Math.round(width * scale);
-    h = Math.round(height * scale);
+    w = Math.max(1, Math.round(width * scale));
+    h = Math.max(1, Math.round(height * scale));
     const canvas = new OffscreenCanvas(w, h);
     const ctx = canvas.getContext('2d')!;
     ctx.drawImage(bitmap, 0, 0, w, h);
@@ -46,6 +49,22 @@ export function sanitizeSvg(svg: string): string | null {
   return w && h ? clean.replace(/<svg/i, `<svg viewBox="0 0 ${w} ${h}"`) : clean;
 }
 
+export async function importPhoto(editor: Editor, file: File, at?: Point, replaceId?: Id | null) {
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 8*1024*1024)
+    throw Error('Chọn ảnh PNG, JPEG hoặc WebP tối đa 8 MiB.')
+  const pageId = editor.state.activePageId
+  const asset = await prepareImage(file, file.name)
+  if (!pageId || pageId !== editor.state.activePageId) throw Error('Trang đã thay đổi. Vui lòng chọn lại ảnh.')
+  const target = replaceId && editor.s.elements[replaceId]
+  if (replaceId && (!target || target.type !== 'image' || target.locked || editor.s.elementPage[replaceId] !== pageId))
+    throw Error('Khung ảnh đã thay đổi hoặc đang khóa.')
+  editor.doc.addAsset(asset)
+  if (target) {
+    editor.replaceImage(target.id, asset.id, asset.width, asset.height)
+    editor.select([target.id], {expandGroups:false})
+  } else editor.addImageAsset(asset.id, asset.width, asset.height, at, false)
+}
+
 export async function importFiles(editor: Editor, files: File[], opts: { at?: Point; replaceId?: Id | null } = {}) {
   let offset = 0;
   for (const file of files) {
@@ -64,16 +83,10 @@ export async function importFiles(editor: Editor, files: File[], opts: { at?: Po
     }
     if (file.type.startsWith('image/')) {
       try {
-        const asset = await prepareImage(file, file.name);
-        editor.doc.addAsset(asset);
-        addUpload(asset).catch(() => {});
-        const target = opts.replaceId ? editor.s.elements[opts.replaceId] : null;
-        if (target && (target.type === 'image') && files.length === 1) {
-          editor.replaceImage(target.id, asset.id, asset.width, asset.height);
-          editor.select([target.id]);
-        } else editor.addImageAsset(asset.id, asset.width, asset.height, at);
-      } catch {
-        editor.toast(`Could not open ${file.name}`);
+        const target = files.length === 1 && opts.replaceId ? editor.s.elements[opts.replaceId] : null;
+        await importPhoto(editor, file, at, target?.type === 'image' && !target.locked ? target.id : null);
+      } catch (error) {
+        editor.toast(error instanceof Error ? error.message : 'Không mở được ảnh.');
       }
       continue;
     }
