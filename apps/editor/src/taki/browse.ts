@@ -1,4 +1,4 @@
-import cards from './catalog.vi.json'
+import {catalog as cards,sourceNames,sourceOf} from './catalog-index'
 import industries from './industries.json'
 export {industries}
 import type { Card, Style } from './catalog'
@@ -8,7 +8,7 @@ export type Facet = 'source' | 'ratio' | 'content' | 'industry'
 export type Filters = Record<Facet, string[]>
 export const facets = {
   industry: {title:'Ngành nghề', choices:industries},
-  source: { title: 'Nguồn mẫu', choices: { ot: 'OpenTempl', cv: 'Canvix', vn: 'TAKI Việt Nam' } },
+  source: { title: 'Nguồn mẫu', choices: sourceNames },
   ratio: { title: 'Tỷ lệ', choices: { portrait: 'Dọc', landscape: 'Ngang', square: 'Vuông' } },
   content: { title: 'Loại mẫu', choices: { single: 'Một trang', multi: 'Nhiều trang', fields: 'Điền nhanh' } }
 }
@@ -30,11 +30,11 @@ const synonyms = [
 const index = cards.map((card, order) => {
   const title = normalize(card.name)
   const group = normalize(card.group)
-  const tags = normalize(card.slug + ' ' + card.original + ' ' + (card.fields.length ? 'điền nhanh' : ''))
-  const source = card.key.split(':')[0]
+  const tags = normalize(card.slug + ' ' + card.original + ' ' + (card.tags??[]).join(' ') + ' ' + (card.fields.length ? 'điền nhanh' : ''))
+  const source = sourceOf(card)
   const vocabulary = [title, group, tags].join(' ')
   const aliases = synonyms.filter(words => words.some(word => (' '+vocabulary+' ').includes(' '+word+' '))).flat()
-  return {card, order, title, tags, group, source, vocabulary: [vocabulary,...card.industries.map(id=>normalize(industries[id as keyof typeof industries])),...aliases, source==='cv'?'canvix':source==='vn'?'taki viet nam':'opentempl'].join(' ')}
+  return {card, order, title, tags, group, source, vocabulary: [vocabulary,...card.industries.map(id=>normalize(industries[id as keyof typeof industries])),...aliases, normalize(sourceNames[source])].join(' ')}
 })
 export function findCards(query: string, group = '', filters = emptyFilters(), allowed?: ReadonlySet<string>) {
   const q = normalize(query), words = q.split(' ').filter(Boolean)
@@ -63,6 +63,7 @@ export function findCards(query: string, group = '', filters = emptyFilters(), a
 export type BrowseState = {section:Section; q:string; group:string; filters:Filters}
 export function readBrowse(hash: string): BrowseState {
   const [path, search] = hash.replace(/^#\/?/, '').split('?')
+  if(path==='hycanvas')return readBrowse('#/templates?source=hycanvas'+(search?'&'+search:''))
   const section: Section = ['templates','personal','projects','favorites','brand','trash','settings'].includes(path) ? path as Section : 'home'
   const params = new URLSearchParams(search)
   const filters = emptyFilters()

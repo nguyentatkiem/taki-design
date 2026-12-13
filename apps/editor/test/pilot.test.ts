@@ -1,10 +1,11 @@
 import {expect,it} from 'vitest'
 import {readFileSync} from 'node:fs'
+import {packPath} from '../src/taki/catalog-index'
 import {catalog,resolveCard,initialValues,isCanvix,normalize} from '../src/taki/catalog'
 import {readTavlaFile} from '../src/export/tavlaFile'
 
 function packFor(card: typeof catalog[number]) {
-  return JSON.parse(readFileSync('pilot-public/packs/' + card.pack + '.json', 'utf8'))
+  return JSON.parse(readFileSync('pilot-public/' + packPath(card), 'utf8'))
 }
 
 it('opens each locked definition, preserves every editable layer and resolves local images',()=>{
@@ -22,7 +23,7 @@ it('opens each locked definition, preserves every editable layer and resolves lo
    styles++
   }
  }
- expect([catalog.length,pages,layers,styles]).toEqual([817,1235,26067,1061])
+ expect([catalog.length,pages,layers,styles]).toEqual([957,1773,78119,1201])
 },20000)
 it('fills Vietnamese labels on all Canvix styles while keeping the source immutable',()=>{
  for(const card of catalog.filter(isCanvix)){

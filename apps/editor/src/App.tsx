@@ -1,6 +1,5 @@
 import {beforeRoute} from './taki/save-guard'
 import {useEffect,useRef,useState} from 'react'
-import { HyCanvas } from './taki/HyCanvas'
 import {TeamHome} from './taki/team/Home'
 import {TeamEditor} from './taki/team/TeamEditor'
 import { Gallery } from './taki/Gallery'
@@ -32,7 +31,6 @@ export function App(){
  const team=hash.match(/^#\/team\/d\/([\w-]+)$/)?.[1]
  if(team)return <ErrorBoundary key={team}><TeamEditor id={team}/></ErrorBoundary>
  if(hash.split('?')[0]==='#/team')return <ErrorBoundary><TeamHome hash={hash}/></ErrorBoundary>
- if(hash.split('?')[0]==='#/hycanvas')return <ErrorBoundary><HyCanvas/></ErrorBoundary>
  const id=hash.match(/^#\/d\/([\w-]+)$/)?.[1]
  if(id)return <ErrorBoundary key={id}><EditorScreen id={id}/></ErrorBoundary>
  return <ErrorBoundary><Gallery hash={hash}/></ErrorBoundary>

@@ -85,7 +85,7 @@ def run():
                 panel.get_by_label('Tìm mẫu').fill(card['name'])
                 panel.get_by_title(card['name'],exact=True).first.click()
             choose(deck)
-            dialog.get_by_label('Chọn trang xem trước').select_option('1')
+            dialog.get_by_label('Chọn trang xem trước').select_option(value='1')
             button('Chèn vào thiết kế').click()
             expect(stages).to_have_count(2)
             button('Hoàn tác').click()

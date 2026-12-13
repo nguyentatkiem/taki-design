@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {createHash} from 'node:crypto'
+import {withCatalogModules} from './catalog-input.mjs'
 import {execFileSync} from 'node:child_process'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
@@ -20,7 +22,7 @@ for(const file of stockLicenses){
   fs.writeFileSync(path.join(out,'source',path.basename(path.dirname(file))+'-LICENSE.txt'),text)
 }
 fs.copyFileSync(fileURLToPath(import.meta.url),path.join(out,'source','adapter.mjs.txt'))
-fs.copyFileSync(path.join(root,'apps/editor/src/taki/HyCanvas.tsx'),path.join(out,'source','HyCanvas.tsx.txt'))
+fs.copyFileSync(path.join(root,'apps/editor/src/taki/catalog.ts'),path.join(out,'source','catalog.ts.txt'))
 
 const round=n=>Number(n.toFixed(3))
 function color(value){
@@ -76,24 +78,58 @@ function flatten(n,parent=identity,alpha=1,groupId){
 }
 
 const seed=JSON.parse(fs.readFileSync(path.join(upstream,'backend/internal/templates/seed.json')))
-const catalog=[]
+// Use the same native factories as the editor so previews, inserts and MCP read identical packs.
+const factories=await withCatalogModules(vite=>vite.ssrLoadModule('/src/doc/factory.ts'))
+const groups={business:'Kinh doanh',education:'Giáo dục',events:'Sự kiện',food:'Ẩm thực',marketing:'Marketing',personal:'Cá nhân',presentations:'Trình chiếu',print:'Ấn phẩm in',quotes:'Trích dẫn',social:'Mạng xã hội'}
+const industries={business:'business',education:'education',events:'events',food:'food',marketing:'business',personal:'community'}
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
+const cards=[],quick={}
+const packs=path.join(out,'packs')
+fs.mkdirSync(packs,{recursive:true})
+function nativeLayer(node){
+  if(node.type==='text')return factories.makeText(node)
+  if(node.type==='shape')return factories.makeShape(node.shape,node)
+  if(node.type==='image')return factories.makeImage(node)
+  if(node.type==='chart')return factories.makeChart(node.kind,node)
+  throw Error('Unsupported layer '+node.type)
+}
 for(const {template,file} of seed){
   const {id,title,categories,tags,style,format}=template
-  const pages=file.pages.map(p=>({name:p.name,background:paint(p.background),layers:p.children.flatMap(n=>flatten(n))}))
-  const names=new Map(template.fillableFields.map(f=>[f.nodeId,f.label]))
-  for(const p of pages)for(const n of p.layers)if(names.has(n.id)){
-    n.name=names.get(n.id)
-    if(n.type==='text'){
-      const key='field_'+template.fillableFields.findIndex(f=>f.nodeId===n.id)
-      n.takiPattern='{{'+key+'}}'
-    }
-  }
-  const item={id,title,categories,tags:[...tags,...style.styleTags],width:format.width,height:format.height,count:pages.length}
-  fs.writeFileSync(path.join(out,id+'.json'),JSON.stringify(pages))
-  fs.writeFileSync(path.join(out,id+'.cover.json'),JSON.stringify(pages[0]))
+  const key='hycanvas:'+id
+  const fieldSpecs=new Map(template.fillableFields.map((f,i)=>[f.nodeId,{key:'q_hc_'+sha(id).slice(0,12)+'_'+i,label:f.label}]))
+  const defaults=[]
+  const pages=file.pages.map(p=>({
+    name:p.name,background:paint(p.background),elements:p.children.flatMap(n=>flatten(n)).map(node=>{
+      const field=fieldSpecs.get(node.id)
+      if(field){
+        node.name=field.label
+        if(node.type==='text'){
+          node.takiPattern='{{'+field.key+'}}'
+          defaults.push({...field,value:node.text,source:node.text})
+        }
+      }
+      return nativeLayer(node)
+    })
+  }))
+  const group=groups[categories[0]]
+  const definition={id:key,name:title,category:group,width:format.width,height:format.height,pages}
+  const payload=JSON.stringify({base:definition}),pack=sha(payload)
+  fs.writeFileSync(path.join(packs,pack+'.json'),payload)
   fs.copyFileSync(path.join(upstream,'scripts/templates',id+'.json'),path.join(out,'source',id+'.json'))
-  catalog.push(item)
+  quick[key]=defaults
+  cards.push({key,name:title,original:title,slug:id,group,w:format.width,h:format.height,pages:pages.length,
+    layers:pages.reduce((n,p)=>n+p.elements.length,0),fields:defaults.map(f=>f.key),pack,
+    industries:[...new Set(categories.map(c=>industries[c]).filter(Boolean))],
+    tags:[...categories.flatMap(c=>[c,groups[c]]),...tags,...style.styleTags]})
 }
-if(catalog.length!==140||catalog.reduce((n,t)=>n+t.count,0)!==538)throw Error('Unexpected HyCanvas catalog')
-fs.writeFileSync(path.join(out,'catalog.json'),JSON.stringify(catalog))
-console.log('HyCanvas: 140 templates, 538 pages')
+if(cards.length!==140||cards.reduce((n,t)=>n+t.pages,0)!==538||cards.reduce((n,t)=>n+t.fields.length,0)!==919)throw Error('Unexpected HyCanvas catalog')
+const target=path.join(root,'apps/editor/src/taki/generated')
+fs.mkdirSync(target,{recursive:true})
+fs.writeFileSync(path.join(target,'hycanvas.json'),JSON.stringify({cards,quick}))
+const currentPacks=new Set(cards.map(c=>c.pack+'.json'))
+for(const file of fs.readdirSync(packs))if(!currentPacks.has(file)&&/^[0-9a-f]{64}\.json$/.test(file))fs.unlinkSync(path.join(packs,file))
+// Remove files produced by the 2.3 gallery when upgrading an existing checkout.
+for(const card of cards)for(const suffix of ['.json','.cover.json'])fs.rmSync(path.join(out,card.slug+suffix),{force:true})
+fs.rmSync(path.join(out,'catalog.json'),{force:true})
+fs.rmSync(path.join(out,'source','HyCanvas.tsx.txt'),{force:true})
+console.log('HyCanvas: 140 templates, 538 pages, 919 editable fields')

@@ -1,6 +1,16 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.3
+# TAKI DESIGN · Phiên bản nội bộ 2.4
 
-Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 957 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Kho mẫu thống nhất trong bản 2.4
+
+Mở **Kho mẫu** để tìm trong 957 mẫu. Lối tắt **Mẫu HyCanvas** mở cùng kho với bộ lọc HyCanvas đã chọn. Mở một mẫu để xem từng trang, sửa các ô điền rồi tạo dự án. Tên mẫu, nhãn trường và nội dung ví dụ HyCanvas giữ ngôn ngữ của bản gốc.
+
+Trong một dự án, chọn **Chèn mẫu → Nguồn mẫu để chèn → HyCanvas**. Ví dụ, tìm **Main Street Startup Pitch**, chọn trang 2 trong **Chọn trang xem trước** rồi bấm **Chèn vào thiết kế**. Mặc định chỉ chèn trang đang xem. Có thể chọn chèn cả 9 trang. Trang vừa chèn thích ứng với kích thước dự án và có thể hoàn tác.
+
+Với trợ lý MCP, gọi `search_templates` với `source: "hycanvas"`, sau đó `get_template` để đọc nhãn, khóa và giá trị mẫu. Dùng khóa trả về trong `fields` của `create_design`. Ví dụ yêu cầu: “Tìm mẫu Main Street Startup Pitch, điền tên công ty TAKI Academy, đổi tiêu đề thành Đào tạo AI cho doanh nghiệp và tạo tệp thiết kế.” Kết quả là một dự án mới có thể mở lại trong TAKI.
+
+Bộ chuyển đổi tạo chỉ mục và các gói mẫu theo mã SHA-256 từ submodule đã khóa. Các ảnh bìa HyCanvas được tạo bằng bộ dựng trang của ứng dụng. Để kiểm tra lại toàn bộ 538 trang và tạo ảnh bìa, chạy `TAKI_HYCANVAS_ONLY=1 python qa/render-library.py` sau khi dựng dữ liệu. Nguồn và giấy phép có tại trang **Nguồn và ghi công**.
 
 ## Kho mẫu HyCanvas và làm việc nhóm trong bản 2.3
 

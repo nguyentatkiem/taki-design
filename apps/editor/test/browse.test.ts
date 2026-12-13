@@ -4,7 +4,7 @@ import {catalog} from '../src/taki/catalog'
 import {readFileSync} from 'node:fs'
 
 describe('TAKI DESIGN 0.7 · kho mẫu',()=>{
-  it('giữ nguyên thứ tự kho, chỉ tính 817 bản gốc',()=>{
+  it('giữ nguyên thứ tự kho, chỉ tính 957 bản gốc',()=>{
     expect(findCards('').map(c=>c.key)).toEqual(catalog.map(c=>c.key))
   })
   it.each([['thực đơn','thuc don'],[' THỰC-ĐƠN  ','thuc don'],['DANH THIẾP','danh thiep'],['chứng nhận','chung nhan']])('tìm tương đương %s và %s',(a,b)=>{
@@ -18,7 +18,7 @@ describe('TAKI DESIGN 0.7 · kho mẫu',()=>{
     const hits = findCards('chứng nhận','',{...emptyFilters(),source:['ot','cv']})
     expect(hits.length).toBeGreaterThanOrEqual(7)
     expect(hits.some(c=>c.key === 'cv:gift-certificate')).toBe(true)
-    expect(findCards('','',{...emptyFilters(),content:['fields']}).length).toBe(817)
+    expect(findCards('','',{...emptyFilters(),content:['fields']}).length).toBe(957)
   })
   it('kết hợp OR trong nhóm và AND khác nhóm',()=>{
     const result=findCards('','',{...emptyFilters(),source:['ot','cv'],ratio:['landscape','square'],content:['multi']})
@@ -37,7 +37,7 @@ describe('TAKI DESIGN 0.7 · kho mẫu',()=>{
   })
   it('mỗi ảnh đại diện là dữ liệu WebP của đúng biến thể',()=>{
     const paths=catalog.flatMap(c=>(c.key.startsWith('cv:')?['base','aurora','ink']as const:['base']as const).map(style=>coverUrl(c,style)))
-    expect(new Set(paths).size).toBe(1061)
+    expect(new Set(paths).size).toBe(1201)
     for(const file of paths)expect(readFileSync('pilot-public/'+file).toString('ascii',8,12)).toBe('WEBP')
   })
   it.each([[0,20,false],[100.5,10,false],[15001,50,false],[NaN,1,false],[1200,628,true],[1,15000,true]])('kiểm tra khổ tùy chỉnh %s × %s',(w,h,ok)=>{

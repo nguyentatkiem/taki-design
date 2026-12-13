@@ -4,6 +4,7 @@ import {DesignDoc} from '../doc/design'
 import {BatchDialog} from './batch/BatchDialog'
 import {Icon} from '../ui/icons'
 import {loadPack, type Pack, buildCard,catalog,createFromCard,initialValues,validateCardFields,isCanvix,fieldLabel,isPhotoSlot,type PhotoOverrides,resolveCard,type Card,type Style} from './catalog'
+import {sourceNames,sourceOf} from './catalog-index'
 import {coverUrl} from './browse'
 import {preparePhoto} from '../io/upload'
 import {Modal} from './Modal'
@@ -12,7 +13,7 @@ type Draft = {original:boolean;style:Style;page:number;values:Record<string,stri
 const previous = new Map<string,Draft>()
 const styles = [['base','Gốc'],['aurora','Aurora'],['ink','Ink']] as const
 
-type DetailProps = {card:Card; onClose:()=>void; onRelated:(c:Card)=>void; onCreate:(id:string)=>void; onInsert?:(build:()=>ReturnType<typeof buildCard>, page?:number)=>Promise<void>}
+type DetailProps = {card:Card; onClose:()=>void; onRelated:(c:Card)=>void; onCreate:(id:string)=>void; onInsert?:(build:()=>ReturnType<typeof buildCard>)=>Promise<void>}
 
 export function TemplateDetail(props: DetailProps) {
   const [pack,setPack] = useState<Pack>()
@@ -104,7 +105,7 @@ function LoadedDetail({card,onClose,onRelated,onCreate,onInsert,pack}: DetailPro
     try{
       if(onInsert) {
         validateCardFields(card,values)
-        await onInsert(()=>buildCard(card,style,values,original,photos),insertAll?undefined:page)
+        await onInsert(()=>buildCard(card,style,values,original,photos,insertAll?undefined:page))
       }
       else onCreate(await createFromCard(card,style,values,original,photos))
     }
@@ -120,7 +121,7 @@ function LoadedDetail({card,onClose,onRelated,onCreate,onInsert,pack}: DetailPro
         <button aria-label="Trang sau" disabled={page===card.pages-1} onClick={()=>change({page:page+1})}>→</button>
       </div>}</div>
       <form onSubmit={e=>{e.preventDefault();void create()}}>
-        <div className="detail-specs"><span>{card.group}</span><p>{card.w} × {card.h} px · {card.pages} trang · {isCanvix(card)?'Canvix':card.key.startsWith('vn:')?'TAKI Việt Nam':'OpenTempl'}</p></div>
+        <div className="detail-specs"><span>{card.group}</span><p>{card.w} × {card.h} px · {card.pages} trang · {sourceNames[sourceOf(card)]}</p></div>
         {translated && <label className="tk-language">Nội dung mẫu
           <select value={original?'source':'vi'} onChange={e=>language(e.target.value==='source')}>
             <option value="vi">Bản Việt hóa</option><option value="source">Bản gốc</option>

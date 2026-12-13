@@ -1,11 +1,12 @@
 export {normalize} from './browse'
-import cards from './catalog.vi.json'
+import {hycanvasFields,packPath,type Card} from './catalog-index'
+export {catalog,type Card} from './catalog-index'
 import quickDefaults from './quick-defaults.json'
 import {coverCrop} from '../canvas/cover'
 import {fitInBox} from '../canvas/tidy'
 import type {Asset, Element} from '../doc/types'
 type QuickField = {key:string;label:string;value:string;source:string}
-const quick:Record<string,QuickField[]> = quickDefaults
+const quick:Record<string,QuickField[]> = {...quickDefaults,...hycanvasFields}
 export type PhotoOverrides = Record<string,Asset>
 export function isPhotoSlot(el:Element) {
   return el.type==='image' && !el.hidden && (!el.assetId || el.assetId.startsWith('lib:photos/'))
@@ -19,10 +20,8 @@ import {ensureFont, fontsVersion} from '../fonts/fonts'
 import {layoutText} from '../text/layout'
 import type {TextElement} from '../doc/types'
 
-export type Card = typeof cards[number]
 export type Style = 'base' | 'aurora' | 'ink'
 export type Pack = Partial<Record<Style, TemplateDef>>
-export const catalog = cards
 export const isCanvix = (card: Card) => card.key.startsWith('cv:')
 export const labels:Record<string,string> = {
  recipient_name:'Họ tên người nhận',program:'Chương trình',hours:'Số giờ',date:'Ngày',course_name:'Khóa học',presenter_name:'Người ký',achievement:'Thành tích',organisation:'Đơn vị',reason:'Lý do',from:'Người trao',full_name:'Họ và tên',job_title:'Chức danh',company:'Công ty',phone:'Điện thoại',email:'Email',role:'Vai trò',handle:'Tài khoản',website:'Trang web',title:'Chức danh',quote:'Trích dẫn',author:'Tác giả',event_name:'Tên sự kiện',venue:'Địa điểm',ticket_price:'Giá vé',location:'Địa điểm',invoice_no:'Mã hóa đơn',client_name:'Tên khách hàng',due_date:'Hạn thanh toán',amount:'Số tiền'
@@ -36,7 +35,7 @@ export function initialValues(card:Card,original=false):Record<string,string> {
 const loaded = new Map<string, Promise<Pack>>()
 
 async function fetchPack(card: Card): Promise<Pack> {
-  const url = new URL('./packs/' + card.pack + '.json', document.baseURI)
+  const url = new URL(packPath(card), document.baseURI)
   const response = await fetch(url)
   if (!response.ok) throw Error('Không tải được dữ liệu của mẫu.')
   const bytes = await response.arrayBuffer()
@@ -126,12 +125,21 @@ export async function createFromCard(card:Card, style:Style, values:Record<strin
   return createDesign(await buildCard(card, style, values, original, photos))
 }
 
-export async function buildCard(card:Card, style:Style, values:Record<string,string>, original=false, photos:PhotoOverrides={}) {
+export async function buildCard(card:Card, style:Style, values:Record<string,string>, original=false, photos:PhotoOverrides={}, pageIndex?:number) {
   const def = resolveCard(card, style, values, await loadPack(card), original, photos)
+  if(pageIndex!==undefined){
+    const page=def.pages[pageIndex]
+    if(!Number.isInteger(pageIndex)||!page)throw Error('Trang mẫu không hợp lệ.')
+    def.pages=[page]
+  }
   const built = await makeTemplate(def, {strict:true}).build()
   const used=new Set(Object.values(built.snapshot.elements).flatMap(el=>el.type==='image'?[el.assetId]:[]))
   for(const asset of new Map(Object.values(photos).map(a=>[a.id,a])).values()) if(used.has(asset.id)) built.assets.push(asset)
-  if(quick[card.key]) built.snapshot.meta.takiFieldLabels=Object.fromEntries(quick[card.key].map(f=>[f.key,f.label]))
+  if(quick[card.key]){
+    const fields=pageIndex===undefined?quick[card.key]:quick[card.key].filter(f=>
+      def.pages[0].elements.some(el=>el.type==='text'&&el.takiPattern?.includes('{{'+f.key+'}}')))
+    built.snapshot.meta.takiFieldLabels=Object.fromEntries(fields.map(f=>[f.key,f.label]))
+  }
   built.snapshot.meta.takiTemplate = card.key
   return built
 }

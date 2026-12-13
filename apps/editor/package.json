@@ -1,12 +1,13 @@
 {
   "name": "@opentempl/editor",
   "private": true,
-  "version": "2.3.0",
+  "version": "2.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5181",
     "build": "vite build && node ../../scripts/pilot-offline.mjs",
     "preview": "vite preview --port 5181",
+    "pretypecheck": "node ../../scripts/hycanvas-catalog.mjs",
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
     "prebuild": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs && node ../../scripts/hycanvas-catalog.mjs",

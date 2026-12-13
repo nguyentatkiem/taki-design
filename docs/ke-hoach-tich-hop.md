@@ -1,5 +1,9 @@
 # Lộ trình tích hợp TAKI DESIGN
 
+## Mốc 2.4 · Chèn và điền mẫu từ kho thống nhất
+
+Kho chính, trình sửa và MCP dùng chung 957 mã mẫu. Cả 140 mẫu HyCanvas có thể xem từng trang, điền trường và chèn vào thiết kế hiện có. Luồng MCP tìm mẫu, đọc khóa trường và tạo bản sao với nội dung mới được kiểm tra trên cùng bộ slide dùng cho kiểm thử chèn trang.
+
 ## Mốc 2.3 · Kho nhóm và kho HyCanvas
 
 Bước 6 đã có máy chủ nhóm tự quản, liên kết theo vai trò, cùng sửa bản nháp, bình luận ghim, duyệt theo phiên bản và tạo bản cá nhân từ mẫu đã duyệt. Bước 7 đã nhập 140 mẫu HyCanvas ở commit `e3852a72` (538 trang). Từ kho mẫu có thể tạo dự án rồi chia sẻ bản sao vào nhóm. Bảng dưới đây giữ đối chiếu ở mốc lập kế hoạch.
