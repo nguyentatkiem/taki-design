@@ -1,6 +1,22 @@
-# TAKI DESIGN · Phiên bản nội bộ 1.8
+# TAKI DESIGN · Phiên bản nội bộ 1.9
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Trợ lý thiết kế qua MCP trong bản 1.9
+
+Bản Mac đi kèm máy chủ MCP qua stdio dành cho công cụ trợ lý chạy trên cùng máy. Giải nén gói, mở `Mo_TAKI.command`, vào **Cài đặt → Trợ lý thiết kế qua MCP → Cấu hình kết nối**. Thêm mục `taki-design` vào danh sách máy chủ MCP của ứng dụng đang dùng. Dùng đường dẫn tuyệt đối hiển thị trên máy. Trong ứng dụng chỉ nhận lệnh và đối số, điền đường dẫn `Agent/TAKI-MCP.command` vào mục lệnh và để trống đối số.
+
+1. `search_templates` tìm theo từ khóa và nguồn `vn`, `ot`, `cv`. Có phân trang qua `offset` và `limit`.
+2. `get_template` trả về tên trường, giá trị mẫu, các lớp chữ theo trang và ảnh bìa khi chọn `preview: true`. Mẫu Canvix hỗ trợ ba kiểu phối.
+3. `create_design` nhận mã mẫu, tên thiết kế, giá trị trường và danh sách sửa lớp chữ cố định. Tệp mới nhúng ảnh nguồn và giữ biến trên lớp điền nhanh. Kết quả gồm đường dẫn tệp, các trường còn giữ giá trị mẫu và các lớp cần kiểm tra độ vừa khung. Mỗi lần gọi thành công tạo một tệp riêng.
+
+Gói Mac có sẵn `Vi_du/AI_Sales_2027.takidesign`, poster được tạo bằng ba công cụ MCP trên. Ngày khai giảng trong tệp là dữ liệu minh họa. Để xem ngay, chọn **Mở tệp dự án**.
+
+Ví dụ yêu cầu “Tìm mẫu Lớp AI cho đội bán hàng; điền đơn vị TAKI Academy, ngày 21/01/2027, đổi tiêu đề thành AI cho đội Sales 2027 rồi gửi đường dẫn tệp”. Tệp nằm trong `~/Documents/TAKI Design/Agent`. Mở từ **Cài đặt → Cập nhật danh sách** hoặc **Mở tệp dự án**. Các thay đổi sau khi mở được lưu trong kho dự án của trình duyệt.
+
+Trợ lý khởi chạy một tiến trình Chrome hoặc Chromium ẩn bằng hồ sơ tạm riêng. Tìm mẫu, dựng lớp và lưu tệp đều chạy trên máy, kể cả khi trình sửa đang đóng. Ứng dụng trợ lý tự quyết định nơi xử lý hội thoại. Có thể đặt `TAKI_CHROME` tới tệp thực thi trình duyệt hoặc `TAKI_AGENT_OUTPUT` tới thư mục đầu ra. Đặt cùng thư mục đầu ra cho cả hai trình khởi chạy để danh sách tại Cài đặt dùng đúng vị trí. Go và Node.js chỉ dùng khi build từ mã nguồn.
+
+Để kiểm thử, đặt `TAKI_AGENT_BIN` tới binary Agent cạnh thư mục Web, `TAKI_QA_RESULT` tới nơi lưu kết quả rồi chạy `node qa/agent-mcp.mjs`. Đặt thêm `TAKI_QA_ALL_TEMPLATES=1` để kiểm tra tất cả kiểu phối. Với cùng `TAKI_QA_RESULT`, đặt `TAKI_LOCALHOST_BIN` tới launcher rồi chạy `python qa/agent-editor.py` để mở và xuất các tệp đã tạo.
 
 ## Dịch thiết kế trong bản 1.8
 

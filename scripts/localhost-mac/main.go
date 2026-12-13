@@ -1,6 +1,8 @@
 package main
 
 import (
+	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
@@ -11,14 +13,18 @@ import (
 	"os/exec"
 	"path"
 	"path/filepath"
+	"regexp"
 	"runtime"
+	"sort"
 	"strings"
 	"time"
 )
 
 const address = "127.0.0.1:4187"
 const url = "http://" + address + "/"
+
 var buildID = "8e89aa2"
+
 const identity = "_taki_local_version"
 
 func openBrowser() {
@@ -38,6 +44,87 @@ func sameServer() bool {
 	defer response.Body.Close()
 	data, err := io.ReadAll(io.LimitReader(response.Body, 100))
 	return err == nil && response.StatusCode == http.StatusOK && string(data) == "TAKI DESIGN "+buildID
+}
+
+var projectName = regexp.MustCompile(`^.+-[0-9a-f]{24}\.takidesign$`)
+
+type agentFile struct {
+	Name     string `json:"name"`
+	Modified int64  `json:"modified"`
+}
+
+func agentFiles(w http.ResponseWriter, r *http.Request, executable string) {
+	if r.Header.Get("X-TAKI-Client") != "editor" || (r.Header.Get("Sec-Fetch-Site") != "" && r.Header.Get("Sec-Fetch-Site") != "same-origin") {
+		http.Error(w, "Origin", 403)
+		return
+	}
+	w.Header().Set("Cache-Control", "no-store")
+	home, err := os.UserHomeDir()
+	if err != nil {
+		http.Error(w, "Không tìm thấy thư mục người dùng", 500)
+		return
+	}
+	folder := os.Getenv("TAKI_AGENT_OUTPUT")
+	if folder == "" {
+		folder = filepath.Join(home, "Documents", "TAKI Design", "Agent")
+	}
+	folder, err = filepath.Abs(folder)
+	if err != nil {
+		http.Error(w, "Không tìm thấy thư mục dự án", 500)
+		return
+	}
+	root, err := os.OpenRoot(folder)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		http.Error(w, "Không thể đọc thư mục thiết kế của trợ lý", 500)
+		return
+	}
+	if root != nil {
+		defer root.Close()
+	}
+	if r.URL.Path == "/_taki_agent" {
+		command := filepath.Join(filepath.Dir(executable), "..", "Agent", "TAKI-MCP.command")
+		items := []agentFile{}
+		if root != nil {
+			dirs, e := fs.ReadDir(root.FS(), ".")
+			if e != nil {
+				http.Error(w, "Không đọc được danh sách dự án", 500)
+				return
+			}
+			for _, de := range dirs {
+				if !de.Type().IsRegular() || !projectName.MatchString(de.Name()) {
+					continue
+				}
+				if info, e := de.Info(); e == nil {
+					items = append(items, agentFile{de.Name(), info.ModTime().UnixMilli()})
+				}
+			}
+			sort.Slice(items, func(i, j int) bool { return items[i].Modified > items[j].Modified })
+			if len(items) > 30 {
+				items = items[:30]
+			}
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"command": command, "folder": folder, "files": items})
+		return
+	}
+	name := strings.TrimPrefix(r.URL.Path, "/_taki_agent/")
+	if root == nil || !fs.ValidPath(name) || strings.Contains(name, "/") || !projectName.MatchString(name) {
+		http.NotFound(w, r)
+		return
+	}
+	st, e := root.Lstat(name)
+	if e != nil || !st.Mode().IsRegular() {
+		http.NotFound(w, r)
+		return
+	}
+	file, e := root.Open(name)
+	if e != nil {
+		http.NotFound(w, r)
+		return
+	}
+	defer file.Close()
+	w.Header().Set("Content-Type", "application/octet-stream")
+	http.ServeContent(w, r, name, st.ModTime(), file)
 }
 
 func run() error {
@@ -77,6 +164,10 @@ func run() error {
 			return
 		}
 		w.Header().Set("Cache-Control", "no-cache")
+		if r.URL.Path == "/_taki_agent" || strings.HasPrefix(r.URL.Path, "/_taki_agent/") {
+			agentFiles(w, r, executable)
+			return
+		}
 		if r.URL.Path == "/"+identity {
 			w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 			io.WriteString(w, "TAKI DESIGN "+buildID)

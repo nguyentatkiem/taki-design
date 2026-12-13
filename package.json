@@ -1,7 +1,7 @@
 {
   "name": "opentempl",
   "private": true,
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "TAKI DESIGN · Kho 817 mẫu",
   "license": "MIT",
   "workspaces": [

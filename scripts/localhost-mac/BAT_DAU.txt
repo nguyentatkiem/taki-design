@@ -1,4 +1,4 @@
-TAKI DESIGN 1.8 · Bản dùng thử localhost cho Mac
+TAKI DESIGN 1.9 · Bản dùng thử localhost cho Mac
 
 1. Nếu bản cũ đang chạy, nhấn Control+C trong Terminal của bản cũ. Giải nén toàn bộ ZIP vào thư mục mới. Giữ tệp Mo_TAKI.command cùng thư mục Web và Launcher.
 2. Nhấp đúp Mo_TAKI.command. Trình khởi chạy mở Chrome tại http://127.0.0.1:4187/ và mở trình duyệt mặc định nếu máy không có Chrome.
@@ -8,7 +8,8 @@ TAKI DESIGN 1.8 · Bản dùng thử localhost cho Mac
 6. Chọn Tách chữ từ ảnh và PDF → Nhận dạng chữ. Soát và chọn từng dòng hoặc khoanh thêm vùng còn thiếu, rồi Áp dụng các vùng đã chọn. Vào Lưu dự án → Lưu thành mẫu riêng để dùng lại.
 7. Chọn một ảnh → Chỉnh ảnh → Xóa vật thể hoặc Phóng ảnh. Với xóa vật thể, tô vùng cần xóa. Bấm Xem kết quả, so với ảnh gốc rồi Áp dụng kết quả. Dùng Hoàn tác để trở về ảnh trước đó.
 8. Để dịch một mẫu, chọn Văn bản → Dịch thiết kế, chọn hướng dịch và rà các đoạn có thể tràn khung. Bấm Áp dụng. Kho mẫu hoạt động ngoại tuyến. Chrome có thể yêu cầu tải gói ngôn ngữ khi dịch đoạn mới lần đầu.
-9. Giữ cửa sổ Terminal đang chạy. Nhấn Control+C trong cửa sổ đó để dừng. Lần sau mở lại Mo_TAKI.command.
+9. Để xem kết quả ngay, dùng Mở tệp dự án và chọn Vi_du/AI_Sales_2027.takidesign. Đây là poster do trợ lý tạo qua MCP; ngày khai giảng là dữ liệu minh họa. Để kết nối trợ lý của bạn, cài Google Chrome hoặc Chromium trên Mac. Vào Cài đặt → Trợ lý thiết kế qua MCP → Cấu hình kết nối. Sao chép JSON vào ứng dụng hỗ trợ máy chủ MCP stdio và kết nối lại. Bảo đảm ứng dụng trợ lý có quyền chạy lệnh trong thư mục đã giải nén. Tệp do trợ lý tạo nằm ở ~/Documents/TAKI Design/Agent. Trong Cài đặt chọn Cập nhật danh sách để mở tệp.
+10. Giữ cửa sổ Terminal đang chạy. Nhấn Control+C trong cửa sổ đó để dừng. Lần sau mở lại Mo_TAKI.command.
 
 Dự án lưu trong hồ sơ trình duyệt tại địa chỉ trên. Mở lại cùng địa chỉ, cùng hồ sơ. Trong trình sửa có thể chọn Lưu dự án để tải tệp .takidesign về máy.
 Gói chạy trên máy, chỉ lắng nghe địa chỉ 127.0.0.1. Không cần Node.js, Python hoặc mật khẩu quản trị để chạy trình khởi động đi kèm. Nếu macOS yêu cầu xác minh ứng dụng, gói này là bản thử nội bộ chưa được công chứng.

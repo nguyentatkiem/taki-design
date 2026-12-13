@@ -37,8 +37,10 @@ def package(output):
         archive = staging / "package.zip"
         with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=3) as bundle:
             add_executable(bundle, SOURCE / "Mo_TAKI.command", f"{PREFIX}/Mo_TAKI.command")
+            add_executable(bundle, SOURCE / "TAKI-MCP.command", f"{PREFIX}/Agent/TAKI-MCP.command")
             for name in ("Chay_Web.py", "BAT_DAU.txt"):
                 bundle.write(SOURCE / name, f"{PREFIX}/{name}")
+            bundle.write(SOURCE / "AI_Sales_2027.takidesign", f"{PREFIX}/Vi_du/AI_Sales_2027.takidesign")
             for arch in ("arm64", "amd64"):
                 binary = staging / f"server-{arch}"
                 env = dict(os.environ, GOOS="darwin", GOARCH=arch, CGO_ENABLED="0", GO111MODULE="off")
@@ -46,6 +48,10 @@ def package(output):
                                 f"-s -w -X main.buildID={build_id}", "-o", str(binary),
                                 str(SOURCE / "main.go")], check=True, env=env)
                 add_executable(bundle, binary, f"{PREFIX}/Launcher/{binary.name}")
+                agent = staging / f"taki-agent-{arch}"
+                subprocess.run(["go", "build", "-trimpath", "-ldflags", "-s -w", "-o", str(agent),
+                                str(SOURCE / "agent/main.go")], check=True, env=env)
+                add_executable(bundle, agent, f"{PREFIX}/Agent/{agent.name}")
             for file in sorted(web.rglob("*")):
                 if file.is_file():
                     bundle.write(file, f"{PREFIX}/Web/{file.relative_to(web).as_posix()}")
