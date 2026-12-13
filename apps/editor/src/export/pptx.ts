@@ -2,11 +2,13 @@ import type { DesignDoc } from '../doc/design';
 import type { DesignSnapshot, Element, Id, TextElement } from '../doc/types';
 import { canvasToBlob, elementSvg, pageSvg, rasterize } from './render';
 import { layoutText } from '../text/layout';
+import { tableTracks } from '../doc/table-tracks';
+import { CHART_PALETTE } from '../render/ChartView';
 import { fontsVersion } from '../fonts/fonts';
 
 // PowerPoint export. Plain text stays editable text (with its styled runs),
 // photos and simple shapes go in natively, and anything PowerPoint cannot
-// draw (effects, charts, graphics, curves) is placed as a sharp image.
+// draw (effects, graphics, curves) is placed as a sharp image.
 
 const nativeShapes = {rect:'rect',ellipse:'ellipse',triangle:'triangle',diamond:'diamond',star:'star5',star4:'star4',
   pentagon:'pentagon',hexagon:'hexagon',octagon:'octagon',heart:'heart',arrow:'rightArrow',chevron:'chevron',cross:'plus',
@@ -45,6 +47,8 @@ export async function exportPptx(doc: DesignDoc, snap: DesignSnapshot, pageIds: 
   pptx.author = 'TAKI DESIGN';
 
   let done = 0;
+  let needsChartGrouping = false;
+  let hasZeroValues = false;
   for (const pid of pageIds) {
     signal?.throwIfAborted();
     const page = snap.pages[pid];
@@ -105,6 +109,40 @@ export async function exportPptx(doc: DesignDoc, snap: DesignSnapshot, pageIds: 
         });
         continue;
       }
+      // Native frames do not support layer transforms/effects in this writer.
+      const dataFrame = !el.rotation && !el.flipX && !el.flipY && !el.blur && !el.shadow && el.opacity === 1;
+      if (el.type === 'table' && dataFrame) {
+        const rows = el.cells.map((row, r) => row.map(text => ({ text, options: {
+          bold: r === 0, color: hex(r === 0 ? el.headerColor : el.textColor),
+          fill: { color: hex(r === 0 ? el.headerFill : r % 2 === 0 && el.stripeFill ? el.stripeFill : el.bodyFill) }
+        } })));
+        slide.addTable(rows, { ...pos, objectName: el.name, autoPage: false, margin: 0.02, valign: 'middle',
+          fontFace: el.fontFamily, fontSize: Math.max(1, el.fontSize * pt), lang: 'vi-VN',
+          border: { type: 'solid', color: hex(el.lineColor), pt },
+          colW: tableTracks(el.cols, pos.w, el.columnWidths).map(c => c.size),
+          rowH: tableTracks(el.rows, pos.h, el.rowHeights).map(r => r.size) });
+        continue;
+      }
+      if (el.type === 'chart' && dataFrame && el.kind !== 'progress' && el.series.length && el.labels.length
+        && el.series.every(s => s.values.length === el.labels.length && s.values.every(Number.isFinite))) {
+        const circular = el.kind === 'donut' || el.kind === 'pie';
+        const type = el.kind === 'column' ? 'bar' : el.kind === 'donut' ? 'doughnut' : el.kind;
+        const colors = circular ? el.labels.map((_, i) => i === 0 ? el.series[0].color : CHART_PALETTE[i % CHART_PALETTE.length])
+          : el.series.map(s => s.color);
+        if (el.series.some(s => s.values.includes(0))) hasZeroValues = true;
+        if (type === 'line' || type === 'area') needsChartGrouping = true;
+        const data = (circular ? el.series.slice(0, 1) : el.series).map(s => ({ name: s.name, labels: [...el.labels], values: [...s.values] }));
+        slide.addChart(pptx.ChartType[type], data, { ...pos, objectName: el.name,
+          title: el.title, showTitle: !!el.title, titleFontFace: el.fontFamily,
+          barDir: el.kind === 'bar' ? 'bar' : 'col', barGrouping: 'clustered', holeSize: 58,
+          lineDataSymbol: el.showMarkers === false ? 'none' : 'circle',
+          chartColors: colors.map(hex), showLegend: el.showLegend, showValue: el.showValues, lang: 'vi-VN',
+          catAxisLabelFontFace: el.fontFamily, valAxisLabelFontFace: el.fontFamily, legendFontFace: el.fontFamily,
+          catAxisLabelColor: hex(el.textColor), valAxisLabelColor: hex(el.textColor), legendColor: hex(el.textColor),
+          catAxisLabelPos: 'low', catGridLine: { style: 'none' },
+          valGridLine: el.showGrid ? { color: hex(el.gridColor) } : { style: 'none' } });
+        continue;
+      }
       // Everything else: render the element alone at 2x and place the picture.
       const { svg, box } = await elementSvg(doc, snap, id);
       const canvas = await rasterize(svg, box.w, box.h, pixelScale(box.w,box.h,2));
@@ -115,9 +153,32 @@ export async function exportPptx(doc: DesignDoc, snap: DesignSnapshot, pageIds: 
   }
   signal?.throwIfAborted()
   const file=(await pptx.write({outputType:'blob',compression:true})) as Blob
-  if(!pageIds.some(id=>snap.pages[id].transition!=='none'))return file
+  if(!needsChartGrouping && !hasZeroValues && !pageIds.some(id=>snap.pages[id].transition!=='none'))return file
   const {default: JSZip}=await import('jszip')
   const zip=await JSZip.loadAsync(await file.arrayBuffer())
+  // PptxGenJS 4.0.1 omits the required grouping child on standard line/area charts.
+  if (needsChartGrouping) {
+    for (const part of zip.file(/^ppt\/charts\/chart\d+\.xml$/)) {
+      const xml = await part.async('string');
+      const normalized = xml.replace(/(<c:(?:line|area)Chart>)(?!\s*<c:grouping)/g, '$1<c:grouping val="standard"/>');
+      if (normalized !== xml) zip.file(part.name, normalized);
+    }
+  }
+  // This writer serializes numeric zero as an empty <v> only in its XLSX.
+  // All series passed above are dense finite numbers; string cells use t="s".
+  if (hasZeroValues) {
+    for (const part of zip.file(/^ppt\/embeddings\/.*\.xlsx$/)) {
+      signal?.throwIfAborted();
+      const workbook = await JSZip.loadAsync(await part.async('uint8array'));
+      const sheet = workbook.file('xl/worksheets/sheet1.xml')!;
+      const xml = await sheet.async('string');
+      const fixed = xml.replace(/(<c r="[A-Z]+[0-9]+"><v>)<\/v>/g, (_, cell: string) => cell + '0</v>');
+      if (fixed !== xml) {
+        workbook.file(sheet.name, fixed);
+        zip.file(part.name, await workbook.generateAsync({ type: 'uint8array', compression: 'DEFLATE' }));
+      }
+    }
+  }
   // Older PowerPoint clients understand these portable transition equivalents.
   const transitions = {fade:'<p:fade/>',slide:'<p:push dir="l"/>',circle:'<p:circle/>',
     zoom:'<p:zoom dir="in"/>',flip:'<p:wipe dir="l"/>',none:''}

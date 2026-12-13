@@ -26,7 +26,7 @@ export function Settings(){
   }
   return <section className="device-settings"><article><h3>Xuất ảnh</h3><label>Định dạng mặc định<select aria-label="Định dạng mặc định" value={format} onChange={async e=>{const v=e.target.value;try{await db.set('settings','taki:export-format',v);setFormat(v)}catch{setMessage('Không lưu được tùy chọn.')}}}><option value="png">PNG</option><option value="jpg">JPEG</option></select></label></article>
     <article><h3>Dữ liệu trên thiết bị</h3><p>{size}</p>{desktop?<p>Mẫu và phông chữ có sẵn trong ứng dụng.</p>:<button onClick={()=>setConfirm(true)} disabled={!('caches' in window)||!('serviceWorker' in navigator)}>Gỡ gói mẫu ngoại tuyến</button>}</article>
-    <article><h3>TAKI DESIGN 1.4</h3><p>817 mẫu gốc · 1061 lựa chọn · TAKI Việt Nam, OpenTempl và Canvix</p><a href="./credits.html" target="_blank" rel="noreferrer">Xem nguồn và ghi công ↗</a></article>
+    <article><h3>TAKI DESIGN 1.5</h3><p>817 mẫu gốc · 1061 lựa chọn · TAKI Việt Nam, OpenTempl và Canvix</p><a href="./credits.html" target="_blank" rel="noreferrer">Xem nguồn và ghi công ↗</a></article>
     {message&&<p role="status">{message}</p>}
     {confirm&&<Modal title="Gỡ gói mẫu ngoại tuyến" onClose={()=>setConfirm(false)}><div className="tk-form"><p>Trình duyệt sẽ cần kết nối để mở lại kho mẫu. Các dự án đã tạo vẫn còn trên thiết bị.</p><div className="form-actions"><button onClick={()=>setConfirm(false)}>Hủy</button><button onClick={()=>void clearOffline()}>Gỡ gói mẫu</button></div></div></Modal>}
   </section>

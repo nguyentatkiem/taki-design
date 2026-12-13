@@ -7,7 +7,7 @@ import type {ChartKind} from '../doc/types'
 import ChartPanel from '../panels/ChartPanel'
 import TablePanel from '../panels/TablePanel'
 
-const kinds:{value:ChartKind;name:string}[]=[{value:'column',name:'Cột'},{value:'bar',name:'Thanh ngang'},{value:'line',name:'Đường'},{value:'pie',name:'Tròn'},{value:'donut',name:'Vành khuyên'}]
+const kinds:{value:ChartKind;name:string}[]=[{value:'column',name:'Cột'},{value:'bar',name:'Thanh ngang'},{value:'line',name:'Đường'},{value:'area',name:'Miền'},{value:'pie',name:'Tròn'},{value:'donut',name:'Vành khuyên'}]
 export function DataPanel(){
   const ed=useEditor(),selection=useUI(s=>s.selection),page=useUI(s=>s.activePageId)
   const snap=useDoc(s=>s),current=selection.length===1?snap.elements[selection[0]]:undefined

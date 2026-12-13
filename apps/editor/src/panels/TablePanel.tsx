@@ -18,7 +18,9 @@ export default function TablePanel() {
     const room = { w: editor.s.meta.width - el.x, h: editor.s.meta.height - el.y };
     const w = (el.w / el.cols) * cols;
     const h = (el.h / el.rows) * rows;
-    set({ rows, cols, cells, w: w > room.w ? Math.max(el.w, room.w) : w, h: h > room.h ? Math.max(el.h, room.h) : h });
+    const resized = (weights: number[] | undefined, count: number) =>
+      weights?.length ? Array.from({length: count}, (_, i) => weights[i] ?? weights[weights.length - 1]) : undefined;
+    set({ rows, cols, cells, rowHeights: resized(el.rowHeights, rows), columnWidths: resized(el.columnWidths, cols), w: w > room.w ? Math.max(el.w, room.w) : w, h: h > room.h ? Math.max(el.h, room.h) : h });
   };
   const pasteAt = (event: React.ClipboardEvent, top: number, left: number) => {
     const text = event.clipboardData.getData('text/plain');
@@ -48,9 +50,12 @@ export default function TablePanel() {
           <tbody>
             {el.cells.map((row, r) => (
               <tr key={r}>
-                {row.map((cell, c) => (
+                {row.map((cell, c) => {
+                  const Field = cell.includes('\n') ? 'textarea' : 'input';
+                  return (
                   <td key={c} style={{ padding: 2 }}>
-                    <input
+                    <Field
+                      aria-label={'Dòng ' + (r + 1) + ', cột ' + (c + 1)}
                       className="num"
                       style={{ width: '100%', fontWeight: r === 0 ? 600 : 400, padding: '0 6px' }}
                       value={cell}
@@ -59,7 +64,7 @@ export default function TablePanel() {
                       onKeyDown={(e) => e.stopPropagation()}
                     />
                   </td>
-                ))}
+                );})}
               </tr>
             ))}
           </tbody>

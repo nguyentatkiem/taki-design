@@ -12,6 +12,10 @@ Mốc đối chiếu là bản 1.1 trên GitHub tại `85391e5`. Giai đoạn 1 
 
 Điểm nhập liệu là DesignDoc của TAKI. Chức năng cần máy chủ chạy theo cấu hình riêng. Quyết định về giấy phép HyCanvas áp dụng trước khi lấy mã hoặc nội dung từ nguồn này. Bản 1.2 sử dụng các nguồn đã duyệt của phương án A.
 
+## Bàn giao 1.5 cho phần PowerPoint của giai đoạn 3
+
+Bộ nhập OpenTempl, các lớp bảng và biểu đồ, cùng bộ xuất PptxGenJS của dự án xử lý bảng và sáu kiểu biểu đồ hai chiều. Bản này giữ chữ Việt và số âm, số thập phân qua hai chiều và xuất sổ Excel nhúng. Các kiểu chưa biểu diễn được có thông báo theo trang. Đối chiếu bằng `qa/pptx-data-browser.py`. Phần OCR tiếng Việt và việc xác minh quyền dùng kho mẫu HyCanvas còn mở.
+
 ## Bàn giao 1.4 cho giai đoạn 2 và phần PDF của giai đoạn 3
 
 Đã đối chiếu từng chuỗi gốc trong 443 mẫu và đặt nhãn riêng cho 1.974 ô, giữ mã trường để tương thích với mẫu cũ. Có thể bấm vào ô để định vị lớp và trang. Bài kiểm thử giao diện đo chữ thật khi thay nội dung ở từng ô.

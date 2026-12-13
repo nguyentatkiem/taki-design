@@ -64,6 +64,7 @@ export default function ChartPanel() {
 
   return (
     <div onPaste={onPaste}>
+      <label className="tk-form">Tiêu đề biểu đồ<input value={el.title ?? ''} onChange={e => set({title: e.target.value})} /></label>
       <p className="hint" style={{ margin: '0 0 10px' }}>
         Sửa số liệu bên dưới hoặc dán vùng ô từ Excel. Dòng đầu là tên dãy, cột đầu là nhãn.
       </p>
@@ -130,6 +131,7 @@ export default function ChartPanel() {
       ) : null}
       <Section title="Kiểu hiển thị">
         <Toggle label="Chú thích" on={el.showLegend} onChange={(showLegend) => set({ showLegend })} />
+        {el.kind === 'line' && <Toggle label="Điểm dữ liệu" on={el.showMarkers !== false} onChange={showMarkers => set({ showMarkers })} />}
         <Toggle label="Hiện giá trị" on={el.showValues} onChange={(showValues) => set({ showValues })} />
         {!pie ? <Toggle label="Đường lưới" on={el.showGrid} onChange={(showGrid) => set({ showGrid })} /> : null}
         {el.kind === 'column' || el.kind === 'bar' ? (

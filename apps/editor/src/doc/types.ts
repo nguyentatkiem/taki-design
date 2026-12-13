@@ -257,6 +257,8 @@ export interface ChartSeries {
 export interface ChartElement extends BaseElement {
   type: 'chart';
   sourceTableId?: Id;
+  title?: string;
+  showMarkers?: boolean;
   kind: ChartKind;
   labels: string[];
   series: ChartSeries[];
@@ -282,6 +284,8 @@ export interface TableElement extends BaseElement {
   rows: number;
   cols: number;
   cells: string[][];
+  columnWidths?: number[];
+  rowHeights?: number[];
   fontFamily: string;
   fontSize: number;
   textColor: string;

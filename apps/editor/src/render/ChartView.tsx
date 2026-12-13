@@ -3,7 +3,7 @@ import { COBALT } from '../doc/colors';
 
 // Charts are drawn as plain SVG so they scale, export and print like any shape.
 
-const PALETTE = [COBALT, '#FF4B39', '#FFE600', '#3EDD8A', '#FF3C8E', '#0AA0FF', '#9AA2EA', '#0B0B0D'];
+export const CHART_PALETTE = [COBALT, '#FF4B39', '#FFE600', '#3EDD8A', '#FF3C8E', '#0AA0FF', '#9AA2EA', '#0B0B0D'];
 
 function niceMax(v: number) {
   if (v <= 0) return 1;
@@ -20,6 +20,15 @@ function fmt(v: number) {
 }
 
 export function ChartView({ el }: { el: ChartElement }) {
+  if (!el.title) return <ChartBody el={el} />;
+  const titleSize = Math.min(24, Math.max(10, Math.min(el.w, el.h) * 0.065));
+  const header = Math.min(el.h / 3, titleSize * 1.7);
+  return <><text x={el.w / 2} y={header * 0.68} fontSize={titleSize} fontWeight={600}
+    fontFamily={el.fontFamily} fill={el.textColor} textAnchor="middle">{el.title}</text>
+    <g transform={`translate(0 ${header})`}><ChartBody el={{ ...el, h: el.h - header }} /></g></>;
+}
+
+function ChartBody({ el }: { el: ChartElement }) {
   const font = { fontFamily: `"${el.fontFamily}", sans-serif` };
   const fs = Math.max(10, Math.min(el.w, el.h) * 0.045);
   if (el.kind === 'pie' || el.kind === 'donut') return <Pie el={el} fs={fs} font={font} />;
@@ -32,15 +41,23 @@ export function ChartView({ el }: { el: ChartElement }) {
   const right = fs * 0.5;
   const pw = Math.max(10, el.w - left - right);
   const ph = Math.max(10, el.h - top - bottom);
-  const all = el.series.flatMap((s) => s.values);
-  const max = niceMax(Math.max(0, ...all));
+  let lowest = 0, highest = 0;
+  for (const series of el.series) for (const v of series.values) {
+    lowest = Math.min(lowest, v);
+    highest = Math.max(highest, v);
+  }
+  const min = lowest < 0 ? -niceMax(-lowest) : 0;
+  const max = highest > 0 || min === 0 ? niceMax(highest) : 0;
+  const ratio = (value: number) => (value - min) / (max - min);
+  const zeroX = left + pw * ratio(0);
+  const zeroY = top + ph * (1 - ratio(0));
   const ticks = 4;
   const n = el.labels.length;
   const horizontal = el.kind === 'bar';
 
   const grid = el.showGrid
     ? Array.from({ length: ticks + 1 }, (_, i) => {
-        const v = (max / ticks) * i;
+        const v = min + ((max - min) / ticks) * i;
         if (horizontal) {
           const x = left + (pw * i) / ticks;
           return (
@@ -71,24 +88,24 @@ export function ChartView({ el }: { el: ChartElement }) {
     const barSize = inner / Math.max(1, el.series.length);
     marks = el.series.map((s, si) =>
       s.values.slice(0, n).map((v, i) => {
-        const len = (Math.max(0, v) / max) * (horizontal ? pw : ph);
+        const len = (Math.abs(v) / (max - min)) * (horizontal ? pw : ph);
         const along = i * groupSize + (groupSize - inner) / 2 + si * barSize;
         const r = Math.min(el.rounded, barSize / 2, len / 2);
-        const color = s.color || PALETTE[si % PALETTE.length];
+        const color = s.color || CHART_PALETTE[si % CHART_PALETTE.length];
         return horizontal ? (
           <g key={`${si}-${i}`}>
-            <rect x={left} y={top + along + barSize * 0.08} width={len} height={barSize * 0.84} rx={r} fill={color} />
+            <rect x={v < 0 ? zeroX - len : zeroX} y={top + along + barSize * 0.08} width={len} height={barSize * 0.84} rx={r} fill={color} />
             {el.showValues ? (
-              <text x={left + len + fs * 0.4} y={top + along + barSize / 2} fontSize={fs * 0.85} fill={el.textColor} dominantBaseline="central" style={font}>
+              <text x={left + pw * ratio(v)} dx={v < 0 ? -fs * 0.4 : fs * 0.4} textAnchor={v < 0 ? 'end' : 'start'} y={top + along + barSize / 2} fontSize={fs * 0.85} fill={el.textColor} dominantBaseline="central" style={font}>
                 {fmt(v)}
               </text>
             ) : null}
           </g>
         ) : (
           <g key={`${si}-${i}`}>
-            <rect x={left + along + barSize * 0.08} y={top + ph - len} width={barSize * 0.84} height={len} rx={r} fill={color} />
+            <rect x={left + along + barSize * 0.08} y={v < 0 ? zeroY : zeroY - len} width={barSize * 0.84} height={len} rx={r} fill={color} />
             {el.showValues ? (
-              <text x={left + along + barSize / 2} y={top + ph - len - fs * 0.4} fontSize={fs * 0.85} fill={el.textColor} textAnchor="middle" style={font}>
+              <text x={left + along + barSize / 2} y={zeroY + (v < 0 ? len + fs : -len - fs * 0.4)} fontSize={fs * 0.85} fill={el.textColor} textAnchor="middle" style={font}>
                 {fmt(v)}
               </text>
             ) : null}
@@ -99,9 +116,9 @@ export function ChartView({ el }: { el: ChartElement }) {
   } else {
     const step = pw / Math.max(1, n - 1);
     marks = el.series.map((s, si) => {
-      const pts = s.values.slice(0, n).map((v, i) => [left + i * step, top + ph - (Math.max(0, v) / max) * ph] as const);
+      const pts = s.values.slice(0, n).map((v, i) => [left + i * step, top + ph * (1 - ratio(v))] as const);
       if (!pts.length) return null;
-      const color = s.color || PALETTE[si % PALETTE.length];
+      const color = s.color || CHART_PALETTE[si % CHART_PALETTE.length];
       // Smooth curve through the points (Catmull-Rom to Bezier).
       let d = `M${pts[0][0]} ${pts[0][1]}`;
       for (let i = 0; i < pts.length - 1; i++) {
@@ -116,12 +133,12 @@ export function ChartView({ el }: { el: ChartElement }) {
       return (
         <g key={si}>
           {el.kind === 'area' ? (
-            <path d={`${d} L${pts[pts.length - 1][0]} ${top + ph} L${pts[0][0]} ${top + ph} Z`} fill={color} opacity={0.22} />
+            <path d={`${d} L${pts[pts.length - 1][0]} ${zeroY} L${pts[0][0]} ${zeroY} Z`} fill={color} opacity={0.22} />
           ) : null}
           <path d={d} fill="none" stroke={color} strokeWidth={Math.max(2, fs * 0.22)} strokeLinecap="round" strokeLinejoin="round" />
           {pts.map(([x, y], i) => (
             <g key={i}>
-              <circle cx={x} cy={y} r={Math.max(3, fs * 0.28)} fill="#fff" stroke={color} strokeWidth={Math.max(2, fs * 0.18)} />
+              {el.showMarkers !== false && <circle cx={x} cy={y} r={Math.max(3, fs * 0.28)} fill="#fff" stroke={color} strokeWidth={Math.max(2, fs * 0.18)} />}
               {el.showValues ? (
                 <text x={x} y={y - fs * 0.8} fontSize={fs * 0.85} fill={el.textColor} textAnchor="middle" style={font}>
                   {fmt(s.values[i])}
@@ -154,9 +171,9 @@ export function ChartView({ el }: { el: ChartElement }) {
   return (
     <>
       <rect width={el.w} height={el.h} fill="transparent" />
-      {el.showLegend ? <Legend el={el} fs={fs} font={font} names={el.series.map((s) => s.name)} colors={el.series.map((s, i) => s.color || PALETTE[i % PALETTE.length])} /> : null}
+      {el.showLegend ? <Legend el={el} fs={fs} font={font} names={el.series.map((s) => s.name)} colors={el.series.map((s, i) => s.color || CHART_PALETTE[i % CHART_PALETTE.length])} /> : null}
       {grid}
-      {!el.showGrid ? <line x1={left} x2={horizontal ? left : left + pw} y1={horizontal ? top : top + ph} y2={top + ph} stroke={el.gridColor} /> : null}
+      {(!el.showGrid || min < 0) ? <line x1={horizontal ? zeroX : left} x2={horizontal ? zeroX : left + pw} y1={horizontal ? top : zeroY} y2={horizontal ? top + ph : zeroY} stroke={el.gridColor} /> : null}
       {marks}
       {labels}
     </>
@@ -199,7 +216,7 @@ function Pie({ el, fs, font }: { el: ChartElement; fs: number; font: React.CSSPr
   const cx = size / 2;
   const cy = el.h / 2;
   let a = -Math.PI / 2;
-  const colors = el.labels.map((_, i) => (i === 0 ? el.series[0]?.color ?? PALETTE[0] : PALETTE[i % PALETTE.length]));
+  const colors = el.labels.map((_, i) => (i === 0 ? el.series[0]?.color ?? CHART_PALETTE[0] : CHART_PALETTE[i % CHART_PALETTE.length]));
   return (
     <>
       <rect width={el.w} height={el.h} fill="transparent" />
@@ -244,7 +261,7 @@ function Progress({ el, fs, font }: { el: ChartElement; fs: number; font: React.
       <rect width={el.w} height={el.h} fill="transparent" />
       <g transform={`translate(${el.w / 2} ${el.h / 2}) rotate(-90)`}>
         <circle r={r} fill="none" stroke={el.gridColor} strokeWidth={sw} />
-        <circle r={r} fill="none" stroke={el.series[0]?.color ?? PALETTE[0]} strokeWidth={sw} strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} />
+        <circle r={r} fill="none" stroke={el.series[0]?.color ?? CHART_PALETTE[0]} strokeWidth={sw} strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} />
       </g>
       <text x={el.w / 2} y={el.h / 2} fontSize={size * 0.22} fontWeight={600} fill={el.textColor} textAnchor="middle" dominantBaseline="central" style={font}>
         {Math.round(v)}%

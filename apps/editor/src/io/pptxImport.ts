@@ -1,7 +1,8 @@
 import JSZip from 'jszip';
+import { readChart } from './pptxCharts';
 import { createDesign } from './designs';
 import { newId } from '../doc/design';
-import { makeImage, makeLine, makeShape, makeText } from '../doc/factory';
+import { makeImage, makeLine, makeShape, makeTable, makeText } from '../doc/factory';
 import { fontInfo } from '../fonts/fonts';
 import type { Asset, DesignSnapshot, Element, Fill, Page, ShapeKind, TextElement, TextRun } from '../doc/types';
 
@@ -9,12 +10,13 @@ import type { Asset, DesignSnapshot, Element, Fill, Page, ShapeKind, TextElement
 // editable text (runs keep bold, italic and colour), shapes as OpenTempl shapes,
 // pictures with their crop, slide backgrounds and the speaker notes.
 // Placeholders without their own position borrow it from the slide layout or
-// the master, the way PowerPoint does. Charts, SmartArt and tables are skipped.
+// the master, the way PowerPoint does. Tables and category charts reuse the editor’s existing data layers.
 
 const EMU = 9525; // EMU per CSS pixel
 const PT = 96 / 72;
 
 const NS = {
+  c: 'http://schemas.openxmlformats.org/drawingml/2006/chart',
   a: 'http://schemas.openxmlformats.org/drawingml/2006/main',
   p: 'http://schemas.openxmlformats.org/presentationml/2006/main',
   r: 'http://schemas.openxmlformats.org/officeDocument/2006/relationships',
@@ -72,10 +74,11 @@ interface Ctx {
   theme: Record<string, string>;
   fonts: { major: string; minor: string };
   assets: Asset[];
+  warn: (message: string) => void;
   media: Map<string, Asset | null>;
 }
 
-export async function importPptx(file: File, onProgress?: (done: number, total: number) => void): Promise<string> {
+export async function importPptx(file: File, onProgress?: (done: number, total: number) => void, report?: (warnings: string[]) => void): Promise<string> {
   const zip = await JSZip.loadAsync(await file.arrayBuffer());
   const xml = async (path: string) => {
     const f = zip.file(path);
@@ -91,12 +94,20 @@ export async function importPptx(file: File, onProgress?: (done: number, total: 
 
   if (!slidePaths.length || slidePaths.length > 250 || W < 1 || H < 1 || W > 15000 || H > 15000) throw Error('Tệp PowerPoint cần từ 1 đến 250 trang và kích thước trang hợp lệ.');
   const themeDoc = await xml('ppt/theme/theme1.xml');
-  const ctx: Ctx = { zip, theme: readTheme(themeDoc), fonts: readThemeFonts(themeDoc), assets: [], media: new Map() };
+  const warnings = new Map<string, Set<number>>();
+  let slideNumber = 0;
+  const warn = (message: string) => {
+    const pages = warnings.get(message) ?? new Set<number>();
+    pages.add(slideNumber);
+    warnings.set(message, pages);
+  };
+  const ctx: Ctx = { zip, warn, theme: readTheme(themeDoc), fonts: readThemeFonts(themeDoc), assets: [], media: new Map() };
 
   const pages: Record<string, Page> = {};
   const elements: Record<string, Element> = {};
   const pageOrder: string[] = [];
   for (let i = 0; i < slidePaths.length; i++) {
+    slideNumber = i + 1;
     const path = slidePaths[i];
     const slide = await xml(path);
     if (!slide || slide.getElementsByTagName('parsererror').length) throw Error('Tệp PowerPoint thiếu nội dung trang ' + (i+1) + '.');
@@ -144,7 +155,10 @@ export async function importPptx(file: File, onProgress?: (done: number, total: 
           .trim();
     }
     const pid = newId();
-    pages[pid] = { id: pid, name: '', background, elementIds: ids, notes, transition: 'none', duration: 5 };
+    const transition = first(slide, 'p', 'transition')?.firstElementChild?.localName ?? '';
+    const effects: Record<string, Page['transition']> = { fade: 'fade', push: 'slide', circle: 'circle', zoom: 'zoom', wipe: 'flip' };
+    const hidden = ['0','false'].includes(slide.documentElement.getAttribute('show') ?? '');
+    pages[pid] = { id: pid, name: '', background, elementIds: ids, notes, transition: effects[transition] ?? 'none', duration: 5, hidden };
     pageOrder.push(pid);
     onProgress?.(i + 1, slidePaths.length);
   }
@@ -155,7 +169,9 @@ export async function importPptx(file: File, onProgress?: (done: number, total: 
     pages,
     elements,
   };
-  return createDesign({ snapshot, assets: ctx.assets });
+  const id = await createDesign({ snapshot, assets: ctx.assets });
+  if (warnings.size) report?.(Array.from(warnings, ([message, pages]) => 'Trang ' + [...pages].join(', ') + ' · ' + message));
+  return id;
 }
 
 interface Frame {
@@ -189,6 +205,51 @@ async function walk(tree: Element_, ctx: Ctx, r: Record<string, string>, inherit
       kids.forEach((k) => (k.groupId = k.groupId ?? gid));
       out.push(...kids);
     } else if (tag === 'sp' || tag === 'cxnSp') out.push(...shapeOf(node, ctx, inherit, f, tag === 'cxnSp'));
+    else if (tag === 'graphicFrame') {
+      const box = boxOf(node, inherit, f);
+      const name = attr(first(node, 'p', 'cNvPr'), 'name');
+      const tbl = first(node, 'a', 'tbl');
+      const chart = first(node, 'c', 'chart');
+      if (box && tbl) {
+        const rows = all(tbl, 'a', 'tr');
+        const grid = all(first(tbl, 'a', 'tblGrid') ?? tbl, 'a', 'gridCol');
+        if (!rows.length || !grid.length || rows.length * grid.length > 100000) {
+          ctx.warn('Bỏ qua bảng trống hoặc quá lớn.');
+          continue;
+        }
+        const tableRows = rows.map(row => Array.from(row.children).filter(c => c.localName === 'tc'));
+        if (tableRows.some(row => row.length > grid.length)) {
+          ctx.warn('Bỏ qua bảng có cấu trúc cột không hợp lệ.');
+          continue;
+        }
+        if (tableRows.some(row => row.some(cell => ['rowSpan','gridSpan','vMerge','hMerge'].some(key => num(cell, key, 0) > (key.endsWith('Span') ? 1 : 0)))))
+          ctx.warn('Các ô gộp được tách thành ô riêng.');
+        const cells = tableRows.map(row => grid.map((_, c) => row[c] ? all(row[c], 'a', 'p').map(p =>
+          Array.from(p.children).map(run => run.localName === 'br' ? '\n' : first(run, 'a', 't')?.textContent ?? '').join('')).join('\n') : ''));
+        const fill = (r: number) => {
+          const props = first(tableRows[r]?.[0], 'a', 'tcPr');
+          return props && fillColor(props, ctx.theme, true);
+        };
+        const textProps = (r: number) => first(tableRows[r]?.[0], 'a', 'rPr');
+        const ink = (r: number) => { const p = textProps(r); return p && fillColor(p, ctx.theme); };
+        const table = makeTable(rows.length, grid.length, { ...box, name, cells, radius: 0,
+          columnWidths: grid.map(c => num(c, 'w', 1)), rowHeights: rows.map(row => num(row, 'h', 1)),
+          fontFamily: fontFor(attr(first(textProps(0), 'a', 'latin'), 'typeface'), false, ctx),
+          fontSize: num(textProps(0), 'sz', 1400) / 100 * PT });
+        table.headerFill = fill(0) ?? table.headerFill;
+        table.headerColor = ink(0) ?? table.headerColor;
+        table.bodyFill = fill(1) ?? table.bodyFill;
+        table.textColor = ink(1) ?? table.textColor;
+        table.stripeFill = fill(2) ?? table.stripeFill;
+        out.push(table);
+      } else if (box && chart) {
+        const part = ctx.zip.file(r[chart.getAttributeNS(NS.r, 'id') ?? ''] ?? '');
+        if (!part) { ctx.warn('Thiếu tệp dữ liệu của biểu đồ.'); continue; }
+        const xml = new DOMParser().parseFromString(await part.async('text'), 'application/xml');
+        const element = readChart(xml, box, name, ctx.theme, n => fillColor(n, ctx.theme), ctx.warn);
+        if (element) out.push(element);
+      } else ctx.warn('Bỏ qua đối tượng đồ họa chưa hỗ trợ.');
+    }
     else if (tag === 'pic') {
       const box = boxOf(node, inherit, f);
       const blip = first(node, 'a', 'blip');
@@ -268,7 +329,7 @@ function shapeOf(sp: Element_, ctx: Ctx, inherit: { layout: Document | null; mas
 // Position and size, with rotation and flips. Placeholders without a frame of
 // their own borrow it from the layout, then the master.
 function boxOf(node: Element_, inherit: { layout: Document | null; master: Document | null }, f: Frame) {
-  let xfrm = first(node, 'a', 'xfrm');
+  let xfrm = node.localName === 'graphicFrame' ? first(node, 'p', 'xfrm') : first(node, 'a', 'xfrm');
   if (!xfrm || !first(xfrm, 'a', 'off')) {
     const ph = first(node, 'p', 'ph');
     if (ph) xfrm = placeholder(inherit.layout, ph) ?? placeholder(inherit.master, ph);
@@ -467,6 +528,7 @@ async function rels(zip: JSZip, part: string): Promise<Record<string, string>> {
   const doc = new DOMParser().parseFromString(await f.async('text'), 'application/xml');
   const out: Record<string, string> = {};
   for (const r of Array.from(doc.getElementsByTagName('Relationship'))) {
+    if (r.getAttribute('TargetMode') === 'External') continue;
     const target = r.getAttribute('Target') ?? '';
     out[r.getAttribute('Id') ?? ''] = target.startsWith('/') ? target.slice(1) : normal(`${dir}/${target}`);
   }
@@ -482,7 +544,7 @@ function normal(path: string) {
   return out.join('/');
 }
 
-function first(node: Document | Element_ | null, ns: keyof typeof NS, name: string): Element_ | null {
+function first(node: Document | Element_ | null | undefined, ns: keyof typeof NS, name: string): Element_ | null {
   return node ? (node.getElementsByTagNameNS(NS[ns], name)[0] ?? null) : null;
 }
 

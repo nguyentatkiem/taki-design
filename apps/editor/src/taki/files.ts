@@ -9,7 +9,7 @@ export async function openProjectFile(file:File, progress?: (done:number,total:n
   const pdf=/\.pdf$/i.test(file.name)
   try {
    if(pdf)return await (await import('../io/pdfImport')).importPdf(file,{editable:true,onProgress:progress})
-   return await (await import('../io/pptxImport')).importPptx(file,progress)
+   return await (await import('../io/pptxImport')).importPptx(file,progress, warnings => window.alert(warnings.join('\n')))
   } catch(e) {
    if(e instanceof Error && e.name==='PasswordException')throw Error('PDF có mật khẩu. Hãy mở khóa tệp rồi thử lại.')
    if(e instanceof Error && e.message.startsWith('Tệp '))throw e

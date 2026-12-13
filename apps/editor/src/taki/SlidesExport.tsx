@@ -48,7 +48,7 @@ export function SlidesExport({close}:{close:()=>void}){
         <option value="visual">Giữ hình thức chữ có hiệu ứng</option>
       </select></label>
       <p>{editable?'Bạn sửa được chữ thông thường và hình cơ bản. Một số hiệu ứng chữ sẽ được giản lược.':'Chữ có hiệu ứng được chuyển thành ảnh riêng để giữ hình thức.'}</p>
-      <p>Chữ cong và đồ họa phức tạp được xuất thành ảnh. Chuyển trang có thể khác trong PowerPoint. Chuyển động từng lớp chỉ phát trong TAKI DESIGN.</p>
+      <p>Bảng và biểu đồ thông dụng cho phép sửa số liệu trong PowerPoint. Lớp có hiệu ứng, chữ cong và đồ họa phức tạp được xuất thành ảnh. Chuyển trang có thể khác trong PowerPoint. Chuyển động từng lớp chỉ phát trong TAKI DESIGN.</p>
       {!ids.length&&<p role="alert">Không có trang hiện. Hãy chọn trang hiện tại.</p>}
       {error&&<p role="alert">{error}</p>}
       {done===null?<button className="tk-primary" disabled={!ids.length} onClick={()=>void run()}>Tải PowerPoint (.pptx)</button>:

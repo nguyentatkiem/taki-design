@@ -1,6 +1,13 @@
-# TAKI DESIGN · Phiên bản nội bộ 1.4
+# TAKI DESIGN · Phiên bản nội bộ 1.5
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## PowerPoint và số liệu trong bản 1.5
+
+- Chọn **Nhập PowerPoint / PDF** trên trang chủ. Trong trình sửa, mở bảng công cụ số liệu, chọn bảng hoặc biểu đồ để sửa giá trị. Bấm **PowerPoint → Tải PowerPoint (.pptx)** để xuất.
+- Bảng giữ nội dung tiếng Việt, xuống dòng, tỷ lệ chiều rộng cột và chiều cao hàng. Các kiểu biểu đồ hai chiều gồm cột, thanh ngang, đường, miền, tròn và vành khuyên. Biểu đồ xuất có bảng tính Excel nhúng để sửa tiếp trong PowerPoint. Bảng trên slide và bảng tính trong biểu đồ là hai đối tượng độc lập trong PPTX.
+- Bảng dùng kiểu tiêu đề và thân bảng chung. Các ô gộp được tách riêng. Biểu đồ chồng, ghép hoặc có ô số bỏ trống sẽ chuyển sang bảng nếu đọc được các dãy cùng nhãn. Ứng dụng báo số trang có đối tượng giản lược hoặc bỏ qua. Biểu đồ có hiệu ứng lớp, lật hay xoay được xuất thành ảnh để giữ hình thức. Phần trăm, đơn vị trên trục và màu từng lát có thể khác tệp nguồn.
+- Chạy `python qa/pptx-data-browser.py` trên bản build để kiểm tra nhập, sửa, xuất và mở lại tệp bằng các bộ đọc PPTX và XLSX độc lập.
 
 ## Kho mẫu và PDF vector trong bản 1.4
 
@@ -34,7 +41,7 @@
 
 ## Nhập tài liệu và làm mẫu riêng trong phiên bản 1.0
 
-- Từ Trang chủ, chọn **Nhập PowerPoint / PDF**. OpenTempl nhập chữ, hình cơ bản và ảnh từ PPTX. Bảng, biểu đồ và SmartArt chưa được nhập. Phông chữ và hiệu ứng có thể khác bản gốc. Với PDF có lớp chữ, ứng dụng dựng lại chữ ngang và giữ hình nền. Trang scan được nhập thành ảnh.
+- Từ Trang chủ, chọn **Nhập PowerPoint / PDF**. TAKI dùng bộ nhập của OpenTempl cho chữ, hình cơ bản và ảnh, kèm hỗ trợ bảng và biểu đồ từ bản 1.5. SmartArt chưa được nhập. Phông chữ và hiệu ứng có thể khác bản gốc. Với PDF có lớp chữ, ứng dụng dựng lại chữ ngang và giữ hình nền. Trang scan được nhập thành ảnh.
 - Chọn **Lưu dự án → Lưu thành mẫu riêng**. Đặt tên các trường cần thay, rồi mở **Mẫu của tôi** để điền và tạo dự án độc lập. **Tải tệp mẫu** để chuyển máy. Các trường điền cũng dùng được với luồng CSV kế thừa từ Canvix.
 - Chọn **Kiểm tra thiết kế** ở thanh công cụ hoặc trong hộp xuất để xem lỗi theo trang. Bấm vào cảnh báo để chọn đúng lớp, sửa và kiểm tra lại.
 

@@ -1,3 +1,4 @@
+import { tableTracks } from '../doc/table-tracks';
 import { memo, useMemo } from 'react';
 import QRCode from 'qrcode';
 import type {
@@ -437,9 +438,8 @@ function QrView({ el }: { el: QrElement }) {
 // ---------------- tables ----------------
 
 function TableView({ el }: { el: TableElement }) {
-  const cw = el.w / el.cols;
-  const rh = el.h / el.rows;
-  const pad = Math.min(16, cw * 0.1);
+  const columns = tableTracks(el.cols, el.w, el.columnWidths);
+  const rows = tableTracks(el.rows, el.h, el.rowHeights);
   const clip = `tbl-${el.id}`;
   return (
     <>
@@ -453,31 +453,33 @@ function TableView({ el }: { el: TableElement }) {
           <rect
             key={r}
             x={0}
-            y={r * rh}
+            y={rows[r].start}
             width={el.w}
-            height={rh}
+            height={rows[r].size}
             fill={r === 0 ? el.headerFill : el.stripeFill && r % 2 === 0 ? el.stripeFill : el.bodyFill}
           />
         ))}
         {Array.from({ length: el.cols - 1 }, (_, c) => (
-          <line key={`c${c}`} x1={(c + 1) * cw} x2={(c + 1) * cw} y1={0} y2={el.h} stroke={el.lineColor} strokeWidth={1} />
+          <line key={`c${c}`} x1={columns[c + 1].start} x2={columns[c + 1].start} y1={0} y2={el.h} stroke={el.lineColor} strokeWidth={1} />
         ))}
         {Array.from({ length: el.rows - 1 }, (_, r) => (
-          <line key={`r${r}`} x1={0} x2={el.w} y1={(r + 1) * rh} y2={(r + 1) * rh} stroke={el.lineColor} strokeWidth={1} />
+          <line key={`r${r}`} x1={0} x2={el.w} y1={rows[r + 1].start} y2={rows[r + 1].start} stroke={el.lineColor} strokeWidth={1} />
         ))}
         {el.cells.map((row, r) =>
           row.map((cell, c) => (
             <text
               key={`${r}-${c}`}
-              x={c * cw + pad}
-              y={r * rh + rh / 2}
+              x={columns[c].start + Math.min(16, columns[c].size * 0.1)}
+              y={rows[r].start + rows[r].size / 2}
               dominantBaseline="central"
               fontFamily={`"${el.fontFamily}", sans-serif`}
               fontSize={el.fontSize}
               fontWeight={r === 0 ? 600 : 400}
               fill={r === 0 ? el.headerColor : el.textColor}
             >
-              {cell}
+              {cell.includes('\n') ? cell.split('\n').map((line, i, lines) =>
+                <tspan key={i} x={columns[c].start + Math.min(16, columns[c].size * 0.1)}
+                  dy={i ? '1.1em' : (-0.55 * (lines.length - 1)) + 'em'}>{line || '\u00a0'}</tspan>) : cell}
             </text>
           )),
         )}
