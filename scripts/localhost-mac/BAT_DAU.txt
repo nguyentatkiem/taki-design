@@ -1,4 +1,4 @@
-TAKI DESIGN 1.7 · Bản dùng thử localhost cho Mac
+TAKI DESIGN 1.8 · Bản dùng thử localhost cho Mac
 
 1. Nếu bản cũ đang chạy, nhấn Control+C trong Terminal của bản cũ. Giải nén toàn bộ ZIP vào thư mục mới. Giữ tệp Mo_TAKI.command cùng thư mục Web và Launcher.
 2. Nhấp đúp Mo_TAKI.command. Trình khởi chạy mở Chrome tại http://127.0.0.1:4187/ và mở trình duyệt mặc định nếu máy không có Chrome.
@@ -7,7 +7,8 @@ TAKI DESIGN 1.7 · Bản dùng thử localhost cho Mac
 5. Trên trang chủ chọn Nhập PowerPoint / PDF. Mở tệp .pptx, chọn một bảng hoặc biểu đồ để sửa số liệu, rồi bấm PowerPoint → Tải PowerPoint (.pptx).
 6. Chọn Tách chữ từ ảnh và PDF → Nhận dạng chữ. Soát và chọn từng dòng hoặc khoanh thêm vùng còn thiếu, rồi Áp dụng các vùng đã chọn. Vào Lưu dự án → Lưu thành mẫu riêng để dùng lại.
 7. Chọn một ảnh → Chỉnh ảnh → Xóa vật thể hoặc Phóng ảnh. Với xóa vật thể, tô vùng cần xóa. Bấm Xem kết quả, so với ảnh gốc rồi Áp dụng kết quả. Dùng Hoàn tác để trở về ảnh trước đó.
-8. Giữ cửa sổ Terminal đang chạy. Nhấn Control+C trong cửa sổ đó để dừng. Lần sau mở lại Mo_TAKI.command.
+8. Để dịch một mẫu, chọn Văn bản → Dịch thiết kế, chọn hướng dịch và rà các đoạn có thể tràn khung. Bấm Áp dụng. Kho mẫu hoạt động ngoại tuyến. Chrome có thể yêu cầu tải gói ngôn ngữ khi dịch đoạn mới lần đầu.
+9. Giữ cửa sổ Terminal đang chạy. Nhấn Control+C trong cửa sổ đó để dừng. Lần sau mở lại Mo_TAKI.command.
 
 Dự án lưu trong hồ sơ trình duyệt tại địa chỉ trên. Mở lại cùng địa chỉ, cùng hồ sơ. Trong trình sửa có thể chọn Lưu dự án để tải tệp .takidesign về máy.
 Gói chạy trên máy, chỉ lắng nghe địa chỉ 127.0.0.1. Không cần Node.js, Python hoặc mật khẩu quản trị để chạy trình khởi động đi kèm. Nếu macOS yêu cầu xác minh ứng dụng, gói này là bản thử nội bộ chưa được công chứng.

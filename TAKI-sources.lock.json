@@ -44,6 +44,15 @@
           "ROLE_WEIGHT",
           "stackInRect"
         ]
+      },
+      {
+        "source": "src/components/editor/TranslateDialog.tsx",
+        "sha256": "bd68463bffdb678808f5b9c5a76b0ef2f92e153d4cbc1bdd8d8a9727128d46f7",
+        "local": "apps/editor/src/taki/translate/document.ts",
+        "symbols": [
+          "collectTexts",
+          "collectCellTexts"
+        ]
       }
     ]
   },

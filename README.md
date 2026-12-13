@@ -1,6 +1,13 @@
-# TAKI DESIGN · Phiên bản nội bộ 1.7
+# TAKI DESIGN · Phiên bản nội bộ 1.8
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Dịch thiết kế trong bản 1.8
+
+- Trong trình sửa, chọn **Văn bản → Dịch thiết kế**. Chọn Việt–Anh hoặc Anh–Việt, dịch trang hiện tại hoặc cả thiết kế. Các câu khớp kho mẫu có bản dịch ngay khi ngoại tuyến. Đoạn mới có thể nhập tay. Khi trình duyệt hỗ trợ Translator API, dùng **Dịch các đoạn còn thiếu**. Nếu cần tải gói ngôn ngữ lần đầu, nút sẽ ghi rõ. Văn bản được xử lý trên máy.
+- Soát bản dịch của lớp chữ, ô bảng và nhãn biểu đồ. Bộ lọc **Có thể tràn khung** giúp tìm những đoạn cần rút ngắn trước khi áp dụng, giữ cỡ chữ và bố cục hiện tại. Các vùng chữ nằm trong ảnh có thể tách qua OCR trước. Một lần **Hoàn tác** khôi phục toàn bộ lần áp dụng.
+- Các biến `{{date}}`, số liệu và liên kết được so khớp trước khi ghi vào dự án. Những trường thuần dữ liệu như tên người nhận tiếp tục dùng giá trị cũ. Các nhãn biểu đồ liên kết được cập nhật từ ô bảng nguồn. Lớp chữ có định dạng từng đoạn được chia tại ranh giới định dạng. Những lớp kết hợp nhiều định dạng với mẫu biến không thể tách giá trị một cách chắc chắn được bỏ qua.
+- Dữ liệu đi kèm gồm 2.913 mục gốc trong `scripts/catalog/content.vi.json` và 657 mục Việt–Anh cho các mẫu do TAKI thiết kế. Bản dịch khớp chính xác, cùng biến và số liệu, mới được điền tự động. Một số mục là tên hoặc thuật ngữ giữ nguyên ở cả hai ngôn ngữ.
 
 ## Xóa vật thể và phóng ảnh trong bản 1.7
 

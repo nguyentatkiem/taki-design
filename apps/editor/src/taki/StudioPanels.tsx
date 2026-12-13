@@ -12,6 +12,7 @@ import {CutoutButton} from './CutoutDialog'
 import AdjustPanel from '../panels/AdjustPanel'
 import { shapeNames } from './shape-names'
 
+const TranslateDialog=lazy(()=>import('./translate/TranslateDialog'))
 const PhotoDialog=lazy(()=>import('./retouch/PhotoDialog'))
 const OcrDialog=lazy(()=>import('./ocr/ImportDialog'))
 
@@ -83,10 +84,14 @@ function TypeControls({el}: {el: TextElement}) {
 }
 
 export function TextPanel(props: Props) {
+  const [translating,setTranslating]=useState(false)
   const editor = useEditor()
   const {current} = props
   const presets = [['heading','Tiêu đề mới'],['subheading','Tiêu đề phụ'],['body','Nội dung văn bản']] as const
   return <>
+    <button onClick={()=>setTranslating(true)}>Dịch thiết kế</button>
+    {translating&&<Suspense fallback={<p role="status">Đang mở bộ dịch…</p>}><TranslateDialog close={()=>setTranslating(false)}/></Suspense>}
+
     <div className="studio-types">{presets.map(([role,text])=>{
       const preset = TEXT_PRESETS[role]
       const fontSize = Math.max(10,Math.round(preset.fontSize * Math.min(1.6,editor.s.meta.width / 1080)))

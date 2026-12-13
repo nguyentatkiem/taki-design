@@ -12,6 +12,10 @@ Mốc đối chiếu là bản 1.1 trên GitHub tại `85391e5`. Giai đoạn 1 
 
 Điểm nhập liệu là DesignDoc của TAKI. Chức năng cần máy chủ chạy theo cấu hình riêng. Quyết định về giấy phép HyCanvas áp dụng trước khi lấy mã hoặc nội dung từ nguồn này. Bản 1.2 sử dụng các nguồn đã duyệt của phương án A.
 
+## Bàn giao 1.8 cho phần dịch thiết kế ở bước 4
+
+Trình sửa đã có dịch Việt–Anh hai chiều cho lớp chữ, ô bảng và nhãn biểu đồ. Bản dịch lấy từ dữ liệu mẫu, từ gói ngôn ngữ trên trình duyệt có hỗ trợ hoặc do người dùng nhập. Trước khi áp dụng có thể rà biến dữ liệu, số liệu, liên kết và cảnh báo tràn khung. Phần tiếp theo ở bước 4 là Agent/MCP tạo thiết kế có thể mở lại. Quyền sử dụng mẫu HyCanvas, video và làm việc nhóm vẫn là các hạng mục riêng.
+
 ## Bàn giao 1.7 cho phần chỉnh ảnh ở bước 4
 
 Tái sử dụng hai mô-đun `inpaint.ts` và `upscale.ts` của Canvix để xóa vật thể bằng cọ và phóng ảnh 2×–4× trong trình sửa OpenTempl. Bộ xử lý chạy trên máy, cho so sánh trước khi áp dụng. Vẫn còn các phần dịch nội dung thiết kế, Agent/MCP và các bước video, làm việc nhóm. 140 mẫu HyCanvas tiếp tục chờ xác minh quyền sử dụng.

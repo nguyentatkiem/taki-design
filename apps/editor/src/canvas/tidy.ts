@@ -4,23 +4,24 @@ import {glyphSize,layoutText} from '../text/layout'
 import type {TextElement,DesignSnapshot} from '../doc/types'
 import type {Editor} from '../editor/Editor'
 
-export function fitInBox(layer:TextElement,measureGlyphs=false){
-  const fits=(fontSize:number)=>{
-    const candidate={...layer,fontSize}
-    if(measureGlyphs && layer.curve){
-      const line=layoutText({...candidate,text:candidate.text.replace(/\n/g,' '),w:100000,list:'none'},fontsVersion())
-      const arc=curvedGeometry(candidate,line.maxLineWidth)
-      return arc.w<=layer.w+1 && arc.h<=layer.h+1
-    }
-    const layout=layoutText(candidate,fontsVersion())
-    if(measureGlyphs){
-      const ink=glyphSize(candidate,layout)
-      // Canvas and SVG apply font hinting differently at gallery zoom levels.
-      // Keep a small horizontal inset on a replaced string for its end glyphs.
-      return ink.height<=layer.h+1 && ink.width<=layer.w*.96
-    }
-    return layout.height<=layer.h+1 && layout.maxLineWidth<=layer.w+1
+export function textFitsBox(candidate:TextElement,measureGlyphs=false){
+  if(measureGlyphs && candidate.curve){
+    const line=layoutText({...candidate,text:candidate.text.replace(/\n/g,' '),w:100000,list:'none'},fontsVersion())
+    const arc=curvedGeometry(candidate,line.maxLineWidth)
+    return arc.w<=candidate.w+1 && arc.h<=candidate.h+1
   }
+  const layout=layoutText(candidate,fontsVersion())
+  if(measureGlyphs){
+    const ink=glyphSize(candidate,layout)
+    // Canvas and SVG apply font hinting differently at gallery zoom levels.
+    // Keep a small horizontal inset on a replaced string for its end glyphs.
+    return ink.height<=candidate.h+1 && ink.width<=candidate.w*.96
+  }
+  return layout.height<=candidate.h+1 && layout.maxLineWidth<=candidate.w+1
+}
+
+export function fitInBox(layer:TextElement,measureGlyphs=false){
+  const fits=(fontSize:number)=>textFitsBox({...layer,fontSize},measureGlyphs)
   if(fits(layer.fontSize))return layer.fontSize
   let low=Math.min(layer.fontSize,6),high=layer.fontSize
   for(let i=0;i<12;i++){
