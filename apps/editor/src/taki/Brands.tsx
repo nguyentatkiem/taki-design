@@ -7,6 +7,7 @@ import {newId} from '../doc/design'
 import type {Asset} from '../doc/types'
 import {prepareImage} from '../io/upload'
 import {FONTS,ensureFont} from '../fonts/fonts'
+import {applyBrandColors} from './brand-colors'
 import {Modal} from './Modal'
 import type {Editor} from '../editor/Editor'
 
@@ -66,6 +67,7 @@ export function BrandsPanel({editor}:{editor?:Editor}){
       <h4>Bảng màu</h4><div className="swatches">{kit.colors.map(c=><button key={c} className="swatch" style={{borderColor:c}} disabled={!editor||!selected.some(e=>e.type==='text'||e.type==='shape')} onClick={()=>selected.forEach(el=>{
         if(el.type==='text')editor?.update(el.id,{color:c});if(el.type==='shape')editor?.update(el.id,{fill:{type:'solid',color:c}})
       })}><i style={{background:c}}/>{c}</button>)}</div>
+      {editor&&<button disabled={!ready} onClick={()=>{applyBrandColors(editor,kit.colors);setNotice('Đã áp dụng màu cho các trang. Dùng Hoàn tác để khôi phục.')}}>Áp dụng màu toàn thiết kế</button>}
       <h4>Phông chữ</h4>{([['heading','Tiêu đề'],['subheading','Tiêu đề phụ'],['body','Nội dung']] as const).map(([role,title])=><div key={role} className="brand-row"><span>{title}</span><button disabled={!editor||!selected.some(el=>el.type==='text')} onClick={async()=>{await ensureFont(kit.fonts[role]);selected.filter(e=>e.type==='text').forEach(el=>editor?.update(el.id,{fontFamily:kit.fonts[role]}))}}>{kit.fonts[role]}</button></div>)}
       <h4>Logo</h4>{kit.logos.length?<div className="logo-grid">{kit.logos.map(l=><button key={l.id} title={editor?'Chèn logo vào trang':l.name} disabled={!editor} onClick={()=>{editor?.doc.addAsset(l);editor?.addImageAsset(l.id,l.width,l.height)}}><Logo asset={l}/></button>)}</div>:<small>Chưa thêm logo</small>}
     </div>{notice&&<p role="status">{notice}</p>}{error&&!draft&&<p role="alert">{error}</p>}

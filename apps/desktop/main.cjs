@@ -51,7 +51,7 @@ if(!app.requestSingleInstanceLock()){app.quit()}else{
  ipcMain.handle('taki:save-file',async(event,{name,bytes})=>{
   if(!win||win.webContents!==event.sender||!event.senderFrame.url.startsWith('tavla://app/')||typeof name!=='string'||!(bytes instanceof Uint8Array)||bytes.length>200*1024*1024)throw Error('Dữ liệu tệp không hợp lệ.')
   const ext=path.extname(name).slice(1).toLowerCase()
-  if(!['takidesign','png','jpg','csv','zip','pdf','pptx'].includes(ext))throw Error('Định dạng chưa hỗ trợ.')
+  if(!['takidesign','png','jpg','csv','zip','pdf','pptx','gif','mp4'].includes(ext))throw Error('Định dạng chưa hỗ trợ.')
   const base=path.basename(name).replace(/[<>:"\\/|?*]/g,'-')
   const result=await dialog.showSaveDialog(win,{title:'Lưu tệp',defaultPath:base,filters:[{name:ext.toUpperCase(),extensions:[ext]}]})
   if(result.canceled||!result.filePath)return false

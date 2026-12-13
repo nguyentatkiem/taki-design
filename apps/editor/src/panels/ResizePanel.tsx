@@ -1,3 +1,5 @@
+import {SocialSizes} from '../taki/SocialSizes'
+import {tidyDesign} from '../canvas/tidy'
 import {useMemo,useRef,useState} from 'react'
 import {useEditor} from '../editor/Editor'
 import {useDoc,useFontsVersion,useUI} from '../editor/hooks'
@@ -94,6 +96,8 @@ export default function ResizePanel(){
     {error && <p role="alert">{error}</p>}
     <button className="tk-primary" disabled={!valid || unchanged || busy} onClick={()=>void run(true)}>Tạo bản sao theo khổ mới</button>
     <button className="btn btn-outline" disabled={!valid || unchanged || busy} onClick={()=>void run(false)}>Đổi khổ dự án này</button>
+    <button onClick={()=>{tidyDesign(editor);editor.toast('Đã căn cột và điều chỉnh chữ trên các trang')}}>Tự căn bố cục và chữ</button>
+    <SocialSizes/>
     <h4>Khổ thông dụng</h4>
     <div className="resize-list">{choices.map(f=>
       <button key={f.id} aria-pressed={format?.id===f.id} onClick={()=>{setWidth(String(f.width));setHeight(String(f.height))}}>

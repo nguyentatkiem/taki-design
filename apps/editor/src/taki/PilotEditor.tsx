@@ -11,12 +11,13 @@ import {Icon} from '../ui/icons'
 import {persistDesignNow} from '../io/designs'
 import {writeTavlaFile} from '../export/tavlaFile'
 import {renderPageBlob} from '../export/render'
+import {MotionExport} from './MotionExport'
 import {SlidesExport} from './SlidesExport'
 import {Modal} from './Modal'
 
 export function EditorHeader(){
  const editor=useEditor(),meta=useDoc(s=>s.meta),active=useUI(s=>s.activePageId),exportOpen=useUI(s=>s.exportOpen)
- const [dialog,setDialog]=useState<'save'|'export'|'batch'|'slides'|null>(null),[name,setName]=useState(meta.title),[scale,setScale]=useState(1),[format,setFormat]=useState<'png'|'jpg'>('png'),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
+ const [dialog,setDialog]=useState<'save'|'export'|'batch'|'slides'|'motion'|null>(null),[name,setName]=useState(meta.title),[scale,setScale]=useState(1),[format,setFormat]=useState<'png'|'jpg'>('png'),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
  const pageCount = useDoc(s => s.pageOrder.length)
  const [allPages, setAllPages] = useState<BatchFormat | ''>('')
  const [completed, setCompleted] = useState(0)
@@ -62,12 +63,14 @@ export function EditorHeader(){
   if(!await download(blob,meta.title+'.'+format))return;editor.toast('Đã tạo ảnh '+format.toUpperCase())
  }
  return <><header className="topbar tk-editor-header"><a href={galleryReturn()} aria-label={'Về '+galleryLabel().toLocaleLowerCase('vi')} className="tk-mark">T</a><a className="tk-back" href={galleryReturn()}>{galleryLabel()}</a><span className="tk-divider"/><button className="tk-title" onClick={showSave}>{meta.title}</button><span className="tk-dim">{meta.width} × {meta.height}</span><span role="status" className={'save-status '+status}>{status==='saving'?'Đang lưu…':status==='error'?'Chưa lưu được':'Đã lưu trên máy'}</span><div className="tk-undo"><button aria-label="Hoàn tác" title="Hoàn tác" onClick={()=>editor.undo()}>↶</button><button aria-label="Làm lại" title="Làm lại" onClick={()=>editor.redo()}>↷</button></div><button className="pptx-open" onClick={()=>setDialog('slides')}><Icon name="present" size={16}/>PowerPoint</button><button className="batch-open" onClick={()=>setDialog('batch')}><Icon name="bulk" size={16}/>Hàng loạt</button><button onClick={showSave}>Lưu dự án</button><button className="tk-primary" onClick={()=>{setMsg('');setDialog('export')}}>Xuất ảnh</button></header>
+ {dialog==='motion'&&<MotionExport close={close}/>}
  {dialog==='slides'&&<SlidesExport close={close}/>}
  {dialog==='batch'&&<BatchDialog doc={editor.doc} active={active} onClose={close} onCreated={id=>{close();location.hash='/d/'+id}}/>}
  {status==='error'&&!dialog&&<div className="save-error" role="alert">Chưa ghi được thay đổi trên thiết bị. <button onClick={()=>void session.flush().catch(()=>{})}>Thử lưu lại</button><button onClick={showSave}>Sao lưu ra tệp</button></div>}
  {(dialog==='save')&&<Modal title="Lưu dự án" onClose={close}><form className="tk-form" onSubmit={e=>{e.preventDefault();void act(()=>save(false))}}><label>Tên dự án<input value={name} required maxLength={160} onChange={e=>setName(e.target.value)}/></label><p>Lưu trên thiết bị để sửa tiếp. Tải tệp .takidesign để mở trên máy khác.</p>{msg&&<p role="alert">{msg}</p>}<button className="tk-primary" disabled={busy}>Lưu trên thiết bị</button><button type="button" disabled={busy} onClick={()=>void act(()=>save(true))}>Tải tệp dự án</button></form></Modal>}
  {(dialog==='export'||exportOpen)&&<Modal title="Xuất ảnh" onClose={close}>
    <div className="tk-form">
+     <button disabled={busy} onClick={()=>{editor.ui.set({exportOpen:false});setDialog('motion')}}>Xuất MP4 hoặc GIF</button>
      {pageCount > 1 && <label>Phạm vi
        <select value={allPages} disabled={busy} onChange={e=>setAllPages(e.target.value as BatchFormat | '')}>
          <option value="">Trang đang chọn</option>

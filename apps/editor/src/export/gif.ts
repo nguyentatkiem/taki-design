@@ -14,11 +14,11 @@ export async function renderGif(
   doc: DesignDoc,
   snap: DesignSnapshot,
   pageIds: Id[],
-  opts: { onProgress?: (done: number, total: number) => void; loop?: boolean },
+  opts: { onProgress?: (done: number, total: number) => void; loop?: boolean; signal?: AbortSignal },
 ): Promise<Blob> {
   const scale = Math.min(1, 720 / Math.max(snap.meta.width, snap.meta.height));
-  const width = Math.round(snap.meta.width * scale);
-  const height = Math.round(snap.meta.height * scale);
+  const width = Math.max(1,Math.round(snap.meta.width * scale));
+  const height = Math.max(1,Math.round(snap.meta.height * scale));
   const gif = GIFEncoder();
   const plans = pageIds.map((id) => {
     const page = snap.pages[id];
@@ -30,6 +30,7 @@ export async function renderGif(
   for (const plan of plans) {
     const frames = Math.ceil((plan.animLen / 1000) * FPS);
     for (let f = 0; f <= frames; f++) {
+      opts.signal?.throwIfAborted();
       const t = f === frames ? plan.animLen + 100 : (f / FPS) * 1000;
       const svg = await pageSvg(doc, snap, plan.id, { time: t, idPrefix: `g${n}-` });
       const canvas = await rasterize(svg, snap.meta.width, snap.meta.height, scale, '#FFFFFF');

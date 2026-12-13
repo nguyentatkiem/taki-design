@@ -66,7 +66,7 @@ for (const card of records) {
   files.add(pack+'.json')
   cards.push({...card, pack})
 }
-assert.deepEqual([new Set(cards.map(c=>c.key)).size, choices,totalPages,totalLayers,assets.size],[617,861,1319,27465,140])
+assert.deepEqual([new Set(cards.map(c=>c.key)).size, choices,totalPages,totalLayers,assets.size],[817,1061,1519,29465,140])
 for (const name of readdirSync(packs)) {
   if (/^[a-f0-9]{64}\.json$/.test(name) && !files.has(name)) rmSync(resolve(packs,name))
 }

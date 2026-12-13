@@ -16,9 +16,9 @@ export async function renderAnimationVideo(
   doc: DesignDoc,
   snap: DesignSnapshot,
   pageIds: Id[],
-  opts: { scale: number; onProgress?: (done: number, total: number) => void },
+  opts: { scale: number; signal?: AbortSignal; onProgress?: (done: number, total: number) => void },
 ): Promise<Blob> {
-  if (typeof VideoEncoder === 'undefined') throw new Error('This browser cannot encode video. Try Chrome, Edge or Safari 17+.');
+  if (typeof VideoEncoder === 'undefined') throw new Error('Trình duyệt này thiếu bộ mã hóa video. Hãy dùng bản desktop hoặc trình duyệt hỗ trợ WebCodecs.');
   const long = Math.max(snap.meta.width, snap.meta.height) * opts.scale;
   const fit = Math.min(1, 1920 / long);
   const scale = opts.scale * fit;
@@ -45,10 +45,20 @@ export async function renderAnimationVideo(
   const sound = await mixSound(snap, spans).catch(() => null);
   const codec = sound ? await pickAudioCodec() : null;
 
+  const baseConfig = {width, height, framerate:FPS, bitrate:Math.max(64000,Math.round(width*height*6))};
+  const codecs = [
+    {codec:width*height>1920*1080?'avc1.640033':'avc1.640028', mux:'avc'},
+    {codec:'avc1.42002a',mux:'avc'}, {codec:'vp09.00.41.08',mux:'vp9'},
+  ] as const;
+  let selected:typeof codecs[number]|undefined;
+  for (const candidate of codecs) {
+    if ((await VideoEncoder.isConfigSupported({...baseConfig,codec:candidate.codec})).supported) {selected=candidate;break;}
+  }
+  if (!selected) throw Error('Thiết bị thiếu bộ mã hóa MP4 phù hợp. Thử cạnh dài 720 px hoặc xuất GIF.');
   const target = new ArrayBufferTarget();
   const muxer = new Muxer({
     target,
-    video: { codec: 'avc', width, height, frameRate: FPS },
+    video: { codec: selected.mux, width, height, frameRate: FPS },
     audio: sound && codec ? { codec: codec.muxer, numberOfChannels: 2, sampleRate: sound.sampleRate } : undefined,
     fastStart: 'in-memory',
   });
@@ -58,72 +68,76 @@ export async function renderAnimationVideo(
     output: (chunk, meta) => muxer.addVideoChunk(chunk, meta ?? undefined),
     error: (e) => (failed = e),
   });
-  const avc = width * height > 1920 * 1080 ? 'avc1.640033' : 'avc1.640028';
-  encoder.configure({ codec: avc, width, height, bitrate: Math.round(width * height * 6), framerate: FPS });
-
-  // One hidden player per clip, seeked frame by frame.
   const players = new Map<Id, HTMLVideoElement>();
-  for (const p of plans)
-    for (const c of p.clips) {
-      if (players.has(c.mediaId)) continue;
-      const src = await mediaUrl(c.mediaId);
-      if (src) players.set(c.mediaId, await loadVideo(src));
-    }
+  try {
+    encoder.configure({...baseConfig, codec:selected.codec});
+    for (const p of plans)
+      for (const c of p.clips) {
+        if (players.has(c.mediaId)) continue;
+        const src = await mediaUrl(c.mediaId);
+        if (src) players.set(c.mediaId, await loadVideo(src));
+      }
 
-  const total = plans.reduce((a, p) => a + p.frames, 0);
-  let n = 0;
-  let previous: HTMLCanvasElement | null = null;
-  const out = document.createElement('canvas');
-  out.width = width;
-  out.height = height;
-  const ctx = out.getContext('2d')!;
+    const total = plans.reduce((a, p) => a + p.frames, 0);
+    let n = 0;
+    let previous: HTMLCanvasElement | null = null;
+    const out = document.createElement('canvas');
+    out.width = width;
+    out.height = height;
+    const ctx = out.getContext('2d')!;
 
-  for (const plan of plans) {
-    let still: HTMLCanvasElement | null = null;
-    for (let f = 0; f < plan.frames; f++) {
-      if (failed) throw failed;
-      const t = (f / FPS) * 1000;
-      let canvas: HTMLCanvasElement;
-      if (still && t > plan.animLen + 50) canvas = still;
-      else {
-        let videoFrames: Record<Id, string> | undefined;
-        if (plan.clips.length) {
-          videoFrames = {};
-          for (const c of plan.clips) {
-            const v = players.get(c.mediaId);
-            if (v) videoFrames[c.id] = await frameDataUrl(v, clipTime(c, t / 1000), Math.min(1920, Math.max(c.w, c.h) * scale));
+    for (const plan of plans) {
+      let finalFrame:HTMLCanvasElement|null=null;
+      let still: HTMLCanvasElement | null = null;
+      for (let f = 0; f < plan.frames; f++) {
+        opts.signal?.throwIfAborted();
+        if (failed) throw failed;
+        const t = (f / FPS) * 1000;
+        let canvas: HTMLCanvasElement;
+        if (still && t > plan.animLen + 50) canvas = still;
+        else {
+          let videoFrames: Record<Id, string> | undefined;
+          if (plan.clips.length) {
+            videoFrames = {};
+            for (const c of plan.clips) {
+              const v = players.get(c.mediaId);
+              if (v) videoFrames[c.id] = await frameDataUrl(v, clipTime(c, t / 1000), Math.min(1920, Math.max(c.w, c.h) * scale));
+            }
           }
+          const svg = await pageSvg(doc, snap, plan.id, { time: t, idPrefix: `v${n}-`, videoFrames });
+          canvas = await rasterize(svg, snap.meta.width, snap.meta.height, scale, '#FFFFFF');
+          if (t > plan.animLen + 50 && !plan.clips.length) still = canvas;
         }
-        const svg = await pageSvg(doc, snap, plan.id, { time: t, idPrefix: `v${n}-`, videoFrames });
-        canvas = await rasterize(svg, snap.meta.width, snap.meta.height, scale, '#FFFFFF');
-        if (t > plan.animLen + 50 && !plan.clips.length) still = canvas;
-      }
-      ctx.globalAlpha = 1;
-      ctx.drawImage(canvas, 0, 0, width, height);
-      // Cross fade from the previous page for pages with a fade transition.
-      if (previous && plan.transition !== 'none' && t < 450) {
-        ctx.globalAlpha = 1 - t / 450;
-        ctx.drawImage(previous, 0, 0, width, height);
+        finalFrame=canvas;
         ctx.globalAlpha = 1;
+        ctx.drawImage(canvas, 0, 0, width, height);
+        // Cross fade from the previous page for pages with a fade transition.
+        if (previous && plan.transition !== 'none' && t < 450) {
+          ctx.globalAlpha = 1 - t / 450;
+          ctx.drawImage(previous, 0, 0, width, height);
+          ctx.globalAlpha = 1;
+        }
+        const frame = new VideoFrame(out, { timestamp: Math.round((n * 1e6) / FPS), duration: Math.round(1e6 / FPS) });
+        encoder.encode(frame, { keyFrame: n % (FPS * 2) === 0 });
+        frame.close();
+        n++;
+        if (n % 5 === 0) opts.onProgress?.(n, total);
+        // Let the encoder drain so memory stays flat on long videos.
+        while (encoder.encodeQueueSize > 8) { opts.signal?.throwIfAborted(); if (failed) throw failed; await new Promise(r=>setTimeout(r,2)); }
       }
-      const frame = new VideoFrame(out, { timestamp: Math.round((n * 1e6) / FPS), duration: Math.round(1e6 / FPS) });
-      encoder.encode(frame, { keyFrame: n % (FPS * 2) === 0 });
-      frame.close();
-      n++;
-      if (n % 5 === 0) opts.onProgress?.(n, total);
-      // Let the encoder drain so memory stays flat on long videos.
-      if (encoder.encodeQueueSize > 8) await new Promise((r) => setTimeout(r, 0));
+      previous = finalFrame;
     }
-    previous = still ?? previous;
+    await encoder.flush();
+    muxer.finalize();
+    opts.onProgress?.(total, total);
+    return new Blob([target.buffer], { type: 'video/mp4' });
+  } finally {
+    if(encoder.state!=='closed')encoder.close();
+    players.forEach((v) => {
+      v.removeAttribute('src');
+      v.load();
+    });
   }
-  await encoder.flush();
-  players.forEach((v) => {
-    v.removeAttribute('src');
-    v.load();
-  });
-  muxer.finalize();
-  opts.onProgress?.(total, total);
-  return new Blob([target.buffer], { type: 'video/mp4' });
 }
 
 function even(n: number) {

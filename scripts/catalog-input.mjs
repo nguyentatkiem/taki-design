@@ -46,7 +46,9 @@ export async function sourceCatalog() {
     const {VIETNAM} = await vite.ssrLoadModule('/src/templates/taki-vn.ts')
     const {BUSINESS_VN} = await vite.ssrLoadModule('/src/templates/vn-business.ts')
     assert.equal(BUSINESS_VN.length,100)
-    const vietnam=[...VIETNAM,...BUSINESS_VN]
+    const {SECTOR_DESIGNS} = await vite.ssrLoadModule('/src/templates/sector-designs.ts')
+    assert.equal(SECTOR_DESIGNS.length,200)
+    const vietnam=[...VIETNAM,...BUSINESS_VN,...SECTOR_DESIGNS]
     for (const {record,def} of vietnam) result.set(record.key,{base:def})
     return {sources:result,local:vietnam.map(v=>v.record)}
   } finally { await vite.close() }

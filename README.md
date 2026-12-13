@@ -1,8 +1,20 @@
-# TAKI DESIGN · Phiên bản nội bộ 0.8
+# TAKI DESIGN · Phiên bản nội bộ 0.9
 
-Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 617 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
 
-## Thử nhanh phiên bản 0.8
+## Tạo chiến dịch trong phiên bản 0.9
+
+1. Tại trang chủ, mở **Thiết kế từ mô tả**. Ví dụ nhập *Tạo bài vuông cho khóa học AI, tiêu đề “AI cho đội Sales”, thương hiệu TAKI Academy, ngày 20/12, taki.vn*. Bấm **Gợi ý bố cục**, chọn một trong ba mẫu rồi điều chỉnh các trường trước khi tạo dự án.
+2. Mở **Thương hiệu → Áp dụng màu toàn thiết kế**. Một lần hoàn tác sẽ phục hồi màu cũ. Ảnh, logo và các lớp đã khóa giữ nguyên.
+3. Mở **Đổi cỡ → Tự căn bố cục và chữ** để căn các cột chữ gần nhau và thu chữ tràn khung. Với thiết kế nhiều đối tượng, kiểm tra lại phần chữ và ảnh sau khi đổi tỷ lệ.
+4. Trong **Đổi cỡ → Xuất nhiều khổ cùng lúc**, chọn các kích thước và bấm **Xuất ZIP nhiều khổ**. Mỗi thư mục có tệp dự án và ảnh PNG từng trang đang hiện.
+5. Chọn một lớp, vào **Chuyển động**, đặt hiệu ứng. Mở **Xuất ảnh → Xuất MP4 hoặc GIF**. MP4 hỗ trợ cạnh dài tối đa 1.920 px và dùng chuyển trang mờ dần. GIF giữ các chuyển động lớp, cạnh dài tối đa 720 px.
+
+Bộ gợi ý tiếng Việt dùng mô hình ngữ nghĩa LSA chạy trên thiết bị để chọn từ 200 mẫu chuyên ngành có sẵn. Mỗi bộ sưu tập có 10 chủ đề. Các ảnh minh họa dùng tài nguyên đóng gói. Bản web cần được cài bộ nhớ đệm một lần để mở lại khi ngoại tuyến.
+
+Mô hình LSA 48 chiều dùng TF-IDF của 200 mẫu chuyên ngành và các từ đồng nghĩa tiếng Việt. Có thể dựng lại trọng số bằng `python3 scripts/train-brief-model.py` với NumPy. Không dùng API sinh ảnh. Chạy `python3 qa/campaign-browser.py` với Playwright, Pillow và FFmpeg để tái hiện kiểm thử xuất ngoại tuyến.
+
+## Các công cụ của phiên bản 0.8
 
 - Trên trang chủ, chọn **Trình chiếu** trong **Thiết kế cho doanh nghiệp Việt**. Mở **Kế hoạch quý**, điền tên đơn vị, bấm **Dùng mẫu này**. Hai mươi bộ trình chiếu và bài nhiều trang có ba trang mỗi bộ. Tám mươi mẫu mới còn lại có một trang.
 - Ở **Đồ họa**, tìm “trái tim”, chọn màu và thêm biểu tượng. Thử hai thẻ **Nhãn dán** và **Minh họa**. Có 128 biểu tượng, 19 nhãn dán và 70 hình minh họa. Một số dùng chung tài nguyên với mục Hình ảnh.
@@ -18,7 +30,7 @@
 - Mở **Khung ảnh** để đổi hình dạng một ảnh đã chọn. Muốn ghép ảnh, chọn một trong sáu bố cục rồi dùng **Ghép nhiều ảnh từ máy** hoặc điền từng ô từ thư viện ảnh. Bốn ảnh ghép cùng lúc có thể hoàn tác trong một bước.
 - Chọn **Đổi cỡ**. Đặt khổ bằng pixel hoặc chọn nhanh tám khổ có sẵn. **Giữ bố cục** căn giữa và co giãn đồng đều. **Tự dàn trang** điều chỉnh vị trí theo lề của khổ mới. Xem trước trang đang chọn, tạo bản sao nếu cần giữ bản gốc. Lệnh đổi cỡ tác động đến tất cả trang, kể cả các lớp đã khóa vị trí. Kiểm tra lại vị trí chữ và ảnh sau khi đổi tỷ lệ.
 
-Kho có 383 mẫu OpenTempl, 122 mẫu Canvix và 112 mẫu TAKI Việt Nam. Có 861 lựa chọn khi tính thêm 244 biến thể màu của Canvix. 124 mẫu cho phép điền nhanh. Các mẫu Việt nằm trong `apps/editor/src/templates/taki-vn.ts`, `vn-briefs.ts` và `vn-business.ts`. Xem [cách chạy AI và nguồn mô hình](docs/AI-model.md).
+Kho có 383 mẫu OpenTempl, 122 mẫu Canvix và 312 mẫu TAKI Việt Nam. Có 1.061 lựa chọn khi tính thêm 244 biến thể màu của Canvix. 324 mẫu cho phép điền nhanh. Các mẫu Việt nằm trong `apps/editor/src/templates/taki-vn.ts`, `vn-briefs.ts` và `vn-business.ts`. Xem [cách chạy AI và nguồn mô hình](docs/AI-model.md).
 
 Sau khi build, cài `python3 -m pip install playwright Pillow python-pptx` và `python3 -m playwright install chromium`. Chạy `python3 qa/ai-browser.py`, `python3 qa/slides-browser.py`, `python3 qa/pro-browser.py` và `python3 qa/render-library.py`. Đặt `TAKI_VN_ONLY=8` để dựng riêng 100 mẫu mới hoặc `TAKI_VN_ONLY=1` cho toàn bộ mẫu TAKI Việt. Bài kiểm tra PowerPoint mở, sửa tiêu đề và lưu lại bằng python-pptx. Cần kiểm tra trực tiếp trong Microsoft PowerPoint trước khi công bố tương thích.
 
@@ -94,7 +106,7 @@ Mở địa chỉ hiện trên màn hình. Khi phát triển giao diện, dùng 
 | `apps/editor/public` | Dữ liệu đối chiếu cho bộ kiểm thử gốc, nằm ngoài thư mục phân phối của ứng dụng |
 | `apps/desktop/main.cjs` và `preload.cjs` | Cửa sổ Electron, mở tệp từ máy và lưu tệp qua hộp thoại hệ điều hành |
 | `scripts/pilot-offline.mjs` | Tạo danh sách tài nguyên và service worker cho bản build |
-| `apps/editor/test/pilot.test.ts` và `taki-integration.test.ts` | Kiểm tra bộ chuyển đổi, biến thể và dữ liệu của 617 mẫu |
+| `apps/editor/test/pilot.test.ts` và `taki-integration.test.ts` | Kiểm tra bộ chuyển đổi, biến thể và dữ liệu của 817 mẫu |
 
 Từ nguồn có thể dựng bộ cài riêng trên hệ điều hành đích bằng `npm run pack:win -w @opentempl/desktop` hoặc `npm run pack:mac -w @opentempl/desktop` sau `npm run build`. Hai bản desktop trong lần bàn giao này là gói chạy sau khi giải nén, bao gồm Electron 45.0.0. Chúng dùng launcher ở `scripts/desktop-launcher.go`. Việc ký, công chứng bản macOS và kiểm thử trên máy đích thuộc đợt phát hành sau.
 

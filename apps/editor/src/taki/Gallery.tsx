@@ -1,3 +1,5 @@
+import {lazy,Suspense} from 'react'
+const BriefDialog=lazy(()=>import('./BriefDialog').then(m=>({default:m.BriefDialog})))
 import {Projects,ProjectCard} from './Projects'
 import {BrandsPanel} from './Brands'
 import {Settings} from './Settings'
@@ -38,7 +40,7 @@ export function Gallery({hash}:{hash:string}){
   const route=browseHash(state)
   const selectedId=new URLSearchParams(hash.split('?')[1]).get('m')
   const selected=catalog.find(c=>c.key===selectedId)
-  const [panel,setPanel]=useState<''|'create'|'custom'|'filters'|'updates'|'keys'>('')
+  const [panel,setPanel]=useState<''|'create'|'custom'|'brief'|'filters'|'updates'|'keys'>('')
   const [favorites,setFavorites]=useState<string[]>([]),[read,setRead]=useState<string[]>([])
   const [projects,setProjects]=useState<DesignEntry[]>([]),[problem,setProblem]=useState(''),[busy,setBusy]=useState(false)
   const [homeQuery,setHomeQuery]=useState(''),[,refreshSize]=useState(0)
@@ -113,8 +115,8 @@ export function Gallery({hash}:{hash:string}){
     <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
       <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
     {problem&&!panel&&<p role="alert">{problem}</p>}
-    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 0.8</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}</div>
-        <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 112 mẫu Việt">
+    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 0.9</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button></div>
+        <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 312 mẫu Việt">
           {['class-1','menu-2','offer-1'].map(id=><img key={id} src={'./covers/vn-viet-'+id+'-base.webp'} alt=""/>)}
         </a></section>
       <div className="format-bar">{presets.map(p=><button key={p.id} disabled={busy} onClick={()=>void open(()=>createDesign({meta:{title:p.label,width:p.w,height:p.h,formatId:p.id}}))}>
@@ -122,11 +124,14 @@ export function Gallery({hash}:{hash:string}){
       {projects.length>0&&<section className="home-section"><header><h2>Thiết kế gần đây</h2><a href="#/projects">Xem dự án →</a></header>
         <div className="tk-grid">{projects.slice(0,5).map(p=><ProjectCard key={p.id} entry={p}/>)}</div></section>}
       <section className="home-section vn-collection"><header><h2>Thiết kế cho doanh nghiệp Việt</h2>
-        <a href="#/templates?source=vn">Xem 112 mẫu Việt →</a></header>
+        <a href="#/templates?source=vn">Xem 312 mẫu Việt →</a></header>
         <div className="collection-links">{collectionLinks.map(([name,icon])=>
           <a key={name} href={browseHash({section:'templates',q:'',group:name,filters:{...emptyFilters(),source:['vn']}})}>
             <Icon name={icon} size={15}/>{name}</a>)}</div>
         {cardGrid(['viet-class-1','viet-offer-5','viet-deck-3','viet-tips-7','viet-ticket-3'].map(id=>catalog.find(c=>c.key==='vn:'+id)!))}</section>
+      <section className="home-section"><header><h2>Mẫu chuyên ngành mới</h2></header>
+        {cardGrid(['nganh-2-1','nganh-5-4','nganh-8-6','nganh-13-7','nganh-17-9'].map(slug=>catalog.find(c=>c.slug===slug)!))}
+      </section>
       <section className="home-section"><header><h2>Mẫu nổi bật</h2><a href="#/templates">Xem toàn bộ {catalog.length} mẫu →</a></header>{cardGrid(featured)}</section>
     </>:<><div className="tk-heading"><h1>{nav.find(([id])=>id===section)?.[2]}</h1>{section!=='brand'&&section!=='settings'&&<small aria-live="polite">{isProjects?visibleProjects.length+' dự án':matches.length+' mẫu'}</small>}</div>
       {section==='brand'?<BrandsPanel/>:section==='settings'?<Settings/>:isProjects?<Projects key={section} query={q} trash={section==='trash'}/>:<>
@@ -154,6 +159,7 @@ export function Gallery({hash}:{hash:string}){
   </main>
   {selected&&<TemplateDetail key={selected.key} card={selected} onClose={closeDetail} onRelated={showDetail} onCreate={enter}/>}
   {(panel==='create'||panel==='custom')&&<CreatePanel custom={panel==='custom'} busy={busy} error={problem} onClose={()=>{if(!busy)setPanel('')}} onCreate={(title,width,height,formatId)=>void open(()=>createDesign({meta:{title,width,height,formatId}}))}/>}
+  {panel==='brief'&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><BriefDialog close={()=>setPanel('')} open={enter}/></Suspense>}
   {panel==='filters'&&<FilterPanel current={filters} count={f=>findCards(q,group,f,allowed).length} onClose={()=>setPanel('')} onApply={f=>{setPanel('');update({filters:f})}}/>}
   {panel==='keys'&&<KeysPanel onClose={()=>setPanel('')}/>}
   {panel==='updates'&&<Updates read={read} onRead={ids=>void markRead(ids)} onClose={()=>setPanel('')}/>}

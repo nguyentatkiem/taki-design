@@ -10619,5 +10619,3805 @@
     ],
     "original": "TAKI Việt Nam Phiếu quà tặng · Ưu đãi hội viên Phòng họp theo giờ",
     "pack": "c5eb4c8526e628e7014348e2c434acf315b8f8dade10a1af7cbb3077ef272478"
+  },
+  {
+    "key": "vn:nganh-1-1",
+    "slug": "nganh-1-1",
+    "name": "Đào tạo AI · AI cho chủ shop",
+    "group": "Đào tạo AI",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Đào tạo AI AI cho chủ shop Học qua tình huống thực hành của doanh nghiệp",
+    "pack": "379fb4f070e9d976e9f95c33a67901d7236757b3830dc579b79f56122ec9fc79"
+  },
+  {
+    "key": "vn:nganh-1-2",
+    "slug": "nganh-1-2",
+    "name": "Đào tạo AI · Trợ lý cho CEO",
+    "group": "Đào tạo AI",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Đào tạo AI Trợ lý cho CEO Học qua tình huống thực hành của doanh nghiệp",
+    "pack": "4de8915c3c886ab52baf97337ff3fd1407baf398c99cc75cf71823c5252d6b46"
+  },
+  {
+    "key": "vn:nganh-1-3",
+    "slug": "nganh-1-3",
+    "name": "Đào tạo AI · Tự động hóa báo giá",
+    "group": "Đào tạo AI",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Đào tạo AI Tự động hóa báo giá Học qua tình huống thực hành của doanh nghiệp",
+    "pack": "2f1220168583d201ef9ec2b55e272f25da3441d78cb65e116b9e546cfcfae2b5"
+  },
+  {
+    "key": "vn:nganh-1-4",
+    "slug": "nganh-1-4",
+    "name": "Đào tạo AI · Lập lịch nội dung",
+    "group": "Đào tạo AI",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Đào tạo AI Lập lịch nội dung Học qua tình huống thực hành của doanh nghiệp",
+    "pack": "87b6d4ef5e7e5ecb427981ee701519d5da0de44f3c3b85ae83a81c6916ab9b9a"
+  },
+  {
+    "key": "vn:nganh-1-5",
+    "slug": "nganh-1-5",
+    "name": "Đào tạo AI · Đọc số liệu quảng cáo",
+    "group": "Đào tạo AI",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Đào tạo AI Đọc số liệu quảng cáo Học qua tình huống thực hành của doanh nghiệp",
+    "pack": "21ff8706dc5c684885249e2508c97240cb6eb805241077910d86a813935f6484"
+  },
+  {
+    "key": "vn:nganh-1-6",
+    "slug": "nganh-1-6",
+    "name": "Đào tạo AI · Soạn SOP với AI",
+    "group": "Đào tạo AI",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Đào tạo AI Soạn SOP với AI Học qua tình huống thực hành của doanh nghiệp",
+    "pack": "d060a38bf3021ae979adbe5fe2a702ce196f2b18a1a8d0c3f9ee0a75721d4aea"
+  },
+  {
+    "key": "vn:nganh-1-7",
+    "slug": "nganh-1-7",
+    "name": "Đào tạo AI · Xây kho tri thức",
+    "group": "Đào tạo AI",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Đào tạo AI Xây kho tri thức Học qua tình huống thực hành của doanh nghiệp",
+    "pack": "7c6b31e0b01044eedae9a311454256fcee701d9d6b76edfa84bc9f13d214863a"
+  },
+  {
+    "key": "vn:nganh-1-8",
+    "slug": "nganh-1-8",
+    "name": "Đào tạo AI · Thực hành AI Sales",
+    "group": "Đào tạo AI",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Đào tạo AI Thực hành AI Sales Học qua tình huống thực hành của doanh nghiệp",
+    "pack": "b57e11e3cd899d82f98206215a251b45013ee1f01fd044e5d337f9ac7edfed8a"
+  },
+  {
+    "key": "vn:nganh-1-9",
+    "slug": "nganh-1-9",
+    "name": "Đào tạo AI · Viết bài với trợ lý",
+    "group": "Đào tạo AI",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Đào tạo AI Viết bài với trợ lý Học qua tình huống thực hành của doanh nghiệp",
+    "pack": "fe5a77332f094a23151b3182c76bf702259b1af938f50c0a215e7dfc225425b6"
+  },
+  {
+    "key": "vn:nganh-1-10",
+    "slug": "nganh-1-10",
+    "name": "Đào tạo AI · Ngày hội AI",
+    "group": "Đào tạo AI",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Đào tạo AI Ngày hội AI Học qua tình huống thực hành của doanh nghiệp",
+    "pack": "2ae2e5f157e51f61235fb4fcdf24cf26f8d5511c4b3b11a399aa961c07c1b73d"
+  },
+  {
+    "key": "vn:nganh-2-1",
+    "slug": "nganh-2-1",
+    "name": "Quán cà phê · Sáng cùng cà phê",
+    "group": "Quán cà phê",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Quán cà phê Sáng cùng cà phê Từ hạt rang đến ly cà phê tại quầy",
+    "pack": "19c4ecccaa97a32e5b71836bc5f089678db4e0a1c54f4daffa63fab1ae7833f7"
+  },
+  {
+    "key": "vn:nganh-2-2",
+    "slug": "nganh-2-2",
+    "name": "Quán cà phê · Mẻ rang mới",
+    "group": "Quán cà phê",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Quán cà phê Mẻ rang mới Từ hạt rang đến ly cà phê tại quầy",
+    "pack": "e7ef66cfac5e943a522044e9bf579d5c05bbd6f8682c6f489dfe5dd042fc3f4d"
+  },
+  {
+    "key": "vn:nganh-2-3",
+    "slug": "nganh-2-3",
+    "name": "Quán cà phê · Cold brew cam",
+    "group": "Quán cà phê",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Quán cà phê Cold brew cam Từ hạt rang đến ly cà phê tại quầy",
+    "pack": "8b841536ab78a3575a994e2c8eab911ee151cabec8095137e4dc2ba63244805d"
+  },
+  {
+    "key": "vn:nganh-2-4",
+    "slug": "nganh-2-4",
+    "name": "Quán cà phê · Cà phê sữa đá",
+    "group": "Quán cà phê",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Quán cà phê Cà phê sữa đá Từ hạt rang đến ly cà phê tại quầy",
+    "pack": "6bbe55f9e5a66070154aea7bfc9a7112b1456e70e46f3eed197a7d2ee96c8166"
+  },
+  {
+    "key": "vn:nganh-2-5",
+    "slug": "nganh-2-5",
+    "name": "Quán cà phê · Tách espresso",
+    "group": "Quán cà phê",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Quán cà phê Tách espresso Từ hạt rang đến ly cà phê tại quầy",
+    "pack": "c9264fbb67b09be9b8c4dfcc4bd74ff86a4c847c4f0d4a16b62f44069e3bcd3e"
+  },
+  {
+    "key": "vn:nganh-2-6",
+    "slug": "nganh-2-6",
+    "name": "Quán cà phê · Góc đọc sách",
+    "group": "Quán cà phê",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Quán cà phê Góc đọc sách Từ hạt rang đến ly cà phê tại quầy",
+    "pack": "20422d617ce6f969ad14791c01a6be50cc57028a50d918a50446ededce5f9cf0"
+  },
+  {
+    "key": "vn:nganh-2-7",
+    "slug": "nganh-2-7",
+    "name": "Quán cà phê · Workshop pha phin",
+    "group": "Quán cà phê",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Quán cà phê Workshop pha phin Từ hạt rang đến ly cà phê tại quầy",
+    "pack": "98a8eeaa07c2be21a4f7545d1020fc4acbf9865cfab91b7b37c67a3efa2d224f"
+  },
+  {
+    "key": "vn:nganh-2-8",
+    "slug": "nganh-2-8",
+    "name": "Quán cà phê · Hạt từ cao nguyên",
+    "group": "Quán cà phê",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Quán cà phê Hạt từ cao nguyên Từ hạt rang đến ly cà phê tại quầy",
+    "pack": "6cd7d084cd9881209294f9db4881c768911a1f075cd5a29d8c88cc21452ebb3d"
+  },
+  {
+    "key": "vn:nganh-2-9",
+    "slug": "nganh-2-9",
+    "name": "Quán cà phê · Cà phê mang đi",
+    "group": "Quán cà phê",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Quán cà phê Cà phê mang đi Từ hạt rang đến ly cà phê tại quầy",
+    "pack": "0e08839eeba10d839266f5410817a66a14247136a5a46a242dc2377b6d13d4eb"
+  },
+  {
+    "key": "vn:nganh-2-10",
+    "slug": "nganh-2-10",
+    "name": "Quán cà phê · Hẹn cuối tuần",
+    "group": "Quán cà phê",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Quán cà phê Hẹn cuối tuần Từ hạt rang đến ly cà phê tại quầy",
+    "pack": "89f55294f0329045e07ba039e6bccc8e71949cd0e66ad86f586098b37a5db323"
+  },
+  {
+    "key": "vn:nganh-3-1",
+    "slug": "nganh-3-1",
+    "name": "Tiệm bánh · Bánh mì lúa mạch",
+    "group": "Tiệm bánh",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm bánh Bánh mì lúa mạch Lịch bánh mới và đặt trước tại tiệm",
+    "pack": "00a82c112a4eda6ea48a1c630012b89e5365b0cfaee9ded818ceee1139f89042"
+  },
+  {
+    "key": "vn:nganh-3-2",
+    "slug": "nganh-3-2",
+    "name": "Tiệm bánh · Bánh cho sinh nhật",
+    "group": "Tiệm bánh",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm bánh Bánh cho sinh nhật Lịch bánh mới và đặt trước tại tiệm",
+    "pack": "031193185522d8c9af0fcd4fb14f2c74edf67ac8303c9e1c56b734606284c6b7"
+  },
+  {
+    "key": "vn:nganh-3-3",
+    "slug": "nganh-3-3",
+    "name": "Tiệm bánh · Hộp quà bữa sáng",
+    "group": "Tiệm bánh",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm bánh Hộp quà bữa sáng Lịch bánh mới và đặt trước tại tiệm",
+    "pack": "47973be200f8250cca2469658aabd7fdc332910bfca5448c7dd2e3d6141804a3"
+  },
+  {
+    "key": "vn:nganh-3-4",
+    "slug": "nganh-3-4",
+    "name": "Tiệm bánh · Mẻ bánh đầu ngày",
+    "group": "Tiệm bánh",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm bánh Mẻ bánh đầu ngày Lịch bánh mới và đặt trước tại tiệm",
+    "pack": "3fe16c6bb165d885c72fdf731ca33e8853b41009e665c9bb935778d2fa099815"
+  },
+  {
+    "key": "vn:nganh-3-5",
+    "slug": "nganh-3-5",
+    "name": "Tiệm bánh · Bánh táo quế",
+    "group": "Tiệm bánh",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm bánh Bánh táo quế Lịch bánh mới và đặt trước tại tiệm",
+    "pack": "5f52252f11f3c40a619ca80684cfc68e0e1deb59fdaafde938587689f4e3acad"
+  },
+  {
+    "key": "vn:nganh-3-6",
+    "slug": "nganh-3-6",
+    "name": "Tiệm bánh · Tiệc trà chiều",
+    "group": "Tiệm bánh",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm bánh Tiệc trà chiều Lịch bánh mới và đặt trước tại tiệm",
+    "pack": "81e778a97c4aaccf1e33081e1712927f86b93d73c563dad552a476a48e8465d3"
+  },
+  {
+    "key": "vn:nganh-3-7",
+    "slug": "nganh-3-7",
+    "name": "Tiệm bánh · Góc bánh ngọt",
+    "group": "Tiệm bánh",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm bánh Góc bánh ngọt Lịch bánh mới và đặt trước tại tiệm",
+    "pack": "2ac6381b487697885c4080a7d7f3a781a669ca6a0a1c44ca1acaa767ae7f15ef"
+  },
+  {
+    "key": "vn:nganh-3-8",
+    "slug": "nganh-3-8",
+    "name": "Tiệm bánh · Sandwich văn phòng",
+    "group": "Tiệm bánh",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm bánh Sandwich văn phòng Lịch bánh mới và đặt trước tại tiệm",
+    "pack": "5b5faff46065fc163dd51d4fca7408a2b70cdac38e0a453370aba1693eb806d3"
+  },
+  {
+    "key": "vn:nganh-3-9",
+    "slug": "nganh-3-9",
+    "name": "Tiệm bánh · Học nướng bánh",
+    "group": "Tiệm bánh",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm bánh Học nướng bánh Lịch bánh mới và đặt trước tại tiệm",
+    "pack": "dd956607d0de59ee01d07076e95e5167012dc9ced202fa79f7a0acc7bb2b2b61"
+  },
+  {
+    "key": "vn:nganh-3-10",
+    "slug": "nganh-3-10",
+    "name": "Tiệm bánh · Thực đơn cuối tuần",
+    "group": "Tiệm bánh",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm bánh Thực đơn cuối tuần Lịch bánh mới và đặt trước tại tiệm",
+    "pack": "dd9a9bacfee3b8941e0279a52e8850a91afb333d2c727805d26b39077d0a7cf2"
+  },
+  {
+    "key": "vn:nganh-4-1",
+    "slug": "nganh-4-1",
+    "name": "Nhà hàng · Bữa trưa văn phòng",
+    "group": "Nhà hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhà hàng Bữa trưa văn phòng Chọn món và đặt bàn cho buổi gặp mặt",
+    "pack": "e60b6cf46a9cde9f458a0ef16158fcc2a9fa50a72b6c4432e5cce4be633ca9af"
+  },
+  {
+    "key": "vn:nganh-4-2",
+    "slug": "nganh-4-2",
+    "name": "Nhà hàng · Tối sushi",
+    "group": "Nhà hàng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhà hàng Tối sushi Chọn món và đặt bàn cho buổi gặp mặt",
+    "pack": "cefa5f59035cf21550710c95bea4dec1d110e0e3a1585d49c8d58168fd20ed11"
+  },
+  {
+    "key": "vn:nganh-4-3",
+    "slug": "nganh-4-3",
+    "name": "Nhà hàng · Tiệc gia đình",
+    "group": "Nhà hàng",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhà hàng Tiệc gia đình Chọn món và đặt bàn cho buổi gặp mặt",
+    "pack": "b39fae7d37760dc148f608df9cb1cf10046a5746b964411b769fe8fc24d3e411"
+  },
+  {
+    "key": "vn:nganh-4-4",
+    "slug": "nganh-4-4",
+    "name": "Nhà hàng · Bàn tiệc mùa hè",
+    "group": "Nhà hàng",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhà hàng Bàn tiệc mùa hè Chọn món và đặt bàn cho buổi gặp mặt",
+    "pack": "67ca92f2b5392b97f84282b976ee36e9740284f0bb1f964238b6c2326daa01b7"
+  },
+  {
+    "key": "vn:nganh-4-5",
+    "slug": "nganh-4-5",
+    "name": "Nhà hàng · Món chay theo mùa",
+    "group": "Nhà hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhà hàng Món chay theo mùa Chọn món và đặt bàn cho buổi gặp mặt",
+    "pack": "dd7701c353684a104470da8ad9dfab4c7f7a0ee76e07cb7d7981ac6002ebf3bd"
+  },
+  {
+    "key": "vn:nganh-4-6",
+    "slug": "nganh-4-6",
+    "name": "Nhà hàng · Thực đơn nhóm",
+    "group": "Nhà hàng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhà hàng Thực đơn nhóm Chọn món và đặt bàn cho buổi gặp mặt",
+    "pack": "8856d17ecef59a480f46503e6622d7cc93d8dab480de908a22b3179b38c23e4b"
+  },
+  {
+    "key": "vn:nganh-4-7",
+    "slug": "nganh-4-7",
+    "name": "Nhà hàng · Đêm hải sản",
+    "group": "Nhà hàng",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhà hàng Đêm hải sản Chọn món và đặt bàn cho buổi gặp mặt",
+    "pack": "ec551597b4cae531b6a1846412b60dce4b32a852be242a2ba491891921e566bc"
+  },
+  {
+    "key": "vn:nganh-4-8",
+    "slug": "nganh-4-8",
+    "name": "Nhà hàng · Bữa tối hai người",
+    "group": "Nhà hàng",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhà hàng Bữa tối hai người Chọn món và đặt bàn cho buổi gặp mặt",
+    "pack": "ac4fa7a175495a92122b665706773479176e319756cc023d343396cce440934d"
+  },
+  {
+    "key": "vn:nganh-4-9",
+    "slug": "nganh-4-9",
+    "name": "Nhà hàng · Món đầu bếp chọn",
+    "group": "Nhà hàng",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhà hàng Món đầu bếp chọn Chọn món và đặt bàn cho buổi gặp mặt",
+    "pack": "2f4628c4a759265b330125d810949d3abb855c3249f678422cfd60b0bf4393c7"
+  },
+  {
+    "key": "vn:nganh-4-10",
+    "slug": "nganh-4-10",
+    "name": "Nhà hàng · Mâm cơm quê",
+    "group": "Nhà hàng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "food"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhà hàng Mâm cơm quê Chọn món và đặt bàn cho buổi gặp mặt",
+    "pack": "3c196a71300deee03ef23d18d7b4cd46db8be732904651d12c4caf6514df3597"
+  },
+  {
+    "key": "vn:nganh-5-1",
+    "slug": "nganh-5-1",
+    "name": "Bất động sản · Căn hộ đón sáng",
+    "group": "Bất động sản",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "property"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Bất động sản Căn hộ đón sáng Xem mặt bằng và trao đổi cùng tư vấn viên",
+    "pack": "b7f9809a873a16cd784f206130f6bdf8fce27d4f82cd0d969732483f2af894ac"
+  },
+  {
+    "key": "vn:nganh-5-2",
+    "slug": "nganh-5-2",
+    "name": "Bất động sản · Nhà gần trường",
+    "group": "Bất động sản",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "property"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Bất động sản Nhà gần trường Xem mặt bằng và trao đổi cùng tư vấn viên",
+    "pack": "952e211ebbda04cbefd934ed752bac1115df1a5b959a426d57db03c0ab44dd1b"
+  },
+  {
+    "key": "vn:nganh-5-3",
+    "slug": "nganh-5-3",
+    "name": "Bất động sản · Lịch xem căn mẫu",
+    "group": "Bất động sản",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "property"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Bất động sản Lịch xem căn mẫu Xem mặt bằng và trao đổi cùng tư vấn viên",
+    "pack": "c3328f7b6a0c816857b690225390a7b6f390115a3f312209bd83a852402f613d"
+  },
+  {
+    "key": "vn:nganh-5-4",
+    "slug": "nganh-5-4",
+    "name": "Bất động sản · Không gian ven sông",
+    "group": "Bất động sản",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "property"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Bất động sản Không gian ven sông Xem mặt bằng và trao đổi cùng tư vấn viên",
+    "pack": "2bc5e4a26d6f5e07be2ad3e3a32a505d7a0e1121aea0ddf12ab44421dea57f2c"
+  },
+  {
+    "key": "vn:nganh-5-5",
+    "slug": "nganh-5-5",
+    "name": "Bất động sản · Văn phòng mới",
+    "group": "Bất động sản",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "property"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Bất động sản Văn phòng mới Xem mặt bằng và trao đổi cùng tư vấn viên",
+    "pack": "bc55193372b4aa1a896393590e2d5fd9be10b122bbf4d0a08fc10c8494dc8e57"
+  },
+  {
+    "key": "vn:nganh-5-6",
+    "slug": "nganh-5-6",
+    "name": "Bất động sản · Căn hộ có ban công",
+    "group": "Bất động sản",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "property"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Bất động sản Căn hộ có ban công Xem mặt bằng và trao đổi cùng tư vấn viên",
+    "pack": "9d6daf23aa694c985294a1b67e1c6ed303c17f815e4ba356e05f0c8b8c63df9c"
+  },
+  {
+    "key": "vn:nganh-5-7",
+    "slug": "nganh-5-7",
+    "name": "Bất động sản · Phòng cho thuê",
+    "group": "Bất động sản",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "property"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Bất động sản Phòng cho thuê Xem mặt bằng và trao đổi cùng tư vấn viên",
+    "pack": "f0a7a5eb8cbd910bdf24178c4be1de416c7697b28ec4113aaa13f41fb1ff891b"
+  },
+  {
+    "key": "vn:nganh-5-8",
+    "slug": "nganh-5-8",
+    "name": "Bất động sản · Nhà phố liền kề",
+    "group": "Bất động sản",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "property"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Bất động sản Nhà phố liền kề Xem mặt bằng và trao đổi cùng tư vấn viên",
+    "pack": "3e0c00e52dd2e01939cca1138939617efbe0003460ed94e7914316ff6084bab3"
+  },
+  {
+    "key": "vn:nganh-5-9",
+    "slug": "nganh-5-9",
+    "name": "Bất động sản · Góc làm việc riêng",
+    "group": "Bất động sản",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "property"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Bất động sản Góc làm việc riêng Xem mặt bằng và trao đổi cùng tư vấn viên",
+    "pack": "65ada787fce22747ce422b9f485015c316cf122d35dee7ba6dd2ed60bbcb74d8"
+  },
+  {
+    "key": "vn:nganh-5-10",
+    "slug": "nganh-5-10",
+    "name": "Bất động sản · Mở cửa cuối tuần",
+    "group": "Bất động sản",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "property"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Bất động sản Mở cửa cuối tuần Xem mặt bằng và trao đổi cùng tư vấn viên",
+    "pack": "62b0f0b36f397e71932b0c4397fa56ac686fa0bf0c3f2b944acb6580b433fb74"
+  },
+  {
+    "key": "vn:nganh-6-1",
+    "slug": "nganh-6-1",
+    "name": "Du lịch · Hẹn ở Phú Quốc",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Du lịch Hẹn ở Phú Quốc Xem lịch trình và các điểm dừng trong chuyến đi",
+    "pack": "8063b361d9583de775c28c8cf3b40de52dd19dac56aeb9aea7a6a9069f19419a"
+  },
+  {
+    "key": "vn:nganh-6-2",
+    "slug": "nganh-6-2",
+    "name": "Du lịch · Một ngày bên biển",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Du lịch Một ngày bên biển Xem lịch trình và các điểm dừng trong chuyến đi",
+    "pack": "e7a869445141646cec221d46f36edae4b331aadc5210d84c92febc1c3776c498"
+  },
+  {
+    "key": "vn:nganh-6-3",
+    "slug": "nganh-6-3",
+    "name": "Du lịch · Qua miền núi đá",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Du lịch Qua miền núi đá Xem lịch trình và các điểm dừng trong chuyến đi",
+    "pack": "b7ee0424504f1010b500bb44a2e1fbd46d4e36d3f649e16d79f745d1d9548d8d"
+  },
+  {
+    "key": "vn:nganh-6-4",
+    "slug": "nganh-6-4",
+    "name": "Du lịch · Dạo phố Hội An",
+    "group": "Du lịch",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Du lịch Dạo phố Hội An Xem lịch trình và các điểm dừng trong chuyến đi",
+    "pack": "3931798af8e4f2654aae113e121268f088fca753410872d7da864a4db17897a2"
+  },
+  {
+    "key": "vn:nganh-6-5",
+    "slug": "nganh-6-5",
+    "name": "Du lịch · Đón bình minh",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Du lịch Đón bình minh Xem lịch trình và các điểm dừng trong chuyến đi",
+    "pack": "9dbc6678943023fe4a1c23a039a5c5d3583faa84b1a11ccd77a86c190b5b4653"
+  },
+  {
+    "key": "vn:nganh-6-6",
+    "slug": "nganh-6-6",
+    "name": "Du lịch · Mùa nước nổi",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Du lịch Mùa nước nổi Xem lịch trình và các điểm dừng trong chuyến đi",
+    "pack": "d86b44d2f356585502e44868a6a625804c114d3ab5120bf10d42cf58a18d3283"
+  },
+  {
+    "key": "vn:nganh-6-7",
+    "slug": "nganh-6-7",
+    "name": "Du lịch · Về miền cao",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Du lịch Về miền cao Xem lịch trình và các điểm dừng trong chuyến đi",
+    "pack": "2ee5b6cc11fbe83cb4db41809c6df7dc78e5a751f1d63d8d03fe16bca49da259"
+  },
+  {
+    "key": "vn:nganh-6-8",
+    "slug": "nganh-6-8",
+    "name": "Du lịch · Trải nghiệm làng nghề",
+    "group": "Du lịch",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Du lịch Trải nghiệm làng nghề Xem lịch trình và các điểm dừng trong chuyến đi",
+    "pack": "23254a1757af9bf9401dca52e2e905b3f2361f558f8b48feba8360a015ec79bd"
+  },
+  {
+    "key": "vn:nganh-6-9",
+    "slug": "nganh-6-9",
+    "name": "Du lịch · Cuối tuần ở Huế",
+    "group": "Du lịch",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Du lịch Cuối tuần ở Huế Xem lịch trình và các điểm dừng trong chuyến đi",
+    "pack": "6e2a260c8c77ed5aad5268b7c4af35bafb1bfe2d51b5c9bb6be56a7844abc3d3"
+  },
+  {
+    "key": "vn:nganh-6-10",
+    "slug": "nganh-6-10",
+    "name": "Du lịch · Hành trình xanh",
+    "group": "Du lịch",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Du lịch Hành trình xanh Xem lịch trình và các điểm dừng trong chuyến đi",
+    "pack": "de7842e4928319f2f1067dbfc1a28360ede25db3772a7a447f2b48e721da3024"
+  },
+  {
+    "key": "vn:nganh-7-1",
+    "slug": "nganh-7-1",
+    "name": "Lưu trú · Phòng nhìn ra hồ",
+    "group": "Lưu trú",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Lưu trú Phòng nhìn ra hồ Chọn phòng và ngày đến phù hợp lịch trình",
+    "pack": "d91c0df546290d5e50db870a41213deb4773d28d177d71093834f42445991f1e"
+  },
+  {
+    "key": "vn:nganh-7-2",
+    "slug": "nganh-7-2",
+    "name": "Lưu trú · Kỳ nghỉ gia đình",
+    "group": "Lưu trú",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Lưu trú Kỳ nghỉ gia đình Chọn phòng và ngày đến phù hợp lịch trình",
+    "pack": "fd0f14677dfd2402de462047a82a0d380487cfbece910514335c8f5f394fd942"
+  },
+  {
+    "key": "vn:nganh-7-3",
+    "slug": "nganh-7-3",
+    "name": "Lưu trú · Đêm bên rừng",
+    "group": "Lưu trú",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Lưu trú Đêm bên rừng Chọn phòng và ngày đến phù hợp lịch trình",
+    "pack": "c96ce173350c343ccf7a69f313fd0e041e98961d7a1c00985442d620c759b3aa"
+  },
+  {
+    "key": "vn:nganh-7-4",
+    "slug": "nganh-7-4",
+    "name": "Lưu trú · Ban công đầy nắng",
+    "group": "Lưu trú",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Lưu trú Ban công đầy nắng Chọn phòng và ngày đến phù hợp lịch trình",
+    "pack": "712c9468690c2727767656e0df2d23857f44ee019a434adc52ab85c08454e9a3"
+  },
+  {
+    "key": "vn:nganh-7-5",
+    "slug": "nganh-7-5",
+    "name": "Lưu trú · Bữa sáng tại vườn",
+    "group": "Lưu trú",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Lưu trú Bữa sáng tại vườn Chọn phòng và ngày đến phù hợp lịch trình",
+    "pack": "bfdd15d3e7fadf94056d6338782d74e96bcc6bacee89bcdfe54d86686d1b6325"
+  },
+  {
+    "key": "vn:nganh-7-6",
+    "slug": "nganh-7-6",
+    "name": "Lưu trú · Phòng cho nhóm",
+    "group": "Lưu trú",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Lưu trú Phòng cho nhóm Chọn phòng và ngày đến phù hợp lịch trình",
+    "pack": "c1519f0cbd2beded90ba5c99fb93f18df508249665a19645d5d1733811258a68"
+  },
+  {
+    "key": "vn:nganh-7-7",
+    "slug": "nganh-7-7",
+    "name": "Lưu trú · Homestay ven đồi",
+    "group": "Lưu trú",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Lưu trú Homestay ven đồi Chọn phòng và ngày đến phù hợp lịch trình",
+    "pack": "8adc9114efa5fda54d420e288cc42c23be2a7f97a0a60e4b28eb2ce6e097240e"
+  },
+  {
+    "key": "vn:nganh-7-8",
+    "slug": "nganh-7-8",
+    "name": "Lưu trú · Góc nghỉ yên tĩnh",
+    "group": "Lưu trú",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Lưu trú Góc nghỉ yên tĩnh Chọn phòng và ngày đến phù hợp lịch trình",
+    "pack": "70b8782c93e01bdebce4075510c8cf79a9bfab2305cea06a19f160e68227cac2"
+  },
+  {
+    "key": "vn:nganh-7-9",
+    "slug": "nganh-7-9",
+    "name": "Lưu trú · Trốn phố hai ngày",
+    "group": "Lưu trú",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Lưu trú Trốn phố hai ngày Chọn phòng và ngày đến phù hợp lịch trình",
+    "pack": "c36e4ecd6a7104c41b04fddd7e7bb82aa27d460fd1442c7916e9635834e444ca"
+  },
+  {
+    "key": "vn:nganh-7-10",
+    "slug": "nganh-7-10",
+    "name": "Lưu trú · Check-in mùa thu",
+    "group": "Lưu trú",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "travel"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Lưu trú Check-in mùa thu Chọn phòng và ngày đến phù hợp lịch trình",
+    "pack": "7bd016cebc0ca4de8b9b6c724e45b12fd25454276e8a0573279e446336b3333d"
+  },
+  {
+    "key": "vn:nganh-8-1",
+    "slug": "nganh-8-1",
+    "name": "Thời trang · Áo khoác ngày mưa",
+    "group": "Thời trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thời trang Áo khoác ngày mưa Tham khảo chất liệu và cách phối trong bộ sưu tập",
+    "pack": "06826e46c772793a98a090f69acda08efebd84be231dc751c9c88c7dc4eb6c10"
+  },
+  {
+    "key": "vn:nganh-8-2",
+    "slug": "nganh-8-2",
+    "name": "Thời trang · Phối đồ công sở",
+    "group": "Thời trang",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thời trang Phối đồ công sở Tham khảo chất liệu và cách phối trong bộ sưu tập",
+    "pack": "3d027f75b55d4f89b1588b8400da1b33fb8d58e928dd5e21324672912f137ca9"
+  },
+  {
+    "key": "vn:nganh-8-3",
+    "slug": "nganh-8-3",
+    "name": "Thời trang · Đôi giày đi phố",
+    "group": "Thời trang",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thời trang Đôi giày đi phố Tham khảo chất liệu và cách phối trong bộ sưu tập",
+    "pack": "3d947a47ef7a49e2e6e40f9bc37625c5d63c1e8961c581bf45550d507f5eb638"
+  },
+  {
+    "key": "vn:nganh-8-4",
+    "slug": "nganh-8-4",
+    "name": "Thời trang · Sắc nâu mùa thu",
+    "group": "Thời trang",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thời trang Sắc nâu mùa thu Tham khảo chất liệu và cách phối trong bộ sưu tập",
+    "pack": "ddd3dfb9f861a577ea08bd4b719828b10810b9b48cb825eee24e5e866d24f715"
+  },
+  {
+    "key": "vn:nganh-8-5",
+    "slug": "nganh-8-5",
+    "name": "Thời trang · Denim cuối tuần",
+    "group": "Thời trang",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thời trang Denim cuối tuần Tham khảo chất liệu và cách phối trong bộ sưu tập",
+    "pack": "a9d16c584dd5aeddbe99ba3f50855d88df0b942d8f0a0615da0153a75cf4e4bc"
+  },
+  {
+    "key": "vn:nganh-8-6",
+    "slug": "nganh-8-6",
+    "name": "Thời trang · Vải đũi mùa hạ",
+    "group": "Thời trang",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thời trang Vải đũi mùa hạ Tham khảo chất liệu và cách phối trong bộ sưu tập",
+    "pack": "e4d4c4d1e700c449f73ee3834439c6e4b99fa51b64eec0d449d9eb12b8747d5c"
+  },
+  {
+    "key": "vn:nganh-8-7",
+    "slug": "nganh-8-7",
+    "name": "Thời trang · Túi nhỏ dạo phố",
+    "group": "Thời trang",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thời trang Túi nhỏ dạo phố Tham khảo chất liệu và cách phối trong bộ sưu tập",
+    "pack": "f4e5332a91e5af855c1918a854c3b45ea06f87062ac5d3a54b11f91ccc956f0e"
+  },
+  {
+    "key": "vn:nganh-8-8",
+    "slug": "nganh-8-8",
+    "name": "Thời trang · Tủ đồ tối giản",
+    "group": "Thời trang",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thời trang Tủ đồ tối giản Tham khảo chất liệu và cách phối trong bộ sưu tập",
+    "pack": "3605e449fab985f5d5f906c7f64f24eb93b05e0929d8f54951c61c053dc21e5e"
+  },
+  {
+    "key": "vn:nganh-8-9",
+    "slug": "nganh-8-9",
+    "name": "Thời trang · Bộ sưu tập linen",
+    "group": "Thời trang",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thời trang Bộ sưu tập linen Tham khảo chất liệu và cách phối trong bộ sưu tập",
+    "pack": "382a9b0207132208879adff4be819ec2d71cf3d5fc04c652130252982d359491"
+  },
+  {
+    "key": "vn:nganh-8-10",
+    "slug": "nganh-8-10",
+    "name": "Thời trang · Ngày thử đồ",
+    "group": "Thời trang",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thời trang Ngày thử đồ Tham khảo chất liệu và cách phối trong bộ sưu tập",
+    "pack": "e8d7de25a228b21deebc58f2c0003413048ef956a21c17456fc0f50b80001823"
+  },
+  {
+    "key": "vn:nganh-9-1",
+    "slug": "nganh-9-1",
+    "name": "Chăm sóc cá nhân · Chăm sóc da mùa hè",
+    "group": "Chăm sóc cá nhân",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Chăm sóc cá nhân Chăm sóc da mùa hè Chọn khung giờ và trao đổi trước với chuyên viên",
+    "pack": "acc4abfe4ab35bba1da4c6e0558a1c0dcbc79fdae000d4097803bd9c7b71fe4d"
+  },
+  {
+    "key": "vn:nganh-9-2",
+    "slug": "nganh-9-2",
+    "name": "Chăm sóc cá nhân · Gội đầu thảo mộc",
+    "group": "Chăm sóc cá nhân",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Chăm sóc cá nhân Gội đầu thảo mộc Chọn khung giờ và trao đổi trước với chuyên viên",
+    "pack": "91aed7cde631930552fdc742fd231df8e770c2bd3b5ff59a90f04af64ea9a51f"
+  },
+  {
+    "key": "vn:nganh-9-3",
+    "slug": "nganh-9-3",
+    "name": "Chăm sóc cá nhân · Màu tóc mới",
+    "group": "Chăm sóc cá nhân",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Chăm sóc cá nhân Màu tóc mới Chọn khung giờ và trao đổi trước với chuyên viên",
+    "pack": "dd1f3c09e3a5f9d54de31d2028ffd83af5520018461b5304562f1028763f6cd4"
+  },
+  {
+    "key": "vn:nganh-9-4",
+    "slug": "nganh-9-4",
+    "name": "Chăm sóc cá nhân · Góc chăm móng",
+    "group": "Chăm sóc cá nhân",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Chăm sóc cá nhân Góc chăm móng Chọn khung giờ và trao đổi trước với chuyên viên",
+    "pack": "49704dee85f91bf13a177e55830baf520189f9a8b7dd55ff7a03940f1c2cef64"
+  },
+  {
+    "key": "vn:nganh-9-5",
+    "slug": "nganh-9-5",
+    "name": "Chăm sóc cá nhân · Hẹn làm tóc",
+    "group": "Chăm sóc cá nhân",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Chăm sóc cá nhân Hẹn làm tóc Chọn khung giờ và trao đổi trước với chuyên viên",
+    "pack": "2d512d42d30905beeccd2b28f7491c729183001840eff177c93504225c2c6846"
+  },
+  {
+    "key": "vn:nganh-9-6",
+    "slug": "nganh-9-6",
+    "name": "Chăm sóc cá nhân · Buổi tư vấn da",
+    "group": "Chăm sóc cá nhân",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Chăm sóc cá nhân Buổi tư vấn da Chọn khung giờ và trao đổi trước với chuyên viên",
+    "pack": "6f3e23c26318238281d8d0be4c9db3cbc7c374d43909620f7dee1501fb79ca20"
+  },
+  {
+    "key": "vn:nganh-9-7",
+    "slug": "nganh-9-7",
+    "name": "Chăm sóc cá nhân · Trải nghiệm spa",
+    "group": "Chăm sóc cá nhân",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Chăm sóc cá nhân Trải nghiệm spa Chọn khung giờ và trao đổi trước với chuyên viên",
+    "pack": "1be9a5b685d53a501857d250c622aeac469952c18473c3b514dad1ddd059a97d"
+  },
+  {
+    "key": "vn:nganh-9-8",
+    "slug": "nganh-9-8",
+    "name": "Chăm sóc cá nhân · Thư giãn cuối tuần",
+    "group": "Chăm sóc cá nhân",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Chăm sóc cá nhân Thư giãn cuối tuần Chọn khung giờ và trao đổi trước với chuyên viên",
+    "pack": "a22986584fc3963bc4011c184416764e545daaf8a00e58c445354cc8caa6cb95"
+  },
+  {
+    "key": "vn:nganh-9-9",
+    "slug": "nganh-9-9",
+    "name": "Chăm sóc cá nhân · Chăm sóc sau chuyến đi",
+    "group": "Chăm sóc cá nhân",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Chăm sóc cá nhân Chăm sóc sau chuyến đi Chọn khung giờ và trao đổi trước với chuyên viên",
+    "pack": "dc05998560d24422f5405cd8a6cd711c40f907a6c8a0efeb3b01c0aabb479c32"
+  },
+  {
+    "key": "vn:nganh-9-10",
+    "slug": "nganh-9-10",
+    "name": "Chăm sóc cá nhân · Lịch hẹn tháng này",
+    "group": "Chăm sóc cá nhân",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "beauty"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Chăm sóc cá nhân Lịch hẹn tháng này Chọn khung giờ và trao đổi trước với chuyên viên",
+    "pack": "185e5df4b5e47577318504c46583526e35fa5d885009818d1885ce7636ffcb13"
+  },
+  {
+    "key": "vn:nganh-10-1",
+    "slug": "nganh-10-1",
+    "name": "Thể thao · Chạy sáng chủ nhật",
+    "group": "Thể thao",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "wellness"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thể thao Chạy sáng chủ nhật Chọn nhóm tập phù hợp và đăng ký trước buổi tập",
+    "pack": "e639010c18d2486b8d3f5fefa68d5228fb23496b7f3a3fae8b93bc5b2c0cdd4c"
+  },
+  {
+    "key": "vn:nganh-10-2",
+    "slug": "nganh-10-2",
+    "name": "Thể thao · Lớp giãn cơ",
+    "group": "Thể thao",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "wellness"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thể thao Lớp giãn cơ Chọn nhóm tập phù hợp và đăng ký trước buổi tập",
+    "pack": "0e3fcb1eb2c258080487893d329eee5f6fea5ed9c618b261961b68742d87f500"
+  },
+  {
+    "key": "vn:nganh-10-3",
+    "slug": "nganh-10-3",
+    "name": "Thể thao · Hẹn trên đường chạy",
+    "group": "Thể thao",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "wellness"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thể thao Hẹn trên đường chạy Chọn nhóm tập phù hợp và đăng ký trước buổi tập",
+    "pack": "79b8c41aba6a00505e5c899dd9ad29386feef07f3cd228c10ffd45595e318826"
+  },
+  {
+    "key": "vn:nganh-10-4",
+    "slug": "nganh-10-4",
+    "name": "Thể thao · Buổi tập nhập môn",
+    "group": "Thể thao",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "wellness"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thể thao Buổi tập nhập môn Chọn nhóm tập phù hợp và đăng ký trước buổi tập",
+    "pack": "67d07cdbb802ac897e82f2bb346fc8e89dd25d8f9bfef46822c576612a540350"
+  },
+  {
+    "key": "vn:nganh-10-5",
+    "slug": "nganh-10-5",
+    "name": "Thể thao · Đồng đội tiếp sức",
+    "group": "Thể thao",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "wellness"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thể thao Đồng đội tiếp sức Chọn nhóm tập phù hợp và đăng ký trước buổi tập",
+    "pack": "35069d525ef206d545e4995d6dd07ecf2daf56458ea7d119f0e75862f00e7ac9"
+  },
+  {
+    "key": "vn:nganh-10-6",
+    "slug": "nganh-10-6",
+    "name": "Thể thao · Thử sức 5 km",
+    "group": "Thể thao",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "wellness"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thể thao Thử sức 5 km Chọn nhóm tập phù hợp và đăng ký trước buổi tập",
+    "pack": "da2727d28332df378fbd14d47ce3a2df1f87a1c3e92e397f1768117ba0a0f6b8"
+  },
+  {
+    "key": "vn:nganh-10-7",
+    "slug": "nganh-10-7",
+    "name": "Thể thao · Lịch tập tuần",
+    "group": "Thể thao",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "wellness"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thể thao Lịch tập tuần Chọn nhóm tập phù hợp và đăng ký trước buổi tập",
+    "pack": "cfe40dd1d2f479ede86d779b4e19c2ed362ca652c7fefa7a0d6b54d2f6ed8b6f"
+  },
+  {
+    "key": "vn:nganh-10-8",
+    "slug": "nganh-10-8",
+    "name": "Thể thao · Khởi động cùng nhau",
+    "group": "Thể thao",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "wellness"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thể thao Khởi động cùng nhau Chọn nhóm tập phù hợp và đăng ký trước buổi tập",
+    "pack": "cc75980759bad48929a0de533452e8cf7ad92826d28a5c10f843175d0dc6d26b"
+  },
+  {
+    "key": "vn:nganh-10-9",
+    "slug": "nganh-10-9",
+    "name": "Thể thao · Ngày hội thể thao",
+    "group": "Thể thao",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "wellness"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thể thao Ngày hội thể thao Chọn nhóm tập phù hợp và đăng ký trước buổi tập",
+    "pack": "a11db941f849a633b1375198d2407ca223485089348f05ef3450d0f9ba9eb713"
+  },
+  {
+    "key": "vn:nganh-10-10",
+    "slug": "nganh-10-10",
+    "name": "Thể thao · Chạy quanh hồ",
+    "group": "Thể thao",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "wellness"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Thể thao Chạy quanh hồ Chọn nhóm tập phù hợp và đăng ký trước buổi tập",
+    "pack": "4d39c743c89924c2ed8c0da04bedb66fc6068f55da8e913686603a3a33e098a0"
+  },
+  {
+    "key": "vn:nganh-11-1",
+    "slug": "nganh-11-1",
+    "name": "Nội thất · Góc đọc bên cửa",
+    "group": "Nội thất",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nội thất Góc đọc bên cửa Xem vật liệu và kích thước cho không gian của bạn",
+    "pack": "effd1b0dec64b5e0c0fdeee96e89a42b4585f0815601d570b547c41de64188d2"
+  },
+  {
+    "key": "vn:nganh-11-2",
+    "slug": "nganh-11-2",
+    "name": "Nội thất · Ghế gỗ phòng ăn",
+    "group": "Nội thất",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nội thất Ghế gỗ phòng ăn Xem vật liệu và kích thước cho không gian của bạn",
+    "pack": "907b27f0e10e3d44b863e804f17293c5814d76464a7322cbf67611c9b2d81786"
+  },
+  {
+    "key": "vn:nganh-11-3",
+    "slug": "nganh-11-3",
+    "name": "Nội thất · Kệ sách nhỏ",
+    "group": "Nội thất",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nội thất Kệ sách nhỏ Xem vật liệu và kích thước cho không gian của bạn",
+    "pack": "e569d93f15a80cae1ac587167a5187a2039559ef91470338a19b1ee5b8e8cbf3"
+  },
+  {
+    "key": "vn:nganh-11-4",
+    "slug": "nganh-11-4",
+    "name": "Nội thất · Bàn làm việc",
+    "group": "Nội thất",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nội thất Bàn làm việc Xem vật liệu và kích thước cho không gian của bạn",
+    "pack": "f5fa7126ff80c6c42ac5fcbcf81f97167a6b3cb99674c993975651370031a0e4"
+  },
+  {
+    "key": "vn:nganh-11-5",
+    "slug": "nganh-11-5",
+    "name": "Nội thất · Đèn cho phòng khách",
+    "group": "Nội thất",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nội thất Đèn cho phòng khách Xem vật liệu và kích thước cho không gian của bạn",
+    "pack": "981c5ce01ccc4dadbbba51c8d270f6708c34d4986ae25db4bd438de7794cf684"
+  },
+  {
+    "key": "vn:nganh-11-6",
+    "slug": "nganh-11-6",
+    "name": "Nội thất · Phối màu căn hộ",
+    "group": "Nội thất",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nội thất Phối màu căn hộ Xem vật liệu và kích thước cho không gian của bạn",
+    "pack": "e6d4b1c124d9093f114300efab8bdf3d08870230b7326a6af6bdfbb58110fb45"
+  },
+  {
+    "key": "vn:nganh-11-7",
+    "slug": "nganh-11-7",
+    "name": "Nội thất · Phòng ngủ tối giản",
+    "group": "Nội thất",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nội thất Phòng ngủ tối giản Xem vật liệu và kích thước cho không gian của bạn",
+    "pack": "7f93797d308a4880407257853d8da662a6cf8fc74c9cc1521362ea1d48b11f0c"
+  },
+  {
+    "key": "vn:nganh-11-8",
+    "slug": "nganh-11-8",
+    "name": "Nội thất · Tủ đầu giường",
+    "group": "Nội thất",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nội thất Tủ đầu giường Xem vật liệu và kích thước cho không gian của bạn",
+    "pack": "db6aec7a7922d59568f600799e6ef3b47279f48385c6f1b4085e0062946da683"
+  },
+  {
+    "key": "vn:nganh-11-9",
+    "slug": "nganh-11-9",
+    "name": "Nội thất · Chọn rèm cửa",
+    "group": "Nội thất",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nội thất Chọn rèm cửa Xem vật liệu và kích thước cho không gian của bạn",
+    "pack": "33d4d64ce14a6acff29a6830e36f70c1e4781abacdab1584bb226ffc184deeb5"
+  },
+  {
+    "key": "vn:nganh-11-10",
+    "slug": "nganh-11-10",
+    "name": "Nội thất · Góc bếp mở",
+    "group": "Nội thất",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nội thất Góc bếp mở Xem vật liệu và kích thước cho không gian của bạn",
+    "pack": "67052867228a7a110f2253eda2567bd36ce8452a32a462b64a6673d34fb6290d"
+  },
+  {
+    "key": "vn:nganh-12-1",
+    "slug": "nganh-12-1",
+    "name": "Nông sản · Giỏ rau đầu tuần",
+    "group": "Nông sản",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nông sản Giỏ rau đầu tuần Cập nhật sản phẩm theo vụ và lịch giao trong tuần",
+    "pack": "275904f3661b3f1b1ba7a15407bbff03152a3808a43cbc80e86659f4b31c40e8"
+  },
+  {
+    "key": "vn:nganh-12-2",
+    "slug": "nganh-12-2",
+    "name": "Nông sản · Trái cây theo mùa",
+    "group": "Nông sản",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nông sản Trái cây theo mùa Cập nhật sản phẩm theo vụ và lịch giao trong tuần",
+    "pack": "ce62a811beb5aaee1a9f797da4ecfdc790e3308544f9fceac98e1560038e5030"
+  },
+  {
+    "key": "vn:nganh-12-3",
+    "slug": "nganh-12-3",
+    "name": "Nông sản · Phiên chợ nhà vườn",
+    "group": "Nông sản",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nông sản Phiên chợ nhà vườn Cập nhật sản phẩm theo vụ và lịch giao trong tuần",
+    "pack": "e7231b8d690054ec98bf74fc58913b14ffcec1f09e01e84b9f7205bf35924f79"
+  },
+  {
+    "key": "vn:nganh-12-4",
+    "slug": "nganh-12-4",
+    "name": "Nông sản · Mùa xoài chín",
+    "group": "Nông sản",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nông sản Mùa xoài chín Cập nhật sản phẩm theo vụ và lịch giao trong tuần",
+    "pack": "75aae6caff77bcf57a0fdf83fb836061538c1aa0ab39b52b87e44b29d1cc6c2d"
+  },
+  {
+    "key": "vn:nganh-12-5",
+    "slug": "nganh-12-5",
+    "name": "Nông sản · Combo rau củ",
+    "group": "Nông sản",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nông sản Combo rau củ Cập nhật sản phẩm theo vụ và lịch giao trong tuần",
+    "pack": "9c9068663d7a4e013416a94a0c8f53d86a0248a6cd0e9b4f03dc637633e6ac36"
+  },
+  {
+    "key": "vn:nganh-12-6",
+    "slug": "nganh-12-6",
+    "name": "Nông sản · Vườn dâu cuối tuần",
+    "group": "Nông sản",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nông sản Vườn dâu cuối tuần Cập nhật sản phẩm theo vụ và lịch giao trong tuần",
+    "pack": "92fff7fe2309e18075861c41fb393046c2b5597705306836a11fefb5fd373bd9"
+  },
+  {
+    "key": "vn:nganh-12-7",
+    "slug": "nganh-12-7",
+    "name": "Nông sản · Mật ong mùa hoa",
+    "group": "Nông sản",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nông sản Mật ong mùa hoa Cập nhật sản phẩm theo vụ và lịch giao trong tuần",
+    "pack": "311802499b7f6e4faaf65f5f7a2a885230e910b920aea469915a9e11449a43c4"
+  },
+  {
+    "key": "vn:nganh-12-8",
+    "slug": "nganh-12-8",
+    "name": "Nông sản · Gạo mới về kho",
+    "group": "Nông sản",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nông sản Gạo mới về kho Cập nhật sản phẩm theo vụ và lịch giao trong tuần",
+    "pack": "677476578086afb355ccdbfd642bf88924ddfcb1e69c79a3bfa6e6ff51a82b60"
+  },
+  {
+    "key": "vn:nganh-12-9",
+    "slug": "nganh-12-9",
+    "name": "Nông sản · Giỏ quà nông sản",
+    "group": "Nông sản",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nông sản Giỏ quà nông sản Cập nhật sản phẩm theo vụ và lịch giao trong tuần",
+    "pack": "ad1ae4a8b70591528dca00f70d208f6c3caa572e9933d845ecfa6b6754baec7d"
+  },
+  {
+    "key": "vn:nganh-12-10",
+    "slug": "nganh-12-10",
+    "name": "Nông sản · Giao hàng tận bếp",
+    "group": "Nông sản",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nông sản Giao hàng tận bếp Cập nhật sản phẩm theo vụ và lịch giao trong tuần",
+    "pack": "59feb5d03f1d592a23cb6fd0160e57b8776db8d16f976be83226d85007cc2a9d"
+  },
+  {
+    "key": "vn:nganh-13-1",
+    "slug": "nganh-13-1",
+    "name": "Tiệm hoa · Hoa cho ngày cưới",
+    "group": "Tiệm hoa",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm hoa Hoa cho ngày cưới Chọn loại hoa và ghi lời nhắn riêng khi đặt",
+    "pack": "b4ae545ab16579d1cddb9c7df4ae6adf3d1a3d07b3a4cc7e46b0530c60f07e1c"
+  },
+  {
+    "key": "vn:nganh-13-2",
+    "slug": "nganh-13-2",
+    "name": "Tiệm hoa · Bó hoa sinh nhật",
+    "group": "Tiệm hoa",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm hoa Bó hoa sinh nhật Chọn loại hoa và ghi lời nhắn riêng khi đặt",
+    "pack": "df7606d115b551dfb23179167ca78cdee4839327eb3f513fab560d99b13561d1"
+  },
+  {
+    "key": "vn:nganh-13-3",
+    "slug": "nganh-13-3",
+    "name": "Tiệm hoa · Cắm bình tại nhà",
+    "group": "Tiệm hoa",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm hoa Cắm bình tại nhà Chọn loại hoa và ghi lời nhắn riêng khi đặt",
+    "pack": "10c8bf096ae2ee5c2bbde7e63086d423c687a0501b1e9da7b10d87b321c62403"
+  },
+  {
+    "key": "vn:nganh-13-4",
+    "slug": "nganh-13-4",
+    "name": "Tiệm hoa · Sắc hoa đầu hạ",
+    "group": "Tiệm hoa",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm hoa Sắc hoa đầu hạ Chọn loại hoa và ghi lời nhắn riêng khi đặt",
+    "pack": "be4d41c5237c1696a4efd2d57026753b42d4bbf8a9bbfb4ecdc7bde7c74c6715"
+  },
+  {
+    "key": "vn:nganh-13-5",
+    "slug": "nganh-13-5",
+    "name": "Tiệm hoa · Hoa bàn tiệc",
+    "group": "Tiệm hoa",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm hoa Hoa bàn tiệc Chọn loại hoa và ghi lời nhắn riêng khi đặt",
+    "pack": "ba1deaa86662a7ec0e18a5f0a2b1d290e76c9e2143d07cdb138a4135d41ac0c6"
+  },
+  {
+    "key": "vn:nganh-13-6",
+    "slug": "nganh-13-6",
+    "name": "Tiệm hoa · Lời chúc tốt nghiệp",
+    "group": "Tiệm hoa",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm hoa Lời chúc tốt nghiệp Chọn loại hoa và ghi lời nhắn riêng khi đặt",
+    "pack": "61bfa9b9cc42aaa7cf3b6bd7815edb92585dff38e168ec4a8dc39d7574348cac"
+  },
+  {
+    "key": "vn:nganh-13-7",
+    "slug": "nganh-13-7",
+    "name": "Tiệm hoa · Workshop cắm hoa",
+    "group": "Tiệm hoa",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm hoa Workshop cắm hoa Chọn loại hoa và ghi lời nhắn riêng khi đặt",
+    "pack": "11ede05820b9ff0d9641ebd3fa50ece6b7581417627862cb9eaa41156c127d10"
+  },
+  {
+    "key": "vn:nganh-13-8",
+    "slug": "nganh-13-8",
+    "name": "Tiệm hoa · Hoa tặng mẹ",
+    "group": "Tiệm hoa",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm hoa Hoa tặng mẹ Chọn loại hoa và ghi lời nhắn riêng khi đặt",
+    "pack": "bbf5262afc22c1a65bd77e7cf7f6b42dfcc381241a7c23aaeed1c92990125dd0"
+  },
+  {
+    "key": "vn:nganh-13-9",
+    "slug": "nganh-13-9",
+    "name": "Tiệm hoa · Bó hoa hướng dương",
+    "group": "Tiệm hoa",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm hoa Bó hoa hướng dương Chọn loại hoa và ghi lời nhắn riêng khi đặt",
+    "pack": "2c941b01315b34ebba27dd68e18ceb6fe5712d6506580315f88116aedf4c9ac8"
+  },
+  {
+    "key": "vn:nganh-13-10",
+    "slug": "nganh-13-10",
+    "name": "Tiệm hoa · Góc hoa theo mùa",
+    "group": "Tiệm hoa",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "retail"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Tiệm hoa Góc hoa theo mùa Chọn loại hoa và ghi lời nhắn riêng khi đặt",
+    "pack": "4b29096b3b532609a6a0ccd416492ed61a6f1006ef8366a8dbc113d4d7393044"
+  },
+  {
+    "key": "vn:nganh-14-1",
+    "slug": "nganh-14-1",
+    "name": "Công nghệ · Ra mắt ứng dụng",
+    "group": "Công nghệ",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "tech"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Công nghệ Ra mắt ứng dụng Xem bản dùng thử và gửi phản hồi cho nhóm phát triển",
+    "pack": "9654942c8e3485aa6f7eb6de6d9a0f6cd22e405821ef944e7b367a76279661f7"
+  },
+  {
+    "key": "vn:nganh-14-2",
+    "slug": "nganh-14-2",
+    "name": "Công nghệ · Hướng dẫn đồng bộ",
+    "group": "Công nghệ",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "tech"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Công nghệ Hướng dẫn đồng bộ Xem bản dùng thử và gửi phản hồi cho nhóm phát triển",
+    "pack": "8e817efba716b2ce9d24dfd015b5df1ef43492cad5afc70be2e5bb2fdae961f6"
+  },
+  {
+    "key": "vn:nganh-14-3",
+    "slug": "nganh-14-3",
+    "name": "Công nghệ · Thử tính năng mới",
+    "group": "Công nghệ",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "tech"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Công nghệ Thử tính năng mới Xem bản dùng thử và gửi phản hồi cho nhóm phát triển",
+    "pack": "440c817e6bccf9ce5c1ab7674d9bd4e55950a07b46a189a4a40b3fec0957fb28"
+  },
+  {
+    "key": "vn:nganh-14-4",
+    "slug": "nganh-14-4",
+    "name": "Công nghệ · Bảng điều khiển",
+    "group": "Công nghệ",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "tech"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Công nghệ Bảng điều khiển Xem bản dùng thử và gửi phản hồi cho nhóm phát triển",
+    "pack": "f7e9c09a3e3b28ed4b7d99e6ac3abfbe4f14d4a04a22779f0936a0e7f5cedbbe"
+  },
+  {
+    "key": "vn:nganh-14-5",
+    "slug": "nganh-14-5",
+    "name": "Công nghệ · Quản lý đơn hàng",
+    "group": "Công nghệ",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "tech"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Công nghệ Quản lý đơn hàng Xem bản dùng thử và gửi phản hồi cho nhóm phát triển",
+    "pack": "d42636002b4bf5ea253ad9921083b8544c2d73f8f8a049a744405b007bc98365"
+  },
+  {
+    "key": "vn:nganh-14-6",
+    "slug": "nganh-14-6",
+    "name": "Công nghệ · Ngày hội lập trình",
+    "group": "Công nghệ",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "tech"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Công nghệ Ngày hội lập trình Xem bản dùng thử và gửi phản hồi cho nhóm phát triển",
+    "pack": "be06d4e6c8ae3373cd47cc5e79cf577655b05f39e66e062bbf94a729b736e574"
+  },
+  {
+    "key": "vn:nganh-14-7",
+    "slug": "nganh-14-7",
+    "name": "Công nghệ · Chuyển đổi dữ liệu",
+    "group": "Công nghệ",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "tech"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Công nghệ Chuyển đổi dữ liệu Xem bản dùng thử và gửi phản hồi cho nhóm phát triển",
+    "pack": "c54bb6d0e35e9001d64c2584e543a6837a2d6034928a07c20fdc333a5e884ad7"
+  },
+  {
+    "key": "vn:nganh-14-8",
+    "slug": "nganh-14-8",
+    "name": "Công nghệ · Lớp dùng phần mềm",
+    "group": "Công nghệ",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "tech"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Công nghệ Lớp dùng phần mềm Xem bản dùng thử và gửi phản hồi cho nhóm phát triển",
+    "pack": "bbda328db4d5c232b4c96221eef53db85963d6d0b2f6006f461561464b2e4307"
+  },
+  {
+    "key": "vn:nganh-14-9",
+    "slug": "nganh-14-9",
+    "name": "Công nghệ · Phiên bản mới",
+    "group": "Công nghệ",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "tech"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Công nghệ Phiên bản mới Xem bản dùng thử và gửi phản hồi cho nhóm phát triển",
+    "pack": "1ff09b9b3f27820d7e24283b0abd89156e4864ab11afccbc588243827641a27f"
+  },
+  {
+    "key": "vn:nganh-14-10",
+    "slug": "nganh-14-10",
+    "name": "Công nghệ · Lắng nghe người dùng",
+    "group": "Công nghệ",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "tech"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Công nghệ Lắng nghe người dùng Xem bản dùng thử và gửi phản hồi cho nhóm phát triển",
+    "pack": "17023b0d62b63693fbeeb1eb273ea8cd0d2bd4b45b34588f1e7b9c15171c848c"
+  },
+  {
+    "key": "vn:nganh-15-1",
+    "slug": "nganh-15-1",
+    "name": "Nghệ thuật · Nặn gốm thủ công",
+    "group": "Nghệ thuật",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nghệ thuật Nặn gốm thủ công Gặp người làm nghề và xem quá trình sáng tác",
+    "pack": "d562bf9ad9c6d48fb3c2cc0af9c7c6f0bb0d976ccbbea5b57201c48eb128b319"
+  },
+  {
+    "key": "vn:nganh-15-2",
+    "slug": "nganh-15-2",
+    "name": "Nghệ thuật · Ngày in độc bản",
+    "group": "Nghệ thuật",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nghệ thuật Ngày in độc bản Gặp người làm nghề và xem quá trình sáng tác",
+    "pack": "e37f816b32549ad7e357620822b6237e8625ab7e9bd37903f6a892190348175c"
+  },
+  {
+    "key": "vn:nganh-15-3",
+    "slug": "nganh-15-3",
+    "name": "Nghệ thuật · Ký họa đường phố",
+    "group": "Nghệ thuật",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nghệ thuật Ký họa đường phố Gặp người làm nghề và xem quá trình sáng tác",
+    "pack": "204164059a577df2cf852f9270f545c688bf07215d01a7097f59768d8f28c529"
+  },
+  {
+    "key": "vn:nganh-15-4",
+    "slug": "nganh-15-4",
+    "name": "Nghệ thuật · Tranh khắc gỗ",
+    "group": "Nghệ thuật",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nghệ thuật Tranh khắc gỗ Gặp người làm nghề và xem quá trình sáng tác",
+    "pack": "12a4fa545d32a54a309571f38b6514a9822efb5999eba35c20fd6cbde505f6c2"
+  },
+  {
+    "key": "vn:nganh-15-5",
+    "slug": "nganh-15-5",
+    "name": "Nghệ thuật · Vẽ cùng màu nước",
+    "group": "Nghệ thuật",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nghệ thuật Vẽ cùng màu nước Gặp người làm nghề và xem quá trình sáng tác",
+    "pack": "a1f7ec46b5d7fc7df311e76d41d086c1a157f3e7b6da77f681f93bba463edc5e"
+  },
+  {
+    "key": "vn:nganh-15-6",
+    "slug": "nganh-15-6",
+    "name": "Nghệ thuật · Bàn tay và đất",
+    "group": "Nghệ thuật",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nghệ thuật Bàn tay và đất Gặp người làm nghề và xem quá trình sáng tác",
+    "pack": "9c1210a5943326e69cd3bee55a9d868054f1391ca4f257389c5fa2b513eb77ef"
+  },
+  {
+    "key": "vn:nganh-15-7",
+    "slug": "nganh-15-7",
+    "name": "Nghệ thuật · Góc trưng bày",
+    "group": "Nghệ thuật",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nghệ thuật Góc trưng bày Gặp người làm nghề và xem quá trình sáng tác",
+    "pack": "7a258dd5e2b3073b71f9aed7fa277c3139f990a1ed415fea111ac262a7425dcb"
+  },
+  {
+    "key": "vn:nganh-15-8",
+    "slug": "nganh-15-8",
+    "name": "Nghệ thuật · Buổi vẽ ngoài trời",
+    "group": "Nghệ thuật",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nghệ thuật Buổi vẽ ngoài trời Gặp người làm nghề và xem quá trình sáng tác",
+    "pack": "a03035128efc4bf434edd0d5508639611d1a3f78a38e5fbf26d4b004c83c95ab"
+  },
+  {
+    "key": "vn:nganh-15-9",
+    "slug": "nganh-15-9",
+    "name": "Nghệ thuật · Lớp phối màu",
+    "group": "Nghệ thuật",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nghệ thuật Lớp phối màu Gặp người làm nghề và xem quá trình sáng tác",
+    "pack": "7ba446847debefa66f6da76563043613e2dd39866382b59572d70143db267fde"
+  },
+  {
+    "key": "vn:nganh-15-10",
+    "slug": "nganh-15-10",
+    "name": "Nghệ thuật · Chợ đồ thủ công",
+    "group": "Nghệ thuật",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nghệ thuật Chợ đồ thủ công Gặp người làm nghề và xem quá trình sáng tác",
+    "pack": "e844682deb1d2af4d24cec74ae771775e06a267f20e494e2c781b702a8604710"
+  },
+  {
+    "key": "vn:nganh-16-1",
+    "slug": "nganh-16-1",
+    "name": "Sự kiện · Đêm nhạc acoustic",
+    "group": "Sự kiện",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "events"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Sự kiện Đêm nhạc acoustic Xem chương trình và chọn lịch tham dự",
+    "pack": "26e7fa0e4f34dbcf0f7730a45637cb43538e70d1651ff0f4f9ab58e923c2842b"
+  },
+  {
+    "key": "vn:nganh-16-2",
+    "slug": "nganh-16-2",
+    "name": "Sự kiện · Talkshow khởi nghiệp",
+    "group": "Sự kiện",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "events"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Sự kiện Talkshow khởi nghiệp Xem chương trình và chọn lịch tham dự",
+    "pack": "d5746f40a7034c9ba905091a0e6cc71ffd7cca267dba80d9987dd47e13856cc8"
+  },
+  {
+    "key": "vn:nganh-16-3",
+    "slug": "nganh-16-3",
+    "name": "Sự kiện · Ngày hội sáng tạo",
+    "group": "Sự kiện",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "events"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Sự kiện Ngày hội sáng tạo Xem chương trình và chọn lịch tham dự",
+    "pack": "0f628d79378c23f39c1dfcdd87cf1dbc877072f3ea64b527612ddec35f6e28d7"
+  },
+  {
+    "key": "vn:nganh-16-4",
+    "slug": "nganh-16-4",
+    "name": "Sự kiện · Hội chợ mùa hè",
+    "group": "Sự kiện",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "events"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Sự kiện Hội chợ mùa hè Xem chương trình và chọn lịch tham dự",
+    "pack": "6904f38aa7cf87b0629c2eb435060352c1334adf5c5a2949dc647fff170fa78b"
+  },
+  {
+    "key": "vn:nganh-16-5",
+    "slug": "nganh-16-5",
+    "name": "Sự kiện · Giao lưu tác giả",
+    "group": "Sự kiện",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "events"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Sự kiện Giao lưu tác giả Xem chương trình và chọn lịch tham dự",
+    "pack": "af5829f0f133ca5ae13693fa6177eb2b2ac30c722c8c2037685e9a924925a87f"
+  },
+  {
+    "key": "vn:nganh-16-6",
+    "slug": "nganh-16-6",
+    "name": "Sự kiện · Đêm nhạc sân vườn",
+    "group": "Sự kiện",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "events"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Sự kiện Đêm nhạc sân vườn Xem chương trình và chọn lịch tham dự",
+    "pack": "f62d1073f705e385c03f39eb32888ac6613b3570b2a7b6f5455355ba7ad386b8"
+  },
+  {
+    "key": "vn:nganh-16-7",
+    "slug": "nganh-16-7",
+    "name": "Sự kiện · Gặp gỡ cuối năm",
+    "group": "Sự kiện",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "events"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Sự kiện Gặp gỡ cuối năm Xem chương trình và chọn lịch tham dự",
+    "pack": "1580ab80ae78ff8c2337975fa04c28ba4947d02c49afefdb47ddc63efd72e5a1"
+  },
+  {
+    "key": "vn:nganh-16-8",
+    "slug": "nganh-16-8",
+    "name": "Sự kiện · Sân khấu mở",
+    "group": "Sự kiện",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "events"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Sự kiện Sân khấu mở Xem chương trình và chọn lịch tham dự",
+    "pack": "76f8b6de68162956b8e9bbf801193b1fce323fbcd603c040f2895e886e9d593a"
+  },
+  {
+    "key": "vn:nganh-16-9",
+    "slug": "nganh-16-9",
+    "name": "Sự kiện · Hẹn cùng diễn giả",
+    "group": "Sự kiện",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "events"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Sự kiện Hẹn cùng diễn giả Xem chương trình và chọn lịch tham dự",
+    "pack": "58f3679a6f9f2fde6ec689d575d7798ee268d83eafb314cb30ba1ca5a9e02903"
+  },
+  {
+    "key": "vn:nganh-16-10",
+    "slug": "nganh-16-10",
+    "name": "Sự kiện · Phiên kết nối",
+    "group": "Sự kiện",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "events"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Sự kiện Phiên kết nối Xem chương trình và chọn lịch tham dự",
+    "pack": "b9713ad825a1746a65cef181d92b2751cac0e0429654edc8f0fd4977b80b43f0"
+  },
+  {
+    "key": "vn:nganh-17-1",
+    "slug": "nganh-17-1",
+    "name": "Nhân sự · Tuyển trưởng nhóm",
+    "group": "Nhân sự",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "business"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhân sự Tuyển trưởng nhóm Xem mô tả công việc và chuẩn bị hồ sơ ứng tuyển",
+    "pack": "a23aebed619b1ade001e7a3502fa9f43a1654cc5114922cc7081dc952f11738c"
+  },
+  {
+    "key": "vn:nganh-17-2",
+    "slug": "nganh-17-2",
+    "name": "Nhân sự · Ngày hội việc làm",
+    "group": "Nhân sự",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "business"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhân sự Ngày hội việc làm Xem mô tả công việc và chuẩn bị hồ sơ ứng tuyển",
+    "pack": "07d70cb85e6683a2dcc3d9f4f4077e8e701d7641f1c897aa63b580da8e19fcda"
+  },
+  {
+    "key": "vn:nganh-17-3",
+    "slug": "nganh-17-3",
+    "name": "Nhân sự · Chuyên viên nội dung",
+    "group": "Nhân sự",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "business"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhân sự Chuyên viên nội dung Xem mô tả công việc và chuẩn bị hồ sơ ứng tuyển",
+    "pack": "7dad3755f383e5c20ea40830970f346c641e91677f477c1e955b3251a98bce8e"
+  },
+  {
+    "key": "vn:nganh-17-4",
+    "slug": "nganh-17-4",
+    "name": "Nhân sự · Thực tập marketing",
+    "group": "Nhân sự",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "business"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhân sự Thực tập marketing Xem mô tả công việc và chuẩn bị hồ sơ ứng tuyển",
+    "pack": "897a510c5cdaaef807cf0a1c76ebb53c5770017feaea807d73426da9722e7029"
+  },
+  {
+    "key": "vn:nganh-17-5",
+    "slug": "nganh-17-5",
+    "name": "Nhân sự · Tìm đồng đội mới",
+    "group": "Nhân sự",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "business"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhân sự Tìm đồng đội mới Xem mô tả công việc và chuẩn bị hồ sơ ứng tuyển",
+    "pack": "c1e394cc71d55199c5d137d455556860a5062f4eb764ac67a85cbfb8d004318c"
+  },
+  {
+    "key": "vn:nganh-17-6",
+    "slug": "nganh-17-6",
+    "name": "Nhân sự · Kỹ sư sản phẩm",
+    "group": "Nhân sự",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "business"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhân sự Kỹ sư sản phẩm Xem mô tả công việc và chuẩn bị hồ sơ ứng tuyển",
+    "pack": "e80b9ab736df28805b7da7be662da5fe564d818068744ed82c75060b649fa851"
+  },
+  {
+    "key": "vn:nganh-17-7",
+    "slug": "nganh-17-7",
+    "name": "Nhân sự · Nhân viên cửa hàng",
+    "group": "Nhân sự",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "business"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhân sự Nhân viên cửa hàng Xem mô tả công việc và chuẩn bị hồ sơ ứng tuyển",
+    "pack": "8edd1df022bf023d85eabb01f5c31e1d65f8cbd42c42e643fb4927191896e3ab"
+  },
+  {
+    "key": "vn:nganh-17-8",
+    "slug": "nganh-17-8",
+    "name": "Nhân sự · Đội ngũ kinh doanh",
+    "group": "Nhân sự",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "business"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhân sự Đội ngũ kinh doanh Xem mô tả công việc và chuẩn bị hồ sơ ứng tuyển",
+    "pack": "0b1ffa03e00fdf1f85220fda44317a7142540badfea5bd5e4c2d3c37dd723806"
+  },
+  {
+    "key": "vn:nganh-17-9",
+    "slug": "nganh-17-9",
+    "name": "Nhân sự · Vị trí vận hành",
+    "group": "Nhân sự",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "business"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhân sự Vị trí vận hành Xem mô tả công việc và chuẩn bị hồ sơ ứng tuyển",
+    "pack": "3571fc0a1a5657021fee38bb1ac50c3bcec3908e656bb2f7511bce04ac869da8"
+  },
+  {
+    "key": "vn:nganh-17-10",
+    "slug": "nganh-17-10",
+    "name": "Nhân sự · Hẹn gặp ứng viên",
+    "group": "Nhân sự",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "business"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhân sự Hẹn gặp ứng viên Xem mô tả công việc và chuẩn bị hồ sơ ứng tuyển",
+    "pack": "4a7c8403d4e7032c40c9053d573a0b457fe03a400f6a4c75ff3deb6a25b45350"
+  },
+  {
+    "key": "vn:nganh-18-1",
+    "slug": "nganh-18-1",
+    "name": "Ngoại ngữ · Tiếng Anh cho sales",
+    "group": "Ngoại ngữ",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Ngoại ngữ Tiếng Anh cho sales Học theo nhóm nhỏ và thực hành giao tiếp tại lớp",
+    "pack": "7fd2c2d9e5c5a2fc36070e0c8d781d8d31278b84d8d4d1888974034a9aa63a2f"
+  },
+  {
+    "key": "vn:nganh-18-2",
+    "slug": "nganh-18-2",
+    "name": "Ngoại ngữ · Câu lạc bộ nói",
+    "group": "Ngoại ngữ",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Ngoại ngữ Câu lạc bộ nói Học theo nhóm nhỏ và thực hành giao tiếp tại lớp",
+    "pack": "34238ec3b5e882cc4a47a16b17ee57329c9c07b06f12615da75ca7b7543428ec"
+  },
+  {
+    "key": "vn:nganh-18-3",
+    "slug": "nganh-18-3",
+    "name": "Ngoại ngữ · Giao tiếp du lịch",
+    "group": "Ngoại ngữ",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Ngoại ngữ Giao tiếp du lịch Học theo nhóm nhỏ và thực hành giao tiếp tại lớp",
+    "pack": "7717e004b79eb367f2f9f17d78ab728d2a0cc4916697fad0a5bd2910162008db"
+  },
+  {
+    "key": "vn:nganh-18-4",
+    "slug": "nganh-18-4",
+    "name": "Ngoại ngữ · Ngày hội tiếng Anh",
+    "group": "Ngoại ngữ",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Ngoại ngữ Ngày hội tiếng Anh Học theo nhóm nhỏ và thực hành giao tiếp tại lớp",
+    "pack": "3a061adaedce7b13be332b99e7907e9f2b1f10acb793cfe6c964955448fc49a1"
+  },
+  {
+    "key": "vn:nganh-18-5",
+    "slug": "nganh-18-5",
+    "name": "Ngoại ngữ · Luyện phỏng vấn",
+    "group": "Ngoại ngữ",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Ngoại ngữ Luyện phỏng vấn Học theo nhóm nhỏ và thực hành giao tiếp tại lớp",
+    "pack": "f30e7f0c009dc9037dab9df863efea84f908738a1fb49483ae197460d7d602d8"
+  },
+  {
+    "key": "vn:nganh-18-6",
+    "slug": "nganh-18-6",
+    "name": "Ngoại ngữ · Viết email rõ ý",
+    "group": "Ngoại ngữ",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Ngoại ngữ Viết email rõ ý Học theo nhóm nhỏ và thực hành giao tiếp tại lớp",
+    "pack": "22470d59597451b373c1def8a927548b7365253108050234b9e650a78127ba84"
+  },
+  {
+    "key": "vn:nganh-18-7",
+    "slug": "nganh-18-7",
+    "name": "Ngoại ngữ · Kể chuyện bằng Anh ngữ",
+    "group": "Ngoại ngữ",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Ngoại ngữ Kể chuyện bằng Anh ngữ Học theo nhóm nhỏ và thực hành giao tiếp tại lớp",
+    "pack": "4f184dd0f11771298953833e3ee083d1fb3e09580bb1e4f94869c4b900d4deb4"
+  },
+  {
+    "key": "vn:nganh-18-8",
+    "slug": "nganh-18-8",
+    "name": "Ngoại ngữ · Tiếng Anh công sở",
+    "group": "Ngoại ngữ",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Ngoại ngữ Tiếng Anh công sở Học theo nhóm nhỏ và thực hành giao tiếp tại lớp",
+    "pack": "86207a821f6c07c2356699986e7b99a2d3570624ec93b3e54ba114db41a11901"
+  },
+  {
+    "key": "vn:nganh-18-9",
+    "slug": "nganh-18-9",
+    "name": "Ngoại ngữ · Lớp học phát âm",
+    "group": "Ngoại ngữ",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Ngoại ngữ Lớp học phát âm Học theo nhóm nhỏ và thực hành giao tiếp tại lớp",
+    "pack": "1b001ad710db72e8908a277cafba84e1be0c750b3f5c5d4e778e90f62644e363"
+  },
+  {
+    "key": "vn:nganh-18-10",
+    "slug": "nganh-18-10",
+    "name": "Ngoại ngữ · English cùng bạn",
+    "group": "Ngoại ngữ",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "education"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Ngoại ngữ English cùng bạn Học theo nhóm nhỏ và thực hành giao tiếp tại lớp",
+    "pack": "b4cfd031cff73dca8fdb5bb3918f55e01eace9da8740a21e68abdc42f0b1a1fd"
+  },
+  {
+    "key": "vn:nganh-19-1",
+    "slug": "nganh-19-1",
+    "name": "Cộng đồng · Ngày đổi sách",
+    "group": "Cộng đồng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "community"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Cộng đồng Ngày đổi sách Kết nối với ban tổ chức để tham gia hoạt động",
+    "pack": "a805245db7386895ec58ec820deaad4e5bbde6bf7964c7b0825e68eda8f335c3"
+  },
+  {
+    "key": "vn:nganh-19-2",
+    "slug": "nganh-19-2",
+    "name": "Cộng đồng · Góc sẻ chia",
+    "group": "Cộng đồng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "community"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Cộng đồng Góc sẻ chia Kết nối với ban tổ chức để tham gia hoạt động",
+    "pack": "20dbae8dd8db8c035cecb848b4a6b20f414b1dfe16f628655e04e9fa3c0a058a"
+  },
+  {
+    "key": "vn:nganh-19-3",
+    "slug": "nganh-19-3",
+    "name": "Cộng đồng · Chợ đồ cũ",
+    "group": "Cộng đồng",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "community"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Cộng đồng Chợ đồ cũ Kết nối với ban tổ chức để tham gia hoạt động",
+    "pack": "fe893b4b563113730c6e3571e88ed757eebefd2b24f838290a8938c1ca375e2a"
+  },
+  {
+    "key": "vn:nganh-19-4",
+    "slug": "nganh-19-4",
+    "name": "Cộng đồng · Dọn sạch bờ hồ",
+    "group": "Cộng đồng",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "community"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Cộng đồng Dọn sạch bờ hồ Kết nối với ban tổ chức để tham gia hoạt động",
+    "pack": "a8ddaa114417b5edbc244e1beec7f26614959e34be7720aa7c65fdbb412ad1dc"
+  },
+  {
+    "key": "vn:nganh-19-5",
+    "slug": "nganh-19-5",
+    "name": "Cộng đồng · Đi bộ vì cộng đồng",
+    "group": "Cộng đồng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "community"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Cộng đồng Đi bộ vì cộng đồng Kết nối với ban tổ chức để tham gia hoạt động",
+    "pack": "3a9d61c758cbfce8ee1a9a07df7bfdfad6644450aee53bf97f00f44252cfeee3"
+  },
+  {
+    "key": "vn:nganh-19-6",
+    "slug": "nganh-19-6",
+    "name": "Cộng đồng · Trồng cây trong phố",
+    "group": "Cộng đồng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "community"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Cộng đồng Trồng cây trong phố Kết nối với ban tổ chức để tham gia hoạt động",
+    "pack": "c29cedc018789bcbb8ffd44790971870053c494605f24e1a096d91196763f6e2"
+  },
+  {
+    "key": "vn:nganh-19-7",
+    "slug": "nganh-19-7",
+    "name": "Cộng đồng · Ngày hội gia đình",
+    "group": "Cộng đồng",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "community"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Cộng đồng Ngày hội gia đình Kết nối với ban tổ chức để tham gia hoạt động",
+    "pack": "9cd6deaccae04db959188a406cca45913787af87ec8b675ab56cabac792b679b"
+  },
+  {
+    "key": "vn:nganh-19-8",
+    "slug": "nganh-19-8",
+    "name": "Cộng đồng · Bữa cơm chung",
+    "group": "Cộng đồng",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "community"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Cộng đồng Bữa cơm chung Kết nối với ban tổ chức để tham gia hoạt động",
+    "pack": "b158726b7456fb63d3d9c1bc36286e52417c46a2e5d3a17face66907393b847c"
+  },
+  {
+    "key": "vn:nganh-19-9",
+    "slug": "nganh-19-9",
+    "name": "Cộng đồng · Đổi giấy lấy cây",
+    "group": "Cộng đồng",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "community"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Cộng đồng Đổi giấy lấy cây Kết nối với ban tổ chức để tham gia hoạt động",
+    "pack": "caa6291857278eba78d04e0ea41ba74e3c10c2824dbb07369afaca2d6d09d50d"
+  },
+  {
+    "key": "vn:nganh-19-10",
+    "slug": "nganh-19-10",
+    "name": "Cộng đồng · Tủ sách khu phố",
+    "group": "Cộng đồng",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "community"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Cộng đồng Tủ sách khu phố Kết nối với ban tổ chức để tham gia hoạt động",
+    "pack": "dde135d04c32cde81d909771e070f7d762d71e2006f7739e9652aa3bfcc81c98"
+  },
+  {
+    "key": "vn:nganh-20-1",
+    "slug": "nganh-20-1",
+    "name": "Nhiếp ảnh · Chân dung tự nhiên",
+    "group": "Nhiếp ảnh",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhiếp ảnh Chân dung tự nhiên Khám phá bộ ảnh và lịch chụp cùng nhiếp ảnh gia",
+    "pack": "b6709344914ecc89576eadca6fea2d0c295e476e6673d4b6e52aab879cb847a2"
+  },
+  {
+    "key": "vn:nganh-20-2",
+    "slug": "nganh-20-2",
+    "name": "Nhiếp ảnh · Một ngày trên phố",
+    "group": "Nhiếp ảnh",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhiếp ảnh Một ngày trên phố Khám phá bộ ảnh và lịch chụp cùng nhiếp ảnh gia",
+    "pack": "e97d0bdccd7321e5bffc5ca14637ad818b232a16af8f0b2efe23b4a6e89073f4"
+  },
+  {
+    "key": "vn:nganh-20-3",
+    "slug": "nganh-20-3",
+    "name": "Nhiếp ảnh · Bộ ảnh gia đình",
+    "group": "Nhiếp ảnh",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhiếp ảnh Bộ ảnh gia đình Khám phá bộ ảnh và lịch chụp cùng nhiếp ảnh gia",
+    "pack": "d59631fc1dc1116db51c8293cb86fc75d62d51b13658e7197f6dbe6c4e782450"
+  },
+  {
+    "key": "vn:nganh-20-4",
+    "slug": "nganh-20-4",
+    "name": "Nhiếp ảnh · Chụp sản phẩm",
+    "group": "Nhiếp ảnh",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhiếp ảnh Chụp sản phẩm Khám phá bộ ảnh và lịch chụp cùng nhiếp ảnh gia",
+    "pack": "a0b1025c8009c4193ee4d3b6d553d8eee56e79b3bf58450a898ad371969ad810"
+  },
+  {
+    "key": "vn:nganh-20-5",
+    "slug": "nganh-20-5",
+    "name": "Nhiếp ảnh · Lịch chụp kỷ yếu",
+    "group": "Nhiếp ảnh",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhiếp ảnh Lịch chụp kỷ yếu Khám phá bộ ảnh và lịch chụp cùng nhiếp ảnh gia",
+    "pack": "8c735699b4f85e67eb791ac4345fb60855c8477c0b2174412eb9ef55fd900786"
+  },
+  {
+    "key": "vn:nganh-20-6",
+    "slug": "nganh-20-6",
+    "name": "Nhiếp ảnh · Ánh sáng cửa sổ",
+    "group": "Nhiếp ảnh",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhiếp ảnh Ánh sáng cửa sổ Khám phá bộ ảnh và lịch chụp cùng nhiếp ảnh gia",
+    "pack": "53f83408634f20aaca25b1606a1c21645b6fa13a6f02077eb228fe89570d5d6f"
+  },
+  {
+    "key": "vn:nganh-20-7",
+    "slug": "nganh-20-7",
+    "name": "Nhiếp ảnh · Săn ảnh bình minh",
+    "group": "Nhiếp ảnh",
+    "w": 1080,
+    "h": 1920,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhiếp ảnh Săn ảnh bình minh Khám phá bộ ảnh và lịch chụp cùng nhiếp ảnh gia",
+    "pack": "ba7a0e9834b6555e5291e79b701c15a7dc685dd45fd906dd2527fb1a352ec8d0"
+  },
+  {
+    "key": "vn:nganh-20-8",
+    "slug": "nganh-20-8",
+    "name": "Nhiếp ảnh · Chân dung doanh nhân",
+    "group": "Nhiếp ảnh",
+    "w": 1600,
+    "h": 900,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhiếp ảnh Chân dung doanh nhân Khám phá bộ ảnh và lịch chụp cùng nhiếp ảnh gia",
+    "pack": "54d5f8523182470c5f42c5326cf220ecc014ee7f8533d2384e57a7b7d4b2cd21"
+  },
+  {
+    "key": "vn:nganh-20-9",
+    "slug": "nganh-20-9",
+    "name": "Nhiếp ảnh · Album ngày cưới",
+    "group": "Nhiếp ảnh",
+    "w": 1200,
+    "h": 1200,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhiếp ảnh Album ngày cưới Khám phá bộ ảnh và lịch chụp cùng nhiếp ảnh gia",
+    "pack": "61559146ed97c84af04978d4c985a4d268bc048d8c51cedf9246509554f3f1be"
+  },
+  {
+    "key": "vn:nganh-20-10",
+    "slug": "nganh-20-10",
+    "name": "Nhiếp ảnh · Dạo phố với máy ảnh",
+    "group": "Nhiếp ảnh",
+    "w": 1440,
+    "h": 810,
+    "pages": 1,
+    "layers": 10,
+    "industries": [
+      "creative"
+    ],
+    "fields": [
+      "company",
+      "website"
+    ],
+    "original": "Nhiếp ảnh Dạo phố với máy ảnh Khám phá bộ ảnh và lịch chụp cùng nhiếp ảnh gia",
+    "pack": "1ac4f316f9f8fdf17166e09ab466e3fc0714e16ee09776900b1936e89a030f3c"
   }
 ]

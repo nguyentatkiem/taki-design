@@ -51,7 +51,7 @@ describe('Danh sách cho thiết kế hàng loạt', () => {
     expect(() => checkRange(1, 50, 6, 100)).toThrow('250 trang')
     expect(() => checkRange(0, 20, 1, 100)).toThrow('số bắt đầu')
   })
-  it('giữ liên kết ở 12 mẫu Canvix × 3 kiểu phối và 112 mẫu Việt, tách đúng lớp khi sửa tay và hoàn tác được', async () => {
+  it('giữ liên kết ở 12 mẫu Canvix × 3 kiểu phối và 312 mẫu Việt, tách đúng lớp khi sửa tay và hoàn tác được', async () => {
     let total = 0
     for (const card of catalog.filter(c => c.fields.length > 0)) {
       for (const style of (card.key.startsWith('vn:') ? ['base'] as const : ['base', 'ink', 'aurora'] as const)) {
@@ -74,6 +74,6 @@ describe('Danh sách cho thiết kế hàng loạt', () => {
         total++
       }
     }
-    expect(total).toBe(148)
+    expect(total).toBe(348)
   })
 })

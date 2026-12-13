@@ -79,3 +79,13 @@
   .tk-home .vn-collection h2 {font-size:18px}
   .tk-editor .tk-editor-header .pptx-open { order:5 }
 }
+
+.tk-home .hero-start .brief-launch {display:inline-flex;align-items:center;gap:8px;margin-top:13px;background:#fff;color:#173c91;padding:10px 15px;border-radius:10px;font-weight:700}
+.brief-form textarea {border:1px solid #cad5e3;border-radius:8px;font:inherit;padding:10px;resize:vertical;color:#17273d}
+.brief-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.brief-options button {border:2px solid #d8e1ed;border-radius:10px;background:white;padding:6px;display:grid;gap:5px;color:#17273d;text-align:left}
+.brief-options button[aria-pressed=true]{border-color:#1756f5;background:#edf4ff}
+.brief-options img {width:100%;height:105px;object-fit:contain;background:#f3f4f6}
+.social-sizes {border-block:1px solid #d8e1ed;padding:10px 0;display:grid;gap:7px}
+.social-sizes label {display:flex;align-items:center;gap:7px}
+.social-sizes input[type=checkbox]{width:auto}
