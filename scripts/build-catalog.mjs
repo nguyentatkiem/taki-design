@@ -7,6 +7,7 @@ import {root, readJSON, sourceCatalog} from './catalog-input.mjs'
 
 const sha = data => createHash('sha256').update(data).digest('hex')
 const priority = readJSON('../../scripts/catalog/quick-priority.json')
+const reviewed = readJSON('../../scripts/catalog/quick-reviewed.json')
 const quick = {}
 const records = readJSON('../../scripts/catalog/records.json')
 const translations = readJSON('../../scripts/catalog/content.vi.json')
@@ -65,7 +66,7 @@ for (const card of records) {
       if (!entry.templates.includes(card.key)) entry.templates.push(card.key)
     }
   }
-  const fields = addQuickFields(card,definitions,priority[card.key])
+  const fields = addQuickFields(card,definitions,priority[card.key] ?? reviewed[card.key])
   if(fields.length) quick[card.key] = fields
   const payload = JSON.stringify(definitions)
   const pack = sha(payload)
@@ -81,5 +82,6 @@ writeFileSync(resolve(root,'pilot-public/assets.manifest.json'),JSON.stringify([
 writeFileSync(resolve(root,'src/taki/catalog.vi.json'),JSON.stringify(cards,null,2)+'\n')
 writeFileSync(resolve(root,'src/taki/quick-defaults.json'),'{\n'+Object.entries(quick).map(([k,v])=>'  '+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n')
 assert.equal(Object.keys(priority).filter(k=>quick[k]).length,50)
+assert.equal(Object.keys(reviewed).filter(k=>quick[k] && !priority[k]).length,443)
 console.log({newQuickForms:Object.keys(quick).length, originals:cards.length, choices, totalPages, totalLayers, localizedTextLayers:changed, images:assets.size })
 

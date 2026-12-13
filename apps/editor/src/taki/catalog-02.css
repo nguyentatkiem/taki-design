@@ -60,3 +60,5 @@
   .tk-home .tk-industry{flex:1;max-width:none;min-width:130px}
 }
 .quick-fields textarea{box-sizing:border-box;width:100%;padding:8px 10px;border:1px solid #cbd4e3;border-radius:7px;font:inherit;color:inherit;resize:vertical}
+.quick-fields .field-pages{font-weight:400;color:#52637c;margin-left:6px}
+.tk-preview svg{text-rendering:geometricPrecision}

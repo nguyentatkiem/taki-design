@@ -11,7 +11,7 @@ import { makeImage, makeText } from '../doc/factory';
 import { aabb, unionRects, type Rect } from '../lib/geom';
 import { createStore, type Store } from '../lib/store';
 import { layoutText } from '../text/layout';
-import { curvedGeometry } from '../render/ElementView';
+import { curvedGeometry } from '../text/curve';
 import { fontsVersion, ensureFont, nearestWeight } from '../fonts/fonts';
 import { luminance, recolor, refont, type FontPair } from '../tools/restyle';
 import { initialEditorState, type EditorState, type PanelId } from './state';

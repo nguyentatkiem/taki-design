@@ -97,8 +97,8 @@ export function resolveCard(card:Card, style:Style, values:Record<string,string>
       if (layer.takiPattern) {
         layer.text = layer.takiPattern.replace(/\{\{\s*([a-z][a-z0-9_]*)\s*\}\}/gi,
           (match, key:string) => values[key.toLowerCase()] ?? match)
-        if (quickBinding && typeof document!=='undefined' && !layer.curve) {
-          if(layer.text!==(original&&originalText?originalText:initialText)) layer.fontSize=fitInBox(layer)
+        if (quickBinding && typeof document!=='undefined') {
+          if(layer.text!==(original&&originalText?originalText:initialText)) layer.fontSize=fitInBox(layer,true)
           else if(!original && originalText) fitTranslation(layer,originalText)
         }
         if (card.key.startsWith('vn:') && typeof document!=='undefined') {

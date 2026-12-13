@@ -8,7 +8,7 @@ import type { Page, Asset } from '../doc/types';
 
 // Renders a template's page straight from its definition, with library
 // thumbnails standing in for full photos.
-export function TemplatePreview({ template, height, pageIndex = 0, photos }: { template: TemplateDef; height: number; pageIndex?: number; photos?: Record<string,Asset> }) {
+export function TemplatePreview({ template, height, pageIndex = 0, photos, field }: { template: TemplateDef; height: number; pageIndex?: number; photos?: Record<string,Asset>; field?:string }) {
   const [uploaded,setUploaded]=useState<Record<string,{url:string;width:number;height:number}>>({})
   useEffect(()=>{
     if(!photos) return
@@ -39,13 +39,21 @@ export function TemplatePreview({ template, height, pageIndex = 0, photos }: { t
     }),
     [fontsVersion, template.id, pageIndex, uploaded, instanceId],
   );
+  const selected=field?tp.elements.filter(el=>el.type==='text' && !el.hidden &&
+    [...(el.takiPattern??'').matchAll(/\{\{\s*([a-z][a-z0-9_]*)\s*\}\}/gi)].some(([,key])=>key===field)):[]
   const scale = height / template.height;
   const w = template.width * scale;
   const maxW = 260;
   const s = w > maxW ? maxW / template.width : scale;
   return (
     <RenderContext.Provider value={env}>
-      <PageView page={page} elements={elements} width={template.width} height={template.height} displayWidth={template.width * s} displayHeight={template.height * s} />
+      <PageView page={page} elements={elements} width={template.width} height={template.height} displayWidth={template.width * s} displayHeight={template.height * s}>
+        {selected.map((el,i)=><g key={i} data-preview-field={field} pointerEvents="none" fill="none"
+          transform={el.rotation?'rotate('+el.rotation+' '+(el.x+el.w/2)+' '+(el.y+el.h/2)+')':undefined}>
+          <rect x={el.x} y={el.y} width={el.w} height={el.h} stroke="white" strokeWidth={3} vectorEffect="non-scaling-stroke"/>
+          <rect x={el.x} y={el.y} width={el.w} height={el.h} stroke="#1756f5" strokeWidth={1.5} strokeDasharray="5 3" vectorEffect="non-scaling-stroke"/>
+        </g>)}
+      </PageView>
     </RenderContext.Provider>
   );
 }

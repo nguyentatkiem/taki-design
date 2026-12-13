@@ -16,12 +16,14 @@ import {SlidesExport} from './SlidesExport'
 import {PublishStaff} from './StaffEdition'
 import {SaveTemplate} from './PersonalTemplates'
 import {Modal} from './Modal'
+import {VectorPrint} from './VectorPrint'
 
 type PageFormat = 'png'|'jpg'|'webp'|'svg'|'pdf'
 
 export function EditorHeader(){
  const editor=useEditor(),meta=useDoc(s=>s.meta),active=useUI(s=>s.activePageId),exportOpen=useUI(s=>s.exportOpen)
  const [dialog,setDialog]=useState<'save'|'export'|'batch'|'slides'|'motion'|'template'|'staff'|null>(null),[name,setName]=useState(meta.title),[scale,setScale]=useState(1),[format,setFormat]=useState<PageFormat>('png'),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
+ const [printPages,setPrintPages]=useState<string[]|null>(null),[bleed,setBleed]=useState(false)
  const [transparent,setTransparent]=useState(false)
  const pageCount = useDoc(s => s.pageOrder.length)
  const [allPages, setAllPages] = useState<BatchFormat | ''>('')
@@ -78,6 +80,7 @@ export function EditorHeader(){
   if(!await download(blob,meta.title+'.'+format))return;editor.toast('Đã tạo ảnh '+format.toUpperCase())
  }
  return <><header className="topbar tk-editor-header"><a href={galleryReturn()} aria-label={'Về '+galleryLabel().toLocaleLowerCase('vi')} className="tk-mark">T</a><a className="tk-back" href={galleryReturn()}>{galleryLabel()}</a><span className="tk-divider"/><button className="tk-title" onClick={showSave}>{meta.title}</button><span className="tk-dim">{meta.width} × {meta.height}</span><span role="status" className={'save-status '+status}>{status==='saving'?'Đang lưu…':status==='error'?'Chưa lưu được':'Đã lưu trên máy'}</span><div className="tk-undo"><button aria-label="Hoàn tác" title="Hoàn tác" onClick={()=>editor.undo()}>↶</button><button aria-label="Làm lại" title="Làm lại" onClick={()=>editor.redo()}>↷</button></div><button className="pptx-open" onClick={()=>setDialog('slides')}><Icon name="present" size={16}/>PowerPoint</button><button className="batch-open" onClick={()=>setDialog('batch')}><Icon name="bulk" size={16}/>Hàng loạt</button><button onClick={showSave}>Lưu dự án</button><button className="tk-primary" onClick={()=>{setMsg('');setDialog('export')}}>Xuất ảnh</button></header>
+ {printPages && <VectorPrint doc={editor.doc} pageIds={printPages} bleed={bleed} close={()=>{setPrintPages(null);setDialog('export')}}/>}
  {dialog==='motion'&&<MotionExport close={close}/>}
  {dialog==='slides'&&<SlidesExport close={close}/>}
  {dialog==='batch'&&<BatchDialog doc={editor.doc} active={active} onClose={close} onCreated={id=>{close();location.hash='/d/'+id}}/>}
@@ -110,6 +113,13 @@ export function EditorHeader(){
        </label>}
        <p>Xuất trang đang chọn.</p>
      </>}
+     {(allPages==='pdf'||(!allPages&&format==='pdf'))&&<fieldset><legend>PDF có chữ chọn được</legend>
+       <label><input type="checkbox" checked={bleed} onChange={e=>setBleed(e.target.checked)}/>Thêm lề xén 3 mm và dấu cắt</label>
+       <button type="button" disabled={busy} onClick={()=>{
+         const ids=allPages==='pdf'?[...editor.s.pageOrder]:active?[active]:[]
+         if(ids.length){setDialog(null);editor.ui.set({exportOpen:false});setPrintPages(ids)}
+       }}>Xem bản in vector</button>
+     </fieldset>}
      {msg && <p role="alert">{msg}</p>}
      {busy && allPages ? <>
        <progress value={completed} max={pageCount}/>

@@ -274,3 +274,24 @@ export function measureLine(s: Omit<TextStyle, 'w' | 'align' | 'list' | 'lineHei
   const text = s.uppercase ? s.text.toUpperCase() : s.text;
   return Math.max(...text.split('\n').map((l) => c.measureText(l).width));
 }
+
+// Typographic line spacing can be much tighter than the glyphs a browser paints.
+// Include ascenders and descenders of the actual fonts in quick-form fitting.
+export function glyphSize(s:TextStyle, layout:TextLayout) {
+  const canvas=context()
+  let top=Infinity,bottom=-Infinity,left=Infinity,right=-Infinity
+  canvas.letterSpacing=(s.letterSpacing/1000*s.fontSize)+'px'
+  for(const line of layout.lines){
+    for(const segment of line.segments){
+      canvas.font=fontString({...s,fontWeight:segment.style.fontWeight,italic:segment.style.italic})
+      const box=canvas.measureText(segment.text || 'Hg')
+      const ascent=Math.max(box.fontBoundingBoxAscent??0,box.actualBoundingBoxAscent??0)
+      const descent=Math.max(box.fontBoundingBoxDescent??0,box.actualBoundingBoxDescent??0)
+      left=Math.min(left,segment.x-(box.actualBoundingBoxLeft??0))
+      right=Math.max(right,segment.x+(box.actualBoundingBoxRight??box.width))
+      top=Math.min(top,line.y-ascent)
+      bottom=Math.max(bottom,line.y+descent)
+    }
+  }
+  return {width:Math.max(layout.maxLineWidth,right-left),height:Math.max(layout.height,bottom-top)}
+}

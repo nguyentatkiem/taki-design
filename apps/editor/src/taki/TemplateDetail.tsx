@@ -37,6 +37,7 @@ function LoadedDetail({card,onClose,onRelated,onCreate,onInsert,pack}: DetailPro
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   const lock=useRef(false)
   const [photos,setPhotos]=useState<PhotoOverrides>({})
+  const [activeField,setActiveField]=useState<string>()
   const [insertAll,setInsertAll]=useState(false)
   const {style,values,page,original}=draft
   const def=useMemo(()=>resolveCard(card,style,values,pack,original,photos),[card,style,values,pack,original,photos])
@@ -51,6 +52,25 @@ function LoadedDetail({card,onClose,onRelated,onCreate,onInsert,pack}: DetailPro
   function language(next:boolean) {
     const old=initialValues(card,original), defaults=initialValues(card,next)
     change({original:next,values:Object.fromEntries(card.fields.map(k=>[k,values[k]===old[k]?defaults[k]:values[k]]))})
+  }
+  const fieldPages=useMemo(()=>{
+    const map=new Map<string,number[]>()
+    pack[style]?.pages.forEach((pg,index)=>{
+      for(const el of pg.elements) {
+        if(el.type!=='text'||el.hidden||!el.takiPattern) continue
+        for(const [,key] of el.takiPattern.matchAll(/\{\{\s*([a-z][a-z0-9_]*)\s*\}\}/gi)) {
+          const hits=map.get(key)??[]
+          if(hits.at(-1)!==index) hits.push(index)
+          map.set(key,hits)
+        }
+      }
+    })
+    return map
+  },[pack,style])
+  function revealField(key:string) {
+    setActiveField(key)
+    const hits=fieldPages.get(key)
+    if(hits?.length && !hits.includes(page)) change({page:hits[0]})
   }
   const related = catalog.filter(c=>c.key!==card.key && c.group===card.group)
     .sort((a,b) => Number(b.industries.includes(card.industries[0]))-Number(a.industries.includes(card.industries[0]))).slice(0,3)
@@ -93,7 +113,7 @@ function LoadedDetail({card,onClose,onRelated,onCreate,onInsert,pack}: DetailPro
   return <Modal wide title={card.name} onClose={()=>{if(!lock.current)onClose()}}>
     <div className="tk-detail catalog-detail">
       <div className="detail-art-column"><div className="tk-preview"><div className="tk-art">
-        <TemplatePreview template={def} pageIndex={page} photos={photos} height={620}/></div>
+        <TemplatePreview template={def} pageIndex={page} photos={photos} field={activeField} height={620}/></div>
       </div>{card.pages>1&&<div className="tk-pager">
         <button aria-label="Trang trước" disabled={page===0} onClick={()=>change({page:page-1})}>←</button>
         <label>Trang <select value={page} aria-label="Chọn trang xem trước" onChange={e=>change({page:Number(e.target.value)})}>{def.pages.map((_,i)=><option key={i} value={i}>{i+1}</option>)}</select> / {card.pages}</label>
@@ -109,8 +129,9 @@ function LoadedDetail({card,onClose,onRelated,onCreate,onInsert,pack}: DetailPro
         {isCanvix(card)&&<fieldset><legend>Kiểu phối</legend><div className="variant-list">{styles.map(([id,label])=>
           <button key={id} type="button" aria-pressed={style===id} onClick={()=>change({style:id})}>
             <img alt="" src={coverUrl(card,id)}/><span>{label}</span></button>)}</div></fieldset>}
-        {card.fields.length>0&&<fieldset className="quick-fields"><legend>Điền nội dung</legend>{card.fields.map(k=><label key={k}>{fieldLabel(card,k)}
-          {k.startsWith('q_')?<textarea rows={values[k]?.includes('\n')?3:2} required maxLength={500} value={values[k]??''} onChange={e=>change({values:{...values,[k]:e.target.value}})}/>:<input required maxLength={500} value={values[k]??''} onChange={e=>change({values:{...values,[k]:e.target.value}})}/>}</label>)}</fieldset>}
+        {card.fields.length>0&&<fieldset className="quick-fields"><legend>Điền nội dung</legend>{card.fields.map(k=><label key={k} onFocus={()=>revealField(k)} onBlur={()=>setActiveField(undefined)}>{fieldLabel(card,k)}
+          {card.pages>1 && fieldPages.has(k) && <small className="field-pages" aria-hidden="true">Trang {fieldPages.get(k)!.map(n=>n+1).join(', ')}</small>}
+          {k.startsWith('q_')?<textarea aria-label={fieldLabel(card,k)} rows={values[k]?.includes('\n')?3:2} required maxLength={500} value={values[k]??''} onChange={e=>change({values:{...values,[k]:e.target.value}})}/>:<input aria-label={fieldLabel(card,k)} required maxLength={500} value={values[k]??''} onChange={e=>change({values:{...values,[k]:e.target.value}})}/>}</label>)}</fieldset>}
         {slots.length>0 && <fieldset className="quick-fields"><legend>Thay ảnh trên trang {page+1}</legend>{slots.map((slot,i)=><div key={slot.key}><label>Ảnh {i+1}{slot.label?' · '+slot.label:''}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void replacePhoto(slot.key,file)}}/></label>
           {photos[slot.key]&&<button type="button" disabled={busy} onClick={()=>setPhotos(old=>{const next={...old};delete next[slot.key];return next})}>Khôi phục ảnh mẫu · {photos[slot.key].name}</button>}</div>)}</fieldset>}
         {onInsert && card.pages>1 && <label><input type="checkbox" checked={insertAll} onChange={e=>setInsertAll(e.target.checked)}/>Chèn tất cả {card.pages} trang</label>}

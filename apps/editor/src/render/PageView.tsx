@@ -9,6 +9,7 @@ interface Props {
   elements: Record<string, Element>;
   width: number;
   height: number;
+  children?: React.ReactNode;
   className?: string;
   style?: React.CSSProperties;
   // Size the SVG is displayed at. The viewBox always stays in design units.
@@ -16,7 +17,7 @@ interface Props {
   displayHeight?: number | string;
 }
 
-export const PageView = memo(function PageView({ page, elements, width, height, className, style, displayWidth, displayHeight }: Props) {
+export const PageView = memo(function PageView({ page, elements, width, height, className, style, displayWidth, displayHeight, children }: Props) {
   const env = useRenderEnv();
   const bgId = `bg-${env.idPrefix ?? ''}${page.id}`;
   return (
@@ -35,6 +36,7 @@ export const PageView = memo(function PageView({ page, elements, width, height, 
         const el = elements[id];
         return el ? <ElementView key={id} el={el} /> : null;
       })}
+      {children}
     </svg>
   );
 });

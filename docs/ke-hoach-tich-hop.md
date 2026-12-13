@@ -12,6 +12,12 @@ Mốc đối chiếu là bản 1.1 trên GitHub tại `85391e5`. Giai đoạn 1 
 
 Điểm nhập liệu là DesignDoc của TAKI. Chức năng cần máy chủ chạy theo cấu hình riêng. Quyết định về giấy phép HyCanvas áp dụng trước khi lấy mã hoặc nội dung từ nguồn này. Bản 1.2 sử dụng các nguồn đã duyệt của phương án A.
 
+## Bàn giao 1.4 cho giai đoạn 2 và phần PDF của giai đoạn 3
+
+Đã đối chiếu từng chuỗi gốc trong 443 mẫu và đặt nhãn riêng cho 1.974 ô, giữ mã trường để tương thích với mẫu cũ. Có thể bấm vào ô để định vị lớp và trang. Bài kiểm thử giao diện đo chữ thật khi thay nội dung ở từng ô.
+
+Bản xuất qua hộp thoại in dùng SVG và phông cục bộ từ OpenTempl. Phạm vi gồm một hoặc nhiều trang, chữ tiếng Việt chọn được, lề xén 3 mm và dấu cắt. Hạng mục PPTX hai chiều, OCR tiếng Việt và xét 140 mẫu HyCanvas tiếp tục nằm trong lộ trình. Bản trước để đối chiếu là `ae9d99f`.
+
 ## Bàn giao 1.3 cho giai đoạn 2
 
 493/493 mẫu còn thiếu đã có ô điền nối với lớp chữ ở mọi kiểu phối. 50 mẫu có nhãn biên tập theo ngữ nghĩa, 443 mẫu có nhãn gợi ý theo lớp chữ. Cả ba bộ ra mắt sản phẩm, tuyển dụng và khuyến mãi dùng được từ trang chủ. Kiểm tra thị giác riêng từng bố cục của 443 mẫu và quyết định sử dụng 140 mẫu HyCanvas vẫn đang mở.

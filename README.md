@@ -1,6 +1,14 @@
-# TAKI DESIGN · Phiên bản nội bộ 1.3
+# TAKI DESIGN · Phiên bản nội bộ 1.4
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Kho mẫu và PDF vector trong bản 1.4
+
+- 443 mẫu trước đây dùng nhãn gợi ý nay có nhãn tiếng Việt theo nội dung gốc của toàn bộ 1.974 ô. Mở một mẫu rồi bấm vào ô cần sửa. Khung nét đứt chỉ đúng lớp chữ trong bản xem trước. Với tài liệu nhiều trang, danh sách trang nằm bên cạnh nhãn và bản xem trước chuyển sang trang có lớp đó.
+- Khi thay chữ, trình sửa đo cả dấu tiếng Việt và các ký tự nằm dưới đường cơ sở. Với chữ uốn cong, ứng dụng tính kích thước theo cung. Ô xem trước và dự án tạo ra dùng cùng cách tính.
+- Chọn **Xuất ảnh → Định dạng → PDF → Xem bản in vector → In / Lưu PDF**. Trong hộp thoại in của Chrome, chọn **Lưu dưới dạng PDF**. Để xuất nhiều trang, chọn **Tất cả trang · PDF** trong mục **Phạm vi**. Tùy chọn **Thêm lề xén 3 mm và dấu cắt** mở rộng trang in thêm 10 mm mỗi cạnh, gồm 3 mm lề xén và 7 mm vùng đặt dấu. Dùng tỷ lệ 100% khi cần giữ kích thước thiết kế.
+- Bản in dùng lớp chữ, đường vẽ, ảnh và phông cục bộ của trình sửa OpenTempl. Chữ thông thường có thể tìm và sao chép trong PDF. Chữ nằm trong ảnh vẫn thuộc ảnh. Hiệu ứng SVG phức tạp do trình duyệt xử lý lúc in. Nút **Xuất PDF** vẫn tải trực tiếp PDF dạng ảnh.
+- Để kiểm tra trên bản build, chạy `python qa/reviewed-fields-browser.py` và `python qa/vector-print-browser.py`. Bài PDF đọc lại tệp đã in bằng MuPDF, kiểm tra chữ tiếng Việt, kích thước, đồ họa vector và ảnh nhúng.
 
 ## Điền nhanh và bộ chiến dịch trong bản 1.3
 
