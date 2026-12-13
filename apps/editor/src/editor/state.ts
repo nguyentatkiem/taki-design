@@ -28,6 +28,7 @@ export type PanelId =
   | 'table'
   | 'background'
   | 'resize'
+  | 'frames'
   | 'bulk'
   | 'history'
   | 'comments'

@@ -43,6 +43,8 @@ export async function sourceCatalog() {
       result.set('cv:'+template.slug, defs)
     }
     assert.equal(result.size, 505)
-    return result
+    const {VIETNAM} = await vite.ssrLoadModule('/src/templates/taki-vn.ts')
+    for (const {record,def} of VIETNAM) result.set(record.key,{base:def})
+    return {sources:result,local:VIETNAM.map(v=>v.record)}
   } finally { await vite.close() }
 }

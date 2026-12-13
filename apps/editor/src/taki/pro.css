@@ -1,0 +1,71 @@
+/* Trình biên tập 0.7 */
+.tk-home .all-topics { background:#f2f5fa; color:#273b55; padding:8px; border:1px solid transparent; border-radius:8px; max-width:160px; font:560 12px Inter,Arial,sans-serif }
+.tk-home .all-topics:has(option:checked:not([value=""])) { color:#154ccf; border-color:#9db8ff; background:#edf3ff }
+.tk-panel-body .frames-files { display:grid; gap:8px }
+.tk-panel-body .frames-files .btn { width:100% }
+.tk-editor .tk-rail { gap: 4px }
+.tk-editor .tk-rail button { position: relative; min-height: 52px; padding-block: 7px }
+.tk-editor .tk-rail button[aria-pressed=true]::before {
+  content: ''; position: absolute; background: var(--tk-blue);
+  width: 3px; height: 22px; border-radius: 3px; left: 0;
+}
+.tk-editor .tk-context button { height: 32px; font-weight: 560 }
+.tk-editor .tk-context { box-shadow: 0 2px 5px #12254b06 }
+.tk-editor .tk-panel .panel-head h3 { font-size: 17px }
+.tk-panel-body .effect-grid { gap: 12px 10px; padding: 2px }
+.tk-panel-body .effect-grid .face { aspect-ratio: 1.35; border-radius: 9px }
+.tk-panel-body .effect-grid .is-on { font-weight: 650; color: var(--cobalt) }
+.tk-panel-body :is(.row-between,.studio-line) input[type=color] { width: 48px; cursor:pointer }
+.tk-panel-body .fx-frames { grid-template-columns: repeat(4,1fr); gap: 8px }
+.fx-frames button { color:#5278da; background:#f1f5ff }
+.fx-frames button[aria-pressed=true] { background:#e2ecff; border: 2px solid #1756f5; color:#1756f5 }
+.fx-grids button { padding:7px; background:#f2f6fe }
+.fx-grids svg { display:block; width:100%; height:100%; pointer-events:none }
+.tk-panel-body .fx-cutout,.tk-panel-body .fx-next {
+  display:flex; justify-content:center; align-items:center; gap:8px; color:#1842b4;
+  font-size:13px; background:#f1f5ff; font-weight:620; min-height:40px;
+  border-radius:9px; border:1px solid #dae4fe;
+}
+.tk-panel-body .fx-cutout:hover,.tk-panel-body .fx-next:hover { background:#e4ecff }
+.tk-panel-body .studio-line button { display:flex; gap:5px; align-items:center }
+.resize-preview {
+  padding:12px; display:grid; place-items:center; background:#e9eef5; border-radius:10px;
+  min-height:155px; overflow:hidden;
+}
+.resize-preview svg { max-width:100%; box-shadow:0 3px 12px #13295124 }
+.resize-list { display:grid; gap:4px }
+.tk-panel-body .resize-list button {
+  display:grid; grid-template-columns:24px 1fr auto; align-items:center; gap:6px; min-height:39px;
+  padding:5px 8px; border-radius:8px; text-align:left; font-weight:540; font-size:12px;
+}
+.resize-list button:hover,.resize-list button[aria-pressed=true] { color:#154ccf; background:#edf3ff }
+.resize-list i { border:1.6px solid currentColor; border-radius:3px; justify-self:center }
+.resize-list small { font-size:11px; color:#5d6e88; font-variant-numeric:tabular-nums }
+.cutout-body { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,32%); gap:22px }
+.cutout-stage {
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+  border-radius:12px; background-color:#f8fafd; height:clamp(280px,60vh,530px);
+  background-image:conic-gradient(#e3e9f3 25%,transparent 0 50%,#e3e9f3 0 75%,transparent 0);
+  background-size:22px 22px;
+}
+.cutout-stage canvas { display:block; max-width:100%; max-height:100%; object-fit:contain; touch-action:none; user-select:none }
+.cutout-side { display:flex; flex-direction:column; gap:15px; padding-block:2px }
+.cutout-local { font-weight:650; font-size:12px; background:#e6f8f3; color:#116345; padding:6px 10px; border-radius:14px; align-self:flex-start }
+.cutout-side label { display:grid; gap:7px; color:#20334f; font-weight:600; font-size:13px }
+.cutout-side input[type=range] { padding:0; height:18px; width:100%; accent-color:#1756f5; background:transparent; border:0 }
+.cutout-side p { margin:0; color:#536786; font-size:13px; line-height:1.55 }
+.cutout-side .tk-primary { margin-top:auto; min-height:40px }
+.tk-modal .cutout-side button:disabled { opacity:.45; cursor:default }
+.tk-modal .cutout-side .studio-options button { font-size:12px; font-weight:580 }
+.tk-home .vn-collection .tk-cover { aspect-ratio: .86; background:#eef3fa }
+@media(min-width:761px) and (max-height:760px){
+  .tk-editor .tk-rail { gap:1px; padding-top:4px!important }
+  .tk-editor .tk-rail button { min-height:47px; padding-block:4px }
+}
+@media(max-width:760px){
+  .cutout-body { grid-template-columns:minmax(0,1fr); gap:14px }
+  .cutout-stage { height:clamp(140px,34dvh,330px) }
+  .cutout-side { gap:10px }
+  .tk-editor .tk-rail button[aria-pressed=true]::before { height:3px; width:22px; left:auto; top:0 }
+  .tk-editor .tk-rail { flex-wrap:nowrap; overflow-x:auto }
+}

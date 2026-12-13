@@ -8,7 +8,8 @@ const sha = data => createHash('sha256').update(data).digest('hex')
 const records = readJSON('../../scripts/catalog/records.json')
 const translations = readJSON('../../scripts/catalog/content.vi.json')
 const images = readJSON('../../scripts/catalog/images.json')
-const sources = await sourceCatalog()
+const {sources,local} = await sourceCatalog()
+records.push(...local)
 const packs = resolve(root,'pilot-public/packs')
 mkdirSync(packs, {recursive:true})
 const assets = new Map()
@@ -35,7 +36,7 @@ for (const card of records) {
         assert.ok(dimensions.every(k => Number.isFinite(layer[k])), card.key)
         // The editor creates a fresh ID when materializing a template.
         delete layer.id
-        if (layer.type === 'text' && Object.hasOwn(translations,layer.text)) {
+        if (!card.key.startsWith('vn:') && layer.type === 'text' && Object.hasOwn(translations,layer.text)) {
           layer.originalText = layer.text
           layer.text = translations[layer.text]
           if (layer.takiPattern) layer.takiPattern = layer.text
@@ -65,7 +66,7 @@ for (const card of records) {
   files.add(pack+'.json')
   cards.push({...card, pack})
 }
-assert.deepEqual([new Set(cards.map(c=>c.key)).size, choices,totalPages,totalLayers,assets.size],[505,749,1167,25709,140])
+assert.deepEqual([new Set(cards.map(c=>c.key)).size, choices,totalPages,totalLayers,assets.size],[517,761,1179,25895,140])
 for (const name of readdirSync(packs)) {
   if (/^[a-f0-9]{64}\.json$/.test(name) && !files.has(name)) rmSync(resolve(packs,name))
 }

@@ -426,12 +426,15 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
     const p = toLocal(e.clientX, e.clientY);
     editor.setActivePage(pageId);
     editor.ui.set({cropId:null,editingTextId:null});
+    // The selection rectangle of a collage covers its cells while the whole group is selected.
+    const top = document.elementFromPoint(e.clientX, e.clientY);
+    const overId = pickId(e.clientX, e.clientY, top) || (top?.closest('[data-selection-body]') ?
+      document.elementsFromPoint(e.clientX,e.clientY).map(hitId).find(id=>id && editor.s.elements[id]?.type==='image' && !editor.s.elements[id].locked) : null) || null;
     const upload = e.dataTransfer.getData('application/x-tavla-upload');
     if (upload) {
       const a = (await listUploads()).find((x) => x.id === upload);
       if (a && editor.state.activePageId === pageId) {
         if (!editor.doc.getAsset(a.id)) editor.doc.addAsset(a);
-        const overId = pickId(e.clientX, e.clientY, document.elementFromPoint(e.clientX, e.clientY));
         const over = overId ? editor.s.elements[overId] : null;
         if (over?.type === 'image') editor.replaceImage(over.id, a.id, a.width, a.height);
         else editor.addImageAsset(a.id, a.width, a.height, p);
@@ -440,13 +443,14 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
     }
     const lib = e.dataTransfer.getData(LIBRARY_MIME);
     if (lib) {
-      const overId = pickId(e.clientX, e.clientY, document.elementFromPoint(e.clientX, e.clientY));
-      try { dropLibraryItem(editor, JSON.parse(lib), p, overId); }
+      try {
+        const item = JSON.parse(lib)
+        dropLibraryItem(editor, item, p, overId)
+      }
       catch { editor.toast('Không đọc được mục vừa thả.'); }
       return;
     }
     if (e.dataTransfer.files.length) {
-      const overId = pickId(e.clientX, e.clientY, document.elementFromPoint(e.clientX, e.clientY));
       const files = [...e.dataTransfer.files];
       if (files.some(f=>!['image/png','image/jpeg','image/webp'].includes(f.type)))
         return editor.toast('Hãy thả tệp ảnh PNG, JPEG hoặc WebP.');

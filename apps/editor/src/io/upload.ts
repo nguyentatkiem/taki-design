@@ -49,11 +49,15 @@ export function sanitizeSvg(svg: string): string | null {
   return w && h ? clean.replace(/<svg/i, `<svg viewBox="0 0 ${w} ${h}"`) : clean;
 }
 
-export async function importPhoto(editor: Editor, file: File, at?: Point, replaceId?: Id | null) {
+export async function preparePhoto(file:File) {
   if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 8*1024*1024)
     throw Error('Chọn ảnh PNG, JPEG hoặc WebP tối đa 8 MiB.')
+  return prepareImage(file,file.name)
+}
+
+export async function importPhoto(editor: Editor, file: File, at?: Point, replaceId?: Id | null) {
   const pageId = editor.state.activePageId
-  const asset = await prepareImage(file, file.name)
+  const asset = await preparePhoto(file)
   if (!pageId || pageId !== editor.state.activePageId) throw Error('Trang đã thay đổi. Vui lòng chọn lại ảnh.')
   const target = replaceId && editor.s.elements[replaceId]
   if (replaceId && (!target || target.type !== 'image' || target.locked || editor.s.elementPage[replaceId] !== pageId))

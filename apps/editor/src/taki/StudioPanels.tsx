@@ -8,6 +8,7 @@ import { dragProps, addLibraryItem, type LibraryItem } from '../panels/library'
 import { Slider } from '../panels/controls'
 import { SHAPE_KINDS, shapePath } from '../render/shapes'
 import { importPhoto } from '../io/upload'
+import {CutoutButton} from './CutoutDialog'
 import AdjustPanel from '../panels/AdjustPanel'
 import { shapeNames } from './shape-names'
 
@@ -142,8 +143,9 @@ function Photos({target}: {target?:string}) {
   const [error,setError] = useState(false)
   const [group,setGroup] = useState('')
   const [limit,setLimit] = useState(12)
-  const [replace,setReplace] = useState(false)
-  useEffect(()=>setReplace(false),[target])
+  const vacant=!!target && !((editor.s.elements[target] as import('../doc/types').ImageElement)?.assetId)
+  const [replace,setReplace] = useState(vacant)
+  useEffect(()=>setReplace(vacant),[target,vacant])
   useEffect(()=>{
     const ctrl = new AbortController()
     fetch('./assets.manifest.json',{signal:ctrl.signal}).then(r=>r.json())
@@ -162,7 +164,7 @@ function Photos({target}: {target?:string}) {
     </div>
     {target && <div className="studio-options">
       <button aria-pressed={!replace} onClick={()=>setReplace(false)}>Chèn mới</button>
-      <button aria-pressed={replace} onClick={()=>setReplace(true)}>Thay ảnh</button>
+      <button aria-pressed={replace} onClick={()=>setReplace(true)}>{vacant?'Điền vào khung':'Thay ảnh'}</button>
     </div>}
     <p>Kéo lên ảnh để thay trong khung. Thả vào vùng trống để thêm lớp.</p>
     <div className="studio-images">{found.slice(0,limit).map(path=>{
@@ -184,8 +186,13 @@ export function PhotoPanel(props: Props) {
   const [adjust,setAdjust] = useState(false)
   const {current} = props
   const photo = current?.type==='image' && !current.locked ? current : null
+  const isEmpty = (id:string)=>{
+    const el=editor.s.elements[id]
+    return el?.type==='image' && !el.assetId && !el.locked && !el.hidden
+  }
   const openFile = (id:string|null) => { intent.current=id; file.current?.click() }
   async function upload(f:File) {
+    setMessage('')
     const id = intent.current === undefined ? photo?.id : intent.current
     intent.current=undefined
     try {
@@ -195,9 +202,14 @@ export function PhotoPanel(props: Props) {
   }
   return <>
     <button className="tk-primary" onClick={()=>openFile(null)}>＋ Thêm ảnh mới</button>
-    {photo && <button className="btn btn-outline" onClick={()=>openFile(photo.id)}>Thay ảnh đã chọn</button>}
+    {photo && <button className="btn btn-outline" onClick={()=>openFile(photo.id)}>{photo.assetId?'Thay ảnh đã chọn':'Chọn ảnh từ máy cho khung'}</button>}
     <input type="file" hidden ref={file} accept="image/png,image/jpeg,image/webp"
       onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)void upload(f)}}/>
+    {photo?.groupId && editor.groupMembers(photo.id).some(id=>id!==photo.id && isEmpty(id)) &&
+      <button className="fx-next" onClick={()=>{
+        const next=editor.groupMembers(photo.id).find(id=>id!==photo.id && isEmpty(id))
+        if(next)editor.select([next],{expandGroups:false})
+      }}>Chọn ô trống tiếp theo →</button>}
     <p>PNG, JPEG, WebP · Tối đa 8 MiB</p>
     {message && <p role={message.startsWith("Đã")?"status":"alert"}>{message}</p>}
     {photo?.assetId && <>
@@ -222,6 +234,7 @@ export function PhotoAdjust({el}: {el: Element}) {
       <button onClick={()=>editor.flip('x')}>Lật ngang</button>
       <button onClick={()=>editor.flip('y')}>Lật dọc</button>
     </div>
+    {el.type==='image' && <CutoutButton photo={el}/>}
     <Opacity el={el}/>
     <AdjustPanel/>
   </>

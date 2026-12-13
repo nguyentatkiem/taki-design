@@ -8,7 +8,7 @@ export type Facet = 'source' | 'ratio' | 'content' | 'industry'
 export type Filters = Record<Facet, string[]>
 export const facets = {
   industry: {title:'Ngành nghề', choices:industries},
-  source: { title: 'Nguồn mẫu', choices: { ot: 'OpenTempl', cv: 'Canvix' } },
+  source: { title: 'Nguồn mẫu', choices: { ot: 'OpenTempl', cv: 'Canvix', vn: 'TAKI Việt Nam' } },
   ratio: { title: 'Tỷ lệ', choices: { portrait: 'Dọc', landscape: 'Ngang', square: 'Vuông' } },
   content: { title: 'Loại mẫu', choices: { single: 'Một trang', multi: 'Nhiều trang', fields: 'Điền nhanh' } }
 }
@@ -34,7 +34,7 @@ const index = cards.map((card, order) => {
   const source = card.key.split(':')[0]
   const vocabulary = [title, group, tags].join(' ')
   const aliases = synonyms.filter(words => words.some(word => (' '+vocabulary+' ').includes(' '+word+' '))).flat()
-  return {card, order, title, tags, group, source, vocabulary: [vocabulary,...card.industries.map(id=>normalize(industries[id as keyof typeof industries])),...aliases, source==='cv'?'canvix':'opentempl'].join(' ')}
+  return {card, order, title, tags, group, source, vocabulary: [vocabulary,...card.industries.map(id=>normalize(industries[id as keyof typeof industries])),...aliases, source==='cv'?'canvix':source==='vn'?'taki viet nam':'opentempl'].join(' ')}
 })
 export function findCards(query: string, group = '', filters = emptyFilters(), allowed?: ReadonlySet<string>) {
   const q = normalize(query), words = q.split(' ').filter(Boolean)

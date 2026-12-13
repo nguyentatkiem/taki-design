@@ -76,6 +76,14 @@ export function resolveCard(card:Card, style:Style, values:Record<string,string>
       if (layer.takiPattern) {
         layer.text = layer.takiPattern.replace(/\{\{\s*([a-z][a-z0-9_]*)\s*\}\}/gi,
           (match, key:string) => values[key.toLowerCase()] ?? match)
+        if (card.key.startsWith('vn:') && typeof document!=='undefined') {
+          const size = layer.fontSize
+          for (let step=1;step<=14;step++) {
+            const metrics = layoutText(layer,fontsVersion())
+            if (metrics.height<=layer.h+1 && metrics.maxLineWidth<=layer.w+1) break
+            layer.fontSize = Math.max(1,Math.floor(size*(1-step*.05)))
+          }
+        }
       } else if (!original && originalText) fitTranslation(layer, originalText)
     }
   }

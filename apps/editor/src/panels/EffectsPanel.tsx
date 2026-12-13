@@ -2,20 +2,19 @@ import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
 import type { Element, TextEffectKind, TextElement } from '../doc/types';
 import { Section, Slider } from './controls';
-import { Swatch } from '../toolbar/ContextToolbar';
 import { COBALT } from '../doc/colors';
 
 const TEXT_FX: { kind: TextEffectKind; label: string; style: React.CSSProperties }[] = [
-  { kind: 'none', label: 'None', style: {} },
-  { kind: 'shadow', label: 'Shadow', style: { textShadow: '3px 3px 4px rgba(0,0,0,.45)' } },
-  { kind: 'lift', label: 'Lift', style: { textShadow: '0 6px 10px rgba(0,0,0,.28)' } },
-  { kind: 'hollow', label: 'Hollow', style: { color: 'transparent', WebkitTextStroke: '1.5px #0B0B0D' } },
-  { kind: 'splice', label: 'Splice', style: { color: 'transparent', WebkitTextStroke: '1.5px #0B0B0D', textShadow: '3px 3px 0 #FFE600' } },
-  { kind: 'outline', label: 'Outline', style: { WebkitTextStroke: `4px ${COBALT}`, paintOrder: 'stroke' } as React.CSSProperties },
-  { kind: 'echo', label: 'Echo', style: { textShadow: '3px 2px 0 rgba(11,11,13,.45), 6px 4px 0 rgba(11,11,13,.2)' } },
-  { kind: 'glitch', label: 'Glitch', style: { textShadow: '-3px 0 #00E5FF, 3px 0 #FF2BD6' } },
+  { kind: 'none', label: 'Gốc', style: {} },
+  { kind: 'shadow', label: 'Bóng chữ', style: { textShadow: '3px 3px 4px rgba(0,0,0,.45)' } },
+  { kind: 'lift', label: 'Nổi', style: { textShadow: '0 6px 10px rgba(0,0,0,.28)' } },
+  { kind: 'hollow', label: 'Rỗng', style: { color: 'transparent', WebkitTextStroke: '1.5px #0B0B0D' } },
+  { kind: 'splice', label: 'Lệch màu', style: { color: 'transparent', WebkitTextStroke: '1.5px #0B0B0D', textShadow: '3px 3px 0 #FFE600' } },
+  { kind: 'outline', label: 'Viền chữ', style: { WebkitTextStroke: `4px ${COBALT}`, paintOrder: 'stroke' } as React.CSSProperties },
+  { kind: 'echo', label: 'Dư ảnh', style: { textShadow: '3px 2px 0 rgba(11,11,13,.45), 6px 4px 0 rgba(11,11,13,.2)' } },
+  { kind: 'glitch', label: 'Nhiễu', style: { textShadow: '-3px 0 #00E5FF, 3px 0 #FF2BD6' } },
   { kind: 'neon', label: 'Neon', style: { color: '#fff', textShadow: '0 0 4px #FF3C8E, 0 0 10px #FF3C8E, 0 0 18px #FF3C8E' } },
-  { kind: 'highlight', label: 'Highlight', style: { background: '#FFE600', padding: '0 4px', borderRadius: 4 } },
+  { kind: 'highlight', label: 'Tô nền', style: { background: '#FFE600', padding: '0 4px', borderRadius: 4 } },
 ];
 
 const DEFAULT_COLOR: Partial<Record<TextEffectKind, string>> = {
@@ -32,26 +31,34 @@ export default function EffectsPanel() {
   const sel = useUI((s) => s.selection);
   const els = useDoc((s) => sel.map((id) => s.elements[id]).filter(Boolean)) as Element[];
   const el = els[0];
-  if (!el) return <div className="hint">Select something to add effects.</div>;
-  const text = el.type === 'text' ? (el as TextElement) : null;
+  if (!el) return <p>Chọn chữ, hình hoặc ảnh trên trang để thêm hiệu ứng.</p>
+  if (els.some(layer=>layer.locked)) return <p>Mở khóa các lớp trước khi áp dụng hiệu ứng.</p>
+  const text = els.every(e=>e.type==='text') ? (el as TextElement) : null;
   const fx = text?.effect;
   const setFx = (patch: Partial<TextElement['effect']>) => editor.updateSelected((e) => (e.type === 'text' ? { effect: { ...e.effect, ...patch } } : null));
   const shadow = el.shadow;
+  const intensity = ['hollow','outline','splice'].includes(fx?.kind ?? '') ? 'Độ dày' : fx?.kind==='highlight' ? 'Bo góc' : 'Cường độ';
+  const tint = (value:string) => /^#[a-f0-9]{6}$/i.test(value) ? value : '#182745';
+  function step(run:()=>void){
+    editor.doc.undo.stopCapturing()
+    run()
+    editor.doc.undo.stopCapturing()
+  }
 
   return (
     <>
       {text && fx ? (
         <>
-          <Section title="Text effects">
+          <Section title="Kiểu chữ">
             <div className="effect-grid">
               {TEXT_FX.map((f) => (
                 <button
-                  key={f.kind}
+                  key={f.kind} aria-label={f.label} aria-pressed={fx.kind===f.kind}
                   className={`effect-tile ${fx.kind === f.kind ? 'is-on' : ''}`}
-                  onClick={() => setFx({ kind: f.kind, color: f.kind === fx.kind ? fx.color : DEFAULT_COLOR[f.kind] ?? fx.color })}
+                  onClick={() => step(()=>setFx({ kind: f.kind, color: f.kind === fx.kind ? fx.color : DEFAULT_COLOR[f.kind] ?? fx.color }))}
                 >
                   <span className="face">
-                    <span style={{ fontFamily: `"${text.fontFamily}"`, ...f.style }}>Ag</span>
+                    <span style={{ fontFamily: `"${text.fontFamily}"`, ...f.style }}>Aa</span>
                   </span>
                   {f.label}
                 </button>
@@ -62,67 +69,64 @@ export default function EffectsPanel() {
             <div style={{ marginTop: 14 }}>
               {['shadow', 'splice', 'outline', 'echo', 'neon', 'highlight'].includes(fx.kind) ? (
                 <div className="row-between" style={{ marginBottom: 10 }}>
-                  <span className="label">Colour</span>
-                  <Swatch fill={fx.color} title="Effect colour" onClick={() => editor.openPanel('color', 'effect')} />
+                  <span className="label">Màu hiệu ứng</span>
+                  <input type="color" aria-label="Màu hiệu ứng" value={tint(fx.color)} onChange={e=>setFx({color:e.target.value})}/>
                 </div>
               ) : null}
               {fx.kind !== 'glitch' ? (
                 <>
-                  <span className="label">{fx.kind === 'hollow' || fx.kind === 'outline' || fx.kind === 'splice' ? 'Thickness' : fx.kind === 'highlight' ? 'Roundness' : 'Intensity'}</span>
-                  <Slider value={fx.amount} min={0} max={100} onChange={(amount) => setFx({ amount })} />
+                  <span className="label">{intensity}</span>
+                  <Slider label={intensity} value={fx.amount} min={0} max={100} onChange={(amount) => setFx({ amount })} />
                 </>
               ) : null}
               {['shadow', 'splice', 'echo', 'glitch'].includes(fx.kind) ? (
                 <>
-                  <span className="label">Offset</span>
-                  <Slider value={fx.offset} min={0} max={100} onChange={(offset) => setFx({ offset })} />
+                  <span className="label">Khoảng lệch</span>
+                  <Slider label="Khoảng lệch" value={fx.offset} min={0} max={100} onChange={(offset) => setFx({ offset })} />
                 </>
               ) : null}
               {['shadow', 'splice', 'echo'].includes(fx.kind) ? (
                 <>
-                  <span className="label">Direction</span>
-                  <Slider value={fx.direction} min={-180} max={180} unit="°" onChange={(direction) => setFx({ direction })} />
+                  <span className="label">Góc chiếu</span>
+                  <Slider label="Góc chiếu" value={fx.direction} min={-180} max={180} unit="°" onChange={(direction) => setFx({ direction })} />
                 </>
               ) : null}
             </div>
           ) : null}
-          <Section title="Shape">
-            <span className="label">Curve</span>
-            <Slider value={text.curve} min={-100} max={100} onChange={(curve) => editor.updateSelected((e) => (e.type === 'text' ? { curve } : null))} />
-          </Section>
         </>
       ) : null}
       <Section
-        title="Drop shadow"
+        title="Bóng đổ"
         action={
           shadow ? (
-            <button onClick={() => editor.updateSelected({ shadow: null })}>Remove</button>
+            <button onClick={() => editor.updateSelected({ shadow: null })}>Bỏ bóng</button>
           ) : (
-            <button onClick={() => editor.updateSelected({ shadow: { x: 0, y: 16, blur: 40, color: 'rgba(11,11,13,0.28)' } })}>Add</button>
+            <button onClick={() => editor.updateSelected({ shadow: { x: 0, y: 16, blur: 40, color: 'rgba(11,11,13,0.28)' } })}>Thêm bóng</button>
           )
         }
       >
         {shadow ? (
           <>
             <div className="row-between" style={{ marginBottom: 10 }}>
-              <span className="label">Colour</span>
-              <Swatch fill={shadow.color} title="Shadow colour" onClick={() => editor.openPanel('color', 'shadow')} />
+              <span className="label">Màu bóng</span>
+              <input type="color" aria-label="Màu bóng" value={tint(shadow.color)}
+                onChange={e=>editor.updateSelected({shadow:{...shadow,color:e.target.value}})}/>
             </div>
-            <span className="label">Blur</span>
-            <Slider value={shadow.blur} min={0} max={200} onChange={(blur) => editor.updateSelected({ shadow: { ...shadow, blur } })} />
-            <span className="label">Horizontal</span>
-            <Slider value={shadow.x} min={-200} max={200} onChange={(x) => editor.updateSelected({ shadow: { ...shadow, x } })} />
-            <span className="label">Vertical</span>
-            <Slider value={shadow.y} min={-200} max={200} onChange={(y) => editor.updateSelected({ shadow: { ...shadow, y } })} />
+            <span className="label">Làm mờ bóng</span>
+            <Slider label="Làm mờ bóng" value={shadow.blur} min={0} max={200} onChange={(blur) => editor.updateSelected({ shadow: { ...shadow, blur } })} />
+            <span className="label">Dịch ngang</span>
+            <Slider label="Dịch ngang" value={shadow.x} min={-200} max={200} onChange={(x) => editor.updateSelected({ shadow: { ...shadow, x } })} />
+            <span className="label">Dịch dọc</span>
+            <Slider label="Dịch dọc" value={shadow.y} min={-200} max={200} onChange={(y) => editor.updateSelected({ shadow: { ...shadow, y } })} />
           </>
         ) : (
           <p className="hint" style={{ margin: 0 }}>
-            A soft shadow lifts the element off the page.
+            Tạo chiều sâu cho hình ảnh, chữ và hình khối.
           </p>
         )}
       </Section>
-      <Section title="Layer blur">
-        <Slider value={el.blur ?? 0} min={0} max={80} onChange={(blur) => editor.updateSelected({ blur: blur || undefined })} />
+      <Section title="Độ mờ lớp">
+        <Slider label="Độ mờ lớp" value={el.blur ?? 0} min={0} max={80} onChange={(blur) => editor.updateSelected({ blur: blur || undefined })} />
       </Section>
     </>
   );

@@ -8446,5 +8446,238 @@
     ],
     "original": "Elegant Monogram Logo",
     "pack": "bdb138a488ae94a029073d41b363c0908f05a62bd13230e77dfc72ef55026e38"
+  },
+  {
+    "key": "vn:ai-sales",
+    "name": "Lớp AI cho đội bán hàng",
+    "group": "Đào tạo",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 16,
+    "slug": "ai-sales",
+    "fields": [
+      "organisation",
+      "date"
+    ],
+    "industries": [
+      "education"
+    ],
+    "original": "TAKI Việt Nam Lớp AI cho đội bán hàng",
+    "pack": "265b20337cca13b8479068139445cb56779a658e677f8655e73194241393e9ff"
+  },
+  {
+    "key": "vn:cafe-sang",
+    "name": "Ưu đãi cà phê buổi sáng",
+    "group": "Ẩm thực",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 17,
+    "slug": "cafe-sang",
+    "fields": [
+      "company",
+      "phone"
+    ],
+    "industries": [
+      "food"
+    ],
+    "original": "TAKI Việt Nam Ưu đãi cà phê buổi sáng",
+    "pack": "a73abc5d0b7e0a29ca971d705a67e7d8390bf880f3d86d7ab3457011d6f72c8b"
+  },
+  {
+    "key": "vn:summer-sale",
+    "name": "Khuyến mại giữa mùa",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 10,
+    "slug": "summer-sale",
+    "fields": [
+      "company",
+      "website"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Khuyến mại giữa mùa",
+    "pack": "12c6078d97e5605d460a4c6d803e2c9576a50bb424b2ac7526b4076d3af9c33d"
+  },
+  {
+    "key": "vn:tech-meetup",
+    "name": "Gặp gỡ cộng đồng công nghệ",
+    "group": "Hội thảo",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 18,
+    "slug": "tech-meetup",
+    "fields": [
+      "venue",
+      "date"
+    ],
+    "industries": [
+      "tech"
+    ],
+    "original": "TAKI Việt Nam Gặp gỡ cộng đồng công nghệ",
+    "pack": "8b59e9c8f159e91cc1123b0d4073f3954565c3c2d85f528ce244bbef2bf16391"
+  },
+  {
+    "key": "vn:nhac-hien",
+    "name": "Đêm nhạc ngoài hiên",
+    "group": "Sự kiện",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 15,
+    "slug": "nhac-hien",
+    "fields": [
+      "venue",
+      "date",
+      "phone"
+    ],
+    "industries": [
+      "events"
+    ],
+    "original": "TAKI Việt Nam Đêm nhạc ngoài hiên",
+    "pack": "edcdb8c02a6f6dcb621969179e6953db04d155aa56f2d4961e3d2a3c542d8b7a"
+  },
+  {
+    "key": "vn:running",
+    "name": "Hẹn chạy cuối tuần",
+    "group": "Thể thao",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 12,
+    "slug": "running",
+    "fields": [
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "wellness"
+    ],
+    "original": "TAKI Việt Nam Hẹn chạy cuối tuần",
+    "pack": "ae7304aa2bbdbbf3c828410b25e209070ea57b8b107e979303db058ae9465b1a"
+  },
+  {
+    "key": "vn:bien",
+    "name": "Kỳ nghỉ bên biển",
+    "group": "Du lịch",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 19,
+    "slug": "bien",
+    "fields": [
+      "company",
+      "date",
+      "phone"
+    ],
+    "industries": [
+      "travel"
+    ],
+    "original": "TAKI Việt Nam Kỳ nghỉ bên biển",
+    "pack": "667c74f9bf16a6dbca5aa7767ed362c2b21300cf0fe4da5592656ff89a83acc8"
+  },
+  {
+    "key": "vn:studio",
+    "name": "Tuyển chuyên viên thiết kế",
+    "group": "Tuyển dụng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 9,
+    "slug": "studio",
+    "fields": [
+      "company",
+      "venue",
+      "email"
+    ],
+    "industries": [
+      "creative"
+    ],
+    "original": "TAKI Việt Nam Tuyển chuyên viên thiết kế",
+    "pack": "e305696515c2d71a5fb73ed1573ac8657603425766a66de826a3aec1f82694f1"
+  },
+  {
+    "key": "vn:ke-hoach",
+    "name": "Lập kế hoạch kinh doanh",
+    "group": "Hội thảo",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 15,
+    "slug": "ke-hoach",
+    "fields": [
+      "organisation",
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "business"
+    ],
+    "original": "TAKI Việt Nam Lập kế hoạch kinh doanh",
+    "pack": "de76ac272b51a7b1a3e926cc1da8fa1db159b22e3ea3f4e06b3b3194fd7f7fd3"
+  },
+  {
+    "key": "vn:hoa",
+    "name": "Phiếu quà tặng chăm sóc sắc đẹp",
+    "group": "Phiếu quà tặng",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 14,
+    "slug": "hoa",
+    "fields": [
+      "company",
+      "date"
+    ],
+    "industries": [
+      "beauty"
+    ],
+    "original": "TAKI Việt Nam Phiếu quà tặng chăm sóc sắc đẹp",
+    "pack": "ea33fcad2654c909e1983511a8ca5abf638db2a4c3ace3df896a86c5dcb712cf"
+  },
+  {
+    "key": "vn:nha",
+    "name": "Thư mời xem căn hộ mẫu",
+    "group": "Bất động sản",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 20,
+    "slug": "nha",
+    "fields": [
+      "venue",
+      "date",
+      "phone"
+    ],
+    "industries": [
+      "property"
+    ],
+    "original": "TAKI Việt Nam Thư mời xem căn hộ mẫu",
+    "pack": "1d7f00f82476e78daf3f8fc5618201cbc4bc5e1f2c0c9d197333b529a8598048"
+  },
+  {
+    "key": "vn:doi-sach",
+    "name": "Ngày hội đổi sách",
+    "group": "Sự kiện",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 21,
+    "slug": "doi-sach",
+    "fields": [
+      "date",
+      "venue"
+    ],
+    "industries": [
+      "community"
+    ],
+    "original": "TAKI Việt Nam Ngày hội đổi sách",
+    "pack": "4c22b412cf8af7ac5f802fa585c1a4c0feb2b3c9b40cb4055111da3da22b94c2"
   }
 ]

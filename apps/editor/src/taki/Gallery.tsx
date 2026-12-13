@@ -19,6 +19,7 @@ const nav = [['home','home','Trang chủ'],['templates','nav-templates','Kho m�
 
 const featuredIds = ['ot:magazine-gloss-portrait','ot:food-menu-noodle-bar','ot:sports-run-club-poster','cv:certificate-completion-dark','ot:riso-cutflower-show']
 const featured = featuredIds.map(key=>catalog.find(c=>c.key===key)!)
+const quickGroups=['Bìa tạp chí','Chứng nhận','Trình chiếu']
 const topics=['Chứng nhận','Thực đơn','Danh thiếp','Trình chiếu']
 function go(hash:string, replace=false){
   if(location.hash===hash)return
@@ -116,12 +117,21 @@ export function Gallery({hash}:{hash:string}){
         <span><Icon name={p.icon} size={22}/></span>{p.label}</button>)}<button onClick={()=>showPanel('custom')}><span><Icon name="resize" size={21}/></span>Tùy chỉnh</button></div>
       {projects.length>0&&<section className="home-section"><header><h2>Thiết kế gần đây</h2><a href="#/projects">Xem dự án →</a></header>
         <div className="tk-grid">{projects.slice(0,5).map(p=><ProjectCard key={p.id} entry={p}/>)}</div></section>}
+      <section className="home-section vn-collection"><header><h2>Thiết kế cho doanh nghiệp Việt</h2>
+        <a href="#/templates?source=vn">Xem 12 mẫu Việt →</a></header>
+        {cardGrid(catalog.filter(c=>c.key.startsWith('vn:')).slice(0,5))}</section>
       <section className="home-section"><header><h2>Mẫu nổi bật</h2><a href="#/templates">Xem toàn bộ {catalog.length} mẫu →</a></header>{cardGrid(featured)}</section>
     </>:<><div className="tk-heading"><h1>{nav.find(([id])=>id===section)?.[2]}</h1>{section!=='brand'&&section!=='settings'&&<small aria-live="polite">{isProjects?visibleProjects.length+' dự án':matches.length+' mẫu'}</small>}</div>
       {section==='brand'?<BrandsPanel/>:section==='settings'?<Settings/>:isProjects?<Projects key={section} query={q} trash={section==='trash'}/>:<>
-        <div className="browse-controls"><div className="group-scroll tk-chips"><button aria-pressed={!group&&!filters.content.includes('fields')} onClick={()=>update({group:'',filters:{...filters,content:[]}})}>Tất cả</button>
+        <div className="browse-controls"><div className="group-scroll tk-chips"><button aria-pressed={!group&&!facetCount} onClick={()=>update({group:'',filters:emptyFilters()})}>Tất cả</button>
         <button aria-pressed={filters.content.includes('fields')} onClick={()=>update({group:'',filters:{...filters,content:filters.content.includes('fields')?[]:['fields']}})}>Điền nhanh</button>
-        {groups.map(g=><button key={g} aria-pressed={group===g} onClick={()=>update({group:group===g?'':g})}>{g}</button>)}</div>
+        <button aria-pressed={filters.source.includes('vn')} onClick={()=>update({group:'',filters:{...filters,source:filters.source.includes('vn')?[]:['vn']}})}>Mẫu Việt</button>
+        {quickGroups.map(g=><button key={g} aria-pressed={group===g} onClick={()=>update({group:group===g?'':g})}>{g}</button>)}
+        <select className="all-topics" aria-label="Chủ đề khác" value={quickGroups.includes(group)?'':group}
+          onChange={e=>update({group:e.target.value})}>
+          <option value="">Chủ đề khác</option>
+          {groups.filter(g=>!quickGroups.includes(g)).map(g=><option key={g}>{g}</option>)}
+        </select></div>
         <select className="tk-industry" aria-label="Ngành nghề" value={filters.industry.length>1?'selected':filters.industry[0]??''}
           onChange={e=>update({filters:{...filters,industry:e.target.value?[e.target.value]:[]}})}>
           <option value="">Tất cả ngành nghề</option>

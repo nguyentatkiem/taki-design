@@ -8,12 +8,16 @@ import {PageStrip} from '../chrome/PageStrip'
 import LayersPanel from '../panels/LayersPanel'
 import DrawPanel from '../panels/DrawPanel'
 import PositionPanel from '../panels/PositionPanel'
+import {FramePanel} from './FramePanel'
+import EffectsPanel from '../panels/EffectsPanel'
+import ResizePanel from '../panels/ResizePanel'
 import {BrandsPanel} from './Brands'
 import {PhotoAdjust, PhotoPanel, Shapes, TextPanel} from './StudioPanels'
 
 const tools: [PanelId,string,string][] = [
   ['layers','nav-layers','Các lớp'],['text','nav-text','Văn bản'],['photos','nav-photos','Hình ảnh'],
-  ['elements','nav-elements','Hình khối'],['position','position','Vị trí'],['draw','nav-draw','Bút vẽ'],
+  ['frames','grid','Khung ảnh'],['elements','nav-elements','Hình khối'],['effects','effects','Hiệu ứng'],
+  ['resize','resize','Đổi cỡ'],['position','position','Vị trí'],['draw','nav-draw','Bút vẽ'],
   ['background','background','Nền trang'],['brand','nav-brand','Thương hiệu'],
 ]
 
@@ -61,6 +65,9 @@ export function PilotTools(){
         {panel==='adjust' && (current?.type==='image' && current.assetId && !current.locked
           ? <PhotoAdjust key={current.id} el={current}/> : <PhotoPanel {...props}/>)}
         {panel==='elements' && <Shapes {...props}/>}
+        {panel==='frames' && <FramePanel el={current?.type==='image'?current:undefined}/>}
+        {panel==='effects' && <EffectsPanel/>}
+        {panel==='resize' && <ResizePanel/>}
         {panel==='position' && <PositionPanel/>}
         {panel==='draw' && <DrawPanel/>}
         {panel==='background' && <Background/>}
@@ -89,6 +96,7 @@ export function ContextTools() {
     {crop && elements[crop]?.type==='image' && !elements[crop].locked ? <CropControls id={crop}/> :
     !els.length ? <>
       <strong>Trang thiết kế</strong>
+      <button onClick={()=>open('resize')}><Icon name="resize" size={15}/>Đổi kích thước</button>
       <button onClick={()=>open('background')}><Icon name="background" size={15}/>Đổi nền</button>
       <button onClick={()=>editor.ui.set({presenting:true,presentStart:0})}>Trình chiếu</button>
       <span className="studio-tip">Giữ Shift để chọn nhiều lớp</span>
@@ -98,6 +106,8 @@ export function ContextTools() {
         {single && panel==='adjust' && edit==='adjust' && <button className="studio-main" onClick={()=>open('photos')}>Đổi ảnh</button>}
         {single && panel!==edit && edit!=='position' && <button className="studio-main" onClick={()=>open(edit)}>
           {edit==='adjust'?'Chỉnh ảnh':'Chỉnh sửa'}</button>}
+        {single?.type==='text' && panel!=='effects' && <button onClick={()=>open('effects')}><Icon name="effects" size={15}/>Hiệu ứng chữ</button>}
+        {single?.type==='image' && <button onClick={()=>open('frames')}><Icon name="grid" size={15}/>Khung</button>}
         {edit==='adjust' && single && <button onClick={()=>editor.ui.set({cropId:single.id})}>
           <Icon name="crop" size={15}/>Cắt ảnh</button>}
         {!single && <button onClick={()=>grouped?editor.ungroup():editor.group()}>

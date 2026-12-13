@@ -79,7 +79,7 @@ function LoadedDetail({card,onClose,onRelated,onCreate,pack}: DetailProps & {pac
         <button aria-label="Trang sau" disabled={page===card.pages-1} onClick={()=>change({page:page+1})}>→</button>
       </div>}</div>
       <form onSubmit={e=>{e.preventDefault();void create()}}>
-        <div className="detail-specs"><span>{card.group}</span><p>{card.w} × {card.h} px · {card.pages} trang · {isCanvix(card)?'Canvix':'OpenTempl'}</p></div>
+        <div className="detail-specs"><span>{card.group}</span><p>{card.w} × {card.h} px · {card.pages} trang · {isCanvix(card)?'Canvix':card.key.startsWith('vn:')?'TAKI Việt Nam':'OpenTempl'}</p></div>
         {translated && <label className="tk-language">Nội dung mẫu
           <select value={original?'source':'vi'} onChange={e=>change({original:e.target.value==='source'})}>
             <option value="vi">Bản Việt hóa</option><option value="source">Bản gốc</option>

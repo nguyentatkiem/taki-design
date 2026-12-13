@@ -7,7 +7,7 @@ import { serial } from './data'
 export type BatchFormat = 'zip' | 'pdf'
 export function fileStem(snapshot: DesignSnapshot) {
   const { takiTemplate, takiBatch } = snapshot.meta
-  const slug = typeof takiTemplate === 'string' && /^(ot|cv):[a-z0-9_-]+$/i.test(takiTemplate)
+  const slug = typeof takiTemplate === 'string' && /^(ot|cv|vn):[a-z0-9_-]+$/i.test(takiTemplate)
     ? takiTemplate.replace(':', '-') : 'taki-design'
   const perRow = takiBatch?.pagesPerRow ?? 1
   const start = takiBatch?.start ?? 1
