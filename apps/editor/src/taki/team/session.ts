@@ -29,7 +29,6 @@ export async function openTeam(id:string,notify:(state:{room:Room;status:string;
     seen=Number(response.headers.get('X-Revision'))
   }
   try{await pull()}catch(e){doc.destroy();throw e}
-  const writable=workspace.me.role!=='viewer'
   let timer:ReturnType<typeof setTimeout>,job:Promise<void>|undefined
   function cycle(){
     if(job)return job
@@ -44,7 +43,7 @@ export async function openTeam(id:string,notify:(state:{room:Room;status:string;
         }
         const ws=await teamJson<Workspace>()
         const latest=ws.rooms.find(r=>r.id===id)
-        if(!latest)throw Error('Không tìm thấy thiết kế nhóm.')
+        if(!latest)throw Object.assign(Error('Quyền truy cập thiết kế đã bị thu hồi.'),{status:403})
         // Read the archive before exposing the review buttons for this revision.
         if(latest.rev!==seen)await pull()
         room={...latest,rev:seen,submitted:latest.submitted===seen?seen:0}
@@ -55,7 +54,7 @@ export async function openTeam(id:string,notify:(state:{room:Room;status:string;
   }
   const tick=()=>{if(!revoked)void cycle().catch(()=>{})}
   const change=(_update:Uint8Array,origin:unknown)=>{
-    if(origin===remote||!writable)return
+    if(origin===remote||room.access==='viewer'||revoked)return
     dirty++;status('Đang chờ đồng bộ…');clearTimeout(timer);timer=setTimeout(tick,250)
   }
   doc.ydoc.on('update',change)
@@ -64,7 +63,7 @@ export async function openTeam(id:string,notify:(state:{room:Room;status:string;
   const unwatch=watchDocument({doc,flush},()=>dirty!==saved)
   const interval=setInterval(tick,1100)
   status('Đã đồng bộ · v'+seen)
-  return {doc,me:workspace.me,flush,cycle,hasUnsaved:()=>dirty!==saved,discardOnExit(){unwatch()},close(){
+  return {doc,me:workspace.me,flush,cycle,currentRoom:()=>room,hasUnsaved:()=>dirty!==saved,discardOnExit(){unwatch()},close(){
     closed=true;clearTimeout(timer);clearInterval(interval);unwatch();stopOwner();doc.ydoc.off('update',change);doc.destroy()
   }}
 }

@@ -1,5 +1,9 @@
 # Lộ trình tích hợp TAKI DESIGN
 
+## Mốc 2.5 · Quản trị nhóm và thương hiệu
+
+Chủ nhóm có thể giới hạn người xem và người sửa ngay khi tạo thiết kế hoặc thay đổi sau đó. Tài khoản định danh, kiểm tra màu/phông theo bộ nhận diện và lịch sử duyệt hoạt động trên máy chủ nhóm. Dự án cũ giữ nguyên quyền ban đầu. Các bài kiểm tra cho luồng này nằm trong `qa/team-server.mjs` và `qa/team-hycanvas-browser.py`.
+
 ## Mốc 2.4 · Chèn và điền mẫu từ kho thống nhất
 
 Kho chính, trình sửa và MCP dùng chung 957 mã mẫu. Cả 140 mẫu HyCanvas có thể xem từng trang, điền trường và chèn vào thiết kế hiện có. Luồng MCP tìm mẫu, đọc khóa trường và tạo bản sao với nội dung mới được kiểm tra trên cùng bộ slide dùng cho kiểm thử chèn trang.

@@ -1,6 +1,17 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.4
+# TAKI DESIGN · Phiên bản nội bộ 2.5
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 957 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Quản trị nhóm và thương hiệu trong bản 2.5
+
+Mở **Làm việc nhóm** tại máy chủ nhóm. Để cập nhật từ bản 2.4, dừng tiến trình nhóm, chạy `git pull --ff-only`, `npm run build` rồi `npm run team` với cùng thư mục dữ liệu. Các thiết kế cũ giữ quyền cả nhóm và các bản đã duyệt.
+
+1. **Tài khoản.** Mở liên kết mời, chọn **Đăng nhập bằng mật khẩu** và kích hoạt tài khoản. Thành viên có thể đăng nhập lại từ trang nhóm trên máy khác. Sau kích hoạt, liên kết mời của thành viên hết hiệu lực. Chủ nhóm có thể đặt tên người duyệt, đồng thời giữ khóa chủ nhóm để khôi phục truy cập. Phiên đăng nhập tồn tại tối đa 7 ngày. Đăng xuất kết thúc phiên hiện tại. Thu hồi một thành viên sẽ kết thúc tất cả phiên của họ.
+2. **Quyền dự án.** Chọn **Quyền ban đầu** trước khi tạo hoặc đưa một tệp vào nhóm. Ở chế độ riêng, người tạo và chủ nhóm mở được thiết kế ngay từ đầu. Trong **Kho thiết kế chung → Quyền và duyệt thiết kế**, chủ nhóm cấp quyền xem hoặc sửa cho từng người. Quyền của dự án áp dụng cho cả bản nháp, bản đã duyệt và lịch sử. Thành viên có vai trò người xem trong nhóm chỉ có thể được cấp quyền xem.
+3. **Nhận diện.** Chủ nhóm chọn bộ nhận diện đã lưu trên máy hoặc nhập danh sách màu HEX và tên phông. Các điều kiện được lưu cùng dự án trên máy chủ. Chọn **Kiểm tra nhận diện** trong trình sửa để thấy trang, lớp và giá trị cần sửa. Máy chủ kiểm tra chính phiên bản gửi duyệt. Thay đổi điều kiện sẽ hủy lượt gửi duyệt đang chờ. Mẫu đã duyệt trước đó vẫn dùng được cho đến lần duyệt mới.
+4. **Lịch sử.** Mỗi lần gửi duyệt, trả về, phê duyệt, đổi quyền hoặc đổi nhận diện đều ghi tên, thời điểm, phiên bản thiết kế và phiên bản bộ nhận diện. Lịch sử bắt đầu khi nâng cấp lên 2.5.
+
+Phạm vi kiểm tra gồm các thuộc tính màu và phông của trang và lớp đang hiển thị, như nền, chữ, dải màu, hình, đường viền, bảng và biểu đồ. Màu trong điểm ảnh của ảnh, video và mã SVG gốc nằm ngoài phạm vi kiểm tra. Hai danh sách trống cho phép duyệt tự do.
 
 ## Kho mẫu thống nhất trong bản 2.4
 

@@ -104,3 +104,13 @@
 .team-row{border-bottom:1px solid #e3e8f0;padding:14px 0}.team-row>div:first-child{margin-right:auto}.team-row small{display:block;color:#526179;margin-top:4px}
 .team-head{padding:6px 14px}.team-head span[role=status]{margin-right:auto}.team-preview{height:min(52vh,480px);margin:16px 0;background:#eef1f6;text-align:center}.team-preview img{max-width:100%;height:100%;object-fit:contain}
 .team-read-head+.tk-hub{height:calc(100dvh - 60px)}.tk-hub .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.team-governance{display:grid;gap:12px;color:#17233d}
+.team-governance h3,.team-governance p,.team-governance ol,.team-governance ul{margin:0}
+.team-review-heading,.team-governance label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.team-governance fieldset{border:1px solid #ccd6e5;border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}
+.team-governance legend{font-weight:650;padding:0 6px}
+.team-governance input,.team-governance select{max-width:100%;width:min(100%,320px)}
+.team-governance li{margin-block:6px;overflow-wrap:anywhere}
+.team-governance fieldset>button{justify-self:start}
+.team-account{padding-block:14px}

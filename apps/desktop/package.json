@@ -2,7 +2,7 @@
   "name": "@opentempl/desktop",
   "productName": "TAKI DESIGN",
   "private": true,
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Ứng dụng thiết kế trên thiết bị",
   "main": "main.cjs",
   "author": "TAKI",
