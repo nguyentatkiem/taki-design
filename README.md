@@ -1,6 +1,14 @@
-# TAKI DESIGN · Phiên bản nội bộ 1.0
+# TAKI DESIGN · Phiên bản nội bộ 1.1
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Bộ chiến dịch, giao mẫu cho nhân viên và bảng dữ liệu trong phiên bản 1.1
+
+- Tại Trang chủ, chọn **Bộ chiến dịch**. Điền thông tin khai giảng, chọn màu và thêm logo nếu cần. Ứng dụng tạo một poster, một story, một bìa sự kiện, ba slide cùng bộ và một chứng nhận. Mở từng thiết kế để sửa hoặc lưu cả năm tệp dự án và bảy ảnh PNG trong một ZIP.
+- Trong bản thiết kế gốc, chọn **Lưu dự án → Phát mẫu cho nhân viên**. Đặt tên trường cho từng lớp chữ hoặc ảnh được phép thay. Gửi tệp .takidesign vừa tải cho nhân viên rồi mở qua **Mở tệp dự án** trong TAKI DESIGN 1.1. Màn hình điền chỉ cung cấp các trường đã chọn, xem trước từng trang, xuất PNG/PDF và tải bản đã điền. Số phiên bản tăng theo dự án gốc trên thiết bị phát. Đây là giới hạn của giao diện ngoại tuyến. Bản sao đã gửi và phần mềm bên ngoài không chịu kiểm soát truy cập từ xa.
+- Mở **Bảng và biểu đồ**, dán một vùng ô từ Excel với nhãn ở cột đầu, sau đó chọn **Tạo biểu đồ từ bảng**. Sửa bảng sẽ cập nhật biểu đồ liên kết. Trong **Lịch sử phiên bản**, đặt tên mốc và khôi phục. Tình trạng trước khi khôi phục được lưu thành một mốc riêng.
+- Thống kê và phạm vi nguồn của 140 ảnh đi kèm có tại [thông báo nguồn ảnh](apps/editor/pilot-public/notices/OpenTempl-assets.txt). Gói mẫu khai giảng mặc định dùng hình học và phông chữ trên thiết bị.
+- Chạy bài nghiệm thu bằng Playwright với lệnh `python3 qa/kit-browser.py` sau khi dựng ứng dụng web. Có thể đặt biến môi trường PLAYWRIGHT_CHROMIUM_EXECUTABLE để chọn Chromium.
 
 ## Nhập tài liệu và làm mẫu riêng trong phiên bản 1.0
 
@@ -56,7 +64,7 @@ Chạy `python3 qa/studio-browser.py` sau khi dựng ứng dụng để thử c�
 - Có 383 mẫu OpenTempl, 122 mẫu Canvix và 244 kiểu phối Aurora hoặc Ink. Mỗi mẫu được xác định bằng nguồn và mã. Chọn một trong 12 nhóm ngành trong Kho mẫu hoặc kết hợp nhiều ngành ở Bộ lọc. Với mẫu đã dịch, mục **Nội dung mẫu** cho phép chuyển lại chữ gốc. Nội dung minh họa có sử dụng bản dịch máy. Các tên riêng, thuật ngữ, chữ trên ảnh và vị trí ngắt dòng cần kiểm tra khi dùng chính thức.
 - Các lệnh dev, build và test của trình biên tập tự giải nén tài nguyên từ `resources`. Mỗi ZIP chứa ảnh hoặc phông chữ, kèm mã SHA-256 ở `resources/index.json`. Mã nguồn TypeScript, dữ liệu, giấy phép và bài kiểm thử ở dạng tệp trực tiếp trong repo. `scripts/build-catalog.mjs` lấy dữ liệu từ các nguồn đã khóa, đối chiếu số trang, số lớp và 140 mã ảnh, rồi tạo gói riêng theo mã băm cho từng mẫu. Khi mở một mẫu, ứng dụng kiểm tra lại nội dung gói trước khi cho chỉnh sửa.
 - Chạy `npm run typecheck` và `npm test`. Để dựng lại toàn bộ ảnh đại diện, chạy `python3 qa/render-library.py` sau khi cài Playwright và Chromium như mục kiểm thử bên dưới. Kết quả mặc định ở `qa-output/library`. Bài thử tạo dự án, ghi tệp, đọc lại và kết xuất 1.179 trang bằng bộ dựng ảnh của ứng dụng. Chạy `python3 qa/catalog-browser.py` trên bản đã dựng để kiểm tra bộ lọc, chuyển ngôn ngữ, tạo dự án và mở kho ngoại tuyến.
-- Tệp gốc của hai dự án được ghi nhận trong `TAKI-sources.lock.json`. Gói này phục vụ thử nghiệm nội bộ. Việc rà quyền phân phối từng ảnh vẫn đang chờ hoàn tất.
+- Tệp gốc của hai dự án được ghi nhận trong `TAKI-sources.lock.json`. Gói này phục vụ thử nghiệm nội bộ. Kết quả đối chiếu phiên bản 1.1 có trong thông báo nguồn ảnh.
 
 ## Tạo hàng loạt 0.4
 

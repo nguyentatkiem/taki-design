@@ -1,0 +1,12 @@
+Nguồn của 140 tệp raster đi cùng kho mẫu TAKI DESIGN 1.1
+
+OpenTempl, phiên bản 015064f1005e63563f73ebe0dfbeb84d90439bcc
+https://github.com/noah-thing/opentempl/blob/015064f1005e63563f73ebe0dfbeb84d90439bcc/README.md#license
+
+Đã so sánh từng tệp với cây Git tại phiên bản trên. Cả 140 tệp có cùng SHA-256 với bản được đóng gói. assets.manifest.json ghi đường dẫn gốc, mã băm và các mẫu sử dụng từng tệp.
+
+Tác giả nêu trong mục License của README rằng ảnh chụp, vật thể và texture ở apps/editor/public/library được làm cho OpenTempl và được phép dùng cho mọi mục đích. Hai thư mục photos và tex tương ứng trực tiếp với 32 ảnh và 13 texture. Bản kê dùng trạng thái upstream-statement cho 45 tệp này.
+
+70 tệp art, 19 tệp stickers và 6 tệp backgrounds cũng khớp bản gốc. README mô tả theo loại tài nguyên, chưa ánh xạ rõ ba thư mục này. Bản kê dùng trạng thái review-category cho 95 tệp để người phát hành xác minh phạm vi hoặc thay bằng tài nguyên tự tạo.
+
+Phạm vi bản kê là 140 tệp raster. Icon, phông chữ, mô hình và ảnh người dùng tự nhập có nguồn và điều kiện riêng. Ghi công đi kèm nằm ở credits.html và notices. Bộ chiến dịch khai giảng mặc định của v1.1 được dựng bằng chữ và hình học, không dùng 140 tệp nói trên.

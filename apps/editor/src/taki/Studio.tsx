@@ -5,6 +5,8 @@ import type {PanelId} from '../editor/state'
 import {Icon} from '../ui/icons'
 import {CropControls} from '../canvas/CropOverlay'
 import {PageStrip} from '../chrome/PageStrip'
+import {DataPanel} from './DataPanel'
+import HistoryPanel from '../panels/HistoryPanel'
 import CheckPanel from '../panels/CheckPanel'
 import LayersPanel from '../panels/LayersPanel'
 import DrawPanel from '../panels/DrawPanel'
@@ -22,7 +24,7 @@ const tools: [PanelId,string,string][] = [
   ['frames','grid','Khung ảnh'],['elements','nav-elements','Hình khối'],['effects','effects','Hiệu ứng'],
   ['graphics','sparkle','Đồ họa'],['animate','animate','Chuyển động'],
   ['resize','resize','Đổi cỡ'],['position','position','Vị trí'],['draw','nav-draw','Bút vẽ'],
-  ['background','background','Nền trang'],['brand','nav-brand','Thương hiệu'],['check','eye','Kiểm tra thiết kế'],
+  ['background','background','Nền trang'],['brand','nav-brand','Thương hiệu'],['check','eye','Kiểm tra thiết kế'],['chart','chart','Bảng và biểu đồ'],['history','history','Lịch sử phiên bản'],
 ]
 
 function Background() {
@@ -62,6 +64,8 @@ export function PilotTools(){
       <div key={panel} className="panel-body tk-panel-body">
         {current?.locked && panel!=='layers' && panel!=='position' &&
           <button className="studio-locked" onClick={()=>editor.toggleLock()}>Lớp đang khóa · Mở khóa</button>}
+        {(panel==='chart'||panel==='table') && <DataPanel/>}
+        {panel==='history' && <HistoryPanel/>}
         {panel==='check' && <CheckPanel/>}
         {panel==='brand' && <BrandsPanel editor={editor}/>}
         {panel==='layers' && <LayersPanel key={page}/>}
@@ -94,7 +98,7 @@ export function ContextTools() {
   const locked = els.some(el=>el.locked)
   const grouped = editor.isGrouped()
   const edit:PanelId = single?.type==='svg' ? 'graphics' : single?.type==='image' ? single.assetId ? 'adjust':'photos' :
-    single?.type==='text'?'text':single?.type==='shape'?'elements':'position'
+    single?.type==='text'?'text':single?.type==='shape'?'elements':single?.type==='chart'||single?.type==='table'?'chart':'position'
   const open = (panel:PanelId)=>{
     editor.ui.set({panel,tool:'select',editingTextId:null})
     document.querySelector('.tk-panel-body')?.scrollTo({top:0})

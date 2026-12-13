@@ -26,6 +26,16 @@ export async function openProjectFile(file:File, progress?: (done:number,total:n
   Y.applyUpdate(doc.ydoc,parsed.update)
   const {meta,pageOrder,pages,elements}=doc.snapshot
   if(!Number.isFinite(meta.width)||!Number.isFinite(meta.height)||meta.width<=0||meta.height<=0||meta.width>15000||meta.height>15000||!pageOrder.length||pageOrder.length>250||Object.keys(elements).length>100000)throw Error()
+  if(meta.takiStaff){
+    const edition=meta.takiStaff
+    if(!Number.isSafeInteger(edition.revision)||edition.revision<1||typeof edition.sourceId!=='string'||!Array.isArray(edition.fields)||!edition.fields.length)throw Error()
+    const ids=new Set<string>()
+    for(const f of edition.fields){
+      if(!f||!['text','image'].includes(f.kind)||typeof f.label!=='string'||!f.label.trim()||typeof f.id!=='string'||ids.has(f.id)||elements[f.id]?.type!==f.kind)throw Error()
+      if(f.size!==undefined&&(!Number.isFinite(f.size)||f.size<=0))throw Error()
+      ids.add(f.id)
+    }
+  }
   if(new Set(pageOrder).size!==pageOrder.length)throw Error()
   for(const id of pageOrder){
     const page=pages[id]

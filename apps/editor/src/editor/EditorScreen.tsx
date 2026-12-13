@@ -9,6 +9,7 @@ import {Rulers} from '../canvas/Rulers'
 import {ContextMenu} from '../chrome/ContextMenu'
 import {Toast} from '../chrome/Toast'
 import {Present} from '../present/Present'
+import {StaffWorkspace} from '../taki/StaffEdition'
 import {useShortcuts} from './shortcuts'
 import {useUI} from './hooks'
 import {preloadFonts} from '../fonts/fonts'
@@ -36,7 +37,7 @@ export function EditorScreen({id}:{id:string}){
  },[id])
  if(failure)return <div className="tk-loading">{failure}{locked&&<button onClick={async()=>{try{const copy=await duplicateDesign(id);if(copy)location.hash='/d/'+copy}catch{setFailure('Không tạo được bản sao.')}}}>Tạo bản sao từ lần đã lưu</button>}<a href="#/projects">Về dự án</a></div>
  if(!editor)return <Loading label="Đang mở thiết kế…"/>
- return <EditorContext.Provider value={editor}><Layout/></EditorContext.Provider>
+ return <EditorContext.Provider value={editor}>{editor.doc.snapshot.meta.takiStaff?<StaffWorkspace/>:<Layout/>}</EditorContext.Provider>
 }
 function Layout(){
  useShortcuts()

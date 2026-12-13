@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useEditor } from '../editor/Editor';
 import { listVersions, restoreVersion, saveVersion, versionSnapshot, type Version } from '../io/versions';
 import { thumbnail } from '../export/render';
@@ -7,61 +7,60 @@ import { Icon } from '../ui/icons';
 function when(t: number) {
   const d = new Date(t);
   const today = new Date();
-  const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  if (d.toDateString() === today.toDateString()) return `Today ${time}`;
-  return `${d.toLocaleDateString([], { day: 'numeric', month: 'short' })} ${time}`;
+  const time = d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  if (d.toDateString() === today.toDateString()) return `Hôm nay ${time}`;
+  return `${d.toLocaleDateString('vi-VN', { day: 'numeric', month: 'short' })} ${time}`;
 }
 
 export default function HistoryPanel() {
   const editor = useEditor();
   const [list, setList] = useState<Version[] | null>(null);
   const [thumbs, setThumbs] = useState<Record<string, string>>({});
-  const load = () => listVersions(editor.s.meta.id).then(setList);
-  useEffect(() => {
-    load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  useEffect(() => {
-    if (!list) return;
-    let alive = true;
-    (async () => {
-      for (const v of list.slice(0, 12)) {
-        if (thumbs[v.id]) continue;
-        const { snapshot, doc } = versionSnapshot(v);
+  const [label,setLabel]=useState('')
+  const [error,setError]=useState('')
+  const [busy,setBusy]=useState(false)
+  const pending=useRef(false)
+  const load=()=>listVersions(editor.s.meta.id).then(setList)
+  useEffect(()=>{void load().catch(()=>setError('Không đọc được lịch sử.'))},[editor])
+  useEffect(()=>{
+    let live=true
+    const urls:Record<string,string>={}
+    ;(async()=>{
+      for(const v of (list??[]).slice(0,12)){
+        if(!live)break
+        const {snapshot,doc}=versionSnapshot(v)
         try {
-          const blob = await thumbnail(doc, snapshot, snapshot.pageOrder[0], 280);
-          if (alive) setThumbs((t) => ({ ...t, [v.id]: URL.createObjectURL(blob) }));
-        } catch {
-          /* skip */
-        }
-        doc.destroy();
+          const pic=await thumbnail(doc,snapshot,snapshot.pageOrder[0],240)
+          if(live)urls[v.id]=URL.createObjectURL(pic)
+        }catch{/* Preview is optional. */}finally{doc.destroy()}
       }
-    })();
-    return () => {
-      alive = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [list]);
-
+      if(live)setThumbs({...urls})
+    })()
+    return ()=>{live=false;Object.values(urls).forEach(url=>URL.revokeObjectURL(url))}
+  },[list])
+  async function run(fn:()=>Promise<void>){
+    if(pending.current)return
+    pending.current=true;setBusy(true);setError('')
+    try{await fn();await load()}catch(e){setError(e instanceof Error?e.message:'Không thể lưu hoặc khôi phục phiên bản.')}
+    finally{pending.current=false;setBusy(false)}
+  }
   return (
     <>
-      <button
+      <label>Tên mốc<input aria-label="Tên mốc" value={label} maxLength={80} onChange={e=>setLabel(e.target.value)} placeholder="Ví dụ: Trước khi gửi duyệt"/></label>
+      {error&&<p role="alert">{error}</p>}
+      <button disabled={busy}
         className="btn btn-ink btn-block"
-        onClick={async () => {
-          await saveVersion(editor.doc, 'Saved by hand');
-          load();
-          editor.toast('Version saved');
-        }}
+        onClick={()=>void run(async()=>{await saveVersion(editor.doc,label.trim()||'Mốc thủ công');setLabel('');editor.toast('Đã lưu mốc')})}
       >
-        <Icon name="history" /> Save this moment
+        <Icon name="history" /> Lưu mốc hiện tại
       </button>
-      <p className="hint">OpenTempl also keeps a version every ten minutes you spend editing. The newest 40 stay.</p>
+      <p className="hint">Tự lưu mốc mỗi 10 phút có chỉnh sửa. Giữ 40 mốc gần nhất.</p>
       {list === null ? (
-        <div className="hint">Loading</div>
+        <div className="hint">Đang tải…</div>
       ) : !list.length ? (
         <div className="empty">
-          <h4>No versions yet</h4>
-          <span className="hint">Keep working, or save one by hand.</span>
+          <h4>Chưa có mốc nào</h4>
+          <span className="hint">Lưu mốc để có thể quay lại bố cục hiện tại.</span>
         </div>
       ) : (
         list.map((v) => (
@@ -72,19 +71,18 @@ export default function HistoryPanel() {
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 600 }}>{when(v.at)}</div>
               <div className="hint">
-                {v.label} · {v.pages} {v.pages === 1 ? 'page' : 'pages'}
+                {({'Autosave':'Tự động','Before restoring':'Trước khi khôi phục','Saved by hand':'Mốc thủ công'} as Record<string,string>)[v.label]??v.label} · {v.pages} trang
               </div>
             </div>
             <button
               className="btn btn-sm btn-outline"
-              onClick={async () => {
+              disabled={busy} onClick={()=>void run(async()=>{
                 await restoreVersion(editor.doc, v);
                 editor.ui.set({ selection: [], activePageId: editor.s.pageOrder[0] });
-                load();
-                editor.toast('Restored. The version before it was saved too.');
-              }}
+                editor.toast('Đã khôi phục và lưu bản trước đó.');
+              })}
             >
-              Restore
+              Khôi phục
             </button>
           </div>
         ))

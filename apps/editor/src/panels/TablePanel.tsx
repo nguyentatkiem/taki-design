@@ -8,7 +8,7 @@ export default function TablePanel() {
   const editor = useEditor();
   const sel = useUI((s) => s.selection);
   const el = useDoc((s) => s.elements[sel[0]]) as TableElement | undefined;
-  if (!el || el.type !== 'table') return <div className="hint">Select a table to edit it.</div>;
+  if (!el || el.type !== 'table') return <div className="hint">Chọn một bảng để sửa.</div>;
   const set = (p: Partial<TableElement>) => editor.update(el.id, p);
   const resize = (rows: number, cols: number) => {
     const cells = Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => el.cells[r]?.[c] ?? ''));
@@ -36,7 +36,7 @@ export default function TablePanel() {
       }}
     >
       <p className="hint" style={{ margin: '0 0 10px' }}>
-        Edit cells here, or paste a range from a spreadsheet.
+        Sửa từng ô hoặc dán vùng ô từ Excel.
       </p>
       <div className="table-grid">
         <table style={{ borderCollapse: 'collapse', tableLayout: 'fixed', width: '100%', minWidth: el.cols * 56 }}>
@@ -61,30 +61,30 @@ export default function TablePanel() {
       </div>
       <div style={{ marginTop: 10, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
         <button className="btn btn-sm btn-outline" onClick={() => resize(el.rows + 1, el.cols)}>
-          <Icon name="plus" size={12} /> Row
+          <Icon name="plus" size={12} /> Dòng
         </button>
         <button className="btn btn-sm btn-outline" disabled={el.rows < 2} onClick={() => resize(el.rows - 1, el.cols)}>
-          <Icon name="minus" size={12} /> Row
+          <Icon name="minus" size={12} /> Dòng
         </button>
         <button className="btn btn-sm btn-outline" onClick={() => resize(el.rows, el.cols + 1)}>
-          <Icon name="plus" size={12} /> Column
+          <Icon name="plus" size={12} /> Cột
         </button>
         <button className="btn btn-sm btn-outline" disabled={el.cols < 2} onClick={() => resize(el.rows, el.cols - 1)}>
-          <Icon name="minus" size={12} /> Column
+          <Icon name="minus" size={12} /> Cột
         </button>
       </div>
-      <Section title="Style">
-        <span className="label">Text size</span>
+      <Section title="Kiểu hiển thị">
+        <span className="label">Cỡ chữ</span>
         <Slider value={el.fontSize} min={8} max={64} onChange={(fontSize) => set({ fontSize })} />
-        <span className="label">Corners</span>
+        <span className="label">Bo góc</span>
         <Slider value={el.radius} min={0} max={48} onChange={(radius) => set({ radius })} />
-        {color('Header fill', 'headerFill')}
-        {color('Header text', 'headerColor')}
-        {color('Body fill', 'bodyFill')}
-        {color('Text', 'textColor')}
-        {color('Lines', 'lineColor')}
+        {color('Nền tiêu đề', 'headerFill')}
+        {color('Chữ tiêu đề', 'headerColor')}
+        {color('Nền bảng', 'bodyFill')}
+        {color('Màu chữ', 'textColor')}
+        {color('Đường viền', 'lineColor')}
         <div className="row-between">
-          <span className="label">Stripes</span>
+          <span className="label">Màu xen kẽ</span>
           <button className={`switch ${el.stripeFill ? 'is-on' : ''}`} onClick={() => set({ stripeFill: el.stripeFill ? null : '#F3F3F6' })} />
         </div>
       </Section>

@@ -123,3 +123,21 @@
 .personal-fields label {display: grid; grid-template-columns: minmax(0,1fr) minmax(120px,1fr); gap: 12px; align-items: center; margin: 6px 0}
 .personal-fields label span {overflow-wrap: anywhere}
 .tk-panel-body .issue-text {text-align: left; white-space: normal}
+
+.kit-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kit-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kit-grid button {display:grid;grid-template-rows:112px auto auto;gap:7px;text-align:left;padding:9px;border:1px solid #dbe3ec;border-radius:12px;background:white;color:#162944}
+.kit-grid img {width:100%;height:112px;object-fit:contain;background:#eef2f8;border-radius:7px}
+.kit-grid small {color:#526379}
+.staff-choice {padding:7px 0}
+.personal-fields .staff-choice label {display:flex;font-weight:600;gap:10px}
+.staff-choice label input[type=checkbox] {width:17px;height:17px;flex:none;accent-color:#2152ed}
+.staff-room {overflow:auto;height:100%;padding:24px max(24px,calc((100vw - 1180px)/2));background:#f2f5f9;color:#132642;font-family:"DM Sans",Arial,sans-serif}
+.staff-room header {display:flex;align-items:center;gap:18px;background:white;border:1px solid #d9e3ed;padding:14px 18px;border-radius:14px}
+.staff-room header span {margin-left:auto}.staff-room a {color:#1846bc}.staff-room h1 {font-size:clamp(26px,4vw,45px);margin:28px 0 20px;line-height:1.08}
+.staff-layout {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:22px;align-items:start}
+.staff-sheet,.staff-form {background:white;border:1px solid #dbe3ec;border-radius:16px;padding:18px}
+.staff-sheet img {display:block;object-fit:contain;width:100%;height:min(53vh,510px);background:#edf0f5;border-radius:8px}
+.staff-sheet nav {display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.staff-form h2 {margin:0;font-size:20px}.staff-form textarea {min-height:52px;width:100%;border:1px solid #aebdd1;border-radius:8px;padding:8px;font:inherit}
+@media(max-width:700px){.kit-fields,.staff-layout{grid-template-columns:1fr}.staff-room{padding:12px}.staff-room header{flex-wrap:wrap}.staff-sheet img{height:32vh}}

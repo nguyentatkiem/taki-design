@@ -8,6 +8,7 @@ const sha = data => createHash('sha256').update(data).digest('hex')
 const records = readJSON('../../scripts/catalog/records.json')
 const translations = readJSON('../../scripts/catalog/content.vi.json')
 const images = readJSON('../../scripts/catalog/images.json')
+const upstreamCommit = readJSON('../../TAKI-sources.lock.json').ot.commit
 const {sources,local} = await sourceCatalog()
 records.push(...local)
 const packs = resolve(root,'pilot-public/packs')
@@ -54,7 +55,8 @@ for (const card of records) {
         assert.equal(sha(data), images[path], path)
         mkdirSync(dirname(target), {recursive:true})
         copyFileSync(source, target)
-        assets.set(path, {path:'library/'+path, bytes:data.length, sha256:images[path], type:extname(path), source:'OpenTempl', rights:'review', templates:[]})
+        assets.set(path, {path:'library/'+path, bytes:data.length, sha256:images[path], type:extname(path), source:'OpenTempl', sourceCommit:upstreamCommit, sourcePath:'apps/editor/public/library/'+path,
+          rights:/^(photos|tex)\//.test(path)?'upstream-statement':'review-category', rightsNotice:'notices/OpenTempl-assets.txt', templates:[]})
       }
       const entry = assets.get(path)
       if (!entry.templates.includes(card.key)) entry.templates.push(card.key)

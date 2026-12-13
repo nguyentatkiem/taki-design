@@ -256,6 +256,7 @@ export interface ChartSeries {
 
 export interface ChartElement extends BaseElement {
   type: 'chart';
+  sourceTableId?: Id;
   kind: ChartKind;
   labels: string[];
   series: ChartSeries[];
@@ -335,7 +336,11 @@ export interface Page {
   hidden?: boolean; // skipped when presenting and exporting
 }
 
+export interface StaffField {id:Id;label:string;kind:'text'|'image';size?:number}
+export interface StaffEdition {sourceId:string;revision:number;fields:StaffField[]}
+
 export interface DesignMeta {
+  takiStaff?: StaffEdition;
   takiTemplate?: string;
   takiFieldLabels?: Record<string, string>;
   takiBatch?: { start: number; pagesPerRow: number };

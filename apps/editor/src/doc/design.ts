@@ -1,3 +1,4 @@
+import { tableChartData } from './chart-data';
 import * as Y from 'yjs';
 import { nanoid } from 'nanoid';
 import type { Asset, Comment, DesignMeta, DesignSnapshot, Element, Id, Page } from './types';
@@ -234,6 +235,14 @@ export class DesignDoc {
         if (v === undefined) y.delete(k);
         else if (!sameValue(y.get(k), v)) y.set(k, v);
       }
+      if (y.get('type') === 'table' && 'cells' in patch && patch.cells) {
+        const rows=patch.cells
+        this.elements.forEach(chart=>{
+          if(chart.get('type')!=='chart' || chart.get('sourceTableId')!==id)return
+          const data=tableChartData(rows,chart.get('series') as import('./types').ChartSeries[])
+          if(data){chart.set('labels',data.labels);chart.set('series',data.series)}
+        })
+      }
     });
   }
 
@@ -411,6 +420,7 @@ export function cloneElements(els: Element[], groupMap = new Map<Id, Id>()): Ele
     return c;
   });
   for (const c of copies) {
+    if (c.type === 'chart' && c.sourceTableId) c.sourceTableId=ids.get(c.sourceTableId);
     if (c.type !== 'line') continue;
     if (c.from) c.from = ids.get(c.from);
     if (c.to) c.to = ids.get(c.to);

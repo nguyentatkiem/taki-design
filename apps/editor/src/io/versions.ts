@@ -1,5 +1,5 @@
 import * as Y from 'yjs';
-import { DesignDoc } from '../doc/design';
+import { DesignDoc, newId } from '../doc/design';
 import { db } from './db';
 import type { DesignSnapshot } from '../doc/types';
 
@@ -17,7 +17,7 @@ export interface Version {
 
 export async function saveVersion(doc: DesignDoc, label = 'Autosave') {
   const v: Version = {
-    id: `${doc.snapshot.meta.id}:${Date.now()}`,
+    id: `${doc.snapshot.meta.id}:${Date.now()}:${newId()}`,
     designId: doc.snapshot.meta.id,
     at: Date.now(),
     label,
@@ -32,7 +32,7 @@ export async function saveVersion(doc: DesignDoc, label = 'Autosave') {
 }
 
 export async function listVersions(designId: string): Promise<Version[]> {
-  const all = await db.all<Version>('versions');
+  const all = await db.all<Version>('versions', IDBKeyRange.bound(designId+':',designId+':\uffff'));
   return all
     .map((r) => r.value)
     .filter((v) => v.designId === designId)
