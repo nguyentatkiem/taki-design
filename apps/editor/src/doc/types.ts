@@ -337,6 +337,7 @@ export interface Page {
 
 export interface DesignMeta {
   takiTemplate?: string;
+  takiFieldLabels?: Record<string, string>;
   takiBatch?: { start: number; pagesPerRow: number };
   id: Id;
   title: string;

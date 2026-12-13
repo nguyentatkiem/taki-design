@@ -10,7 +10,7 @@ protocol.registerSchemesAsPrivileged([{scheme:'tavla',privileges:{standard:true,
 let win,ready=false,draining=false
 const queue=[]
 function queueFile(name){
- if(typeof name==='string'&&/\.(takidesign|opentempl|tavla|taki\.json)$/i.test(name)){queue.push(path.resolve(name));void flush()}
+ if(typeof name==='string'&&/\.(takidesign|opentempl|tavla|taki\.json|pptx|pdf)$/i.test(name)){queue.push(path.resolve(name));void flush()}
 }
 async function flush(){
  if(!ready||draining||!win||win.isDestroyed())return

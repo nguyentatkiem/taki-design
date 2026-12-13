@@ -9,9 +9,9 @@ export function rememberGallery(hash:string){
 export function galleryReturn(){
   let hash=fallback
   try{hash=sessionStorage.getItem(storageKey)||fallback}catch{}
-  return /^#\/(home|templates|projects|favorites)(\?|$)/.test(hash)?hash:'#/templates'
+  return /^#\/(home|templates|personal|projects|favorites)(\?|$)/.test(hash)?hash:'#/templates'
 }
 export function galleryLabel(){
-  return {home:'Trang chủ',templates:'Kho mẫu',projects:'Dự án',favorites:'Yêu thích',brand:'Bộ nhận diện',trash:'Thùng rác',settings:'Cài đặt'}[readBrowse(galleryReturn()).section]
+  return {home:'Trang chủ',personal:'Mẫu của tôi',templates:'Kho mẫu',projects:'Dự án',favorites:'Yêu thích',brand:'Bộ nhận diện',trash:'Thùng rác',settings:'Cài đặt'}[readBrowse(galleryReturn()).section]
 }
 

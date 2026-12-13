@@ -56,15 +56,15 @@ export function checkDesign(snap: DesignSnapshot, assetSize: (id: Id) => { width
       if (!el || el.hidden) continue;
       const b = aabb(el);
       if (b.x > W || b.y > H || b.x + b.w < 0 || b.y + b.h < 0) {
-        out.push({ kind: 'offpage', pageId, id, severity: 'look', text: `${label(el)} sits off the page, so it never shows`, fix: { label: 'Delete it', remove: true } });
+        out.push({ kind: 'offpage', pageId, id, severity: 'look', text: `${label(el)} nằm ngoài khung trang`, fix: { label: 'Xóa lớp', remove: true } });
         continue;
       }
       if (el.type === 'text') {
         if (!el.text.trim()) {
-          out.push({ kind: 'empty', pageId, id, severity: 'look', text: 'An empty text box', fix: { label: 'Delete it', remove: true } });
+          out.push({ kind: 'empty', pageId, id, severity: 'look', text: 'Lớp chữ chưa có nội dung', fix: { label: 'Xóa lớp', remove: true } });
           continue;
         }
-        if (el.fontSize < minSize) out.push({ kind: 'tiny', pageId, id, severity: 'fix', text: `"${short(el.text)}" is ${Math.round(el.fontSize)} px, small to read at this size`, fix: { label: `Make it ${Math.ceil(minSize)} px`, patch: { fontSize: Math.ceil(minSize) } } });
+        if (el.fontSize < minSize) out.push({ kind: 'tiny', pageId, id, severity: 'fix', text: `"${short(el.text)}" có cỡ ${Math.round(el.fontSize)} px, có thể khó đọc`, fix: { label: `Tăng lên ${Math.ceil(minSize)} px`, patch: { fontSize: Math.ceil(minSize) } } });
         const back = behind(snap, pageId, el);
         if (back && HEX.test(el.color) && !el.gradient && el.opacity > 0.3) {
           const ratio = contrast(el.color, back);
@@ -73,7 +73,7 @@ export function checkDesign(snap: DesignSnapshot, assetSize: (id: Id) => { width
           const need = large ? 3 : 4.5;
           if (ratio < need) {
             const best = contrast('#FFFFFF', back) >= contrast('#0B0B0D', back) ? '#FFFFFF' : '#0B0B0D';
-            out.push({ kind: 'contrast', pageId, id, severity: 'fix', text: `"${short(el.text)}" stands out ${ratio.toFixed(1)} to 1 from what is behind it; ${need} to 1 reads well`, fix: { label: best === '#FFFFFF' ? 'Make it white' : 'Make it ink', patch: { color: best } } });
+            out.push({ kind: 'contrast', pageId, id, severity: 'fix', text: `"${short(el.text)}" có độ tương phản ${ratio.toFixed(1)}:1. Mức đề xuất là ${need}:1`, fix: { label: best === '#FFFFFF' ? 'Đổi sang chữ trắng' : 'Đổi sang chữ đen', patch: { color: best } } });
           }
         }
       }
@@ -82,11 +82,11 @@ export function checkDesign(snap: DesignSnapshot, assetSize: (id: Id) => { width
         if (s) {
           // Pixels of the photo per unit of page; a 2x export wants about 2.
           const density = Math.min((s.width * el.crop.w) / el.w, (s.height * el.crop.h) / el.h);
-          if (density < 0.8) out.push({ kind: 'soft', pageId, id, severity: 'look', text: `A photo is stretched past its pixels (${Math.round(density * 100)}% sharp), it will look soft in print` });
+          if (density < 0.8) out.push({ kind: 'soft', pageId, id, severity: 'look', text: `Ảnh được phóng lớn, chỉ còn ${Math.round(density * 100)}% mật độ điểm ảnh so với khung` });
         }
-        if (!el.alt) out.push({ kind: 'alt', pageId, id, severity: 'look', text: 'A photo without alt text, so screen readers skip it' });
+        if (!el.alt) out.push({ kind: 'alt', pageId, id, severity: 'look', text: 'Ảnh chưa có mô tả cho trình đọc màn hình' });
       }
-      if (el.type === 'video' && !el.alt) out.push({ kind: 'alt', pageId, id, severity: 'look', text: 'A video without alt text' });
+      if (el.type === 'video' && !el.alt) out.push({ kind: 'alt', pageId, id, severity: 'look', text: 'Video chưa có mô tả cho trình đọc màn hình' });
     }
   }
   return out;
@@ -98,5 +98,5 @@ function short(t: string) {
 }
 
 function label(el: Element) {
-  return el.type === 'text' ? `"${short(el.text)}"` : el.name ? `"${el.name}"` : `A ${el.type}`;
+  return el.type === 'text' ? `"${short(el.text)}"` : el.name ? `"${el.name}"` : `Lớp ${el.type}`;
 }

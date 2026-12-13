@@ -141,13 +141,14 @@ export async function duplicateDesign(id:string):Promise<string|null>{
     return await createIndependentDesign(snapshot, [...doc.assets.values()])
   }finally{database.close();doc.destroy()}
 }
-export async function importDesign(file:File):Promise<string|null>{
+export async function importDesign(file:Blob, prepare?: (snapshot: DesignSnapshot) => void):Promise<string|null>{
   const parsed=readTavlaFile(new Uint8Array(await file.arrayBuffer()))
   if(!parsed)return null
   const doc=new DesignDoc()
   try{
     Y.applyUpdate(doc.ydoc,parsed.update)
     const snapshot=structuredClone(doc.toSnapshot())
+    prepare?.(snapshot)
     const media=await freshMedia(snapshot,new Map(parsed.media.map(x=>[x.id,x.blob])))
     return await createDesign({snapshot,assets:[...doc.assets.values()]},media)
   }finally{doc.destroy()}

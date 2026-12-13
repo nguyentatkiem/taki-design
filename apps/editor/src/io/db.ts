@@ -42,12 +42,12 @@ export const db = {
   get: <T>(store: StoreName, key: string) => tx<T>(store, 'readonly', (s) => s.get(key)),
   set: (store: StoreName, key: string, value: unknown) => tx(store, 'readwrite', (s) => s.put(value, key)),
   del: (store: StoreName, key: string) => tx(store, 'readwrite', (s) => s.delete(key)),
-  all: <T>(store: StoreName) =>
+  all: <T>(store: StoreName, range?: IDBKeyRange) =>
     open().then(
       (d) =>
         new Promise<{ key: string; value: T }[]>((resolve, reject) => {
           const out: { key: string; value: T }[] = [];
-          const req = d.transaction(store).objectStore(store).openCursor();
+          const req = d.transaction(store).objectStore(store).openCursor(range);
           req.onsuccess = () => {
             const c = req.result;
             if (c) {

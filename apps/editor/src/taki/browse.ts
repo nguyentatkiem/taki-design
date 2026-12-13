@@ -3,7 +3,7 @@ import industries from './industries.json'
 export {industries}
 import type { Card, Style } from './catalog'
 
-export type Section = 'home' | 'templates' | 'favorites' | 'projects' | 'brand' | 'trash' | 'settings'
+export type Section = 'home' | 'templates' | 'personal' | 'favorites' | 'projects' | 'brand' | 'trash' | 'settings'
 export type Facet = 'source' | 'ratio' | 'content' | 'industry'
 export type Filters = Record<Facet, string[]>
 export const facets = {
@@ -63,7 +63,7 @@ export function findCards(query: string, group = '', filters = emptyFilters(), a
 export type BrowseState = {section:Section; q:string; group:string; filters:Filters}
 export function readBrowse(hash: string): BrowseState {
   const [path, search] = hash.replace(/^#\/?/, '').split('?')
-  const section: Section = ['templates','projects','favorites','brand','trash','settings'].includes(path) ? path as Section : 'home'
+  const section: Section = ['templates','personal','projects','favorites','brand','trash','settings'].includes(path) ? path as Section : 'home'
   const params = new URLSearchParams(search)
   const filters = emptyFilters()
   for (const k of facetKeys) filters[k] = [...new Set(params.getAll(k))].filter(v => Object.hasOwn(facets[k].choices, v))

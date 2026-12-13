@@ -1,4 +1,4 @@
-import {readFile, writeFile, mkdir, stat} from 'node:fs/promises'
+import {readFile, writeFile, mkdir, stat, cp} from 'node:fs/promises'
 import {dirname, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
@@ -26,3 +26,8 @@ for (const {name, hash} of files) {
 }
 console.log('Đã kiểm tra và giải nén',files.length,'gói tài nguyên.')
 
+
+// PDF.js needs these files at runtime for documents with standard fonts, CMaps or encoded images.
+for (const part of ['standard_fonts','cmaps','wasm','iccs']) {
+  await cp(resolve(root,'node_modules/pdfjs-dist',part), resolve(root,'apps/editor/pilot-public/pdf-resources',part), {recursive:true})
+}

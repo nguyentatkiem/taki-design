@@ -89,6 +89,7 @@ export async function importPptx(file: File, onProgress?: (done: number, total: 
   const presRels = await rels(zip, 'ppt/presentation.xml');
   const slidePaths = all(pres, 'p', 'sldId').map((s) => presRels[s.getAttributeNS(NS.r, 'id') ?? ''] ?? '').filter(Boolean);
 
+  if (!slidePaths.length || slidePaths.length > 250 || W < 1 || H < 1 || W > 15000 || H > 15000) throw Error('Tệp PowerPoint cần từ 1 đến 250 trang và kích thước trang hợp lệ.');
   const themeDoc = await xml('ppt/theme/theme1.xml');
   const ctx: Ctx = { zip, theme: readTheme(themeDoc), fonts: readThemeFonts(themeDoc), assets: [], media: new Map() };
 
@@ -98,7 +99,7 @@ export async function importPptx(file: File, onProgress?: (done: number, total: 
   for (let i = 0; i < slidePaths.length; i++) {
     const path = slidePaths[i];
     const slide = await xml(path);
-    if (!slide) continue;
+    if (!slide || slide.getElementsByTagName('parsererror').length) throw Error('Tệp PowerPoint thiếu nội dung trang ' + (i+1) + '.');
     const slideRels = await rels(zip, path);
     const layoutPath = Object.values(slideRels).find((t) => t.includes('slideLayouts/')) ?? '';
     const layout = layoutPath ? await xml(layoutPath) : null;

@@ -13,11 +13,12 @@ import {writeTavlaFile} from '../export/tavlaFile'
 import {renderPageBlob} from '../export/render'
 import {MotionExport} from './MotionExport'
 import {SlidesExport} from './SlidesExport'
+import {SaveTemplate} from './PersonalTemplates'
 import {Modal} from './Modal'
 
 export function EditorHeader(){
  const editor=useEditor(),meta=useDoc(s=>s.meta),active=useUI(s=>s.activePageId),exportOpen=useUI(s=>s.exportOpen)
- const [dialog,setDialog]=useState<'save'|'export'|'batch'|'slides'|'motion'|null>(null),[name,setName]=useState(meta.title),[scale,setScale]=useState(1),[format,setFormat]=useState<'png'|'jpg'>('png'),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
+ const [dialog,setDialog]=useState<'save'|'export'|'batch'|'slides'|'motion'|'template'|null>(null),[name,setName]=useState(meta.title),[scale,setScale]=useState(1),[format,setFormat]=useState<'png'|'jpg'>('png'),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
  const pageCount = useDoc(s => s.pageOrder.length)
  const [allPages, setAllPages] = useState<BatchFormat | ''>('')
  const [completed, setCompleted] = useState(0)
@@ -67,9 +68,11 @@ export function EditorHeader(){
  {dialog==='slides'&&<SlidesExport close={close}/>}
  {dialog==='batch'&&<BatchDialog doc={editor.doc} active={active} onClose={close} onCreated={id=>{close();location.hash='/d/'+id}}/>}
  {status==='error'&&!dialog&&<div className="save-error" role="alert">Chưa ghi được thay đổi trên thiết bị. <button onClick={()=>void session.flush().catch(()=>{})}>Thử lưu lại</button><button onClick={showSave}>Sao lưu ra tệp</button></div>}
- {(dialog==='save')&&<Modal title="Lưu dự án" onClose={close}><form className="tk-form" onSubmit={e=>{e.preventDefault();void act(()=>save(false))}}><label>Tên dự án<input value={name} required maxLength={160} onChange={e=>setName(e.target.value)}/></label><p>Lưu trên thiết bị để sửa tiếp. Tải tệp .takidesign để mở trên máy khác.</p>{msg&&<p role="alert">{msg}</p>}<button className="tk-primary" disabled={busy}>Lưu trên thiết bị</button><button type="button" disabled={busy} onClick={()=>void act(()=>save(true))}>Tải tệp dự án</button></form></Modal>}
+ {dialog==='template'&&<SaveTemplate close={close}/>}
+ {(dialog==='save')&&<Modal title="Lưu dự án" onClose={close}><form className="tk-form" onSubmit={e=>{e.preventDefault();void act(()=>save(false))}}><label>Tên dự án<input value={name} required maxLength={160} onChange={e=>setName(e.target.value)}/></label><p>Lưu trên thiết bị để sửa tiếp. Tải tệp .takidesign để mở trên máy khác.</p>{msg&&<p role="alert">{msg}</p>}<button className="tk-primary" disabled={busy}>Lưu trên thiết bị</button><button type="button" disabled={busy} onClick={()=>void act(()=>save(true))}>Tải tệp dự án</button><button type="button" disabled={busy} onClick={()=>setDialog('template')}>Lưu thành mẫu riêng</button></form></Modal>}
  {(dialog==='export'||exportOpen)&&<Modal title="Xuất ảnh" onClose={close}>
    <div className="tk-form">
+     <button disabled={busy} onClick={()=>{close();editor.ui.set({panel:'check',tool:'select',editingTextId:null})}}>Kiểm tra thiết kế trước khi xuất</button>
      <button disabled={busy} onClick={()=>{editor.ui.set({exportOpen:false});setDialog('motion')}}>Xuất MP4 hoặc GIF</button>
      {pageCount > 1 && <label>Phạm vi
        <select value={allPages} disabled={busy} onChange={e=>setAllPages(e.target.value as BatchFormat | '')}>

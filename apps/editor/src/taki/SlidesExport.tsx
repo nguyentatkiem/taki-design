@@ -38,6 +38,7 @@ export function SlidesExport({close}:{close:()=>void}){
   }
   return <Modal title="Xuất PowerPoint" onClose={()=>{if(!abort.current)close()}}>
     <div className="tk-form">
+      <button disabled={done!==null} onClick={()=>{close();editor.ui.set({panel:'check',tool:'select',editingTextId:null})}}>Kiểm tra thiết kế trước khi xuất</button>
       <label>Trang xuất<select aria-label="Trang xuất" disabled={done!==null} value={scope} onChange={e=>setScope(e.target.value)}>
         <option value="visible">Các trang đang hiện ({visible.length})</option>
         <option value="current">Chỉ trang đang chọn</option>

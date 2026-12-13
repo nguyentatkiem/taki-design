@@ -24,6 +24,7 @@ export function findFields(source: DesignSnapshot, pageIds: string[]) {
         for (const key of keys) {
           let label = Object.hasOwn(labels, key) ? labels[key] : key
           if (isCertificate && key === 'date') label = 'Ngày cấp'
+          if (source.meta.takiFieldLabels && Object.hasOwn(source.meta.takiFieldLabels, key)) label = source.meta.takiFieldLabels[key]
           fields.set(key, { key, label, optional: false })
         }
         bindings.set(id, { pattern, keys })

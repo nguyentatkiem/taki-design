@@ -7,12 +7,12 @@ import { Icon } from '../ui/icons';
 import { Section } from './controls';
 
 const GROUPS: { kind: IssueKind; title: string; icon: string }[] = [
-  { kind: 'contrast', title: 'Hard to read', icon: 'eye' },
-  { kind: 'tiny', title: 'Small text', icon: 'text' },
-  { kind: 'soft', title: 'Soft photos', icon: 'image' },
-  { kind: 'alt', title: 'Alt text', icon: 'comment' },
-  { kind: 'offpage', title: 'Off the page', icon: 'page' },
-  { kind: 'empty', title: 'Empty text boxes', icon: 'text' },
+  { kind: 'contrast', title: 'Độ tương phản thấp', icon: 'eye' },
+  { kind: 'tiny', title: 'Chữ quá nhỏ', icon: 'text' },
+  { kind: 'soft', title: 'Ảnh có thể mờ', icon: 'image' },
+  { kind: 'alt', title: 'Mô tả ảnh và video', icon: 'comment' },
+  { kind: 'offpage', title: 'Nằm ngoài trang', icon: 'page' },
+  { kind: 'empty', title: 'Lớp chữ trống', icon: 'text' },
 ];
 
 // A design check: everything it finds is one click from the element, and
@@ -43,8 +43,8 @@ export default function CheckPanel() {
   if (!issues.length)
     return (
       <div className="empty">
-        <h4>Nothing to fix</h4>
-        <span className="hint">Text is readable, photos are sharp and have alt text.</span>
+        <h4>Chưa phát hiện vấn đề</h4>
+        <span className="hint">Đã kiểm tra các trang đang hiện.</span>
       </div>
     );
 
@@ -52,11 +52,11 @@ export default function CheckPanel() {
     <>
       <div className="row-between" style={{ marginBottom: 6 }}>
         <span className="label" style={{ margin: 0 }}>
-          {issues.length} {issues.length === 1 ? 'thing' : 'things'} to look at
+          {issues.length} điểm cần xem
         </span>
         {fixable ? (
           <button className="btn btn-sm btn-ink" onClick={fixAll}>
-            <Icon name="wand" size={14} /> Fix {fixable}
+            <Icon name="wand" size={14} /> Sửa nhanh {fixable} mục
           </button>
         ) : null}
       </div>
@@ -82,14 +82,14 @@ function IssueRow({ issue, page, onShow, onFix }: { issue: Issue; page: number; 
   const [alt, setAlt] = useState('');
   return (
     <div className={`issue is-${issue.severity}`}>
-      <button className="issue-text" onClick={onShow} title="Show it">
-        <span className="issue-page">p{page}</span>
+      <button className="issue-text" onClick={onShow} title="Chọn lớp trên trang">
+        <span className="issue-page">Tr. {page}</span>
         {issue.text}
       </button>
       {issue.kind === 'alt' ? (
         <div className="field" style={{ height: 32, marginTop: 6 }}>
           <input
-            placeholder="Describe it in a few words"
+            aria-label="Mô tả thay thế" placeholder="Nhập mô tả rồi nhấn Enter"
             value={alt}
             onChange={(e) => setAlt(e.target.value)}
             onKeyDown={(e) => {

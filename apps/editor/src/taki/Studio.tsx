@@ -5,6 +5,7 @@ import type {PanelId} from '../editor/state'
 import {Icon} from '../ui/icons'
 import {CropControls} from '../canvas/CropOverlay'
 import {PageStrip} from '../chrome/PageStrip'
+import CheckPanel from '../panels/CheckPanel'
 import LayersPanel from '../panels/LayersPanel'
 import DrawPanel from '../panels/DrawPanel'
 import PositionPanel from '../panels/PositionPanel'
@@ -21,7 +22,7 @@ const tools: [PanelId,string,string][] = [
   ['frames','grid','Khung ảnh'],['elements','nav-elements','Hình khối'],['effects','effects','Hiệu ứng'],
   ['graphics','sparkle','Đồ họa'],['animate','animate','Chuyển động'],
   ['resize','resize','Đổi cỡ'],['position','position','Vị trí'],['draw','nav-draw','Bút vẽ'],
-  ['background','background','Nền trang'],['brand','nav-brand','Thương hiệu'],
+  ['background','background','Nền trang'],['brand','nav-brand','Thương hiệu'],['check','eye','Kiểm tra thiết kế'],
 ]
 
 function Background() {
@@ -61,6 +62,7 @@ export function PilotTools(){
       <div key={panel} className="panel-body tk-panel-body">
         {current?.locked && panel!=='layers' && panel!=='position' &&
           <button className="studio-locked" onClick={()=>editor.toggleLock()}>Lớp đang khóa · Mở khóa</button>}
+        {panel==='check' && <CheckPanel/>}
         {panel==='brand' && <BrandsPanel editor={editor}/>}
         {panel==='layers' && <LayersPanel key={page}/>}
         {panel==='text' && <TextPanel {...props}/>}

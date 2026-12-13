@@ -1,5 +1,6 @@
 import {lazy,Suspense} from 'react'
 const BriefDialog=lazy(()=>import('./BriefDialog').then(m=>({default:m.BriefDialog})))
+import {PersonalTemplates} from './PersonalTemplates'
 import {Projects,ProjectCard} from './Projects'
 import {BrandsPanel} from './Brands'
 import {Settings} from './Settings'
@@ -17,7 +18,7 @@ import {openProjectFile} from './files'
 import {viewOf,rememberView} from './browse-viewport'
 import {rememberGallery} from './return-to-gallery'
 
-const nav = [['home','home','Trang chủ'],['templates','nav-templates','Kho mẫu'],['projects','folder','Dự án'],['favorites','heart','Yêu thích'],['brand','nav-brand','Bộ nhận diện'],['trash','trash','Thùng rác'],['settings','adjust','Cài đặt']] as const
+const nav = [['home','home','Trang chủ'],['templates','nav-templates','Kho mẫu'],['personal','layers','Mẫu của tôi'],['projects','folder','Dự án'],['favorites','heart','Yêu thích'],['brand','nav-brand','Bộ nhận diện'],['trash','trash','Thùng rác'],['settings','adjust','Cài đặt']] as const
 
 const collectionLinks=[['Khóa học','present'],['Bán hàng','star'],['Trình chiếu','file'],['Tuyển dụng','users'],['Bài nhiều trang','layers'],['Thực đơn','image'],['Vé sự kiện','music'],['Phiếu quà tặng','heart'],['Danh thiếp','brand'],['Du lịch','sparkle']]
 const featuredIds = ['ot:magazine-gloss-portrait','ot:food-menu-noodle-bar','ot:sports-run-club-poster','cv:certificate-completion-dark','ot:riso-cutflower-show']
@@ -45,6 +46,7 @@ export function Gallery({hash}:{hash:string}){
   const [projects,setProjects]=useState<DesignEntry[]>([]),[problem,setProblem]=useState(''),[busy,setBusy]=useState(false)
   const [homeQuery,setHomeQuery]=useState(''),[,refreshSize]=useState(0)
   const main=useRef<HTMLElement>(null), input=useRef<HTMLInputElement>(null), pending=useRef(false)
+  const [importStatus,setImportStatus]=useState('')
   const detailOrigin=useRef(''), home=section==='home', isProjects=section==='projects'||section==='trash'
   const allowed=useMemo(()=>section==='favorites'?new Set(favorites):undefined,[section,favorites])
   const matches=useMemo(()=>findCards(q,group,filters,allowed),[q,group,filters,allowed])
@@ -82,13 +84,18 @@ export function Gallery({hash}:{hash:string}){
   function closeDetail(){
     if(detailOrigin.current===route){detailOrigin.current='';history.back()}else go(route,true)
   }
+  function pickFile(office:boolean){
+    if(!input.current)return
+    input.current.accept=office?'.pptx,.pdf':'.takidesign,.opentempl,.tavla,.json,.pptx,.pdf'
+    input.current.click()
+  }
   function enter(id:string){rememberGallery(route);location.hash='/d/'+id}
   async function open(action:()=>Promise<string|null>){
     if(pending.current)return
     pending.current=true;setBusy(true);setProblem('')
     try {const id=await action();if(!id)throw Error('Tệp dự án không hợp lệ.');enter(id)}
     catch(e){setProblem(e instanceof Error?e.message:'Không thể mở dự án.')}
-    finally{pending.current=false;setBusy(false)}
+    finally{pending.current=false;setBusy(false);setImportStatus('')}
   }
   async function toggle(card:Card){
     try{setFavorites(await changeSettingList('taki:favorites',[card.key],true))}
@@ -108,14 +115,19 @@ export function Gallery({hash}:{hash:string}){
   const facetCount=facetKeys.reduce((n,k)=>n+filters[k].length,0)
   return <div className="tk-home"><aside className="tk-nav"><div className="tk-logo"><b>T</b> TAKI DESIGN</div>
     <button className="tk-primary" onClick={()=>showPanel('create')}>＋ Tạo thiết kế</button><nav>{nav.map(([id,icon,title])=><a href={'#/'+id} aria-current={section===id?'page':undefined} key={id}><Icon name={icon} size={18}/>{title}</a>)}</nav>
-    <button className="tk-import" disabled={busy} onClick={()=>input.current?.click()}><Icon name="upload" size={17}/> Mở tệp dự án</button>
-    <input ref={input} type="file" hidden accept=".takidesign,.opentempl,.tavla,.json" onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)void open(()=>openProjectFile(f))}}/>
+    <button className="tk-import" disabled={busy} onClick={()=>pickFile(false)}><Icon name="upload" size={17}/> Mở tệp dự án</button>
+    <button className="tk-import" disabled={busy} onClick={()=>pickFile(true)}><Icon name="present" size={17}/> Nhập PowerPoint / PDF</button>
+    <input ref={input} hidden type="file" aria-label="Tệp cần mở" accept=".takidesign,.opentempl,.tavla,.json,.pptx,.pdf" onChange={e=>{
+      const file=e.target.files?.[0];e.target.value=''
+      if(file){setImportStatus('Đang đọc '+file.name+'…');void open(()=>openProjectFile(file,(n,total)=>setImportStatus('Đang nhập trang '+n+' / '+total)))}
+    }}/>
+    {busy&&importStatus&&<small role="status">{importStatus}</small>}
     <div className="tk-source"><OfflineButton/><a href="./credits.html" target="_blank" rel="noreferrer">Nguồn và ghi công ↗</a></div>
   </aside><main ref={main}><header className="browse-bar">{home||section==='brand'||section==='settings'?<strong>Không gian của tôi</strong>:search}
     <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
       <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
     {problem&&!panel&&<p role="alert">{problem}</p>}
-    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 0.9</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button></div>
+    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 1.0</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button></div>
         <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 312 mẫu Việt">
           {['class-1','menu-2','offer-1'].map(id=><img key={id} src={'./covers/vn-viet-'+id+'-base.webp'} alt=""/>)}
         </a></section>
@@ -133,8 +145,8 @@ export function Gallery({hash}:{hash:string}){
         {cardGrid(['nganh-2-1','nganh-5-4','nganh-8-6','nganh-13-7','nganh-17-9'].map(slug=>catalog.find(c=>c.slug===slug)!))}
       </section>
       <section className="home-section"><header><h2>Mẫu nổi bật</h2><a href="#/templates">Xem toàn bộ {catalog.length} mẫu →</a></header>{cardGrid(featured)}</section>
-    </>:<><div className="tk-heading"><h1>{nav.find(([id])=>id===section)?.[2]}</h1>{section!=='brand'&&section!=='settings'&&<small aria-live="polite">{isProjects?visibleProjects.length+' dự án':matches.length+' mẫu'}</small>}</div>
-      {section==='brand'?<BrandsPanel/>:section==='settings'?<Settings/>:isProjects?<Projects key={section} query={q} trash={section==='trash'}/>:<>
+    </>:<><div className="tk-heading"><h1>{nav.find(([id])=>id===section)?.[2]}</h1>{section!=='brand'&&section!=='settings'&&section!=='personal'&&<small aria-live="polite">{isProjects?visibleProjects.length+' dự án':matches.length+' mẫu'}</small>}</div>
+      {section==='personal'?<PersonalTemplates query={q} enter={enter}/>:section==='brand'?<BrandsPanel/>:section==='settings'?<Settings/>:isProjects?<Projects key={section} query={q} trash={section==='trash'}/>:<>
         <div className="browse-controls"><div className="group-scroll tk-chips"><button aria-pressed={!group&&!facetCount} onClick={()=>update({group:'',filters:emptyFilters()})}>Tất cả</button>
         <button aria-pressed={filters.content.includes('fields')} onClick={()=>update({group:'',filters:{...filters,content:filters.content.includes('fields')?[]:['fields']}})}>Điền nhanh</button>
         <button aria-pressed={filters.source.includes('vn')} onClick={()=>update({group:'',filters:{...filters,source:filters.source.includes('vn')?[]:['vn']}})}>Mẫu Việt</button>

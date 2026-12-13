@@ -3,8 +3,19 @@ import { readTavlaFile } from '../export/tavlaFile'
 import { DesignDoc } from '../doc/design'
 import * as Y from 'yjs'
 
-export async function openProjectFile(file:File){
+export async function openProjectFile(file:File, progress?: (done:number,total:number)=>void){
  if(!file.size||file.size>200*1024*1024)throw Error('Tệp phải nhỏ hơn 200 MiB và có dữ liệu.')
+ if(/\.(pdf|pptx)$/i.test(file.name)) {
+  const pdf=/\.pdf$/i.test(file.name)
+  try {
+   if(pdf)return await (await import('../io/pdfImport')).importPdf(file,{editable:true,onProgress:progress})
+   return await (await import('../io/pptxImport')).importPptx(file,progress)
+  } catch(e) {
+   if(e instanceof Error && e.name==='PasswordException')throw Error('PDF có mật khẩu. Hãy mở khóa tệp rồi thử lại.')
+   if(e instanceof Error && e.message.startsWith('Tệp '))throw e
+   throw Error('Không nhập được '+(pdf?'PDF':'PowerPoint')+'. Hãy kiểm tra tệp và lưu lại dưới dạng '+(pdf?'.pdf.':'.pptx.'))
+  }
+ }
  if(/\.json$/i.test(file.name))return (await import('./import-a02')).importA02(file)
  const bytes=new Uint8Array(await file.arrayBuffer())
  let parsed:ReturnType<typeof readTavlaFile>

@@ -8,8 +8,7 @@ import type { Asset, DesignSnapshot, Element, Page, TextElement } from '../doc/t
 // With `editable` (the default) the text comes in as real text boxes: the page
 // is drawn once with its text and once without, the text-free drawing becomes
 // a locked background, and every line of text is rebuilt on top in a font
-// with the same widths (Arimo for Helvetica and Arial, Tinos for Times,
-// Cousine for Courier). The colour of each line is read from the difference
+// bundled with the application. The colour of each line is read from the difference
 // between the two drawings. Without `editable`, pages come in as pictures.
 
 const PX = 96 / 72; // PDF points to CSS pixels
@@ -22,9 +21,9 @@ interface Face {
 }
 
 const FACES: Record<'sans' | 'serif' | 'mono', Face> = {
-  sans: { family: 'Arimo', ascent: 0.905, descent: 0.212 },
-  serif: { family: 'Tinos', ascent: 0.891, descent: 0.216 },
-  mono: { family: 'Cousine', ascent: 0.833, descent: 0.3 },
+  sans: { family: 'Liberation Sans', ascent: 0.905, descent: 0.212 },
+  serif: { family: 'Source Serif 4', ascent: 0.891, descent: 0.216 },
+  mono: { family: 'Courier Prime', ascent: 0.833, descent: 0.3 },
 };
 
 interface Run {
@@ -49,73 +48,84 @@ export async function importPdf(file: File, opts: { editable?: boolean; onProgre
   const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
   pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
   // fontExtraProperties keeps font names (Helvetica-Bold and so on), which tell weight and style.
-  const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), fontExtraProperties: true }).promise;
-  const first = await pdf.getPage(1);
-  const v1 = first.getViewport({ scale: PX });
-  const W = Math.round(v1.width);
-  const H = Math.round(v1.height);
-  const assets: Asset[] = [];
-  const pages: Record<string, Page> = {};
-  const elements: Record<string, Element> = {};
-  const pageOrder: string[] = [];
-  const count = Math.min(pdf.numPages, 200);
+  const resources = new URL('./pdf-resources/', document.baseURI).href;
+  const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), fontExtraProperties: true,
+    standardFontDataUrl: resources + 'standard_fonts/', cMapUrl: resources + 'cmaps/', cMapPacked: true,
+    wasmUrl: resources + 'wasm/', iccUrl: resources + 'iccs/' });
+  try {
+    const pdf = await task.promise;
+    if (pdf.numPages > 200) throw Error('Tệp PDF có hơn 200 trang. Hãy tách thành các phần nhỏ hơn.');
+    const first = await pdf.getPage(1);
+    const v1 = first.getViewport({ scale: PX });
+    const W = Math.round(v1.width);
+    const H = Math.round(v1.height);
+    const assets: Asset[] = [];
+    const pages: Record<string, Page> = {};
+    const elements: Record<string, Element> = {};
+    const pageOrder: string[] = [];
+    const count = pdf.numPages;
 
-  for (let i = 1; i <= count; i++) {
-    const p = await pdf.getPage(i);
-    const vp = p.getViewport({ scale: PX * SHARP });
-    const full = await draw(p, vp, true);
-    const ids: string[] = [];
-    let background = full;
-    let lines: Line[] = [];
-    if (editable) {
-      const bare = await draw(p, vp, false);
-      const text = await p.getTextContent();
-      const styles = text.styles as Record<string, { fontFamily: string }>;
-      const runs: Run[] = [];
-      for (const it of text.items as { str: string; transform: number[]; width: number; fontName: string }[]) {
-        if (!('str' in it) || !it.str) continue;
-        const m = pdfjs.Util.transform(vp.transform, it.transform);
-        // Rotated text stays in the background drawing (see draw()).
-        if (Math.abs(m[1]) > 0.01 || Math.abs(m[2]) > 0.01) continue;
-        const size = Math.hypot(m[2], m[3]) / SHARP;
-        if (size < 3) continue;
-        runs.push({ str: it.str, x: m[4] / SHARP, base: m[5] / SHARP, w: (it.width * PX), size, font: it.fontName });
+    for (let i = 1; i <= count; i++) {
+      const p = await pdf.getPage(i);
+      const vp = p.getViewport({ scale: PX * SHARP });
+      if (vp.width * vp.height > 45000000 || Math.max(vp.width, vp.height) > 14000) throw Error('Tệp PDF có trang quá lớn để xử lý. Hãy giảm kích thước trang.');
+      const full = await draw(p, vp, true);
+      const ids: string[] = [];
+      let background = full;
+      let lines: Line[] = [];
+      if (editable) {
+        const bare = await draw(p, vp, false);
+        const text = await p.getTextContent();
+        const styles = text.styles as Record<string, { fontFamily: string }>;
+        const runs: Run[] = [];
+        for (const it of text.items as { str: string; transform: number[]; width: number; fontName: string }[]) {
+          if (!('str' in it) || !it.str) continue;
+          const m = pdfjs.Util.transform(vp.transform, it.transform);
+          // Rotated text stays in the background drawing (see draw()).
+          if (Math.abs(m[1]) > 0.01 || Math.abs(m[2]) > 0.01) continue;
+          const size = Math.hypot(m[2], m[3]) / SHARP;
+          if (size < 3) continue;
+          runs.push({ str: it.str, x: m[4] / SHARP, base: m[5] / SHARP, w: (it.width * PX), size, font: it.fontName });
+        }
+        lines = joinRuns(runs).map((r) => {
+          const style = styles[r.font]?.fontFamily ?? '';
+          const name = `${r.font} ${style} ${fontNameOf(p, r.font)}`;
+          return { ...r, ...classify(name), color: inkOf(full, bare, r) };
+        });
+        // Only use the text-free drawing when there was text to rebuild.
+        if (lines.length) background = bare;
       }
-      lines = joinRuns(runs).map((r) => {
-        const style = styles[r.font]?.fontFamily ?? '';
-        const name = `${r.font} ${style} ${fontNameOf(p, r.font)}`;
-        return { ...r, ...classify(name), color: inkOf(full, bare, r) };
-      });
-      // Only use the text-free drawing when there was text to rebuild.
-      if (lines.length) background = bare;
+      const blob = await new Promise<Blob>((r) => background.toBlob((b) => r(b!), 'image/jpeg', 0.9));
+      const asset: Asset = { id: newId(), mime: 'image/jpeg', width: background.width, height: background.height, name: `${file.name} page ${i}`, bytes: new Uint8Array(await blob.arrayBuffer()) };
+      assets.push(asset);
+      const pw = Math.round(vp.width / SHARP);
+      const ph = Math.round(vp.height / SHARP);
+      const k = Math.min(W / pw, H / ph);
+      const img = makeImage({ assetId: asset.id, x: 0, y: 0, w: pw * k, h: ph * k, locked: true, name: `PDF page ${i}` });
+      elements[img.id] = img;
+      ids.push(img.id);
+      for (const box of toBoxes(lines)) {
+        const t = scaleText(box, k);
+        elements[t.id] = t;
+        ids.push(t.id);
+      }
+      const pid = newId();
+      pages[pid] = { id: pid, name: '', background: { type: 'solid', color: '#FFFFFF' }, elementIds: ids, notes: '', transition: 'none', duration: 5 };
+      pageOrder.push(pid);
+      full.width = 0;
+      background.width = 0;
+      p.cleanup();
+      opts.onProgress?.(i, count);
     }
-    const blob = await new Promise<Blob>((r) => background.toBlob((b) => r(b!), 'image/jpeg', 0.9));
-    const asset: Asset = { id: newId(), mime: 'image/jpeg', width: background.width, height: background.height, name: `${file.name} page ${i}`, bytes: new Uint8Array(await blob.arrayBuffer()) };
-    assets.push(asset);
-    const pw = Math.round(vp.width / SHARP);
-    const ph = Math.round(vp.height / SHARP);
-    const img = makeImage({ assetId: asset.id, x: 0, y: 0, w: (pw / pw) * W, h: (ph / pw) * W, locked: true, name: `PDF page ${i}` });
-    elements[img.id] = img;
-    ids.push(img.id);
-    const k = W / pw; // later pages of another size are scaled to the first page's width
-    for (const box of toBoxes(lines)) {
-      const t = scaleText(box, k);
-      elements[t.id] = t;
-      ids.push(t.id);
-    }
-    const pid = newId();
-    pages[pid] = { id: pid, name: '', background: { type: 'solid', color: '#FFFFFF' }, elementIds: ids, notes: '', transition: 'none', duration: 5 };
-    pageOrder.push(pid);
-    opts.onProgress?.(i, count);
-  }
-  const now = Date.now();
-  const snapshot: DesignSnapshot = {
-    meta: { id: '', title: file.name.replace(/\.pdf$/i, ''), width: W, height: H, unit: 'px', createdAt: now, updatedAt: now },
-    pageOrder,
-    pages,
-    elements,
-  };
-  return createDesign({ snapshot, assets });
+    const now = Date.now();
+    const snapshot: DesignSnapshot = {
+      meta: { id: '', title: file.name.replace(/\.pdf$/i, ''), width: W, height: H, unit: 'px', createdAt: now, updatedAt: now },
+      pageOrder,
+      pages,
+      elements,
+    };
+    return await createDesign({ snapshot, assets });
+  } finally { await task.destroy() }
 }
 
 type PdfPage = Awaited<ReturnType<Awaited<ReturnType<typeof import('pdfjs-dist').getDocument>['promise']>['getPage']>>;

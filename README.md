@@ -1,6 +1,12 @@
-# TAKI DESIGN · Phiên bản nội bộ 0.9
+# TAKI DESIGN · Phiên bản nội bộ 1.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Nhập tài liệu và làm mẫu riêng trong phiên bản 1.0
+
+- Từ Trang chủ, chọn **Nhập PowerPoint / PDF**. OpenTempl nhập chữ, hình cơ bản và ảnh từ PPTX. Bảng, biểu đồ và SmartArt chưa được nhập. Phông chữ và hiệu ứng có thể khác bản gốc. Với PDF có lớp chữ, ứng dụng dựng lại chữ ngang và giữ hình nền. Trang scan được nhập thành ảnh.
+- Chọn **Lưu dự án → Lưu thành mẫu riêng**. Đặt tên các trường cần thay, rồi mở **Mẫu của tôi** để điền và tạo dự án độc lập. **Tải tệp mẫu** để chuyển máy. Các trường điền cũng dùng được với luồng CSV kế thừa từ Canvix.
+- Chọn **Kiểm tra thiết kế** ở thanh công cụ hoặc trong hộp xuất để xem lỗi theo trang. Bấm vào cảnh báo để chọn đúng lớp, sửa và kiểm tra lại.
 
 ## Tạo chiến dịch trong phiên bản 0.9
 

@@ -1,0 +1,4 @@
+@font-face {font-family: 'Liberation Sans'; font-style: normal; font-weight: 400; src: url('./pdf-resources/standard_fonts/LiberationSans-Regular.ttf') format('truetype'); font-display: swap}
+@font-face {font-family: 'Liberation Sans'; font-style: normal; font-weight: 700; src: url('./pdf-resources/standard_fonts/LiberationSans-Bold.ttf') format('truetype'); font-display: swap}
+@font-face {font-family: 'Liberation Sans'; font-style: italic; font-weight: 400; src: url('./pdf-resources/standard_fonts/LiberationSans-Italic.ttf') format('truetype'); font-display: swap}
+@font-face {font-family: 'Liberation Sans'; font-style: italic; font-weight: 700; src: url('./pdf-resources/standard_fonts/LiberationSans-BoldItalic.ttf') format('truetype'); font-display: swap}
