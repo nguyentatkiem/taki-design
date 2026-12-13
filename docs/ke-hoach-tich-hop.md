@@ -1,5 +1,10 @@
 # Lộ trình tích hợp TAKI DESIGN
 
+## Mốc 2.3 · Kho nhóm và kho HyCanvas
+
+Bước 6 đã có máy chủ nhóm tự quản, liên kết theo vai trò, cùng sửa bản nháp, bình luận ghim, duyệt theo phiên bản và tạo bản cá nhân từ mẫu đã duyệt. Bước 7 đã nhập 140 mẫu HyCanvas ở commit `e3852a72` (538 trang). Từ kho mẫu có thể tạo dự án rồi chia sẻ bản sao vào nhóm. Bảng dưới đây giữ đối chiếu ở mốc lập kế hoạch.
+
+
 Mốc đối chiếu là bản 1.1 trên GitHub tại `85391e5`. Giai đoạn 1 mở công cụ từ trình sửa. Các trạng thái trong bảng là trạng thái tại mốc đối chiếu.
 
 | Giai đoạn | Bước trong kế hoạch | Điều kiện bàn giao |

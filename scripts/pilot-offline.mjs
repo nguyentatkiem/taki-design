@@ -23,10 +23,10 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return
+ if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope)||new URL(e.request.url).pathname.startsWith('/api/team'))return
  e.respondWith((async()=>{
   const cache=await caches.open(cacheName)
-  const url=e.request.mode==='navigate' && !new URL(e.request.url).pathname.endsWith('credits.html') ? new URL('index.html',self.registration.scope).href:e.request
+  const url=e.request.mode==='navigate' && new URL(e.request.url).pathname.endsWith('/') ? new URL('index.html',self.registration.scope).href:e.request
   return await cache.match(url)||await caches.match(e.request)||await fetch(e.request)
  })())
 })

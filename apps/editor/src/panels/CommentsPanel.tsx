@@ -15,13 +15,13 @@ export default function CommentsPanel() {
   return (
     <>
       <button className={`btn btn-block ${mode ? 'btn-primary' : 'btn-ink'}`} style={{ height: 40 }} onClick={() => editor.ui.set({ commentMode: !mode, tool: 'select' })}>
-        <Icon name="comment" /> {mode ? 'Click on a page to pin it' : 'Add a comment'}
+        <Icon name="comment" /> {mode ? 'Bấm lên trang để ghim bình luận' : 'Thêm bình luận'}
       </button>
       <div className="row-between" style={{ margin: '12px 0' }}>
-        <span className="label">{list.length} {list.length === 1 ? 'thread' : 'threads'}</span>
+        <span className="label">{list.length} {'cuộc thảo luận'}</span>
         <label className="row" style={{ gap: 8, fontSize: 12 }}>
-          <button className={`switch ${showResolved ? 'is-on' : ''}`} onClick={() => editor.ui.set({ showResolved: !showResolved })} aria-label="Show resolved" />
-          Show resolved
+          <button className={`switch ${showResolved ? 'is-on' : ''}`} onClick={() => editor.ui.set({ showResolved: !showResolved })} aria-label="Hiện bình luận đã xử lý" />
+          Hiện bình luận đã xử lý
         </label>
       </div>
       {list.length ? (
@@ -37,20 +37,20 @@ export default function CommentsPanel() {
             </span>
             <span style={{ flex: 1, minWidth: 0 }}>
               <span style={{ display: 'block', fontWeight: 600 }}>
-                {c.author} <span className="muted" style={{ fontWeight: 400 }}>· page {order.indexOf(c.pageId) + 1}</span>
+                {c.author} <span className="muted" style={{ fontWeight: 400 }}>· trang {order.indexOf(c.pageId) + 1}</span>
               </span>
               <span style={{ display: 'block', color: 'var(--ink-2)' }}>{c.text}</span>
-              {c.replies.length ? <span className="hint">{c.replies.length} {c.replies.length === 1 ? 'reply' : 'replies'}</span> : null}
+              {c.replies.length ? <span className="hint">{c.replies.length} {'phản hồi'}</span> : null}
             </span>
           </button>
         ))
       ) : (
         <div className="empty">
-          <h4>{resolved ? 'Everything is resolved' : 'No comments yet'}</h4>
+          <h4>{resolved ? 'Đã xử lý hết bình luận' : 'Chưa có bình luận'}</h4>
           <span className="hint">
             {resolved
-              ? `${resolved} resolved ${resolved === 1 ? 'thread is' : 'threads are'} tucked away. Turn on Show resolved to see ${resolved === 1 ? 'it' : 'them'}.`
-              : 'Pin a note anywhere on a page.'}
+              ? `${resolved} bình luận đã xử lý. Bật bộ lọc để xem.`
+              : 'Bấm lên trang để ghim lời góp ý.'}
           </span>
         </div>
       )}

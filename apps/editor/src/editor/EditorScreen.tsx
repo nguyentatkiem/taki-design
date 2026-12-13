@@ -42,11 +42,11 @@ export function EditorScreen({id}:{id:string}){
  if(!editor)return <Loading label="Đang mở thiết kế…"/>
  return <EditorContext.Provider value={editor}>{editor.doc.snapshot.meta.takiStaff?<StaffWorkspace/>:<Layout/>}</EditorContext.Provider>
 }
-function Layout(){
+export function Layout({header}:{header?:React.ReactNode}={}){
  useShortcuts()
  const command=useUI(s=>s.commandOpen), find=useUI(s=>s.findOpen)
  const presenting=useUI(s=>s.presenting)
- return <div className="editor tk-editor"><EditorHeader/><PilotTools/><main className="workspace">
+ return <div className="editor tk-editor">{header??<EditorHeader/>}<PilotTools/><main className="workspace">
  <ContextTools/>
  <Rulers/><Viewport/><CanvasBar/></main><ContextMenu/>{command&&<CommandPalette/>}{find&&<FindReplace/>}{presenting&&<Present/>}<Toast/></div>
 }

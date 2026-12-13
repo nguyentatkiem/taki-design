@@ -1,7 +1,7 @@
 {
   "name": "@opentempl/editor",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5181",
@@ -9,9 +9,9 @@
     "preview": "vite preview --port 5181",
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
-    "prebuild": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs",
-    "predev": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs",
-    "pretest": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs"
+    "prebuild": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs && node ../../scripts/hycanvas-catalog.mjs",
+    "predev": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs && node ../../scripts/hycanvas-catalog.mjs",
+    "pretest": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs && node ../../scripts/hycanvas-catalog.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.1",

@@ -1,0 +1,3 @@
+[submodule "vendor/hycanvas"]
+	path = vendor/hycanvas
+	url = https://github.com/hyscaler/HyCanvas.git

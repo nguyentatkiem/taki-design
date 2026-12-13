@@ -1,6 +1,24 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.2
+# TAKI DESIGN · Phiên bản nội bộ 2.3
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Kho mẫu HyCanvas và làm việc nhóm trong bản 2.3
+
+Trong **Mẫu HyCanvas**, lọc theo 10 chủ đề hoặc tìm theo tên và từ khóa. Bấm mẫu để tạo dự án riêng. Có 140 mẫu, 538 trang. Các lớp chữ, hình, biểu đồ và trường nhập dùng được trong trình sửa TAKI. Kho giữ nội dung gốc và dùng phông thay thế trên thiết bị khi thiếu phông nguồn. Có thể đưa dự án vừa tạo vào kho nhóm qua **Làm việc nhóm → Chọn dự án trên máy → Chia sẻ bản sao**.
+
+Máy chủ nhóm dùng Node.js 22.18 trở lên và Git. Tại thư mục dự án:
+
+```sh
+npm ci
+npm run build
+npm run team
+```
+
+Lần dựng đầu lấy nguồn HyCanvas tại commit ghi trong submodule. Đọc tệp nguồn tại `vendor/hycanvas/scripts/templates`, dữ liệu sau chuyển đổi tại `apps/editor/pilot-public/hycanvas`. Khi đã dựng xong, kho mẫu và máy chủ hoạt động qua mạng nội bộ.
+
+Mở liên kết chủ nhóm hiện trong Terminal. **Thành viên và liên kết mời** cho phép tạo hoặc thu hồi quyền biên tập và quyền xem. Chủ nhóm hoặc biên tập viên có thể tải lên tệp, chia sẻ bản sao của một dự án trên máy hoặc tạo bản nháp. Các thay đổi và bình luận ghim trên trang được đồng bộ giữa những người đang mở bản nháp. Bấm **Gửi duyệt** rồi chủ nhóm mở đúng phiên bản và chọn **Duyệt bản**. Nút **Dùng mẫu đã duyệt** tạo bản sao cá nhân từ phiên bản đã chốt. Mỗi thiết kế nhóm tối đa 64 MiB kể cả tệp phương tiện.
+
+Mặc định máy chủ nghe tại `127.0.0.1:5182`. Để các máy khác cùng truy cập, đặt reverse proxy HTTPS trỏ về cổng này, mở địa chỉ HTTPS của nhóm với phần `#/team?invite=…` của liên kết chủ nhóm rồi tạo lời mời tại đó. Trong hai trình duyệt trên cùng máy có thể thử trực tiếp qua localhost. Có thể đặt `TAKI_TEAM_HOST`, `TAKI_TEAM_PORT` và `TAKI_TEAM_DATA`. Dùng một tiến trình cho mỗi thư mục dữ liệu. Sao lưu toàn bộ `~/.taki-design-team` khi dừng máy chủ. Khóa trong `owner.key` là quyền chủ nhóm, mỗi liên kết thành viên cấp quyền cho người giữ liên kết. Khi mạng gián đoạn, giữ tab mở để gửi lại thay đổi hoặc dùng **Tải bản nháp**.
 
 ## Phụ đề SRT và WebVTT trong bản 2.2
 
@@ -212,5 +230,5 @@ Sau khi chạy `npm run build`, dùng `python3 scripts/localhost-mac/package.py`
 
 Từ nguồn có thể dựng bộ cài riêng trên hệ điều hành đích bằng `npm run pack:win -w @opentempl/desktop` hoặc `npm run pack:mac -w @opentempl/desktop` sau `npm run build`. Hai bản desktop trong lần bàn giao này là gói chạy sau khi giải nén, bao gồm Electron 45.0.0. Chúng dùng launcher ở `scripts/desktop-launcher.go`. Việc ký, công chứng bản macOS và kiểm thử trên máy đích thuộc đợt phát hành sau.
 
-Phần mã giữ lại giấy phép và ghi công tại `LICENSE`, `apps/editor/src/vendor/canvix/LICENSE` và `apps/editor/pilot-public/notices`. Quyền dùng ảnh trong đợt phân phối công khai được theo dõi riêng. HyCanvas không có mã hoặc tài nguyên trong bản bàn giao này.
+Phần mã giữ lại giấy phép và ghi công tại `LICENSE`, `apps/editor/src/vendor/canvix/LICENSE` và `apps/editor/pilot-public/notices`. Quyền dùng ảnh trong đợt phân phối công khai được theo dõi riêng. Bộ mẫu HyCanvas có giấy phép AGPL-3.0-only cùng ghi công và giấy phép riêng của tài nguyên đồ họa. Xem mục **Bộ mẫu HyCanvas** trong trang ghi công để lấy bản gốc và bộ chuyển đổi.
 

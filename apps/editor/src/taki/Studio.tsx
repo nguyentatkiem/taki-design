@@ -1,3 +1,4 @@
+import CommentsPanel from '../panels/CommentsPanel'
 import {useState} from 'react'
 import {useEditor} from '../editor/Editor'
 import {useDoc,useUI} from '../editor/hooks'
@@ -30,7 +31,7 @@ const tools: [PanelId,string,string][] = [
   ['layers','nav-layers','Các lớp'],['text','nav-text','Văn bản'],['photos','nav-photos','Hình ảnh'],
   ['frames','grid','Khung ảnh'],['elements','nav-elements','Hình khối'],['effects','effects','Hiệu ứng'],
   ['graphics','sparkle','Đồ họa'],['animate','animate','Chuyển động'],['audio','music','Âm thanh'],['captions','nav-text','Phụ đề'],
-  ['resize','resize','Đổi cỡ'],['position','position','Vị trí'],['draw','nav-draw','Bút vẽ'],
+  ['comments','comment','Bình luận'],['resize','resize','Đổi cỡ'],['position','position','Vị trí'],['draw','nav-draw','Bút vẽ'],
   ['background','background','Nền trang'],['brand','nav-brand','Thương hiệu'],['check','eye','Kiểm tra thiết kế'],['chart','chart','Bảng và biểu đồ'],['history','history','Lịch sử phiên bản'],
 ]
 
@@ -72,6 +73,7 @@ export function PilotTools(){
         {current?.locked && panel!=='layers' && panel!=='position' &&
           <button className="studio-locked" onClick={()=>editor.toggleLock()}>Lớp đang khóa · Mở khóa</button>}
         {(panel==='chart'||panel==='table') && <DataPanel/>}
+        {panel==='comments' && <CommentsPanel/>}
         {panel==='templates' && <CatalogPanel/>}
         {panel==='styles' && <StylesPanel/>}
         {panel==='apps' && <StudioCommands/>}

@@ -1,7 +1,7 @@
 import { tableChartData } from './chart-data';
 import * as Y from 'yjs';
 import { nanoid } from 'nanoid';
-import type { Asset, Comment, DesignMeta, DesignSnapshot, Element, Id, Page, SceneAudio } from './types';
+import type { Asset, Comment, CommentReply, DesignMeta, DesignSnapshot, Element, Id, Page, SceneAudio } from './types';
 
 // A live design. The Y.Doc is the source of truth; `snapshot` is an immutable
 // plain copy that React reads. Every local edit goes through `transact` so it
@@ -36,6 +36,7 @@ export class DesignDoc {
   readonly elements: Y.Map<Y.Map<unknown>>;
   readonly assets: Y.Map<Asset>;
   readonly comments: Y.Map<Comment>;
+  private readonly threadReplies: Y.Map<{thread:Id;reply:CommentReply}>;
   readonly undo: Y.UndoManager;
   snapshot: Snapshot;
   private listeners = new Set<Listener>();
@@ -49,6 +50,7 @@ export class DesignDoc {
     this.elements = ydoc.getMap('elements');
     this.assets = ydoc.getMap('assets');
     this.comments = ydoc.getMap('comments');
+    this.threadReplies = ydoc.getMap('threadReplies');
     this.undo = new Y.UndoManager([this.meta, this.pageOrder, this.pages, this.elements], {
       trackedOrigins: new Set([LOCAL]),
       captureTimeout: 450,
@@ -86,7 +88,17 @@ export class DesignDoc {
     this.pageOrder.observe(() => this.commit({ pageOrder: this.pageOrder.toArray() }));
     this.meta.observe(() => this.commit({ meta: readMeta(this.meta) }));
     this.assets.observe(() => this.commit({}));
-    this.comments.observe(() => this.commit({ comments: this.comments.toJSON() as Record<Id, Comment> }));
+    const refreshThreads = () => this.commit({comments:this.readComments()});
+    this.comments.observe(refreshThreads);
+    this.threadReplies.observe(refreshThreads);
+  }
+
+  private readComments(): Record<Id,Comment> {
+    const comments:Record<Id,Comment> = Object.create(null);
+    this.comments.forEach((c,id)=>{comments[id]={...c,replies:[...c.replies]}});
+    const replies=[...this.threadReplies.entries()].sort(([a,x],[b,y])=>x.reply.at-y.reply.at||a.localeCompare(b));
+    for(const [,entry] of replies)comments[entry.thread]?.replies.push(entry.reply);
+    return comments;
   }
 
   private readAll(): Snapshot {
@@ -100,7 +112,7 @@ export class DesignDoc {
       pages,
       elements,
       elementPage: indexElementPages(pages),
-      comments: this.comments?.toJSON() as Record<Id, Comment> ?? {},
+      comments: this.readComments(),
       version: (this.snapshot?.version ?? 0) + 1,
     };
   }
@@ -196,7 +208,7 @@ export class DesignDoc {
     if (!page || this.snapshot.pageOrder.length <= 1) return;
     this.transact(() => {
       page.elementIds.forEach((eid) => this.elements.delete(eid));
-      this.comments.forEach((c, cid) => c.pageId === id && this.comments.delete(cid));
+      this.comments.forEach((c, cid) => c.pageId === id && this.deleteComment(cid));
       const i = this.pageOrder.toArray().indexOf(id);
       if (i >= 0) this.pageOrder.delete(i, 1);
       this.pages.delete(id);
@@ -360,8 +372,15 @@ export class DesignDoc {
     this.ydoc.transact(() => this.comments.set(c.id, c), 'comment');
   }
 
+  appendReply(thread:Id,reply:CommentReply) {
+    if(this.comments.has(thread))this.ydoc.transact(()=>this.threadReplies.set(newId(),{thread,reply}),'comment');
+  }
+
   deleteComment(id: Id) {
-    this.ydoc.transact(() => this.comments.delete(id), 'comment');
+    this.ydoc.transact(() => {
+      this.comments.delete(id);
+      this.threadReplies.forEach((entry,key)=>{if(entry.thread===id)this.threadReplies.delete(key)});
+    }, 'comment');
   }
 
   // ---------- whole design ----------

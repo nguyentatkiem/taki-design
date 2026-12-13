@@ -18,8 +18,11 @@ export function mediaReferences(snapshot: DesignSnapshot): { mediaId: Id }[] {
   return [...new Set([...videos, ...voices, ...(music ? [music] : [])])];
 }
 
+const remoteOwners=new Set<Id>();
+export function registerRemoteMediaOwner(id:Id){remoteOwners.add(id);return ()=>remoteOwners.delete(id)}
+
 export async function putMedia(id: Id, blob: Blob, owner?: Id) {
-  if (!owner) return db.set('media', id, blob);
+  if (!owner || remoteOwners.has(owner)) return db.set('media', id, blob);
   // Keep replaced takes available for undo/history until the project is purged.
   await workspaceWrite(['media', 'designs'], async tx => {
     const designs = tx.objectStore('designs');

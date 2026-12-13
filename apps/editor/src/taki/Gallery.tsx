@@ -20,7 +20,7 @@ import {openProjectFile} from './files'
 import {viewOf,rememberView} from './browse-viewport'
 import {rememberGallery} from './return-to-gallery'
 
-const nav = [['home','home','Trang chủ'],['templates','nav-templates','Kho mẫu'],['personal','layers','Mẫu của tôi'],['projects','folder','Dự án'],['favorites','heart','Yêu thích'],['brand','nav-brand','Bộ nhận diện'],['trash','trash','Thùng rác'],['settings','adjust','Cài đặt']] as const
+const nav = [['home','home','Trang chủ'],['templates','nav-templates','Kho mẫu'],['hycanvas','grid','Mẫu HyCanvas'],['team','folder','Làm việc nhóm'],['personal','layers','Mẫu của tôi'],['projects','folder','Dự án'],['favorites','heart','Yêu thích'],['brand','nav-brand','Bộ nhận diện'],['trash','trash','Thùng rác'],['settings','adjust','Cài đặt']] as const
 
 const collectionLinks=[['Khóa học','present'],['Bán hàng','star'],['Trình chiếu','file'],['Tuyển dụng','users'],['Bài nhiều trang','layers'],['Thực đơn','image'],['Vé sự kiện','music'],['Phiếu quà tặng','heart'],['Danh thiếp','brand'],['Du lịch','sparkle']]
 const featuredIds = ['ot:magazine-gloss-portrait','ot:food-menu-noodle-bar','ot:sports-run-club-poster','cv:certificate-completion-dark','ot:riso-cutflower-show']
@@ -130,7 +130,7 @@ export function Gallery({hash}:{hash:string}){
     <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
       <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
     {problem&&!panel&&<p role="alert">{problem}</p>}
-    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 2.2</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showPanel('campaign')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div>
+    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 2.3</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showPanel('campaign')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div>
         <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 312 mẫu Việt">
           {['class-1','menu-2','offer-1'].map(id=><img key={id} src={'./covers/vn-viet-'+id+'-base.webp'} alt=""/>)}
         </a></section>

@@ -39,7 +39,7 @@ export class Editor {
   // instead of leaving the side empty (Layers kept vanishing behind Colour and Font).
   private panelBelow: PanelId = null;
 
-  constructor(doc: DesignDoc) {
+  constructor(doc: DesignDoc, private readonly commentAuthor:()=>string = localName) {
     this.doc = doc;
     this.ui = createStore<EditorState>({
       ...initialEditorState,
@@ -355,7 +355,7 @@ export class Editor {
 
   // ---------- comments ----------
   addComment(pageId: Id, x: number, y: number, text: string) {
-    const c: Comment = { id: newId(), pageId, x, y, author: localName(), color: commentColor(localName()), text, at: Date.now(), resolved: false, replies: [] };
+    const c: Comment = { id: newId(), pageId, x, y, author: this.commentAuthor(), color: commentColor(this.commentAuthor()), text, at: Date.now(), resolved: false, replies: [] };
     this.doc.setComment(c);
     this.ui.set({ openCommentId: c.id, commentMode: false });
     return c.id;
@@ -364,12 +364,12 @@ export class Editor {
   replyComment(id: Id, text: string) {
     const c = this.s.comments[id];
     if (!c) return;
-    this.doc.setComment({ ...c, replies: [...c.replies, { author: localName(), color: commentColor(localName()), text, at: Date.now() }] });
+    this.doc.appendReply(id,{author:this.commentAuthor(),color:commentColor(this.commentAuthor()),text,at:Date.now()});
   }
 
   resolveComment(id: Id, resolved = true) {
     const c = this.s.comments[id];
-    if (c) this.doc.setComment({ ...c, resolved });
+    if (c) this.doc.setComment({ ...this.doc.comments.get(id)!, resolved });
     if (resolved) this.ui.set({ openCommentId: null });
   }
 

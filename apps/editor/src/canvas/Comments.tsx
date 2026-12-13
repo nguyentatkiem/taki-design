@@ -6,9 +6,9 @@ import { Icon } from '../ui/icons';
 
 function ago(t: number) {
   const s = (Date.now() - t) / 1000;
-  if (s < 60) return 'just now';
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
+  if (s < 60) return 'vừa xong';
+  if (s < 3600) return `${Math.floor(s / 60)} phút trước`;
+  if (s < 86400) return `${Math.floor(s / 3600)} giờ trước`;
   return new Date(t).toLocaleDateString([], { day: 'numeric', month: 'short' });
 }
 
@@ -70,15 +70,15 @@ function Thread({ c, zoom }: { c: Comment; zoom: number }) {
         }}
       >
         <div className="field" style={{ flex: 1, height: 32 }}>
-          <input value={reply} placeholder="Reply" onChange={(e) => setReply(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
+          <input value={reply} placeholder="Trả lời" onChange={(e) => setReply(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
         </div>
       </form>
       <div className="row-between">
         <button className="btn btn-sm" onClick={() => editor.resolveComment(c.id, !c.resolved)}>
-          <Icon name="check" /> {c.resolved ? 'Reopen' : 'Resolve'}
+          <Icon name="check" /> {c.resolved ? 'Mở lại' : 'Đã xử lý'}
         </button>
         <button className="btn btn-sm" onClick={() => (editor.doc.deleteComment(c.id), editor.ui.set({ openCommentId: null }))}>
-          <Icon name="trash" /> Delete
+          <Icon name="trash" /> Xóa
         </button>
       </div>
     </div>
@@ -108,7 +108,7 @@ export function CommentDraft({ at, zoom, onDone }: { at: { pageId: Id; x: number
             ref={input}
             autoFocus
             value={text}
-            placeholder="Leave a comment"
+            placeholder="Nhập bình luận"
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               e.stopPropagation();
@@ -116,7 +116,7 @@ export function CommentDraft({ at, zoom, onDone }: { at: { pageId: Id; x: number
             }}
           />
           <button className="btn btn-sm btn-ink" disabled={!text.trim()}>
-            Post
+            Gửi
           </button>
         </div>
       </form>

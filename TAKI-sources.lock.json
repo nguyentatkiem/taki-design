@@ -79,5 +79,15 @@
         "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
       }
     }
+  },
+  "hycanvas": {
+    "url": "https://github.com/hyscaler/HyCanvas.git",
+    "commit": "e3852a72f6c51c387b0d41377e8952084834af8c",
+    "submodule": "vendor/hycanvas",
+    "templates": 140,
+    "pages": 538,
+    "data": "backend/internal/templates/seed.json",
+    "source": "scripts/templates",
+    "license": "AGPL-3.0-only; individual artwork notices apply"
   }
 }
