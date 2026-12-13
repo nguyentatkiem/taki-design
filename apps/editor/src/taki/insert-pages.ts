@@ -22,6 +22,7 @@ export function insertPages(editor:Editor, snapshot:DesignSnapshot, assets:Asset
   let first = active
   doc.undo.stopCapturing()
   doc.transact(()=>{
+    if(sized.meta.takiFieldLabels) doc.setMeta({takiFieldLabels:{...editor.s.meta.takiFieldLabels,...sized.meta.takiFieldLabels}})
     for (const asset of assets) if (!doc.getAsset(asset.id)) doc.addAsset(asset)
     ids.forEach((id,i)=>{
       const {id:source,elementIds,...pageData} = sized.pages[id]

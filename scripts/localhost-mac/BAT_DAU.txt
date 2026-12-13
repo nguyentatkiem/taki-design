@@ -2,7 +2,7 @@ TAKI DESIGN · Bản dùng thử localhost cho Mac
 
 1. Giải nén toàn bộ ZIP. Giữ tệp Mo_TAKI.command cùng thư mục Web và Launcher.
 2. Nhấp đúp Mo_TAKI.command. Trình khởi chạy mở Chrome tại http://127.0.0.1:4187/ và mở trình duyệt mặc định nếu máy không có Chrome.
-3. Chọn Bộ chiến dịch → Tạo bộ chiến dịch để thử thiết kế cho một lớp khai giảng. Chọn một ấn phẩm để tiếp tục chỉnh sửa. Mục Kho mẫu có 817 mẫu.
+3. Chọn Bộ chiến dịch → Tạo bộ chiến dịch để thử bộ khai giảng, ra mắt sản phẩm, tuyển dụng hoặc khuyến mãi. Chọn một ấn phẩm để tiếp tục chỉnh sửa. Trong Kho mẫu, chọn một trong 817 mẫu để điền nội dung hoặc thay ảnh.
 4. Giữ cửa sổ Terminal đang chạy. Nhấn Control+C trong cửa sổ đó để dừng. Lần sau mở lại Mo_TAKI.command.
 
 Dự án lưu trong hồ sơ trình duyệt tại địa chỉ trên. Mở lại cùng địa chỉ, cùng hồ sơ. Trong trình sửa có thể chọn Lưu dự án để tải tệp .takidesign về máy.

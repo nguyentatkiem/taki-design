@@ -7,7 +7,9 @@ import { renderPageBlob } from '../export/render'
 import { writeTavlaFile } from '../export/tavlaFile'
 import { download } from './download'
 
-export type CampaignBrief = { title:string; brand:string; date:string; speaker:string; venue:string; recipient:string; contact:string }
+import {stackInRect} from '../vendor/canvix/src/lib/design-engine/stack'
+import {campaigns,type CampaignKind,type CampaignBrief} from './campaign-presets'
+export type {CampaignBrief} from './campaign-presets'
 export const kitFormats = [
   {key:'poster',label:'Poster Facebook',w:1080,h:1080},
   {key:'story',label:'Story',w:1080,h:1920},
@@ -30,13 +32,14 @@ function rings(x:number,y:number,d:number,outer:string,inner:string) {
   return [disk(x,y,d,outer),disk(x+d*.14,y+d*.14,d*.72,inner),disk(x+d*.3,y+d*.3,d*.4,outer)]
 }
 
-export async function campaignKit(input:CampaignBrief,tone:string,logo?:Asset):Promise<KitItem[]> {
+export async function campaignKit(input:CampaignBrief,tone:string,logo?:Asset,kind:CampaignKind='training'):Promise<KitItem[]> {
   await Promise.all([400,600,700,800].map(weight=>ensureFont('DM Sans',weight)))
   const [blue,mint]=tone==='green'?['#116047','#F2DD8F']:tone==='red'?['#8E2047','#FFCC95']:['#214EE8','#B5F47B']
   const a=input
   const kit:KitItem[]=[]
   try {
     for (const format of kitFormats) {
+      if(kind!=='training' && format.key==='certificate') continue
       const doc=new DesignDoc()
       kit.push({doc,format})
       doc.setMeta({title:a.title+' · '+format.label,width:format.w,height:format.h,unit:'px'})
@@ -54,7 +57,35 @@ export async function campaignKit(input:CampaignBrief,tone:string,logo?:Asset):P
         const id=doc.addPage({name,background:{type:'solid',color:bg}})
         doc.addElements(id,elements)
       }
-      if(format.key==='poster') {
+      if(kind!=='training') {
+        const preset=campaigns[kind], w=format.w, h=format.h
+        const wide=w>h, pad=Math.round(Math.min(w,h)*.065)
+        const dark=format.key==='story' || format.key==='cover'
+        const bg=dark?blue:paper, fg=dark?light:ink, accent=dark?mint:blue
+        const contentW=wide?w*.67:w-pad*2
+        const bands=stackInRect({x:pad,y:h*.18,width:contentW,height:h*.62},
+          ['label','headline','subline','body'],Math.round(h*.017))
+        const line=(i:number,value:string,size:number,color:string,weight:number)=>{
+          const b=bands[i]
+          return text(value,b.x,b.y,b.width,b.height,size,color,weight)
+        }
+        const artwork=wide?[rect(w*.77,0,w*.23,h,accent),...rings(w*.8,h*.32,w*.17,bg,accent)]:[rect(0,0,w,h*.026,accent)]
+        page(format.label,bg,[...artwork,text(a.brand,pad,h*.07,contentW,h*.075,h*.045,fg),
+          line(0,preset.name.toLocaleUpperCase('vi'),h*.047,accent,700),
+          line(1,a.title,Math.min(w*.105,h*.13),fg,800),line(2,a.speaker,h*.064,accent,800),
+          line(3,a.date+'  ·  '+a.venue,h*.04,fg,600),rect(pad,h*.83,contentW,3,accent),
+          text(preset.action+'  ·  '+a.contact,pad,h*.86,contentW,h*.09,h*.042,fg,700)])
+        if(format.key==='slides'){
+          const sections=stackInRect({x:pad,y:h*.28,width:w-2*pad,height:h*.62},['body','body','body'],h*.032)
+          const details=([['recipient',a.recipient],['venue',a.venue],['contact',a.contact]] as const).flatMap(([key,value],i)=>{
+            const b=sections[i]
+            return [text(preset.labels[key],b.x,b.y,b.width*.28,b.height,h*.037,blue,700),
+              text(value,b.x+b.width*.3,b.y,b.width*.7,b.height,h*.055,ink,600)]
+          })
+          page(preset.action,paper,[text(a.brand,pad,h*.06,w-2*pad,h*.07,h*.041,ink),
+            text(a.title,pad,h*.15,w-2*pad,h*.1,h*.075,ink,800),...details])
+        }
+      } else if(format.key==='poster') {
         page(format.label,paper,[rect(0,0,1080,150,ink),text(a.brand,68,49,920,60,44,light),
           ...rings(814,178,166,blue,mint),text('KHAI GIẢNG',70,222,610,68,45,blue,800),
           text(a.title,64,363,930,304,130,ink,800),rect(68,753,944,4,ink),

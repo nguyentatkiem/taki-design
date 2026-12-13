@@ -28,6 +28,18 @@
       "src/lib/templates/variants.ts": "2c29d6b4e4ce530e2c3f5096b85e19631af3d065f9eff244f2ae0d41a2fa9f75",
       "src/lib/types.ts": "d3be649dd434921f170225a756e5f1c47236a4f539449c50b42b1a256c28fc6c",
       "src/lib/agent/brief.ts": "66181cbe9aa839f90c35a181aa6938a5976addd71ee288a0c31d08b885f9ed6c"
-    }
+    },
+    "adaptations": [
+      {
+        "source": "src/lib/design-engine/layout.ts",
+        "sha256": "e5d4470839c8f4f35e74525cceace4a86a129abdf9244fe3fd62a7f5ea3809ae",
+        "local": "apps/editor/src/vendor/canvix/src/lib/design-engine/stack.ts",
+        "symbols": [
+          "Rect",
+          "ROLE_WEIGHT",
+          "stackInRect"
+        ]
+      }
+    ]
   }
 }

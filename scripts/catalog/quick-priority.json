@@ -1,0 +1,1054 @@
+{
+  "ot:dark-speaker-post": [
+    [
+      "Dr. Ana\nFerreira",
+      "Tên diễn giả"
+    ],
+    [
+      "Why small teams ship the best infrastructure",
+      "Chủ đề"
+    ],
+    [
+      "Thursday 14 Oct",
+      "Ngày"
+    ],
+    [
+      "11:00 to 11:40",
+      "Giờ"
+    ],
+    [
+      "Confirm.example.org",
+      "Liên kết"
+    ]
+  ],
+  "ot:bauhaus-workshop-deck": [
+    [
+      "Learning\nto see",
+      "Tên workshop"
+    ],
+    [
+      "Workshop",
+      "Loại sự kiện"
+    ],
+    [
+      "A day course for teams that make things",
+      "Mô tả"
+    ]
+  ],
+  "ot:corporate-webinar-banner": [
+    [
+      "Pricing B2B software\nin practice",
+      "Chủ đề webinar"
+    ],
+    [
+      "Maja Ekdahl and Tomas Oyelaran",
+      "Diễn giả"
+    ],
+    [
+      "12",
+      "Ngày"
+    ],
+    [
+      "NOV  /  14:00 CET",
+      "Tháng và giờ"
+    ],
+    [
+      "Halden Systems",
+      "Đơn vị"
+    ],
+    [
+      "Save a seat",
+      "Lời mời đăng ký"
+    ]
+  ],
+  "ot:corporate-webinar-card": [
+    [
+      "How finance teams close the books in three days",
+      "Chủ đề webinar"
+    ],
+    [
+      "With Ines Carvalho, controller at Lindgren Logistics",
+      "Diễn giả"
+    ],
+    [
+      "20",
+      "Ngày"
+    ],
+    [
+      "NOV",
+      "Tháng"
+    ],
+    [
+      "Thursday\n15:00 CET",
+      "Giờ phát"
+    ],
+    [
+      "Register at halden.example/live",
+      "Đăng ký"
+    ]
+  ],
+  "cv:webinar-announce": [
+    [
+      "Design Systems",
+      "Tiêu đề dòng 1"
+    ],
+    [
+      "that Scale",
+      "Tiêu đề dòng 2"
+    ],
+    [
+      "Learn how small teams ship consistent UI at enterprise scale.",
+      "Mô tả"
+    ],
+    [
+      "SAVE MY SEAT",
+      "Nút đăng ký"
+    ],
+    [
+      "THU · OCT 30 · 6 PM CET",
+      "Thời gian"
+    ]
+  ],
+  "cv:webinar-101-deck": [
+    [
+      "CSS Grid",
+      "Chủ đề"
+    ],
+    [
+      "Masterclass",
+      "Tên buổi học"
+    ],
+    [
+      "LIVE WEBINAR · 60 MINUTES",
+      "Thể thức và thời lượng"
+    ],
+    [
+      "From zero to layouts you didn’t think were possible",
+      "Mô tả"
+    ],
+    [
+      "REGISTER FREE",
+      "Đăng ký"
+    ]
+  ],
+  "cv:webinar-announcement": [
+    [
+      "Shipping AI Features",
+      "Chủ đề dòng 1"
+    ],
+    [
+      "That Survive Production",
+      "Chủ đề dòng 2"
+    ],
+    [
+      "THU · JUNE 12 · 11:00 ET · 45 MIN + LIVE Q&A",
+      "Thời gian"
+    ],
+    [
+      "Dana Kim — Principal Engineer, Loop",
+      "Tên và chức danh diễn giả"
+    ],
+    [
+      "SAVE MY SEAT →",
+      "Nút đăng ký"
+    ]
+  ],
+  "ot:mascot-cup-hiring": [
+    [
+      "We need a\nbarista.",
+      "Vị trí tuyển dụng"
+    ],
+    [
+      "Three early shifts a week, from March. No experience needed, just be nice before eight.",
+      "Ca làm việc"
+    ],
+    [
+      "jobs@latte.example",
+      "Email ứng tuyển"
+    ]
+  ],
+  "ot:corporate-hiring-post": [
+    [
+      "Halden Systems  /  Stockholm",
+      "Công ty và địa điểm"
+    ],
+    [
+      "Four open\nroles",
+      "Tiêu đề tuyển dụng"
+    ],
+    [
+      "We are hiring in product, sales and finance. Remote friendly.",
+      "Lời giới thiệu"
+    ],
+    [
+      "Senior product designer",
+      "Vị trí thứ nhất"
+    ],
+    [
+      "Product  /  Full time",
+      "Phòng ban và hình thức làm việc"
+    ]
+  ],
+  "ot:corporate-hiring-story": [
+    [
+      "Senior\nproduct\ndesigner",
+      "Vị trí tuyển dụng"
+    ],
+    [
+      "Stockholm, hybrid",
+      "Nơi làm việc"
+    ],
+    [
+      "January 2026",
+      "Ngày bắt đầu"
+    ],
+    [
+      "65 to 80k SEK",
+      "Mức lương"
+    ],
+    [
+      "Apply at halden.example/jobs",
+      "Nơi ứng tuyển"
+    ],
+    [
+      "Applications close 30 November",
+      "Hạn nộp hồ sơ"
+    ]
+  ],
+  "cv:course-welcome-deck": [
+    [
+      "MODULE 01 · WELCOME",
+      "Học phần"
+    ],
+    [
+      "Watercolor",
+      "Tên khóa dòng 1"
+    ],
+    [
+      "Foundations",
+      "Tên khóa dòng 2"
+    ],
+    [
+      "Six lessons that take you from first brush stroke to a finished landscape",
+      "Nội dung khóa"
+    ],
+    [
+      "TAUGHT BY LENA OSA · STUDIO ARTIST",
+      "Giảng viên và đơn vị"
+    ]
+  ],
+  "cv:course-intro": [
+    [
+      "ONLINE COURSE · 6 WEEKS · COHORT #7",
+      "Thời lượng và hình thức"
+    ],
+    [
+      "Design Systems",
+      "Tên khóa dòng 1"
+    ],
+    [
+      "from Zero",
+      "Tên khóa dòng 2"
+    ],
+    [
+      "Live sessions · real code · your own system by week 6",
+      "Nội dung"
+    ],
+    [
+      "TEACHER: JO ALVAREZ · 9,400 STUDENTS TAUGHT",
+      "Giảng viên"
+    ]
+  ],
+  "ot:pop-sale-burst": [
+    [
+      "ALL",
+      "Tiêu đề dòng 1"
+    ],
+    [
+      "SHOES",
+      "Sản phẩm"
+    ],
+    [
+      "35%",
+      "Mức giảm"
+    ],
+    [
+      "THIS WEEK ONLY  •  THIS WEEK ONLY  •  THIS WEEK ONLY",
+      "Thời hạn"
+    ],
+    [
+      "Every pair in the shop, no exceptions, no code.",
+      "Điều kiện"
+    ],
+    [
+      "Mon to Sat 10 to 19\nStorgatan 14, Uppsala",
+      "Giờ mở cửa và địa chỉ"
+    ]
+  ],
+  "ot:sale-story": [
+    [
+      "SALE",
+      "Tên ưu đãi"
+    ],
+    [
+      "−40%",
+      "Mức giảm"
+    ],
+    [
+      "This weekend only, in store and online",
+      "Thời gian và nơi áp dụng"
+    ]
+  ],
+  "ot:botanical-plant-sale": [
+    [
+      "Plant\nsale",
+      "Tên sự kiện"
+    ],
+    [
+      "Saturday 3 May\n9 until 15\nThe old greenhouse",
+      "Thời gian và địa điểm"
+    ],
+    [
+      "Cash, card or a swap.",
+      "Thanh toán"
+    ],
+    [
+      "Fern",
+      "Sản phẩm thứ nhất"
+    ],
+    [
+      "45 kr",
+      "Giá"
+    ]
+  ],
+  "cv:mega-sale": [
+    [
+      "MEGA",
+      "Tiêu đề dòng 1"
+    ],
+    [
+      "SALE",
+      "Tiêu đề dòng 2"
+    ],
+    [
+      "UP TO 50% OFF",
+      "Mức giảm"
+    ],
+    [
+      "THIS WEEKEND ONLY  •  IN STORE & ONLINE",
+      "Thời hạn và nơi áp dụng"
+    ]
+  ],
+  "cv:flash-sale-story": [
+    [
+      "48 HOURS ONLY",
+      "Thời hạn"
+    ],
+    [
+      "FLASH",
+      "Tiêu đề dòng 1"
+    ],
+    [
+      "SALE",
+      "Tiêu đề dòng 2"
+    ],
+    [
+      "UP TO 70% OFF",
+      "Mức giảm"
+    ],
+    [
+      "Everything must go — no code needed",
+      "Mô tả ưu đãi"
+    ],
+    [
+      "SWIPE UP BEFORE IT’S GONE",
+      "Lời mời mua"
+    ]
+  ],
+  "cv:moving-sale": [
+    [
+      "THIS SATURDAY · 8 AM – 2 PM · RAIN OR SHINE",
+      "Thời gian"
+    ],
+    [
+      "MOVING",
+      "Tiêu đề dòng 1"
+    ],
+    [
+      "SALE",
+      "Tiêu đề dòng 2"
+    ],
+    [
+      "FURNITURE · TOOLS · KITCHEN · BOOKS · KID STUFF",
+      "Nhóm sản phẩm"
+    ],
+    [
+      "47 BIRCH RD",
+      "Địa chỉ"
+    ]
+  ],
+  "ot:logo-badge": [
+    [
+      "FIKA CLUB · EST 2027 · FIKA CLUB · EST 2027 ·",
+      "Chữ trên huy hiệu"
+    ]
+  ],
+  "ot:conference-badge": [
+    [
+      "Nordic Frontend Days",
+      "Tên sự kiện"
+    ],
+    [
+      "Stockholmsmässan · 14 to 15 May",
+      "Địa điểm và ngày"
+    ],
+    [
+      "Ines\nKarlsson",
+      "Họ tên"
+    ],
+    [
+      "Design engineer, Lera",
+      "Chức danh và công ty"
+    ],
+    [
+      "SPEAKER",
+      "Vai trò"
+    ],
+    [
+      "Talk, Hall A\nThu 10:30",
+      "Phòng và giờ"
+    ]
+  ],
+  "cv:roastery-badge-logo": [
+    [
+      "NORTH PEAK",
+      "Tên thương hiệu"
+    ],
+    [
+      "COFFEE ROASTERS",
+      "Ngành hàng"
+    ],
+    [
+      "EST. 2018",
+      "Năm thành lập"
+    ],
+    [
+      "SMALL BATCH · HIGH ALTITUDE",
+      "Khẩu hiệu"
+    ]
+  ],
+  "ot:dark-launch-story": [
+    [
+      "4.0",
+      "Phiên bản"
+    ],
+    [
+      "Release notes",
+      "Tên bản cập nhật"
+    ],
+    [
+      "Out now",
+      "Trạng thái"
+    ],
+    [
+      "Builds are three times faster",
+      "Cải tiến thứ nhất"
+    ],
+    [
+      "One config file, not five",
+      "Cải tiến thứ hai"
+    ],
+    [
+      "Plugins load only when used",
+      "Cải tiến thứ ba"
+    ]
+  ],
+  "ot:launch-deck": [
+    [
+      "Morgon",
+      "Tên sản phẩm"
+    ],
+    [
+      "A pour over set\nfor people who have\nfive minutes.",
+      "Lợi ích chính"
+    ],
+    [
+      "Launch plan · autumn 2027",
+      "Thời điểm ra mắt"
+    ]
+  ],
+  "cv:product-launch-deck": [
+    [
+      "Cadence",
+      "Tên sản phẩm"
+    ],
+    [
+      "The calendar that plans your week for you.",
+      "Lợi ích chính"
+    ],
+    [
+      "INTRODUCING · SPRING ’26 EVENT",
+      "Thông báo ra mắt"
+    ]
+  ],
+  "ot:dark-summit-poster": [
+    [
+      "Open Source\nSummit",
+      "Tên hội nghị"
+    ],
+    [
+      "Berlin, 14 and 15 Oct",
+      "Thành phố và ngày"
+    ],
+    [
+      "Two days on building software in the open: licences, maintainers, money and the long tail of other people's code.",
+      "Giới thiệu"
+    ],
+    [
+      "09:30",
+      "Giờ phiên đầu"
+    ],
+    [
+      "Ines Okafor",
+      "Diễn giả phiên đầu"
+    ]
+  ],
+  "ot:corporate-summit-invite": [
+    [
+      "Water\nSummit",
+      "Tên hội nghị"
+    ],
+    [
+      "YOU ARE INVITED",
+      "Lời mời"
+    ],
+    [
+      "9 to 10 March",
+      "Ngày tổ chức"
+    ],
+    [
+      "Münchenbryggeriet",
+      "Địa điểm"
+    ],
+    [
+      "08:30",
+      "Giờ mở cửa"
+    ]
+  ],
+  "ot:swiss-lecture-poster": [
+    [
+      "Form\nfollows\nweather",
+      "Chủ đề bài giảng"
+    ],
+    [
+      "An evening lecture on\nbuildings that change\nwith the seasons.",
+      "Giới thiệu"
+    ],
+    [
+      "Thursday\n7 November",
+      "Ngày"
+    ],
+    [
+      "18:30\nDoors 18:00",
+      "Giờ đón khách"
+    ],
+    [
+      "Main hall\nFree entry",
+      "Hội trường"
+    ]
+  ],
+  "ot:swiss-lecture-deck": [
+    [
+      "Form\nfollows\nweather",
+      "Chủ đề bài giảng"
+    ],
+    [
+      "Lecture 7 of 10, Autumn 2026",
+      "Buổi học"
+    ],
+    [
+      "Dr Karin Elmqvist",
+      "Giảng viên"
+    ],
+    [
+      "School of Architecture, Room A2",
+      "Trường và phòng học"
+    ]
+  ],
+  "ot:academic-orbit-lecture": [
+    [
+      "The Slow\nSolar System",
+      "Chủ đề"
+    ],
+    [
+      "PUBLIC LECTURE SERIES  /  NO. 4",
+      "Chuỗi bài giảng"
+    ],
+    [
+      "Planetarium Hall",
+      "Hội trường"
+    ],
+    [
+      "Thursday 12 March\n19:00",
+      "Ngày giờ"
+    ],
+    [
+      "Dr. Ines Forsberg on why the planets keep their distance. Free, no booking.",
+      "Diễn giả"
+    ]
+  ],
+  "ot:corporate-product-sheet": [
+    [
+      "Meter\nPro",
+      "Tên sản phẩm"
+    ],
+    [
+      "A wireless water meter that reports every hour and warns you the same day something is wrong.",
+      "Mô tả"
+    ],
+    [
+      "From 39 EUR per apartment",
+      "Giá hoặc điều kiện"
+    ],
+    [
+      "Hourly readings",
+      "Tính năng đầu tiên"
+    ]
+  ],
+  "ot:deck-corporate-clean-pitch": [
+    [
+      "Kasse",
+      "Tên công ty"
+    ],
+    [
+      "Reusable shipping crates for online shops that are tired of cardboard.",
+      "Sản phẩm"
+    ],
+    [
+      "Seed round  /  2026",
+      "Vòng gọi vốn"
+    ],
+    [
+      "2023",
+      "Năm thành lập"
+    ],
+    [
+      "Stockholm",
+      "Địa điểm"
+    ],
+    [
+      "3 M EUR",
+      "Số vốn cần huy động"
+    ]
+  ],
+  "ot:deck-corporate-clean-project": [
+    [
+      "Does a phone free\nbedroom change how\nlong we sleep?",
+      "Tên đề tài"
+    ],
+    [
+      "A two week study of 84 students",
+      "Tóm tắt"
+    ],
+    [
+      "Ines Carvalho and\nOmar Reza",
+      "Nhóm thực hiện"
+    ],
+    [
+      "Science 2B,\nLindeskolan",
+      "Lớp"
+    ],
+    [
+      "Mr Aziz",
+      "Giáo viên hướng dẫn"
+    ],
+    [
+      "12 May 2026",
+      "Ngày"
+    ]
+  ],
+  "ot:deck-corporate-clean-update": [
+    [
+      "Company\nupdate",
+      "Tên báo cáo"
+    ],
+    [
+      "Q3",
+      "Quý"
+    ],
+    [
+      "Alder & Finch",
+      "Công ty"
+    ],
+    [
+      "Lena Moberg, chief operating officer",
+      "Người trình bày"
+    ],
+    [
+      "All staff, 87 people",
+      "Đối tượng tham dự"
+    ]
+  ],
+  "ot:corporate-pitch-deck": [
+    [
+      "Bright\nwater",
+      "Tên công ty"
+    ],
+    [
+      "Quiet, accurate water metering for every building in the Nordics.",
+      "Giới thiệu"
+    ],
+    [
+      "Seed round  /  2025",
+      "Vòng gọi vốn"
+    ],
+    [
+      "2022",
+      "Năm thành lập"
+    ],
+    [
+      "Stockholm",
+      "Địa điểm"
+    ],
+    [
+      "4 M EUR",
+      "Vốn cần huy động"
+    ]
+  ],
+  "ot:corporate-investor-update": [
+    [
+      "Investor update",
+      "Tiêu đề"
+    ],
+    [
+      "Halden Systems",
+      "Công ty"
+    ],
+    [
+      "Q3\n2025",
+      "Kỳ báo cáo"
+    ],
+    [
+      "5.2 M",
+      "Doanh thu"
+    ],
+    [
+      "Up 27 percent on the second quarter",
+      "Thay đổi so với kỳ trước"
+    ]
+  ],
+  "ot:corporate-quarterly-report": [
+    [
+      "Quarterly\nreport",
+      "Tên báo cáo"
+    ],
+    [
+      "Q3",
+      "Quý"
+    ],
+    [
+      "2025",
+      "Năm"
+    ],
+    [
+      "Pelle and Co AB",
+      "Công ty"
+    ],
+    [
+      "1 Jul to 30 Sep",
+      "Giai đoạn"
+    ],
+    [
+      "16 October",
+      "Ngày phát hành"
+    ]
+  ],
+  "ot:corporate-case-study-carousel": [
+    [
+      "How Pelle and Co cut returns by 38 percent",
+      "Tên tình huống"
+    ],
+    [
+      "-38%",
+      "Chỉ số kết quả"
+    ],
+    [
+      "Retail  /  Stockholm  /  6 minute read",
+      "Đơn vị và địa điểm"
+    ],
+    [
+      "Swipe",
+      "Lời mời xem tiếp"
+    ]
+  ],
+  "ot:corporate-funding-announcement": [
+    [
+      "We raised\n8 million\neuros",
+      "Tiêu đề thông báo"
+    ],
+    [
+      "8M",
+      "Số vốn"
+    ],
+    [
+      "To put a meter in every Nordic apartment block by 2028. Thank you to the 140 customers who trusted us first.",
+      "Mục đích sử dụng"
+    ],
+    [
+      "Northlight\nPartners",
+      "Nhà đầu tư chính"
+    ]
+  ],
+  "ot:corporate-stat-post": [
+    [
+      "85",
+      "Số liệu"
+    ],
+    [
+      "%",
+      "Đơn vị"
+    ],
+    [
+      "of finance leaders say their month end close still depends on a spreadsheet nobody dares to touch.",
+      "Nội dung thống kê"
+    ],
+    [
+      "Halden finance survey, 412 respondents, September 2025",
+      "Nguồn khảo sát"
+    ]
+  ],
+  "ot:corporate-customer-quote": [
+    [
+      "Month end used to take us nine days. Now it takes three, and nobody works the weekend.",
+      "Trích dẫn"
+    ],
+    [
+      "Ines Carvalho",
+      "Tên khách hàng"
+    ],
+    [
+      "Controller, Lindgren Logistics",
+      "Chức danh"
+    ],
+    [
+      "67%",
+      "Kết quả"
+    ]
+  ],
+  "ot:corporate-business-card": [
+    [
+      "Maja Ekdahl",
+      "Họ tên"
+    ],
+    [
+      "Chief executive",
+      "Chức danh"
+    ],
+    [
+      "+46 70 555 01 24",
+      "Điện thoại"
+    ],
+    [
+      "maja@brightwater.example",
+      "Email"
+    ],
+    [
+      "Hornsgatan 10, Stockholm",
+      "Địa chỉ"
+    ],
+    [
+      "Brightwater",
+      "Công ty"
+    ]
+  ],
+  "ot:corporate-new-hire-post": [
+    [
+      "Welcome aboard",
+      "Lời chào"
+    ],
+    [
+      "Noor Hassan",
+      "Họ tên nhân sự"
+    ],
+    [
+      "joins as Head of Finance",
+      "Vị trí mới"
+    ],
+    [
+      "Monday 3 November",
+      "Ngày bắt đầu"
+    ]
+  ],
+  "ot:corporate-proposal": [
+    [
+      "Website\nand brand\nrefresh",
+      "Đề xuất"
+    ],
+    [
+      "Proposal 2025 / 114",
+      "Mã đề xuất"
+    ],
+    [
+      "Prepared for Lindgren Logistics",
+      "Khách hàng"
+    ],
+    [
+      "Valid until 30 November 2025",
+      "Hiệu lực"
+    ],
+    [
+      "Studio Norr  /  hello@norr.example",
+      "Đơn vị liên hệ"
+    ]
+  ],
+  "ot:pixel-ticket-bird": [
+    [
+      "20",
+      "Số điểm dừng"
+    ],
+    [
+      "Ferry quay",
+      "Trạm kế tiếp"
+    ],
+    [
+      "Harbour\nroad",
+      "Tên tuyến"
+    ],
+    [
+      "Zone B",
+      "Khu vực"
+    ]
+  ],
+  "ot:rave-ticket-og": [
+    [
+      "ALL\nNIGHT\nLONG",
+      "Tên sự kiện"
+    ],
+    [
+      "No.\n0147",
+      "Số vé"
+    ],
+    [
+      "Sat 6 Dec, 22:00",
+      "Ngày giờ"
+    ],
+    [
+      "Kallhall, Stockholm",
+      "Địa điểm"
+    ]
+  ],
+  "ot:dark-event-ticket": [
+    [
+      "Night\nSessions",
+      "Tên sự kiện"
+    ],
+    [
+      "No. 0412",
+      "Số vé"
+    ],
+    [
+      "Fri 21 Nov",
+      "Ngày"
+    ],
+    [
+      "Doors 20:00",
+      "Giờ mở cửa"
+    ],
+    [
+      "Row C, seat 6",
+      "Hàng ghế"
+    ]
+  ],
+  "ot:sports-match-ticket": [
+    [
+      "Division two  /  Round 21",
+      "Giải đấu"
+    ],
+    [
+      "HARBOUR",
+      "Đội chủ nhà"
+    ],
+    [
+      "v NORTHGATE",
+      "Đội khách"
+    ],
+    [
+      "14.12",
+      "Ngày"
+    ],
+    [
+      "16:15",
+      "Giờ"
+    ],
+    [
+      "N2",
+      "Cổng vào"
+    ]
+  ],
+  "ot:concert-ticket": [
+    [
+      "Nattskift",
+      "Tên chương trình"
+    ],
+    [
+      "Live at Münchenbryggeriet\nTorkel Knutssonsgatan 2",
+      "Địa điểm"
+    ],
+    [
+      "Fri 12 Dec · doors 19:00",
+      "Ngày giờ"
+    ],
+    [
+      "Standing\nHall B",
+      "Khu vực"
+    ],
+    [
+      "395 kr",
+      "Giá vé"
+    ],
+    [
+      "No. 0417",
+      "Số vé"
+    ]
+  ],
+  "cv:spa-voucher": [
+    [
+      "A Day of Calm",
+      "Tên ưu đãi"
+    ],
+    [
+      "One full spa day — massage, facial, thermal suite & lunch for two",
+      "Dịch vụ"
+    ],
+    [
+      "VALUE $180",
+      "Giá trị"
+    ],
+    [
+      "SERENITY SPA · VALID 12 MONTHS",
+      "Đơn vị và hiệu lực"
+    ],
+    [
+      "CODE\nCALM-2026",
+      "Mã voucher"
+    ]
+  ],
+  "ot:food-menu-noodle-bar": [
+    [
+      "Slurp",
+      "Tên quán"
+    ],
+    [
+      "Noodle bar",
+      "Loại hình"
+    ],
+    [
+      "Hand pulled\nevery morning",
+      "Điểm nổi bật"
+    ],
+    [
+      "Open daily\n12 to 22",
+      "Giờ mở cửa"
+    ]
+  ]
+}

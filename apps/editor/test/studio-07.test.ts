@@ -81,7 +81,7 @@ describe('Biên tập 0.7',()=>{
     expect(rows).toHaveLength(312)
     expect(new Set(rows.flatMap(c=>c.industries)).size).toBe(12)
     expect(rows.every(c=>c.fields.length>=2 && c.layers>=8)).toBe(true)
-    expect(catalog.filter(c=>c.fields.length)).toHaveLength(324)
+    expect(catalog.filter(c=>c.fields.length)).toHaveLength(817)
     expect(findCards('doi sach')[0].key).toBe('vn:doi-sach')
   })
 })

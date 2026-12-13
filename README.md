@@ -1,6 +1,13 @@
-# TAKI DESIGN · Phiên bản nội bộ 1.2
+# TAKI DESIGN · Phiên bản nội bộ 1.3
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Điền nhanh và bộ chiến dịch trong bản 1.3
+
+- Vào **Kho mẫu**, mở mẫu và sửa các ô dưới **Điền nội dung**. 493 mẫu mới có tổng cộng 2.212 ô. Trong đó 50 mẫu có nhãn theo nội dung từng lớp như diễn giả, mức lương hoặc ngày sự kiện. 443 mẫu dùng gợi ý tự động từ lớp chữ của bản gốc. Các giá trị tự cập nhật trong bản xem trước.
+- Ở trang có lớp ảnh phù hợp, dùng **Thay ảnh trên trang** để chọn ảnh PNG, JPEG hoặc WebP. Có thể khôi phục ảnh ban đầu. Khi chuyển giữa bản Việt hóa và bản gốc, nội dung tự nhập được giữ lại.
+- Tại **Bộ chiến dịch**, chọn **Ra mắt sản phẩm**, **Tuyển dụng** hoặc **Khuyến mãi**, rồi điền thông tin chung. Mỗi lựa chọn xuất bốn dự án sửa được gồm poster, story, ảnh bìa và bộ hai slide. ZIP chứa bốn tệp dự án và năm ảnh PNG. Bộ khai giảng có thêm chứng nhận và tổng cộng bảy trang.
+- Vị trí các vùng chữ trong chiến dịch mới dùng hàm xếp khối của Canvix. Nguồn và mã kiểm tra nằm trong `TAKI-sources.lock.json`. Chạy `python qa/template-campaign-browser.py` trên bản build để thử thay chữ, thay ảnh và mở lại các tệp chiến dịch.
 
 ## Công cụ trình sửa trong bản 1.2
 
@@ -51,7 +58,7 @@ Mô hình LSA 48 chiều dùng TF-IDF của 200 mẫu chuyên ngành và các t�
 - Mở **Khung ảnh** để đổi hình dạng một ảnh đã chọn. Muốn ghép ảnh, chọn một trong sáu bố cục rồi dùng **Ghép nhiều ảnh từ máy** hoặc điền từng ô từ thư viện ảnh. Bốn ảnh ghép cùng lúc có thể hoàn tác trong một bước.
 - Chọn **Đổi cỡ**. Đặt khổ bằng pixel hoặc chọn nhanh tám khổ có sẵn. **Giữ bố cục** căn giữa và co giãn đồng đều. **Tự dàn trang** điều chỉnh vị trí theo lề của khổ mới. Xem trước trang đang chọn, tạo bản sao nếu cần giữ bản gốc. Lệnh đổi cỡ tác động đến tất cả trang, kể cả các lớp đã khóa vị trí. Kiểm tra lại vị trí chữ và ảnh sau khi đổi tỷ lệ.
 
-Kho có 383 mẫu OpenTempl, 122 mẫu Canvix và 312 mẫu TAKI Việt Nam. Có 1.061 lựa chọn khi tính thêm 244 biến thể màu của Canvix. 324 mẫu cho phép điền nhanh. Các mẫu Việt nằm trong `apps/editor/src/templates/taki-vn.ts`, `vn-briefs.ts` và `vn-business.ts`. Xem [cách chạy AI và nguồn mô hình](docs/AI-model.md).
+Kho có 383 mẫu OpenTempl, 122 mẫu Canvix và 312 mẫu TAKI Việt Nam. Có 1.061 lựa chọn khi tính thêm 244 biến thể màu của Canvix. Cả 817 mẫu cho phép điền nhanh. Các mẫu Việt nằm trong `apps/editor/src/templates/taki-vn.ts`, `vn-briefs.ts` và `vn-business.ts`. Xem [cách chạy AI và nguồn mô hình](docs/AI-model.md).
 
 Sau khi build, cài `python3 -m pip install playwright Pillow python-pptx` và `python3 -m playwright install chromium`. Chạy `python3 qa/ai-browser.py`, `python3 qa/slides-browser.py`, `python3 qa/pro-browser.py` và `python3 qa/render-library.py`. Đặt `TAKI_VN_ONLY=8` để dựng riêng 100 mẫu mới hoặc `TAKI_VN_ONLY=1` cho toàn bộ mẫu TAKI Việt. Bài kiểm tra PowerPoint mở, sửa tiêu đề và lưu lại bằng python-pptx. Cần kiểm tra trực tiếp trong Microsoft PowerPoint trước khi công bố tương thích.
 

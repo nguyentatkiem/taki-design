@@ -18,12 +18,12 @@ describe('TAKI DESIGN 0.7 · kho mẫu',()=>{
     const hits = findCards('chứng nhận','',{...emptyFilters(),source:['ot','cv']})
     expect(hits.length).toBeGreaterThanOrEqual(7)
     expect(hits.some(c=>c.key === 'cv:gift-certificate')).toBe(true)
-    expect(findCards('','',{...emptyFilters(),content:['fields']}).length).toBe(324)
+    expect(findCards('','',{...emptyFilters(),content:['fields']}).length).toBe(817)
   })
   it('kết hợp OR trong nhóm và AND khác nhóm',()=>{
     const result=findCards('','',{...emptyFilters(),source:['ot','cv'],ratio:['landscape','square'],content:['multi']})
     expect(result.length).toBeGreaterThan(0);expect(result.every(c=>c.pages>1 && c.w>=c.h)).toBe(true)
-    expect(findCards('','Chứng nhận',{...emptyFilters(),source:['ot'],ratio:[],content:['fields']})).toEqual([])
+    expect(findCards('','Chứng nhận',{...emptyFilters(),source:['ot'],ratio:[],content:['fields']}).map(c=>c.key)).toEqual(['ot:certificate'])
   })
   it('truy vấn rỗng, yêu thích trống và khóa theo nguồn',()=>{
     expect(findCards('xyzzzz')).toEqual([])

@@ -16,7 +16,7 @@ from pypdf import PdfReader
 root = Path(__file__).resolve().parents[1]
 catalog = json.loads((root / 'apps/editor/src/taki/catalog.vi.json').read_text())
 deck = next(c for c in catalog if c['key'].startswith('ot:') and 1 < c['pages'] <= 5 and c['layers'] < 70)
-canvix = next(c for c in catalog if c['key'].startswith('cv:') and c['pages'] == 1 and not c['fields'])
+canvix = next(c for c in catalog if c['key'].startswith('cv:') and c['pages'] == 1)
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):

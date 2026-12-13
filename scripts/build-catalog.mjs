@@ -2,9 +2,12 @@ import {resolve, dirname, extname} from 'node:path'
 import {mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, copyFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
+import {addQuickFields} from './catalog/quick-fields.mjs'
 import {root, readJSON, sourceCatalog} from './catalog-input.mjs'
 
 const sha = data => createHash('sha256').update(data).digest('hex')
+const priority = readJSON('../../scripts/catalog/quick-priority.json')
+const quick = {}
 const records = readJSON('../../scripts/catalog/records.json')
 const translations = readJSON('../../scripts/catalog/content.vi.json')
 const images = readJSON('../../scripts/catalog/images.json')
@@ -62,6 +65,8 @@ for (const card of records) {
       if (!entry.templates.includes(card.key)) entry.templates.push(card.key)
     }
   }
+  const fields = addQuickFields(card,definitions,priority[card.key])
+  if(fields.length) quick[card.key] = fields
   const payload = JSON.stringify(definitions)
   const pack = sha(payload)
   writeFileSync(resolve(packs,pack+'.json'), payload)
@@ -74,5 +79,7 @@ for (const name of readdirSync(packs)) {
 }
 writeFileSync(resolve(root,'pilot-public/assets.manifest.json'),JSON.stringify([...assets.values()]))
 writeFileSync(resolve(root,'src/taki/catalog.vi.json'),JSON.stringify(cards,null,2)+'\n')
-console.log({ originals:cards.length, choices, totalPages, totalLayers, localizedTextLayers:changed, images:assets.size })
+writeFileSync(resolve(root,'src/taki/quick-defaults.json'),'{\n'+Object.entries(quick).map(([k,v])=>'  '+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n')
+assert.equal(Object.keys(priority).filter(k=>quick[k]).length,50)
+console.log({newQuickForms:Object.keys(quick).length, originals:cards.length, choices, totalPages, totalLayers, localizedTextLayers:changed, images:assets.size })
 

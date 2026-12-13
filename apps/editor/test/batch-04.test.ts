@@ -53,7 +53,7 @@ describe('Danh sách cho thiết kế hàng loạt', () => {
   })
   it('giữ liên kết ở 12 mẫu Canvix × 3 kiểu phối và 312 mẫu Việt, tách đúng lớp khi sửa tay và hoàn tác được', async () => {
     let total = 0
-    for (const card of catalog.filter(c => c.fields.length > 0)) {
+    for (const card of catalog.filter(c => c.fields.length > 0 && !c.fields[0].startsWith('q_'))) {
       for (const style of (card.key.startsWith('vn:') ? ['base'] as const : ['base', 'ink', 'aurora'] as const)) {
         const pack = JSON.parse(readFileSync('pilot-public/packs/' + card.pack + '.json', 'utf8'))
         const def = resolveCard(card, style, initialValues(card), pack)

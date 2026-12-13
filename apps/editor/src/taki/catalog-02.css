@@ -59,3 +59,4 @@
   .tk-home .browse-controls .group-scroll{flex:1 0 100%}
   .tk-home .tk-industry{flex:1;max-width:none;min-width:130px}
 }
+.quick-fields textarea{box-sizing:border-box;width:100%;padding:8px 10px;border:1px solid #cbd4e3;border-radius:7px;font:inherit;color:inherit;resize:vertical}

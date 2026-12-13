@@ -1,14 +1,21 @@
-import { useEffect, useMemo, useId } from 'react';
+import { useEffect, useMemo, useId, useState } from 'react';
 import { PageView } from '../render/PageView';
 import { RenderContext, type RenderEnv } from '../render/RenderContext';
 import { useFontsVersion } from '../editor/hooks';
 import { ensureFont } from '../fonts/fonts';
 import { libUrl, type TemplateDef } from './index';
-import type { Page } from '../doc/types';
+import type { Page, Asset } from '../doc/types';
 
 // Renders a template's page straight from its definition, with library
 // thumbnails standing in for full photos.
-export function TemplatePreview({ template, height, pageIndex = 0 }: { template: TemplateDef; height: number; pageIndex?: number }) {
+export function TemplatePreview({ template, height, pageIndex = 0, photos }: { template: TemplateDef; height: number; pageIndex?: number; photos?: Record<string,Asset> }) {
+  const [uploaded,setUploaded]=useState<Record<string,{url:string;width:number;height:number}>>({})
+  useEffect(()=>{
+    if(!photos) return
+    const entries=Object.values(photos).map(a=>[a.id,{url:URL.createObjectURL(new Blob([a.bytes as BlobPart],{type:a.mime})),width:a.width,height:a.height}] as const)
+    setUploaded(Object.fromEntries(entries))
+    return ()=>entries.forEach(([,a])=>URL.revokeObjectURL(a.url))
+  },[photos])
   const fontsVersion = useFontsVersion();
   const instanceId = useId().replace(/:/g, "");
   const tp = template.pages[pageIndex];
@@ -24,13 +31,13 @@ export function TemplatePreview({ template, height, pageIndex = 0 }: { template:
   }, [tp, template.id, pageIndex]);
   const env: RenderEnv = useMemo(
     () => ({
-      assetUrl: (id) => (id?.startsWith('lib:') ? libUrl(id) : undefined),
-      assetSize: () => undefined,
+      assetUrl: (id) => (id?.startsWith('lib:') ? libUrl(id) : id ? uploaded[id]?.url : undefined),
+      assetSize: (id) => id ? uploaded[id] : undefined,
       fontsVersion,
       mode: 'thumb',
       idPrefix: `tp-${instanceId}-${template.id}-${pageIndex}-`,
     }),
-    [fontsVersion, template.id, pageIndex],
+    [fontsVersion, template.id, pageIndex, uploaded, instanceId],
   );
   const scale = height / template.height;
   const w = template.width * scale;

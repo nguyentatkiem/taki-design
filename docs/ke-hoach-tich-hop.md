@@ -12,6 +12,10 @@ Mốc đối chiếu là bản 1.1 trên GitHub tại `85391e5`. Giai đoạn 1 
 
 Điểm nhập liệu là DesignDoc của TAKI. Chức năng cần máy chủ chạy theo cấu hình riêng. Quyết định về giấy phép HyCanvas áp dụng trước khi lấy mã hoặc nội dung từ nguồn này. Bản 1.2 sử dụng các nguồn đã duyệt của phương án A.
 
+## Bàn giao 1.3 cho giai đoạn 2
+
+493/493 mẫu còn thiếu đã có ô điền nối với lớp chữ ở mọi kiểu phối. 50 mẫu có nhãn biên tập theo ngữ nghĩa, 443 mẫu có nhãn gợi ý theo lớp chữ. Cả ba bộ ra mắt sản phẩm, tuyển dụng và khuyến mãi dùng được từ trang chủ. Kiểm tra thị giác riêng từng bố cục của 443 mẫu và quyết định sử dụng 140 mẫu HyCanvas vẫn đang mở.
+
 ## Danh mục kiểm tra
 
 | Chức năng | Mốc 1.1 | Bước triển khai | Mã đối chiếu |
