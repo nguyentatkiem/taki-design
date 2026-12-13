@@ -335,6 +335,7 @@ export interface Page {
   background: Fill;
   elementIds: Id[]; // bottom to top
   notes: string;
+  audioTracks?: SceneAudio[];
   transition: PageTransition;
   duration: number; // seconds a page shows when playing as a video or autoplay
   hidden?: boolean; // skipped when presenting and exporting
@@ -370,8 +371,14 @@ export interface Soundtrack {
   trimEnd?: number;
   loop?: boolean; // Earlier files looped to the end of the recording.
   volume: number; // 0..1
+  muted?: boolean;
   fadeOut: boolean;
   peaks: number[]; // waveform, 0..1, for drawing without decoding
+}
+
+export interface SceneAudio extends Soundtrack {
+  id: Id;
+  offset: number; // seconds from the start of this page
 }
 
 export interface Asset {

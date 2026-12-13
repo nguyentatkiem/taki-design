@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import type { Id } from '../doc/types';
-import { db } from './db';
+import type { DesignSnapshot, Id } from '../doc/types';
+import { db, workspaceWrite } from './db';
+import { requestResult } from './document-store';
+import type { DesignEntry } from './designs';
 
 // Video clips live here, outside the design's Y.Doc: one blob per clip, keyed
 // by the element's mediaId. Object URLs are made once and reused.
@@ -8,8 +10,24 @@ import { db } from './db';
 const urls = new Map<Id, string>();
 const pending = new Map<Id, Promise<string | null>>();
 
-export async function putMedia(id: Id, blob: Blob) {
-  await db.set('media', id, blob);
+// Every project import, copy and portable save must carry the same set of blobs.
+export function mediaReferences(snapshot: DesignSnapshot): { mediaId: Id }[] {
+  const videos = Object.values(snapshot.elements).filter(el => el.type === 'video');
+  const voices = Object.values(snapshot.pages).flatMap(page => page.audioTracks ?? []);
+  const music = snapshot.meta.soundtrack;
+  return [...new Set([...videos, ...voices, ...(music ? [music] : [])])];
+}
+
+export async function putMedia(id: Id, blob: Blob, owner?: Id) {
+  if (!owner) return db.set('media', id, blob);
+  // Keep replaced takes available for undo/history until the project is purged.
+  await workspaceWrite(['media', 'designs'], async tx => {
+    const designs = tx.objectStore('designs');
+    const entry = await requestResult<DesignEntry | undefined>(designs.get(owner));
+    if (!entry || entry.purging) throw Error('Dự án đã đóng.');
+    await requestResult(tx.objectStore('media').add(blob, id));
+    await requestResult(designs.put({...entry, ownedMedia:[...(entry.ownedMedia ?? []), id]}, owner));
+  });
 }
 
 export async function getMedia(id: Id): Promise<Blob | undefined> {

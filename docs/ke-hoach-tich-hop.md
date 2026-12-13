@@ -12,6 +12,10 @@ Mốc đối chiếu là bản 1.1 trên GitHub tại `85391e5`. Giai đoạn 1 
 
 Điểm nhập liệu là DesignDoc của TAKI. Chức năng cần máy chủ chạy theo cấu hình riêng. Quyết định về giấy phép HyCanvas áp dụng trước khi lấy mã hoặc nội dung từ nguồn này. Bản 1.2 sử dụng các nguồn đã duyệt của phương án A.
 
+## Bàn giao 2.1 cho âm thanh nhiều rãnh ở bước 8
+
+Trình sửa phối nhạc nền toàn dự án với các rãnh lời đọc, hiệu ứng theo từng trang và tiếng có sẵn của clip. Bộ thu micro dựa trên luồng MediaRecorder của Canvix. Bảng nhạc, bộ trộn và tệp dự án dùng lại nền OpenTempl. Phụ đề và keyframe cho từng lớp là hai hạng mục video tiếp theo.
+
 ## Bàn giao 2.0 cho video và âm thanh ở bước 5
 
 Timeline, bảng nhạc, bốn giai điệu tạo tại máy và bộ trộn MP4 dùng lại mã OpenTempl. TAKI nối chúng vào trình sửa, thêm điểm kết thúc, tùy chọn phát lặp và đồng bộ vị trí nhạc khi trình chiếu hoặc xuất riêng một cảnh. Kiểm thử trình duyệt tại `qa/video-audio-browser.py` giải mã MP4 bằng FFmpeg để kiểm tra hình và tiếng. Các phần nhiều rãnh độc lập, keyframe và nhập phụ đề còn ở bước 8.

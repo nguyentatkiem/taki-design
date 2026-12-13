@@ -7,7 +7,7 @@ import { pageAnimationLength } from '../render/animate';
 import { Icon } from '../ui/icons';
 import { presentChannel } from './Presenter';
 import { getMedia } from '../io/media';
-import { playMusic, sceneSeconds, sceneStart } from '../io/soundtrack';
+import { playMusic, playSceneTrack, sceneSeconds, sceneStart } from '../io/soundtrack';
 import { safeLink } from '../render/safe';
 
 export function Present() {
@@ -50,32 +50,52 @@ export function Present() {
   }, [editor, index]);
 
   const track = meta.soundtrack;
-  const sound = useRef<{ ctx: AudioContext; buffer: Promise<AudioBuffer> } | null>(null);
-  useEffect(() => {
-    if (!track) return;
-    const ctx = new AudioContext();
-    void ctx.resume().catch(() => {});
-    const buffer = getMedia(track.mediaId).then(async blob => {
-      if (!blob) throw Error('Thiếu tệp âm thanh');
-      return ctx.decodeAudioData(await blob.arrayBuffer());
-    });
-    sound.current = { ctx, buffer };
-    return () => { sound.current = null; void ctx.close(); };
-  }, [track?.mediaId]);
+  const sound = useRef<AudioContext | null>(null);
+  const buffers = useRef(new Map<string, Promise<AudioBuffer>>());
+  useEffect(() => () => {
+    buffers.current.clear();
+    if (sound.current) void sound.current.close();
+    sound.current = null;
+  }, []);
 
   useEffect(() => {
-    const player = sound.current;
-    if (!player || !track || !page) return;
+    if (!page) return;
+    const length = sceneSeconds(page.duration);
+    const voices = (page.audioTracks ?? []).filter(layer => !layer.muted && layer.volume > 0 && layer.offset < length);
+    const music = track && !track.muted && track.volume > 0 ? track : null;
+    const activeMedia = new Set([...voices.map(v => v.mediaId), music?.mediaId]);
+    for (const id of buffers.current.keys()) if (!activeMedia.has(id)) buffers.current.delete(id);
+    if (!music && !voices.length) return;
+    const ctx = sound.current ??= new AudioContext();
     const began = performance.now();
-    const offset = sceneStart(editor.s, page.id);
-    const end = sceneStart(editor.s);
+    const ready = ctx.resume();
     let live = true;
-    let source: AudioBufferSourceNode | null = null;
-    player.buffer.then(buffer => {
-      if (live) source = playMusic(player.ctx, buffer, track, offset + (performance.now() - began) / 1000, end, end - offset);
-    }).catch(() => { if (live) editor.toast('Không phát được nhạc. Hãy kiểm tra tệp âm thanh của dự án.'); });
-    return () => { live = false; source?.stop(); };
-  }, [editor, track, page?.id]);
+    const sources: AudioBufferSourceNode[] = [];
+    async function schedule(id: string, name: string, start: (buffer: AudioBuffer, elapsed: number) => AudioBufferSourceNode | null) {
+      try {
+        let pending = buffers.current.get(id);
+        if (!pending) {
+          pending = getMedia(id).then(async blob => {
+            if (!blob) throw Error();
+            return ctx.decodeAudioData(await blob.arrayBuffer());
+          });
+          buffers.current.set(id, pending);
+        }
+        const [buffer] = await Promise.all([pending, ready]);
+        if (live) {
+          const source = start(buffer, (performance.now() - began) / 1000);
+          if (source) sources.push(source);
+        }
+      } catch { if (live) editor.toast(`Không phát được “${name}”. Hãy kiểm tra tệp âm thanh.`); }
+    }
+    if (music) {
+      const offset = sceneStart(editor.s, page.id), end = sceneStart(editor.s);
+      void schedule(music.mediaId, music.name, (buffer, elapsed) => playMusic(ctx, buffer, music, offset + elapsed, end, end - offset));
+    }
+    for (const voice of voices)
+      void schedule(voice.mediaId, voice.name, (buffer, elapsed) => playSceneTrack(ctx, buffer, voice, elapsed, length));
+    return () => { live = false; for (const source of sources) source.stop(); };
+  }, [editor, track, page]);
 
   useEffect(() => {
     root.current?.requestFullscreen?.().catch(() => {});

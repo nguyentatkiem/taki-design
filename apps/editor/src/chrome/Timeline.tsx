@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { startDrag, useDoc, useFontsVersion, useUI } from '../editor/hooks';
 import { clipLength, formatTime } from '../io/media';
@@ -7,6 +7,7 @@ import { PageView } from '../render/PageView';
 import { RenderContext, type RenderEnv } from '../render/RenderContext';
 import { musicWindow, sceneSeconds } from '../io/soundtrack';
 import { SecondsField } from '../ui/SecondsField';
+import type { Soundtrack } from '../doc/types';
 import { Icon } from '../ui/icons';
 
 // The design as a video: each page is a block as long as it plays, with its
@@ -23,7 +24,6 @@ export function Timeline() {
   const fontsVersion = useFontsVersion();
   const [pps, setPps] = useState(36); // pixels per second
   const [live, setLive] = useState<{ id: string; d: number } | null>(null);
-  const track = useRef<HTMLDivElement>(null);
   const env: RenderEnv = useMemo(
     () => ({ assetUrl: (id) => editor.doc.assetUrl(id), assetSize: () => undefined, fontsVersion, mode: 'thumb', idPrefix: 'tl-' }),
     [editor, fontsVersion],
@@ -34,11 +34,9 @@ export function Timeline() {
   const total = shown.reduce((a, id) => a + length(id), 0);
   const thumbH = 44;
   const thumbW = (meta.width / meta.height) * thumbH;
-  const track_ = meta.soundtrack;
-  const region = track_ ? musicWindow(track_) : null;
-  const peaks = track_ && region ? track_.peaks.slice(Math.floor(region.start / track_.duration * track_.peaks.length),
-    Math.ceil(region.end / track_.duration * track_.peaks.length)) : [];
-  const soundWidth = (track_?.loop === false ? Math.min(total, region?.length ?? 0) : total) * pps;
+  const music = meta.soundtrack;
+  const voiceRows = Math.max(0, ...shown.map(id => pages[id].audioTracks?.length ?? 0));
+  const firstVoiceRow = music ? 1 : 0;
 
   const retime = (id: string) => (e: React.PointerEvent) => {
     e.preventDefault();
@@ -67,7 +65,12 @@ export function Timeline() {
     return Math.max(anim, clip);
   };
 
-  let t = 0;
+  let cursor = 0;
+  const scenes = shown.map(id => {
+    const seconds = length(id), start = cursor;
+    cursor += seconds;
+    return { id, seconds, start };
+  });
   return (
     <div className="timeline">
       <div className="tl-head">
@@ -89,12 +92,10 @@ export function Timeline() {
         <input type="range" min={12} max={120} value={pps} onChange={(e) => setPps(+e.target.value)} aria-label="Thu phóng dòng thời gian" style={{ width: 110, ['--fill' as string]: `${((pps - 12) / 108) * 100}%` }} />
       </div>
       <div className="tl-scroll">
-        <div className="tl-track" ref={track} style={{ width: Math.max(total * pps + 40, 200) }}>
+        <div className="tl-track" style={{ width: Math.max(total * pps + 40, 200), height: 64 + (firstVoiceRow + voiceRows) * 30 }}>
           <RenderContext.Provider value={env}>
-            {shown.map((id, i) => {
-              const d = length(id);
-              const left = t * pps;
-              t += d;
+            {scenes.map(({id, seconds:d, start}, i) => {
+              const left = start * pps;
               const min = floor(id);
               const clips = pages[id].elementIds.some((e) => elements[e]?.type === 'video');
               return (
@@ -122,21 +123,36 @@ export function Timeline() {
               );
             })}
           </RenderContext.Provider>
-          {track_ ? (
-            <div className="tl-sound" style={{ width: soundWidth }} title={track_.name}>
-              <svg width="100%" aria-hidden="true">
-                <defs><pattern id="timeline-peaks" patternUnits="userSpaceOnUse" width={Math.max(1,(region?.length ?? 0)*pps)} height="26" viewBox={`0 0 ${Math.max(1,peaks.length)} 100`} preserveAspectRatio="none">
-                  {peaks.map((p,i) => <rect key={i} x={i} y={50-Math.max(3,p*90)/2} width={0.68} height={Math.max(3,p*90)} />)}
-                </pattern></defs>
-                <rect width="100%" height="26" fill="url(#timeline-peaks)"/>
-              </svg>
-              <span>
-                <Icon name="music" size={12} /> {track_.name}
-              </span>
-            </div>
-          ) : null}
+          {music && <AudioLane track={music} start={0} limit={total} row={0} pps={pps} title={`Nhạc nền · ${music.name}`}
+            open={() => editor.ui.set({panel:'audio',audioScope:'music'})}/>}
+          {scenes.map(({id, seconds, start},i) => pages[id].audioTracks?.map((layer,j) =>
+            <AudioLane key={id+':'+layer.id} track={layer} start={start+layer.offset} limit={seconds-layer.offset}
+              row={firstVoiceRow+j} pps={pps} title={`Cảnh ${i+1}, rãnh ${j+1} · ${layer.name}`}
+              open={() => { editor.setActivePage(id); editor.ui.set({panel:'audio',audioScope:'scene',audioTrackId:layer.id}); }}/>))}
         </div>
       </div>
     </div>
   );
+}
+
+function AudioLane({ track, start, limit, row, pps, title, open }: {
+  track: Soundtrack; start: number; limit: number; row: number; pps: number; title: string; open: () => void
+}) {
+  const pattern = useId();
+  const region = musicWindow(track);
+  const visible = track.loop === false ? Math.min(limit, region.length) : limit;
+  if (visible <= 0 || region.length <= 0) return null;
+  const peaks = track.peaks.slice(Math.floor(region.start / track.duration * track.peaks.length),
+    Math.ceil(region.end / track.duration * track.peaks.length));
+  return <button type="button" className="tl-sound" title={title} aria-label={title} onClick={open}
+    style={{ left:start*pps, width:visible*pps, top:64+row*30, opacity:track.muted?0.5:1 }}>
+    <svg width="100%" aria-hidden="true">
+      <defs><pattern id={pattern} patternUnits="userSpaceOnUse" width={Math.max(1,region.length*pps)} height="26"
+        viewBox={`0 0 ${Math.max(1,peaks.length)} 100`} preserveAspectRatio="none">
+        {peaks.map((p,i) => <rect key={i} x={i} y={50-Math.max(3,p*90)/2} width={0.68} height={Math.max(3,p*90)}/>)}
+      </pattern></defs>
+      <rect width="100%" height="26" fill={`url(#${pattern})`}/>
+    </svg>
+    <span><Icon name={track.muted?'mute':'music'} size={12}/> {track.name}</span>
+  </button>;
 }

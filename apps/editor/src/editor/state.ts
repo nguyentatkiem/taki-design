@@ -63,6 +63,8 @@ export interface EditorState {
   penEditId: Id | null; // a path shape whose points the pen is editing
   playingVideoId: Id | null; // a clip previewing inline on the canvas
   showResolved: boolean; // resolved comment threads, faded, on the page and in the panel
+  audioScope: 'music' | 'scene';
+  audioTrackId: Id | null;
   panel: PanelId;
   colorTarget: string | null; // which property the colour panel edits, e.g. "fill", "text", "stroke", "bg"
   hoverId: Id | null;
@@ -99,6 +101,8 @@ export const initialEditorState: EditorState = {
   penEditId: null,
   playingVideoId: null,
   showResolved: false,
+  audioScope: 'music',
+  audioTrackId: null,
   panel: 'layers',
   colorTarget: null,
   hoverId: null,

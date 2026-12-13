@@ -4,7 +4,7 @@ import type {Asset,DesignMeta,DesignSnapshot} from '../doc/types'
 import {db,workspaceWrite} from './db'
 import {thumbnail} from '../export/render'
 import {readTavlaFile} from '../export/tavlaFile'
-import {getMedia} from './media'
+import {getMedia,mediaReferences} from './media'
 import {track} from '../stats/client'
 import {forgetRoom} from '../collab/rooms'
 import {appendChanges,databaseName,documentStore,hydrate,projectLock,requestResult,withProjectLock} from './document-store'
@@ -106,21 +106,18 @@ export async function persistDesignNow(doc:DesignDoc){
 }
 
 async function freshMedia(snapshot:DesignSnapshot,files:Map<string,Blob>){
-  const targets=Object.values(snapshot.elements).filter(el=>el.type==='video')
-  const track=snapshot.meta.soundtrack
-  const refs=new Set([...targets.map(el=>el.mediaId),...(track?[track.mediaId]:[])])
+  const targets=mediaReferences(snapshot)
+  const refs=new Set(targets.map(item=>item.mediaId))
   const copies=new Map<string,Blob>(),mapped=new Map<string,string>()
   for(const id of refs){
     const blob=files.get(id);if(!blob)throw Error('Thiếu dữ liệu đa phương tiện trong bản sao.')
     const next=newId();mapped.set(id,next);copies.set(next,blob)
   }
   for(const el of targets)el.mediaId=mapped.get(el.mediaId)!
-  if(track)track.mediaId=mapped.get(track.mediaId)!
   return copies
 }
 export async function createIndependentDesign(snapshot: DesignSnapshot, assets: Asset[]) {
-  const refs = Object.values(snapshot.elements).flatMap(el => el.type === 'video' ? [el.mediaId] : [])
-  if (snapshot.meta.soundtrack) refs.push(snapshot.meta.soundtrack.mediaId)
+  const refs = mediaReferences(snapshot).map(item=>item.mediaId)
   const files = new Map<string, Blob>()
   for (const key of new Set(refs)) {
     const blob = await getMedia(key)

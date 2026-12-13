@@ -1,7 +1,7 @@
 import * as Y from 'yjs';
 import type { DesignDoc } from '../doc/design';
 import type { Id } from '../doc/types';
-import { getMedia } from '../io/media';
+import { getMedia, mediaReferences } from '../io/media';
 
 // Files start with a short marker so OpenTempl can tell its files from random binaries.
 // TAVLA1 is the design alone. TAVLA2 adds video clips: a little-endian length,
@@ -17,8 +17,7 @@ interface TavlaHeader {
 
 export async function writeTavlaFile(doc: DesignDoc): Promise<Blob> {
   const update = Y.encodeStateAsUpdate(doc.ydoc);
-  const track = doc.snapshot.meta.soundtrack;
-  const ids = [...new Set([...Object.values(doc.snapshot.elements).flatMap((e) => (e.type === 'video' ? [e.mediaId] : [])), ...(track ? [track.mediaId] : [])])];
+  const ids = [...new Set(mediaReferences(doc.snapshot).map(item => item.mediaId))];
   const media = (await Promise.all(ids.map(async (id) => ({ id, blob: await getMedia(id) })))).filter((m): m is { id: Id; blob: Blob } => !!m.blob);
   if (media.length !== ids.length) throw Error('Thiếu dữ liệu đa phương tiện để tạo bản sao đầy đủ.');
   if (!media.length) return new Blob([TAVLA_MAGIC, update as BlobPart], { type: 'application/x-opentempl' });

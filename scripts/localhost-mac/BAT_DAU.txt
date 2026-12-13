@@ -1,4 +1,4 @@
-TAKI DESIGN 2.0 · Bản dùng thử localhost cho Mac
+TAKI DESIGN 2.1 · Bản dùng thử localhost cho Mac
 
 1. Nếu bản cũ đang chạy, nhấn Control+C trong Terminal của bản cũ. Giải nén toàn bộ ZIP vào thư mục mới. Giữ tệp Mo_TAKI.command cùng thư mục Web và Launcher.
 2. Nhấp đúp Mo_TAKI.command. Trình khởi chạy mở Chrome tại http://127.0.0.1:4187/ và mở trình duyệt mặc định nếu máy không có Chrome.

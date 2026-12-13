@@ -1,6 +1,6 @@
 import type { Editor } from '../editor/Editor';
 import { newId } from '../doc/design';
-import type { Asset, Id } from '../doc/types';
+import type { Asset, Id, Soundtrack } from '../doc/types';
 import { makeSvg, makeVideo } from '../doc/factory';
 import { grabFrame, loadVideo, putMedia } from './media';
 import { parseSvg } from '../render/ElementView';
@@ -109,8 +109,8 @@ export async function importFiles(editor: Editor, files: File[], opts: { at?: Po
 const MAX_VIDEO = 500 * 1024 * 1024;
 const PEAKS = 160;
 
-// A song or voice over becomes the design's soundtrack (one per design).
-export async function importSoundtrack(editor: Editor, file: File) {
+// Use the same decoder, waveform and local media store for songs and scene recordings.
+export async function importSoundtrack(editor: Editor, file: File, scene?: { pageId: Id; replace?: Id }) {
   if (file.size > MAX_VIDEO) return editor.toast(`${file.name} vượt quá 500 MB`);
   try {
     const ctx = new OfflineAudioContext(1, 1, 44100);
@@ -123,23 +123,29 @@ export async function importSoundtrack(editor: Editor, file: File) {
       for (let j = i * step; j < Math.min(data.length, (i + 1) * step); j += 16) m = Math.max(m, Math.abs(data[j]));
       raw.push(m);
     }
-    const top = Math.max(0.0001, ...raw);
     const mediaId = newId();
-    await putMedia(mediaId, file);
-    editor.doc.setMeta({
-      soundtrack: {
-        mediaId,
-        name: file.name.replace(/\.[a-z0-9]+$/i, ''),
-        mime: file.type || 'audio/mpeg',
-        duration: buf.duration,
-        trimStart: 0,
-        // A replaced track keeps the volume and fade that were set for the last one.
-        volume: editor.s.meta.soundtrack?.volume ?? 0.8,
-        fadeOut: editor.s.meta.soundtrack?.fadeOut ?? true,
-        peaks: raw.map((v) => Math.round((v / top) * 100) / 100),
-      },
-    });
-    editor.ui.set({ panel: 'audio' });
+    if (scene && (!editor.s.pages[scene.pageId] || editor.doc.ydoc.isDestroyed)) return;
+    await putMedia(mediaId, file, scene ? editor.s.meta.id : undefined);
+    if (editor.doc.ydoc.isDestroyed) return;
+    const top = Math.max(0.0001, ...raw);
+    const track: Soundtrack = {
+      mediaId, name: file.name.replace(/\.[a-z0-9]+$/i, ''), mime: file.type || 'audio/mpeg',
+      duration: buf.duration, trimStart: 0, volume: scene ? 1 : 0.8, fadeOut: !scene, loop: !scene,
+      peaks: raw.map(v => Math.round(v / top * 100) / 100),
+    };
+    if (scene) {
+      if (!editor.s.pages[scene.pageId]) return;
+      const id = scene.replace ?? newId();
+      editor.doc.editSceneTracks(scene.pageId, tracks => scene.replace
+        ? tracks.map(old => old.id === id ? { ...track, id, offset: old.offset, volume: old.volume, muted: !!old.muted, fadeOut: old.fadeOut, loop: old.loop } : old)
+        : [...tracks, { ...track, id, offset: 0 }]);
+      if (editor.state.activePageId === scene.pageId)
+        editor.ui.set({ panel: 'audio', audioScope: 'scene', audioTrackId: id });
+    } else {
+      const old = editor.s.meta.soundtrack;
+      editor.doc.setMeta({ soundtrack: { ...track, volume: old?.volume ?? track.volume, fadeOut: old?.fadeOut ?? true, muted: !!old?.muted } });
+      editor.ui.set({ panel: 'audio', audioScope: 'music' });
+    }
     editor.toast(`${file.name} đã được thêm vào thiết kế`);
   } catch {
     editor.toast(`Không đọc được tệp âm thanh ${file.name}`);

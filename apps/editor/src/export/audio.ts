@@ -1,5 +1,5 @@
 import type { DesignSnapshot, Id, VideoElement } from '../doc/types';
-import { playMusic, sceneStart } from '../io/soundtrack';
+import { playMusic, playSceneTrack, sceneStart } from '../io/soundtrack';
 import { clipLength, getMedia } from '../io/media';
 
 // The sound of an exported video: the design's soundtrack underneath, then
@@ -23,18 +23,28 @@ export async function mixSound(snap: DesignSnapshot, spans: PageSpan[]): Promise
     }
   }
   const track = snap.meta.soundtrack;
-  if (!clips.length && (!track || track.volume <= 0)) return null;
+  const sceneTracks = spans.flatMap(span => (snap.pages[span.id].audioTracks ?? [])
+    .filter(layer => !layer.muted && layer.volume > 0 && layer.offset < span.length)
+    .map(layer => ({ layer, span })));
+  if (!clips.length && !sceneTracks.length && (!track || track.muted || track.volume <= 0)) return null;
   const total = spans.reduce((a, s) => Math.max(a, s.start + s.length), 0);
   const ctx = new OfflineAudioContext(2, Math.ceil(total * SAMPLE_RATE), SAMPLE_RATE);
   const decoded = new Map<Id, AudioBuffer | null>();
   let any = false;
 
-  if (track && track.volume > 0) {
-    const blob = await getMedia(track.mediaId);
-    if (!blob) throw Error('Thiếu tệp nhạc. Hãy chọn lại tệp trong mục Âm thanh.');
-    const buf = await ctx.decodeAudioData(await blob.arrayBuffer()).catch(() => {
-      throw Error('Không đọc được nhạc trong dự án. Hãy thay tệp âm thanh.');
+  async function loadTrack(id: Id, name: string) {
+    const previous = decoded.get(id);
+    if (previous) return previous;
+    const blob = await getMedia(id);
+    if (!blob) throw Error(`Thiếu tệp nhạc “${name}”. Hãy chọn lại tệp trong mục Âm thanh.`);
+    const buffer = await ctx.decodeAudioData(await blob.arrayBuffer()).catch(() => {
+      throw Error(`Không đọc được “${name}”. Hãy thay tệp âm thanh.`);
     });
+    decoded.set(id, buffer);
+    return buffer;
+  }
+  if (track && !track.muted && track.volume > 0) {
+    const buf = await loadTrack(track.mediaId, track.name);
     const projectEnd = sceneStart(snap);
     // Keep adjacent scenes on one source. A jump in the selection seeks the music.
     const sections: { position: number; start: number; length: number }[] = [];
@@ -49,6 +59,10 @@ export async function mixSound(snap: DesignSnapshot, spans: PageSpan[]): Promise
       const end = Math.max(projectEnd, section.position + section.length);
       if (playMusic(ctx, buf, track, section.position, end, section.length, section.start)) any = true;
     }
+  }
+  for (const { layer, span } of sceneTracks) {
+    const buffer = await loadTrack(layer.mediaId, layer.name);
+    if (playSceneTrack(ctx, buffer, layer, 0, span.length, span.start)) any = true;
   }
   for (const { el, span } of clips) {
     if (!decoded.has(el.mediaId)) {

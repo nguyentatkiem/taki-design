@@ -1,32 +1,76 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Soundtrack } from '../doc/types';
-import { useEditor } from '../editor/Editor';
-import { startDrag, useDoc } from '../editor/hooks';
+import type { SceneAudio, Soundtrack } from '../doc/types';
+import { useEditor, type Editor } from '../editor/Editor';
+import { startDrag, useDoc, useUI } from '../editor/hooks';
 import { SecondsField } from '../ui/SecondsField';
 import { musicWindow } from '../io/soundtrack';
 import { formatTime, mediaUrl } from '../io/media';
 import { importSoundtrack, pickFiles } from '../io/upload';
 import { Icon } from '../ui/icons';
 import { Section, Slider } from './controls';
+import { VoiceRecorder } from './VoiceRecorder';
 import { TONES, renderTone } from '../tools/tones';
 
-// The design's soundtrack: one song or voice over under every page. It plays
-// in Present and is mixed into MP4 exports, under the sound of any video clips.
+async function chooseAudio(editor: Editor, scene?: {pageId: string; replace?: string}) {
+  const [file] = await pickFiles('audio/*,.mp3,.m4a,.wav,.ogg,.flac,.webm');
+  if (file) await importSoundtrack(editor, file, scene);
+}
+
 export default function AudioPanel() {
   const editor = useEditor();
-  const track = useDoc((s) => s.meta.soundtrack ?? null);
+  const scope = useUI(s => s.audioScope);
+  return <>
+    <div className="seg audio-tabs">
+      <button aria-pressed={scope==='music'} className={scope==='music'?'is-on':''} onClick={() => editor.ui.set({audioScope:'music'})}>Nhạc nền</button>
+      <button aria-pressed={scope==='scene'} className={scope==='scene'?'is-on':''} onClick={() => editor.ui.set({audioScope:'scene'})}>Âm thanh theo cảnh</button>
+    </div>
+    {scope === 'scene' ? <SceneAudioPanel/> : <MusicPanel/>}
+  </>;
+}
+
+function SceneAudioPanel() {
+  const editor = useEditor();
+  const pageId = useUI(s => s.activePageId);
+  const selected = useUI(s => s.audioTrackId);
+  const page = useDoc(s => pageId ? s.pages[pageId] : undefined);
+  const sceneNumber = useDoc(s => s.pageOrder.indexOf(pageId ?? '') + 1);
+  if (!page) return null;
+  const voices = page.audioTracks ?? [];
+  const voice = voices.find(layer => layer.id === selected) ?? voices[0];
+  const update = (patch: Partial<SceneAudio>) => editor.doc.editSceneTracks(page.id,
+    tracks => tracks.map(layer => layer.id === voice.id ? {...layer,...patch} : layer));
+  return <>
+    <Section title={`Âm thanh cảnh ${sceneNumber}`}>
+      <div className="voice-actions">
+        <button className="btn btn-ink" onClick={() => chooseAudio(editor,{pageId:page.id})}><Icon name="upload"/> Thêm tệp vào cảnh</button>
+        <VoiceRecorder key={page.id} pageId={page.id} sceneNumber={sceneNumber}/>
+      </div>
+      <div className="scene-audio-list">{voices.map((layer,i) =>
+        <button key={layer.id} aria-pressed={layer.id===voice?.id} onClick={() => editor.ui.set({audioTrackId:layer.id})}>
+          {i+1}. {layer.name}{layer.muted ? ' · Tắt tiếng' : ''}
+        </button>)}</div>
+    </Section>
+    {voice && <>
+      <SecondsField label="Vào ở giây thứ" value={voice.offset} min={0} max={page.duration} onChange={offset => update({offset})}/>
+      {voice.offset >= page.duration && <p className="hint">Rãnh bắt đầu khi cảnh đã kết thúc. Hãy giảm thời điểm vào hoặc tăng thời lượng cảnh.</p>}
+      <TrackCard key={page.id+voice.id+voice.mediaId} track={voice} set={update} volumeLabel="Âm lượng rãnh"
+        onReplace={() => chooseAudio(editor,{pageId:page.id,replace:voice.id})}
+        remove={() => editor.doc.editSceneTracks(page.id, tracks => tracks.filter(t => t.id!==voice.id))}/>
+    </>}
+  </>;
+}
+
+function MusicPanel() {
+  const editor = useEditor();
+  const track = useDoc(s => s.meta.soundtrack);
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
-
-  const choose = async () => {
-    const [f] = await pickFiles('audio/*,.mp3,.m4a,.wav,.ogg,.flac');
-    if (f) await importSoundtrack(editor, f);
-  };
-
   return (
     <>
       {track ? (
-        <TrackCard key={track.mediaId} track={track} onReplace={choose} />
+        <TrackCard key={track.mediaId} track={track} onReplace={() => chooseAudio(editor)}
+          set={patch => { const old=editor.s.meta.soundtrack; if(old?.mediaId===track.mediaId)editor.doc.setMeta({soundtrack:{...old,...patch}}); }}
+          remove={() => editor.doc.setMeta({soundtrack:null})}/>
       ) : (
         <div
           className={`dropzone ${over ? 'is-over' : ''}`}
@@ -42,11 +86,11 @@ export default function AudioPanel() {
             if (f) await importSoundtrack(editor, f);
           }}
         >
-          <div style={{ fontWeight: 600, margin: '8px 0 2px' }}>Thêm nhạc hoặc lời thuyết minh</div>
+          <div style={{ fontWeight: 600, margin: '8px 0 2px' }}>Nhạc nền cho toàn thiết kế</div>
           <div className="hint" style={{ marginBottom: 12 }}>
             Kéo tệp MP3, M4A, WAV, OGG hoặc FLAC vào đây. Âm thanh sẽ phát cùng các cảnh khi trình chiếu và xuất MP4.
           </div>
-          <button className="btn btn-ink" onClick={choose}>
+          <button className="btn btn-ink" onClick={() => chooseAudio(editor)}>
             <Icon name="music" /> Chọn tệp âm thanh
           </button>
         </div>
@@ -82,20 +126,21 @@ export default function AudioPanel() {
       </Section>
       <Section title="Phối âm">
         <p className="hint" style={{ margin: 0 }}>
-          Nhạc chạy xuyên các cảnh và được phối cùng tiếng của clip. Tắt phát lặp khi thêm lời thuyết minh.
+          Nhạc nền chạy xuyên các cảnh. Chọn “Âm thanh theo cảnh” để thêm lời đọc hoặc hiệu ứng lên trên nhạc.
         </p>
       </Section>
     </>
   );
 }
 
-function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => void }) {
+function TrackCard({ track, onReplace, set, remove, volumeLabel = 'Âm lượng nhạc' }: {
+  track: Soundtrack; volumeLabel?: string; onReplace: () => void; set: (patch: Partial<Soundtrack>) => void; remove: () => void
+}) {
   const editor = useEditor();
   const [playing, setPlaying] = useState(false);
   const [head, setHead] = useState<number | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const wave = useRef<HTMLDivElement>(null);
-  const set = (p: Partial<Soundtrack>) => editor.doc.setMeta({ soundtrack: { ...track, ...p } });
 
   const region = musicWindow(track);
   const [preview, setPreview] = useState(false);
@@ -130,7 +175,7 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
       setHead(null);
     };
   }, [preview, track.mediaId, region.start, region.end, editor]);
-  useEffect(() => { if (audio.current) audio.current.volume = track.volume; }, [preview, track.volume, region.start, region.end]);
+  useEffect(() => { if (audio.current) audio.current.volume = track.muted ? 0 : track.volume; }, [preview, track.volume, track.muted, region.start, region.end]);
 
   const onTrim = (e: React.PointerEvent) => {
     e.preventDefault();
@@ -185,10 +230,13 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
       <div className="row-between"><span className="label">Phát lặp đoạn đã chọn</span>
         <button className={`switch ${track.loop !== false ? 'is-on' : ''}`} aria-label="Phát lặp đoạn đã chọn" aria-pressed={track.loop !== false} onClick={() => set({loop:track.loop === false})}/>
       </div>
+      <div className="row-between"><span className="label">Tắt tiếng rãnh</span>
+        <button className={`switch ${track.muted ? 'is-on' : ''}`} aria-label="Tắt tiếng rãnh" aria-pressed={!!track.muted} onClick={() => set({muted:!track.muted})}/>
+      </div>
       <div className="label" style={{ marginTop: 14 }}>
         Âm lượng
       </div>
-      <Slider label="Âm lượng nhạc" value={Math.round(track.volume * 100)} min={0} max={100} unit="%" onChange={(v) => set({ volume: v / 100 })} />
+      <Slider label={volumeLabel} value={Math.round(track.volume * 100)} min={0} max={100} unit="%" onChange={(v) => set({ volume: v / 100 })} />
       <div className="row-between" style={{ margin: '4px 0 14px' }}>
         <span className="label" style={{ margin: 0 }}>
           Nhỏ dần ở cuối
@@ -203,10 +251,10 @@ function TrackCard({ track, onReplace }: { track: Soundtrack; onReplace: () => v
           className="btn btn-outline"
           onClick={() => {
             audio.current?.pause();
-            editor.doc.setMeta({ soundtrack: null });
+            remove();
           }}
         >
-          <Icon name="trash" /> Gỡ nhạc
+          <Icon name="trash" /> Gỡ rãnh
         </button>
       </div>
     </div>

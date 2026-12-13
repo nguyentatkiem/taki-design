@@ -1,6 +1,12 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.0
+# TAKI DESIGN · Phiên bản nội bộ 2.1
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Danh mục 817 mẫu nằm trong `apps/editor/src/taki/catalog.vi.json`. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Phối nhạc nền với lời đọc theo cảnh trong bản 2.1
+
+Mở **Âm thanh → Nhạc nền** để chọn nhạc cho cả thiết kế. Chọn cảnh trên **Dòng thời gian**, mở **Âm thanh theo cảnh** rồi bấm **Thêm tệp vào cảnh** hoặc **Thu giọng bằng micro**. Bấm **Dừng và lưu bản thu** khi đọc xong. Có thể chồng nhiều rãnh trong một cảnh, đặt thời điểm vào, cắt đoạn nguồn, điều chỉnh âm lượng và tắt tiếng từng rãnh. Các rãnh của cảnh đi theo trang khi sắp xếp lại và dừng ở cuối trang.
+
+Trình chiếu và xuất MP4 dùng cùng cách phối âm. Tệp dự án mang theo các bản thu, kể cả rãnh đang tắt tiếng. Dự án 2.0 tiếp tục dùng nhạc nền đã lưu.
 
 ## Video và âm thanh trong bản 2.0
 

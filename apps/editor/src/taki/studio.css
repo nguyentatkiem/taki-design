@@ -156,3 +156,12 @@
 .tk-canvas-bar { overflow-x: auto; }
 .tk-canvas-bar > * { flex-shrink: 0; }
 @media (max-width: 760px) { .tl-head .hint { display: none; } }
+
+.audio-tabs { margin-bottom: 12px; }
+.scene-audio-list,.voice-recorder,.voice-actions { display: grid; gap: 6px; }
+.scene-audio-list { margin-top: 8px; }
+.scene-audio-list button { text-align: left; padding: 7px; border-radius: 6px; overflow-wrap: anywhere; }
+.scene-audio-list button[aria-pressed=true] { background: #e6efff; color: #1747a2; }
+.timeline .tl-scroll { max-height: 30vh; overflow: auto; }
+button.tl-sound { border: 0; cursor: pointer; padding: 0; }
+.tl-sound span { white-space: nowrap; }

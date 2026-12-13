@@ -1,7 +1,7 @@
 import { tableChartData } from './chart-data';
 import * as Y from 'yjs';
 import { nanoid } from 'nanoid';
-import type { Asset, Comment, DesignMeta, DesignSnapshot, Element, Id, Page } from './types';
+import type { Asset, Comment, DesignMeta, DesignSnapshot, Element, Id, Page, SceneAudio } from './types';
 
 // A live design. The Y.Doc is the source of truth; `snapshot` is an immutable
 // plain copy that React reads. Every local edit goes through `transact` so it
@@ -166,6 +166,11 @@ export class DesignDoc {
     this.transact(() => {
       for (const [k, v] of Object.entries(patch)) y.set(k, v);
     });
+  }
+
+  editSceneTracks(pageId: Id, change: (tracks: SceneAudio[]) => SceneAudio[]) {
+    const page = this.snapshot.pages[pageId];
+    if (page) this.updatePage(pageId, { audioTracks: change(page.audioTracks ?? []) });
   }
 
   duplicatePage(id: Id): Id | null {

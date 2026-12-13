@@ -53,6 +53,16 @@
           "collectTexts",
           "collectCellTexts"
         ]
+      },
+      {
+        "source": "src/components/editor/panels/AudioPanel.tsx",
+        "sha256": "eb1c2053ec1de343a5a51fc1c4c9e304f1b3768713f328489aa353f6ed4b44c8",
+        "local": "apps/editor/src/panels/VoiceRecorder.tsx",
+        "symbols": [
+          "startRecording",
+          "stopRecording",
+          "saveVoiceover"
+        ]
       }
     ]
   },

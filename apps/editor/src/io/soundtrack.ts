@@ -1,4 +1,4 @@
-import type { DesignSnapshot, Soundtrack } from '../doc/types';
+import type { DesignSnapshot, SceneAudio, Soundtrack } from '../doc/types';
 
 export function sceneSeconds(duration: number) {
   return Number.isFinite(duration) && duration > 0 ? duration : 5;
@@ -27,7 +27,7 @@ export function playMusic(ctx: BaseAudioContext, buffer: AudioBuffer, track: Sou
   const loop = track.loop !== false;
   const stop = loop ? projectEnd : Math.min(projectEnd, length);
   const seconds = Math.min(available, stop - position);
-  if (length <= 0 || seconds <= 0 || track.volume <= 0) return null;
+  if (length <= 0 || seconds <= 0 || track.muted || track.volume <= 0) return null;
   const gain = ctx.createGain();
   const fade = track.fadeOut ? Math.min(2, stop) : 0;
   const volume = (t: number) => track.volume * (fade ? Math.min(1, Math.max(0, (stop - t) / fade)) : 1);
@@ -46,4 +46,14 @@ export function playMusic(ctx: BaseAudioContext, buffer: AudioBuffer, track: Sou
   src.start(when, start + (loop ? position % length : position));
   src.stop(when + seconds);
   return src;
+}
+
+// Position is a time on this scene's clock; "when" is a time on the audio clock.
+export function playSceneTrack(ctx: BaseAudioContext, buffer: AudioBuffer, track: SceneAudio,
+  position: number, sceneLength: number, when = ctx.currentTime) {
+  const offset = Math.max(0, track.offset);
+  const start = Math.max(position, offset);
+  if (start >= sceneLength) return null;
+  return playMusic(ctx, buffer, track, start - offset, sceneLength - offset,
+    sceneLength - start, when + start - position);
 }
