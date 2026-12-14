@@ -4,8 +4,18 @@ export const MAX_ROWS = 1000
 export const MAX_BYTES = 2_000_000
 export type Separator = ',' | ';' | '\t' | 'names'
 export type Table = { headers: string[]; rows: string[][]; lines: number[] }
-export type Field = { key: string; label: string; optional: boolean; kind?: 'image' | 'qr' }
-export type Choice = { column: string; value: string }
+export type Field = { key: string; label: string; optional: boolean; kind?: 'image' | 'qr' | 'color' }
+export type TextFormat = {casing?:'original'|'upper'|'lower'|'title';prefix?:string;suffix?:string;trim?:boolean}
+export type Choice = { column: string; value: string; format?:TextFormat }
+
+export function formatField(value:string,format?:TextFormat) {
+  if(!format || !value.trim())return value
+  let text=format.trim?value.trim():value
+  if(format.casing==='upper')text=text.toLocaleUpperCase('vi')
+  if(format.casing==='lower')text=text.toLocaleLowerCase('vi')
+  if(format.casing==='title')text=text.toLocaleLowerCase('vi').replace(/(^|[\s-])(\p{L})/gu,(_,space,letter)=>space+letter.toLocaleUpperCase('vi'))
+  return (format.prefix??'')+text+(format.suffix??'')
+}
 export type Selection = Record<string, Choice>
 export type Values = Record<string, string>
 export type RowProblem = {row:number; field:string; reason:string}
@@ -112,6 +122,12 @@ export function editTableRow(table:Table, row:number, cells:string[], separator:
   return {raw,table:{...table,rows}}
 }
 
+export const backgroundField:Field={key:'page-background',label:'Màu nền trang',kind:'color',optional:true}
+export function backgroundColor(input:string) {
+  const value=input.trim()
+  return /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)?value:undefined
+}
+
 export function mapRows(table: Table, fields: Field[], choices: Selection, allowBlank: boolean) {
   const keys: string[] = [], indices: number[] = []
   const fixed: Values = Object.create(null)
@@ -135,11 +151,14 @@ export function mapRows(table: Table, fields: Field[], choices: Selection, allow
   const values = rows.map((row, i) => {
     const record = { ...row, ...fixed }
     for (const field of fields) {
-      const value = record[field.key]
-      if (value === undefined) continue
+      if (record[field.key] === undefined) continue
+      const value = field.kind ? record[field.key] : formatField(record[field.key],choices[field.key].format)
+      record[field.key] = value
       if (!value.trim()) {
         blanks++
         if (!allowBlank) problems.push({row:i,field:field.label,reason:'Ô trống.'})
+      } else if (field.kind==='color' && !backgroundColor(value)) {
+        problems.push({row:i,field:field.label,reason:'Mã màu cần có dạng #RGB hoặc #RRGGBB.'})
       } else if (value.length > 500 || /\{\{[^}]*\}\}/.test(value)) {
         problems.push({row:i,field:field.label,reason:value.length > 500 ? 'Vượt 500 ký tự.' : 'Còn biến chưa điền.'})
       }

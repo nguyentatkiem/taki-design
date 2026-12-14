@@ -42,16 +42,16 @@ export const db = {
   get: <T>(store: StoreName, key: string) => tx<T>(store, 'readonly', (s) => s.get(key)),
   set: (store: StoreName, key: string, value: unknown) => tx(store, 'readwrite', (s) => s.put(value, key)),
   del: (store: StoreName, key: string) => tx(store, 'readwrite', (s) => s.delete(key)),
-  all: <T>(store: StoreName, range?: IDBKeyRange) =>
+  all: <T, R = T>(store: StoreName, range?: IDBKeyRange, project?: (value:T)=>R) =>
     open().then(
       (d) =>
-        new Promise<{ key: string; value: T }[]>((resolve, reject) => {
-          const out: { key: string; value: T }[] = [];
+        new Promise<{ key: string; value: R }[]>((resolve, reject) => {
+          const out: { key: string; value: R }[] = [];
           const req = d.transaction(store).objectStore(store).openCursor(range);
           req.onsuccess = () => {
             const c = req.result;
             if (c) {
-              out.push({ key: String(c.key), value: c.value as T });
+              out.push({ key: String(c.key), value: project ? project(c.value as T) : c.value as R });
               c.continue();
             } else resolve(out);
           };

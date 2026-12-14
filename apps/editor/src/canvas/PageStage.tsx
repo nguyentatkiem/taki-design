@@ -15,7 +15,7 @@ import { importFiles } from '../io/upload';
 import { dropLibraryItem, LIBRARY_MIME } from '../panels/library';
 import { smoothPath } from './draw';
 import { activeCollab, usePeers } from '../collab/collab';
-import { listUploads } from '../io/uploads';
+import { getUpload } from '../io/uploads';
 import { CommentDraft, CommentPins } from './Comments';
 import { PenLayer } from './PenTool';
 import { COBALT } from '../doc/colors';
@@ -432,12 +432,12 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
       document.elementsFromPoint(e.clientX,e.clientY).map(hitId).find(id=>id && editor.s.elements[id]?.type==='image' && !editor.s.elements[id].locked) : null) || null;
     const upload = e.dataTransfer.getData('application/x-tavla-upload');
     if (upload) {
-      const a = (await listUploads()).find((x) => x.id === upload);
-      if (a && editor.state.activePageId === pageId) {
+      const a = await getUpload(upload);
+      if (a && !editor.doc.ydoc.isDestroyed && editor.state.activePageId === pageId) {
         if (!editor.doc.getAsset(a.id)) editor.doc.addAsset(a);
         const over = overId ? editor.s.elements[overId] : null;
-        if (over?.type === 'image') editor.replaceImage(over.id, a.id, a.width, a.height);
-        else editor.addImageAsset(a.id, a.width, a.height, p);
+        if (over?.type === 'image' && !over.locked && !over.hidden) editor.replaceImage(over.id, a.id, a.width, a.height);
+        else editor.addImageAsset(a.id, a.width, a.height, p, false);
       }
       return;
     }

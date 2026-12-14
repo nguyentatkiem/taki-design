@@ -2,6 +2,8 @@ import type { Editor } from '../editor/Editor';
 import { newId } from '../doc/design';
 import type { Asset, Id, Soundtrack } from '../doc/types';
 import { makeSvg, makeVideo } from '../doc/factory';
+import {addUpload} from './uploads';
+import {db} from './db';
 import { grabFrame, loadVideo, putMedia } from './media';
 import { parseSvg } from '../render/ElementView';
 import type { Point } from '../lib/geom';
@@ -58,7 +60,7 @@ export async function preparePhoto(file:File) {
 export async function importPhoto(editor: Editor, file: File, at?: Point, replaceId?: Id | null) {
   const pageId = editor.state.activePageId
   const asset = await preparePhoto(file)
-  if (!pageId || pageId !== editor.state.activePageId) throw Error('Trang đã thay đổi. Vui lòng chọn lại ảnh.')
+  if (!pageId || editor.doc.ydoc.isDestroyed || pageId !== editor.state.activePageId) throw Error('Trang đã thay đổi. Vui lòng chọn lại ảnh.')
   const target = replaceId && editor.s.elements[replaceId]
   if (replaceId && (!target || target.type !== 'image' || target.locked || editor.s.elementPage[replaceId] !== pageId))
     throw Error('Khung ảnh đã thay đổi hoặc đang khóa.')
@@ -67,17 +69,21 @@ export async function importPhoto(editor: Editor, file: File, at?: Point, replac
     editor.replaceImage(target.id, asset.id, asset.width, asset.height)
     editor.select([target.id], {expandGroups:false})
   } else editor.addImageAsset(asset.id, asset.width, asset.height, at, false)
+  await addUpload(asset).catch(()=>editor.toast('Đã chèn ảnh vào thiết kế. Kho tải lên không đủ chỗ hoặc chưa sẵn sàng.'))
 }
 
-export async function importFiles(editor: Editor, files: File[], opts: { at?: Point; replaceId?: Id | null } = {}) {
+export async function importFiles(editor: Editor, files: File[], opts: { at?: Point; replaceId?: Id | null; audioOnPage?:boolean } = {}) {
+  const pageId = editor.state.activePageId;
   let offset = 0;
   for (const file of files) {
+    if (!pageId || pageId !== editor.state.activePageId || editor.doc.ydoc.isDestroyed) return;
     const at = opts.at ? { x: opts.at.x + offset, y: opts.at.y + offset } : undefined;
     offset += 32;
     if (file.type === 'image/svg+xml' || file.name.endsWith('.svg')) {
       const clean = sanitizeSvg(await file.text());
+      if (pageId !== editor.state.activePageId || editor.doc.ydoc.isDestroyed) return;
       if (!clean) {
-        editor.toast(`Could not read ${file.name}`);
+        editor.toast(`Không đọc được ${file.name}`);
         continue;
       }
       const [, , vw, vh] = parseSvg(clean).viewBox.split(/[\s,]+/).map(Number);
@@ -95,14 +101,14 @@ export async function importFiles(editor: Editor, files: File[], opts: { at?: Po
       continue;
     }
     if (file.type.startsWith('audio/') || /\.(mp3|m4a|aac|wav|ogg|oga|flac|opus)$/i.test(file.name)) {
-      await importSoundtrack(editor, file);
+      await importSoundtrack(editor, file, opts.audioOnPage?{pageId}:undefined);
       continue;
     }
     if (file.type.startsWith('video/') || /\.(mp4|m4v|mov|webm)$/i.test(file.name)) {
       await importVideo(editor, file, at);
       continue;
     }
-    editor.toast(`${file.name} is not an image or video OpenTempl can place yet`);
+    editor.toast(`Chưa hỗ trợ định dạng của ${file.name}`);
   }
 }
 
@@ -153,15 +159,22 @@ export async function importSoundtrack(editor: Editor, file: File, scene?: { pag
 }
 
 async function importVideo(editor: Editor, file: File, at?: Point) {
-  if (file.size > MAX_VIDEO) return editor.toast(`${file.name} is over 500 MB. Trim it first, then bring it in.`);
-  editor.toast(`Bringing in ${file.name}`);
+  const pageId = editor.state.activePageId;
+  const active = () => !!pageId && editor.state.activePageId===pageId && !editor.doc.ydoc.isDestroyed;
+  if (file.size > MAX_VIDEO) return editor.toast(`${file.name} vượt quá 500 MB. Hãy cắt ngắn video.`);
+  editor.toast(`Đang chèn ${file.name}`);
   const url = URL.createObjectURL(file);
   try {
     const v = await loadVideo(url);
     const duration = await realDuration(v);
     const poster = await prepareImage(await grabFrame(v, Math.min(0.05, duration / 2)), `${file.name} poster`);
     const mediaId = newId();
+    if (!active()) return;
     await putMedia(mediaId, file);
+    if (!active()) {
+      await db.del('media', mediaId);
+      return;
+    }
     editor.doc.addAsset(poster);
     const el = makeVideo({
       mediaId,
@@ -178,7 +191,7 @@ async function importVideo(editor: Editor, file: File, at?: Point) {
     const pid = editor.state.activePageId;
     if (pid && editor.s.pages[pid] && editor.s.pages[pid].duration < duration) editor.doc.updatePage(pid, { duration: Math.ceil(duration * 10) / 10 });
   } catch {
-    editor.toast(`Could not play ${file.name} in this browser`);
+    editor.toast(`Trình duyệt không phát được ${file.name}`);
   } finally {
     URL.revokeObjectURL(url);
   }

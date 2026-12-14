@@ -26,3 +26,12 @@ export async function removeUpload(id: string) {
   await db.del('uploads', id);
   listeners.forEach((l) => l());
 }
+
+type StoredUpload=Asset & {addedAt:number}
+export type UploadInfo=Pick<StoredUpload,'id'|'name'|'width'|'height'|'addedAt'>
+export async function uploadIndex() {
+  const rows=await db.all<StoredUpload,UploadInfo>('uploads',undefined,({id,name,width,height,addedAt})=>({id,name,width,height,addedAt}))
+  return rows.map(row=>row.value).sort((a,b)=>b.addedAt-a.addedAt)
+}
+
+export const getUpload=(id:string)=>db.get<Asset>('uploads',id)

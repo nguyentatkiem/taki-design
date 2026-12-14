@@ -10,6 +10,7 @@ import { SHAPE_KINDS, shapePath } from '../render/shapes'
 import { importPhoto } from '../io/upload'
 import {CutoutButton} from './CutoutDialog'
 import AdjustPanel from '../panels/AdjustPanel'
+import {PreciseCrop,ApplyPhotoEffects} from './PhotoControls'
 import { shapeNames } from './shape-names'
 
 const TranslateDialog=lazy(()=>import('./translate/TranslateDialog'))
@@ -251,6 +252,8 @@ export function PhotoAdjust({el}: {el: Element}) {
       <button className="btn btn-outline" onClick={()=>setOcr(true)}>Tách chữ từ ảnh</button>
       {ocr&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><OcrDialog source={{editor,photo:el}} close={()=>setOcr(false)}/></Suspense>}</>}
     <Opacity el={el}/>
+    {el.type==='image'&&<PreciseCrop photo={el}/>}
     <AdjustPanel/>
+    {el.type==='image'&&<ApplyPhotoEffects photo={el}/>}
   </>
 }

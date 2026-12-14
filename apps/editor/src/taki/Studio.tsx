@@ -6,6 +6,7 @@ import type {PanelId} from '../editor/state'
 import {Icon} from '../ui/icons'
 import {CropControls} from '../canvas/CropOverlay'
 import {CaptionsPanel} from '../panels/CaptionsPanel'
+import {UploadLibrary} from '../panels/UploadLibrary'
 import AudioPanel from '../panels/AudioPanel'
 import {Timeline} from '../chrome/Timeline'
 import {PageStrip} from '../chrome/PageStrip'
@@ -28,7 +29,7 @@ import {PhotoAdjust, PhotoPanel, Shapes, TextPanel} from './StudioPanels'
 
 const tools: [PanelId,string,string][] = [
   ['templates','grid','Chèn mẫu'],['styles','effects','Phối phong cách'],['apps','qr','QR và lệnh'],
-  ['layers','nav-layers','Các lớp'],['text','nav-text','Văn bản'],['photos','nav-photos','Hình ảnh'],
+  ['layers','nav-layers','Các lớp'],['text','nav-text','Văn bản'],['photos','nav-photos','Hình ảnh'],['uploads','nav-uploads','Tải lên'],
   ['frames','grid','Khung ảnh'],['elements','nav-elements','Hình khối'],['effects','effects','Hiệu ứng'],
   ['graphics','sparkle','Đồ họa'],['animate','animate','Chuyển động'],['audio','music','Âm thanh'],['captions','nav-text','Phụ đề'],
   ['comments','comment','Bình luận'],['resize','resize','Đổi cỡ'],['position','position','Vị trí'],['draw','nav-draw','Bút vẽ'],
@@ -82,6 +83,7 @@ export function PilotTools(){
         {panel==='brand' && <BrandsPanel editor={editor}/>}
         {panel==='layers' && <LayersPanel key={page}/>}
         {panel==='text' && <TextPanel {...props}/>}
+        {panel==='uploads' && <UploadLibrary/>}
         {panel==='photos' && <PhotoPanel {...props}/>}
         {panel==='adjust' && (current?.type==='image' && current.assetId && !current.locked
           ? <PhotoAdjust key={current.id} el={current}/> : <PhotoPanel {...props}/>)}

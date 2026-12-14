@@ -1,4 +1,5 @@
 import type { ImageElement } from '../doc/types';
+import {zoomCrop} from './cover';
 import { useEditor, coverCrop } from '../editor/Editor';
 import { startDrag, useDoc } from '../editor/hooks';
 import { rotatePoint, type Point } from '../lib/geom';
@@ -76,20 +77,7 @@ export function CropControls({ id }: { id: string }) {
   // Zoom: 1 means the photo just covers the frame.
   const base = asset ? coverCrop(asset.width, asset.height, el.w, el.h) : { x: 0, y: 0, w: 1, h: 1 };
   const z = base.w / el.crop.w;
-  const setZoom = (nz: number) => {
-    const cx = el.crop.x + el.crop.w / 2;
-    const cy = el.crop.y + el.crop.h / 2;
-    const w = base.w / nz;
-    const h = base.h / nz;
-    editor.update(el.id, {
-      crop: {
-        w,
-        h,
-        x: Math.max(0, Math.min(1 - w, cx - w / 2)),
-        y: Math.max(0, Math.min(1 - h, cy - h / 2)),
-      },
-    } as Partial<ImageElement>);
-  };
+  const setZoom = (nz: number) => editor.update(id,{crop:zoomCrop(base,el.crop,nz)});
 
   return <>
     <strong>Cắt ảnh</strong>

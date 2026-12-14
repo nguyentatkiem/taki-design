@@ -4,7 +4,7 @@ import { fontsVersion } from '../../fonts/fonts'
 import { layoutText } from '../../text/layout'
 import {coverCrop} from '../../canvas/cover'
 import { labels } from '../catalog'
-import { serial, checkRange, type Field, type Values } from './data'
+import { backgroundField,backgroundColor,serial, checkRange, type Field, type Values } from './data'
 
 const marker = /\{\{\s*([a-z][a-z0-9_]{0,30})\s*\}\}/gi
 const reserved = new Set(['constructor', 'prototype', '__proto__'])
@@ -44,6 +44,7 @@ export function findFields(source: DesignSnapshot, pageIds: string[]) {
       }
     }
   }
+  extra.push(backgroundField)
   const required = [...fields.values()]
   return { bindings, required, extra, fields: [...required, ...extra] }
 }
@@ -95,6 +96,8 @@ export function prepareBatch(source: DesignSnapshot, pageIds: string[], bindings
       const name = serial(start + row) + (pageIds.length > 1 ? ' · Trang ' + (pageIds.indexOf(pageId) + 1) : '')
       snapshot.pageOrder.push(id)
       snapshot.pages[id] = { ...structuredClone(page), id, name, elementIds: copies.map(el => el.id) }
+      const color=backgroundColor(values[backgroundField.key]??'')
+      if(color)snapshot.pages[id].background={type:'solid',color}
       copies.forEach((copy, index) => {
         const binding = bindings.get(originals[index].id)
         const cell=binding&&values[binding.keys[0]]

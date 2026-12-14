@@ -110,3 +110,8 @@
 .batch-row-editor textarea { min-width:0; width:100%; padding:6px; box-sizing:border-box; resize:vertical; font:inherit }
 .batch-parts p { margin:0; font-size:13px }
 .batch-result { min-width:0; overflow-wrap:anywhere }
+.batch-transform{grid-column:1 / -1;color:#263e5c}
+.batch-transform summary{font-size:12px}
+.batch-transform label{display:block}
+.batch-transform .batch-blank{display:flex}
+.batch-transform .batch-blank input{width:auto;margin:0 7px 0 0}

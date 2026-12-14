@@ -81,8 +81,9 @@ export function InputList({draft, fields, pageCount, onePage, onScope, onReady}:
   }
   async function sample() {
     const keys = fields.filter(f => !f.optional).map(f => f.key)
-    if (!keys.length) keys.push('noi_dung')
+    if (!keys.length) keys.push(fields.find(f=>f.kind!=='color')?.key??'page-background')
     const example: Record<string, string> = {
+      'page-background':'#DFEEFF',
       recipient_name: 'Nguyễn Minh Hà', program: 'AI Business Systems', hours: '18', date: '12/12/2026',
       full_name: 'Đặng Việt Anh', job_title: 'Giám đốc', company: 'Công ty minh họa', phone: '0900000000', email: 'anh@example.org'
     }

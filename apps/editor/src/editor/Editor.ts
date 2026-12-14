@@ -336,8 +336,8 @@ export class Editor {
       if (!id || this.doc.getAsset(id)) continue;
       let a = clipboardAssets.get(id);
       if (!a) {
-        const { listUploads } = await import('../io/uploads');
-        a = (await listUploads()).find((u) => u.id === id);
+        const { getUpload } = await import('../io/uploads');
+        a = await getUpload(id);
       }
       if (a) this.doc.addAsset(a);
     }

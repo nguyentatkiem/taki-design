@@ -206,6 +206,8 @@ export interface ImageFilters {
   blur: number; // 0..100
   vignette: number; // 0..100
   grain: number; // 0..100
+  presetStrength?: number; // 0..100; older files use full strength
+  sharpen?: number; // 0..100
   preset: string; // name of a filter preset, 'none' when unset
   duotone: [string, string] | null;
 }

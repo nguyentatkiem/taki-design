@@ -1,6 +1,12 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.8.0
+# TAKI DESIGN · Phiên bản nội bộ 2.9.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 961 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Chỉnh ảnh và tùy chỉnh hàng loạt trong bản 2.9
+
+- **Tải lên** cho phép chọn nhiều ảnh hoặc kéo thả PNG, JPEG và WebP. Mỗi ảnh tối đa 8 MiB. Kho lưu trên thiết bị, tìm theo tên và dùng lại giữa các dự án. Có thể chèn lớp mới hoặc thay trong khung đang chọn. Gỡ ảnh khỏi kho vẫn giữ bản ảnh đã chèn trong thiết kế. Trong cùng bảng, **Chèn SVG, video hoặc âm thanh** đặt tệp vào trang đang mở. Âm thanh được thêm vào cảnh.
+- **Chỉnh ảnh → Cắt ảnh chính xác** cho phép nhập tỷ lệ phóng và vị trí ngang, dọc trong khung. Trong phần hiệu ứng, chỉnh cường độ bộ lọc, độ sắc nét và hai màu tùy chọn. Chọn **Áp dụng hiệu ứng cho nhiều ảnh** để sao chép các thiết lập sang ảnh khác trên trang hoặc toàn bộ thiết kế. Lệnh này bỏ qua lớp ẩn, lớp khóa và khung trống, có thể hoàn tác một lần.
+- Trong **Hàng loạt**, mở **Định dạng** dưới trường chữ đã ghép để chỉnh chữ hoa/thường, viết hoa đầu từ, bỏ khoảng trắng hoặc thêm tiền tố, hậu tố. Có thể ghép cột màu dạng `#RGB` hoặc `#RRGGBB` với **Màu nền trang**. Bản xem trước, dự án mới và bản xuất dùng chung dữ liệu đã định dạng. Các trang của cùng một bản ghi nhận cùng màu nền.
 
 ## Kho mẫu theo nhu cầu trong bản 2.8
 

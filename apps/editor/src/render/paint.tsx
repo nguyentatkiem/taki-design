@@ -155,7 +155,8 @@ export const DUOTONES: [string, string][] = [
 
 export function combinedFilters(f: ImageFilters): ImageFilters {
   const p = FILTER_PRESETS[f.preset] ?? {};
-  const add = (k: keyof ImageFilters) => ((f[k] as number) ?? 0) + (((p[k] as number) ?? 0));
+  const strength = Math.max(0, Math.min(100, f.presetStrength ?? 100)) / 100;
+  const add = (k: keyof ImageFilters) => ((f[k] as number) ?? 0) + (((p[k] as number) ?? 0) * strength);
   return {
     ...f,
     brightness: add('brightness'),
@@ -171,7 +172,7 @@ export function combinedFilters(f: ImageFilters): ImageFilters {
 
 export function filtersActive(f: ImageFilters) {
   const c = combinedFilters(f);
-  return !!(c.brightness || c.contrast || c.saturation || c.temperature || c.tint || c.blur || c.duotone || c.grain);
+  return !!(c.brightness || c.contrast || c.saturation || c.temperature || c.tint || c.blur || c.sharpen || c.duotone || c.grain);
 }
 
 function hexRgb(hex: string): [number, number, number] {
@@ -188,6 +189,8 @@ export function ImageFilterDef({ id, filters, w, h }: { id: string; filters: Ima
   const t = c.temperature / 100;
   const tint = c.tint / 100;
   const intercept = 0.5 - 0.5 * k + b * 0.5;
+  const sharp = Math.min(100, Math.max(0, c.sharpen ?? 0)) / 100;
+  const detail = sharp > 0 ? 'sharpened' : 'tone';
   const blur = (c.blur / 100) * Math.min(w, h) * 0.04;
   return (
     <filter id={id} x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
@@ -212,7 +215,9 @@ export function ImageFilterDef({ id, filters, w, h }: { id: string; filters: Ima
       ) : (
         <feOffset in="bc" dx="0" dy="0" result="tone" />
       )}
-      {blur > 0 ? <feGaussianBlur in="tone" stdDeviation={blur} edgeMode="duplicate" result="blurred" /> : <feOffset in="tone" result="blurred" />}
+      {sharp > 0 && <feConvolveMatrix in="tone" order="3" divisor="1" preserveAlpha edgeMode="duplicate"
+        kernelMatrix={`0 ${-sharp} 0 ${-sharp} ${1+4*sharp} ${-sharp} 0 ${-sharp} 0`} result="sharpened" />}
+      {blur > 0 ? <feGaussianBlur in={detail} stdDeviation={blur} edgeMode="duplicate" result="blurred" /> : <feOffset in={detail} result="blurred" />}
       {c.grain > 0 ? (
         <>
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />

@@ -5,7 +5,7 @@ import {renderPageBlob,type AssetReader} from '../../export/render'
 import {ensureFont} from '../../fonts/fonts'
 import {createIndependentDesign, persistDesignNow} from '../../io/designs'
 import {Modal} from '../Modal'
-import {checkRange,editTableRow,mapRows, serial, type Field, type Selection, type RowProblem, type Table} from './data'
+import {checkRange,editTableRow,mapRows, serial, type Field, type Selection, type RowProblem, type Table, type TextFormat} from './data'
 import {findFields, prepareBatch} from './prepare'
 import {indexPhotos,photoProblem,rowPhotos} from './photos'
 import {checkFileNames,exportRows,problemReport,type BatchFormat} from './output'
@@ -300,7 +300,9 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
       setAllowBlank(false)
       resetExport()
     }
-    const value = table.rows[row][table.headers.indexOf(choice.column.slice(1))]
+    const value = record?.[key]
+    const format = choice.format??{}
+    const setFormat=(patch:TextFormat)=>update({format:{...format,...patch}})
     return <div className="batch-field" key={key}>
       <label><span title={label}>{label}</span>
         <select aria-label={label} value={choice.column} onChange={e => update({column: e.target.value})}>
@@ -312,6 +314,22 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
       {choice.column === 'fixed' ? <input aria-label={'Giá trị chung · ' + label} value={choice.value} maxLength={500}
         placeholder="Nhập nội dung cho cả lô" onChange={e => update({value: e.target.value})}/> :
         choice.column && <span className="batch-value" title={value}>{value || 'Ô trống'}</span>}
+      {field.kind==='color'&&choice.column&&<small>Ví dụ #1756F5. Màu áp dụng cho các trang của bản ghi này.</small>}
+      {!field.kind && choice.column && <details className="batch-transform"><summary>Định dạng · {label}</summary>
+        <label>Kiểu chữ<select aria-label={'Kiểu chữ · '+label} value={format.casing??'original'}
+          onChange={e=>setFormat({casing:e.target.value as TextFormat['casing']})}>
+          <option value="original">Giữ nguyên</option><option value="upper">CHỮ HOA</option>
+          <option value="lower">chữ thường</option><option value="title">Viết hoa đầu từ</option>
+        </select></label>
+        <div className="tk-pair"><label>Tiền tố<input aria-label={'Tiền tố · '+label} maxLength={120} value={format.prefix??''}
+          onChange={e=>setFormat({prefix:e.target.value})}/></label>
+        <label>Hậu tố<input aria-label={'Hậu tố · '+label} maxLength={120} value={format.suffix??''}
+          onChange={e=>setFormat({suffix:e.target.value})}/></label></div>
+        <label className="batch-blank"><input type="checkbox" checked={!!format.trim}
+          onChange={e=>setFormat({trim:e.target.checked})}/>Bỏ khoảng trắng hai đầu</label>
+        {choice.column==='fixed'&&<span className="batch-value">{value||'Ô trống'}</span>}
+        <button onClick={()=>update({format:undefined})}>Xóa định dạng trường này</button>
+      </details>}
     </div>
   }
   return <Modal wide title="Tạo hàng loạt" onClose={() => { if (!busy) onClose() }}>
