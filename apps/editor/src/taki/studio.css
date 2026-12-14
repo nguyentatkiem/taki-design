@@ -185,3 +185,7 @@ button.tl-sound { border: 0; cursor: pointer; padding: 0; }
 
 .upload-code summary{cursor:pointer;font-size:12px;margin:4px 0;color:#24549c}
 .upload-code input{width:100%;min-width:0;box-sizing:border-box}
+
+.saved-photo-form, .saved-photo-form label { display: grid; gap: 7px }
+.saved-photo-form { row-gap: 10px }
+.saved-photo-form input { width: 100%; box-sizing: border-box }

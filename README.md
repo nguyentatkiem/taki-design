@@ -1,6 +1,12 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.10.0
+# TAKI DESIGN · Phiên bản nội bộ 2.11.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 961 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Lưu hiệu ứng ảnh và ghép từ Excel trong bản 2.11
+
+Trong **Chỉnh ảnh → Hiệu ứng của tôi**, đặt tên rồi chọn **Lưu hiệu ứng hiện tại**. Bộ hiệu ứng lưu các thông số màu, bộ lọc và cường độ, hai tông màu, độ sắc nét, hạt phim, làm mờ và tối góc trên thiết bị. Mở một ảnh ở dự án khác, chọn hiệu ứng đã lưu rồi bấm **Áp dụng cho ảnh này**. Có thể hoàn tác thao tác áp dụng. Vùng cắt và vị trí khung ảnh được điều chỉnh riêng.
+
+Trong **Hàng loạt**, mỗi khung ảnh có một mục **Hiệu ứng**. Chọn một hiệu ứng chung hoặc ghép với cột Excel/CSV. Ví dụ, cột `PhongCach` có ba dòng `Chân dung ấm`, `Silver` và `Gốc`. Dòng đầu dùng hiệu ứng anh đã lưu cùng tên, dòng thứ hai dùng bộ lọc đen trắng có sẵn, dòng cuối dùng ảnh gốc. Ô trống giữ hiệu ứng của khung mẫu. **Kiểm tra toàn bộ** báo dòng có tên hiệu ứng chưa tồn tại. Bản xem trước, ZIP ảnh PNG, PDF và dự án chỉnh sửa dùng cùng bộ thông số.
 
 ## Ghép ảnh từ kho Tải lên trong bản 2.10
 

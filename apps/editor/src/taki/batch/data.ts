@@ -1,10 +1,11 @@
+import {builtInLookIndex, lookKey, type PhotoLook} from '../photo-looks'
 import { csvToFieldRows, parseSheetGrid } from '../../vendor/canvix/src/lib/templates/fields'
 
 export const MAX_ROWS = 1000
 export const MAX_BYTES = 2_000_000
 export type Separator = ',' | ';' | '\t' | 'names'
 export type Table = { headers: string[]; rows: string[][]; lines: number[] }
-export type Field = { key: string; label: string; optional: boolean; kind?: 'image' | 'qr' | 'color' }
+export type Field = { key: string; label: string; optional: boolean; kind?: 'image' | 'qr' | 'color' | 'look' }
 export type TextFormat = {casing?:'original'|'upper'|'lower'|'title';prefix?:string;suffix?:string;trim?:boolean}
 export const cropPositions = {
   center:[.5,.5], top:[.5,0], bottom:[.5,1], left:[0,.5], right:[1,.5],
@@ -133,7 +134,7 @@ export function backgroundColor(input:string) {
   return /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)?value:undefined
 }
 
-export function mapRows(table: Table, fields: Field[], choices: Selection, allowBlank: boolean) {
+export function mapRows(table: Table, fields: Field[], choices: Selection, allowBlank: boolean, looks: ReadonlyMap<string, PhotoLook> = builtInLookIndex) {
   const keys: string[] = [], indices: number[] = []
   const fixed: Values = Object.create(null)
   const issues: string[] = []
@@ -159,6 +160,11 @@ export function mapRows(table: Table, fields: Field[], choices: Selection, allow
       if (record[field.key] === undefined) continue
       const value = field.kind ? record[field.key] : formatField(record[field.key],choices[field.key].format)
       record[field.key] = value
+      if (field.kind === 'look') {
+        if (value.trim() && !looks.has(lookKey(value)))
+          problems.push({row:i, field:field.label, reason:'Không tìm thấy hiệu ứng “' + value + '”.'})
+        continue
+      }
       if (!value.trim()) {
         blanks++
         if (!allowBlank) problems.push({row:i,field:field.label,reason:'Ô trống.'})

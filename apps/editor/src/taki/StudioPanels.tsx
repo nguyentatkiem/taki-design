@@ -10,6 +10,7 @@ import { SHAPE_KINDS, shapePath } from '../render/shapes'
 import { importPhoto } from '../io/upload'
 import {CutoutButton} from './CutoutDialog'
 import AdjustPanel from '../panels/AdjustPanel'
+import {SavedPhotoLooks} from './SavedPhotoLooks'
 import {PreciseCrop,ApplyPhotoEffects} from './PhotoControls'
 import { shapeNames } from './shape-names'
 
@@ -253,6 +254,7 @@ export function PhotoAdjust({el}: {el: Element}) {
       {ocr&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><OcrDialog source={{editor,photo:el}} close={()=>setOcr(false)}/></Suspense>}</>}
     <Opacity el={el}/>
     {el.type==='image'&&<PreciseCrop photo={el}/>}
+    {el.type==='image'&&<SavedPhotoLooks key={el.id} photo={el}/>}
     <AdjustPanel/>
     {el.type==='image'&&<ApplyPhotoEffects photo={el}/>}
   </>
