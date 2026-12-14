@@ -6,7 +6,12 @@ export type Separator = ',' | ';' | '\t' | 'names'
 export type Table = { headers: string[]; rows: string[][]; lines: number[] }
 export type Field = { key: string; label: string; optional: boolean; kind?: 'image' | 'qr' | 'color' }
 export type TextFormat = {casing?:'original'|'upper'|'lower'|'title';prefix?:string;suffix?:string;trim?:boolean}
-export type Choice = { column: string; value: string; format?:TextFormat }
+export const cropPositions = {
+  center:[.5,.5], top:[.5,0], bottom:[.5,1], left:[0,.5], right:[1,.5],
+  topLeft:[0,0], topRight:[1,0], bottomLeft:[0,1], bottomRight:[1,1]
+} as const
+export type CropPosition=keyof typeof cropPositions
+export type Choice = { column: string; value: string; format?:TextFormat; crop?:CropPosition }
 
 export function formatField(value:string,format?:TextFormat) {
   if(!format || !value.trim())return value

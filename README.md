@@ -1,6 +1,14 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.9.0
+# TAKI DESIGN · Phiên bản nội bộ 2.10.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 961 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Ghép ảnh từ kho Tải lên trong bản 2.10
+
+Trong **Tải lên**, nhập ảnh một lần rồi chọn **Tải danh mục ảnh CSV**. Sao chép cột **Tên ảnh** hoặc **Mã ảnh** vào Excel. Để chọn đúng ảnh khi trùng tên, mở **Mã ảnh → Sao chép mã** dưới ảnh thu nhỏ. Mã này dùng trong kho của trình duyệt hoặc ứng dụng trên thiết bị đang dùng.
+
+Mở thiết kế có khung ảnh, chọn **Hàng loạt**, nhập bảng Excel/CSV và ghép cột vào trường **Ảnh**. Bật **Dùng thêm ảnh trong kho Tải lên**. Có thể dùng cùng lúc ảnh trong kho và tệp trên máy. Tên đầy đủ có ưu tiên cao hơn tên bỏ phần mở rộng. Nếu cùng tên, tệp chọn riêng cho lô có ưu tiên cao hơn ảnh trong kho. Một mã ảnh lấy trực tiếp ảnh tương ứng trong kho.
+
+Đặt **Vị trí cắt ảnh** cho từng khung. Ví dụ, chọn **Trên** để ưu tiên phần đầu ảnh chân dung khi thay vào khung vuông. Dùng **Kiểm tra toàn bộ** trước khi tạo dự án hoặc xuất PNG/PDF. Khi danh mục trên thiết bị thay đổi, chọn **Cập nhật danh mục ảnh** để kiểm tra và xuất lại từ đầu.
 
 ## Chỉnh ảnh và tùy chỉnh hàng loạt trong bản 2.9
 

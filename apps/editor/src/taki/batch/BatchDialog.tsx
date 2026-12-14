@@ -4,10 +4,12 @@ import type {Asset,DesignSnapshot} from '../../doc/types'
 import {renderPageBlob,type AssetReader} from '../../export/render'
 import {ensureFont} from '../../fonts/fonts'
 import {createIndependentDesign, persistDesignNow} from '../../io/designs'
+import {uploadIndex,type UploadInfo} from '../../io/uploads'
+import {downloadUploadCatalog} from './upload-catalog'
 import {Modal} from '../Modal'
-import {checkRange,editTableRow,mapRows, serial, type Field, type Selection, type RowProblem, type Table, type TextFormat} from './data'
+import {checkRange,editTableRow,mapRows, serial, type Field, type Selection, type RowProblem, type Table, type TextFormat,type Values,type CropPosition} from './data'
 import {findFields, prepareBatch} from './prepare'
-import {indexPhotos,photoProblem,rowPhotos} from './photos'
+import {indexPhotos,photoProblem,rowPhotos,type PhotoRef} from './photos'
 import {checkFileNames,exportRows,problemReport,type BatchFormat} from './output'
 import {canSaveFolder,exportParts,newBatchFolder,savePart} from './parts'
 import {download} from '../download'
@@ -53,6 +55,10 @@ function guessColumns(fields: Field[], table: Table, single: boolean): Selection
     return [field.key, {column, value: ''}]
   }))
 }
+
+const emptyAssets=new Map<string,Asset>()
+const cropLabels:Record<CropPosition,string>={center:'Giữa',top:'Trên',bottom:'Dưới',left:'Trái',right:'Phải',
+  topLeft:'Trên trái',topRight:'Trên phải',bottomLeft:'Dưới trái',bottomRight:'Dưới phải'}
 
 export function BatchDialog({doc, active, onClose, onCreated}: Props) {
   const source = useMemo(() => doc.toSnapshot(), [doc])
@@ -123,15 +129,33 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
   }
   const [pattern,setPattern]=useState('')
   const [files,setFiles]=useState<File[]>([])
-  const photos=useMemo(()=>indexPhotos(files),[files])
-  const [previewAssets,setPreviewAssets]=useState<Map<string,Asset>>(new Map())
-  const cache=useRef(new Map<File,Asset>())
+  const [useLibrary,setUseLibrary]=useState(false)
+  const [libraryVersion,setLibraryVersion]=useState(0)
+  const [library,setLibrary]=useState<UploadInfo[]>()
+  const [libraryError,setLibraryError]=useState('')
+  const hasImageFields=fields.some(field=>field.kind==='image')
+  const libraryEnabled=hasImageFields&&useLibrary
+  useEffect(()=>{
+    if(!libraryEnabled)return
+    let live=true
+    uploadIndex().then(items=>{if(live){setLibrary(items);setLibraryError('')}}).catch(()=>{
+      if(live)setLibraryError('Không đọc được kho Tải lên. Hãy cập nhật danh mục hoặc chọn ảnh từ máy.')
+    })
+    return ()=>{live=false}
+  },[libraryEnabled,libraryVersion])
+  function changeLibrary(enabled:boolean){
+    setLibrary(undefined);setLibraryError('');setUseLibrary(enabled);setLibraryVersion(v=>v+1);resetExport()
+  }
+  const photos=useMemo(()=>indexPhotos(files,libraryEnabled?library:undefined),[files,libraryEnabled,library])
+  const cache=useMemo(()=>new Map<PhotoRef,Asset>(),[photos])
+  const [loaded,setLoaded]=useState<{record:Values;assets?:Map<string,Asset>;error?:string}>()
+  const loadingLibrary=libraryEnabled&&!library
   const checked=useMemo(()=>{
     if(!table||!fontsReady)return null
     const mapped=mapRows(table,fields,choices,allowBlank)
     for(const [i,record] of mapped.values.entries()){
       for(const field of fields){
-        if(field.kind!=='image'||!record[field.key])continue
+        if(loadingLibrary||field.kind!=='image'||!record[field.key]?.trim())continue
         const problem=photoProblem(record[field.key],photos)
         if(problem) mapped.problems.push({row:i,field:field.label,reason:problem})
       }
@@ -143,27 +167,33 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
       if(output==='project')checkRange(start,mapped.values.length,pages.length,pages.reduce((n,id)=>n+source.pages[id].elementIds.length,0))
       return {mapped,names:naming?.names}
     }catch(e){return {mapped,issue:message(e)}}
-  },[table,fontsReady,fields,choices,allowBlank,photos,pattern,output,start,pages,source])
+  },[table,fontsReady,fields,choices,allowBlank,loadingLibrary,photos,pattern,output,start,pages,source])
   const mapped=checked?.mapped
   const record=mapped?.values[row]
-  const [photoError,setPhotoError]=useState('')
+  const needsPhoto=!!record&&fields.some(f=>f.kind==='image'&&record[f.key]?.trim())
+  const rowInvalid=mapped?.problems.some(p=>p.row===row)
   useEffect(()=>{
-    let live=true;setPhotoError('');setPreviewAssets(new Map())
-    if(record&&fields.some(f=>f.kind==='image'&&record[f.key])&&!mapped?.problems.some(p=>p.row===row)){
-      rowPhotos(record,fields,photos,cache.current).then(result=>{if(live)setPreviewAssets(result)}).catch(e=>{if(live)setPhotoError(message(e))})
-    }
+    if(!record||!needsPhoto||rowInvalid||loadingLibrary)return
+    let live=true
+    rowPhotos(record,fields,photos,cache)
+      .then(assets=>{if(live)setLoaded({record,assets})})
+      .catch(e=>{if(live)setLoaded({record,error:message(e)})})
     return ()=>{live=false}
-  },[record,fields,photos,row,mapped])
+  },[record,needsPhoto,rowInvalid,loadingLibrary,fields,photos,cache])
+  const currentPhoto=loaded?.record===record?loaded:undefined
+  const photoError=currentPhoto?.error
+  const previewAssets=currentPhoto?.assets??emptyAssets
+  const waitingForPhoto=needsPhoto&&!currentPhoto?.assets
   function reader(assets:Map<string,Asset>):AssetReader{
     const byId=new Map([...assets.values()].map(a=>[a.id,a]))
     return {getAsset:id=>byId.get(id!)??doc.getAsset(id)}
   }
   const previewDoc=useMemo(()=>reader(previewAssets),[doc,previewAssets])
   const preview=useMemo(()=>{
-    if(!record||mapped?.issues.length)return {}
-    try{return {value:prepareBatch(source,pages,bindings,[record],start+row,previewAssets)}}
+    if(!record||mapped?.issues.length||waitingForPhoto)return {}
+    try{return {value:prepareBatch(source,pages,bindings,[record],start+row,previewAssets,choices)}}
     catch(e){return {issue:message(e)}}
-  },[record,checked,mapped,source,pages,bindings,start,row,previewAssets])
+  },[record,mapped,source,pages,bindings,start,row,previewAssets,choices,waitingForPhoto])
   const prepared=preview.value
   const rowCount=table?.rows.length??0,total=pages.length*rowCount
   const view=prepared?.snapshot??source,viewId=prepared?view.pageOrder[page]:pages[page]
@@ -173,14 +203,14 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
   },[mapped,scanProblems])
   const badRows=useMemo(()=>[...new Set(problems.map(p=>p.row))],[problems])
   const selectedProblem=problems.find(p=>p.row===row)??problems[0]
-  const issue=checked?.issue||mapped?.issues[0]||preview.issue||(photoError&&table?'Dòng '+table.lines[row]+' · '+photoError:'')||
+  const issue=(libraryEnabled&&libraryError)||checked?.issue||mapped?.issues[0]||preview.issue||(photoError&&table?'Dòng '+table.lines[row]+' · '+photoError:'')||
     (selectedProblem&&table?'Dòng '+table.lines[selectedProblem.row]+' · '+selectedProblem.field+' · '+selectedProblem.reason:'')
-  const valid=Boolean(prepared&&!issue&&!badRows.length&&!prepared.overflow.length)
+  const valid=Boolean(prepared&&!loadingLibrary&&!issue&&!badRows.length&&!prepared.overflow.length)
   const split=output!=='project' && partSize>0
   const finished=split && completed===rowCount && rowCount>0
 
   async function checkAll() {
-    if (!table || !mapped || job.current) return
+    if (!table || !mapped || job.current || loadingLibrary) return
     const controller=new AbortController()
     job.current=controller
     clearFeedback()
@@ -193,8 +223,8 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
         controller.signal.throwIfAborted()
         if (!invalid.has(i)) {
           try {
-            const assets=await rowPhotos(values,fields,photos,cache.current)
-            const result=prepareBatch(source,pages,bindings,[values],start+i,assets)
+            const assets=await rowPhotos(values,fields,photos,cache)
+            const result=prepareBatch(source,pages,bindings,[values],start+i,assets,choices)
             if (result.overflow.length) found.push({row:i,field:'Văn bản',reason:'Chữ quá dài so với khung.'})
           } catch(e) { found.push({row:i,field:'Dữ liệu',reason:message(e)}) }
         }
@@ -218,7 +248,7 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
     setProgress(0)
     try {
       const rows=mapped.values, lines=table.lines
-      const exportCache=output==='project'?new Map(cache.current):cache.current
+      const exportCache=output==='project'?new Map(cache):cache
       async function* generate(first=0,end=rows.length){
         for(let i=first;i<end;i++){
           const values=rows[i]
@@ -227,7 +257,7 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
           let result:ReturnType<typeof prepareBatch>
           try {
             assets=await rowPhotos(values,fields,photos,exportCache,output==='project'?Infinity:8)
-            result=prepareBatch(source,pages,bindings,[values],start+i,assets)
+            result=prepareBatch(source,pages,bindings,[values],start+i,assets,choices)
             if(result.overflow.length)throw Error('Chữ quá dài. Hãy sửa nội dung hoặc khung chữ.')
           } catch(e) {
             if(controller.signal.aborted)throw e
@@ -314,6 +344,10 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
       {choice.column === 'fixed' ? <input aria-label={'Giá trị chung · ' + label} value={choice.value} maxLength={500}
         placeholder="Nhập nội dung cho cả lô" onChange={e => update({value: e.target.value})}/> :
         choice.column && <span className="batch-value" title={value}>{value || 'Ô trống'}</span>}
+      {field.kind==='image'&&choice.column&&<label>Vị trí cắt ảnh<select aria-label={'Vị trí cắt · '+label} value={choice.crop??'center'}
+        onChange={e=>update({crop:e.target.value as CropPosition})}>
+        {Object.entries(cropLabels).map(([key,name])=><option key={key} value={key}>{name}</option>)}
+      </select></label>}
       {field.kind==='color'&&choice.column&&<small>Ví dụ #1756F5. Màu áp dụng cho các trang của bản ghi này.</small>}
       {!field.kind && choice.column && <details className="batch-transform"><summary>Định dạng · {label}</summary>
         <label>Kiểu chữ<select aria-label={'Kiểu chữ · '+label} value={format.casing??'original'}
@@ -339,7 +373,8 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
           <strong>{source.meta.title}</strong>
           <span>{source.meta.width} × {source.meta.height} px</span>
         </div>
-        <Preview doc={previewDoc} snapshot={view} page={viewId}/>
+        {waitingForPhoto?<div className="batch-paper"><span role="status">{rowInvalid||photoError||libraryError?'Kiểm tra ảnh của dòng này.':'Đang đọc ảnh…'}</span></div>
+          :<Preview doc={previewDoc} snapshot={view} page={viewId}/>}
         <div className="batch-pager">
           {table && <><button aria-label="Bản trước" disabled={row === 0 || !!busy} onClick={() => setRow(row - 1)}>‹</button>
             <select aria-label="Xem bản ghi" value={row} disabled={!!busy} onChange={e => setRow(Number(e.target.value))}>
@@ -364,10 +399,17 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
         {required.map(fieldInput)}
         {extra.filter(f=>f.kind).map(fieldInput)}
         {extraText.length > 0 && (required.length ? <details><summary>Các lớp chữ khác ({extraText.length})</summary>{extraText.map(fieldInput)}</details> : extraText.map(fieldInput))}
-        {fields.some(f=>f.kind==='image')&&<div>
+        {hasImageFields&&<div>
           <label>Ảnh theo dữ liệu<input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={e=>{setFiles(Array.from(e.target.files??[]));resetExport()}}/></label>
           <label>Chọn thư mục ảnh<input type="file" multiple ref={el=>{el?.setAttribute('webkitdirectory','')}} onChange={e=>{setFiles(Array.from(e.target.files??[]));resetExport()}}/></label>
-          <small>{files.length} tệp · Ghép tên ảnh hoặc mã trùng tên tệp.</small></div>}
+          <small>{files.length} tệp đã chọn cho lô này.</small>
+          <label className="batch-blank"><input type="checkbox" checked={useLibrary} onChange={e=>changeLibrary(e.target.checked)}/>Dùng thêm ảnh trong kho Tải lên</label>
+          {libraryEnabled&&<div className="batch-library">
+            <small>{library?library.length+' ảnh trong kho':libraryError?'Chưa đọc được danh mục':'Đang đọc danh mục ảnh…'}</small>
+            <button onClick={()=>changeLibrary(true)}>Cập nhật danh mục ảnh</button>
+            {!!library?.length&&<button onClick={()=>void downloadUploadCatalog(library).catch(e=>setError(message(e)))}>Tải danh mục ảnh CSV</button>}
+            <small>Điền tên ảnh hoặc mã ảnh từ danh mục vào Excel. Nếu cùng tên, tệp đã chọn cho lô được ưu tiên.</small>
+          </div>}</div>}
         {output==='zip'&&<label>Tên tệp PNG<input placeholder="{MaHocVien}-{HoTen}" value={pattern} onChange={e=>{setPattern(e.target.value);resetExport()}}/></label>}
         {mapped && mapped.blanks > 0 && <label className="batch-blank"><input type="checkbox" checked={allowBlank}
           onChange={e => { setAllowBlank(e.target.checked); resetExport() }}/>Cho phép để trống {mapped.blanks} ô</label>}
@@ -385,7 +427,7 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
               setScanProblems(old=>old.filter(p=>p.row!==row))
             }
           }}/>
-          <button disabled={!mapped||!!mapped.issues.length||!!checked?.issue} onClick={checkAll}>Kiểm tra toàn bộ</button>
+          <button disabled={loadingLibrary||!mapped||!!mapped.issues.length||!!checked?.issue} onClick={checkAll}>Kiểm tra toàn bộ</button>
           {badRows.length>0 && <><label>Dòng cần sửa<select value={badRows.includes(row)?row:''} onChange={e=>setRow(+e.target.value)}>
             <option value="" disabled>Chọn trong {badRows.length} dòng</option>
             {badRows.map(i=><option key={i} value={i}>Dòng {table.lines[i]}</option>)}</select></label>

@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
+import {downloadUploadCatalog} from '../taki/batch/upload-catalog'
 import {useEditor} from '../editor/Editor'
 import {useDoc,useUI} from '../editor/hooks'
 import {importFiles,preparePhoto} from '../io/upload'
@@ -6,6 +7,9 @@ import {addUpload,getUpload,onUploadsChange,removeUpload,uploadIndex,type Upload
 
 function UploadTile({item,place,remove}:{item:UploadInfo;place:()=>void;remove:()=>void}) {
   const [url,setUrl]=useState('')
+  const [copied,setCopied]=useState(false)
+  const codeInput=useRef<HTMLInputElement>(null)
+  const code='taki:'+item.id
   useEffect(()=>{
     let live=true,preview=''
     getUpload(item.id).then(asset=>{
@@ -20,6 +24,14 @@ function UploadTile({item,place,remove}:{item:UploadInfo;place:()=>void;remove:(
     <button onClick={place} draggable onDragStart={e=>e.dataTransfer.setData('application/x-tavla-upload',item.id)} aria-label={'Dùng ảnh '+item.name}>
       {url&&<img src={url} alt="" draggable={false}/>}<span>{item.name}</span>
     </button>
+    <details className="upload-code" onToggle={e=>{if(!e.currentTarget.open)setCopied(false)}}>
+      <summary aria-label={'Mã ảnh '+item.name}>Mã ảnh</summary>
+      <input ref={codeInput} readOnly aria-label={'Mã dùng trong Excel · '+item.name} value={code} onFocus={e=>e.currentTarget.select()}/>
+      <button onClick={async()=>{
+        try{await navigator.clipboard.writeText(code);setCopied(true)}
+        catch{codeInput.current?.focus();codeInput.current?.select()}
+      }}>{copied?'Đã sao chép':'Sao chép mã'}</button>
+    </details>
     <button className="upload-remove" aria-label={'Gỡ khỏi kho '+item.name} onClick={remove}>×</button>
   </div>
 }
@@ -102,6 +114,7 @@ export function UploadLibrary() {
     {frame&&<div className="studio-options"><button aria-pressed={!replace} onClick={()=>setReplace(false)}>Chèn lớp mới</button>
       <button aria-pressed={replace} onClick={()=>setReplace(true)}>Thay trong khung đã chọn</button></div>}
     <h4>Ảnh đã tải · {found.length}</h4>
+    {items.length>0&&<button onClick={()=>void downloadUploadCatalog(items).catch(()=>setErrors(['Không lưu được danh mục ảnh.']))}>Tải danh mục ảnh CSV</button>}
     <div className="upload-grid">{found.slice(0,limit).map(item=><UploadTile key={item.id} item={item} place={()=>void place(item)}
       remove={()=>void removeUpload(item.id).catch(()=>setErrors(['Không gỡ được ảnh khỏi kho.']))}/>)}</div>
     {found.length>limit&&<button onClick={()=>setLimit(n=>n+16)}>Xem thêm ảnh tải lên</button>}

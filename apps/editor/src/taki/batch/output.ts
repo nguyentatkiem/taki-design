@@ -1,3 +1,4 @@
+import {spreadsheetCsv} from './report-csv'
 import type { DesignDoc } from '../../doc/design'
 import type { DesignSnapshot } from '../../doc/types'
 import { renderPageBlob,type AssetReader } from '../../export/render'
@@ -68,12 +69,8 @@ export function fileNames(table:Table,pattern:string) {
 }
 
 export function problemReport(table:Table,problems:RowProblem[]) {
-  const cell=(value:string)=>{
-    const safe=/^[\s]*[=+@-]/.test(value) ? "'"+value : value
-    return '"'+safe.replaceAll('"','""')+'"'
-  }
   const rows=problems.map(p=>[String(table.lines[p.row]),p.field,p.reason])
-  return '\uFEFF'+[['Dòng nguồn','Trường','Lỗi'],...rows].map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n'
+  return spreadsheetCsv([['Dòng nguồn','Trường','Lỗi'],...rows])
 }
 
 type SourceRow={doc:AssetReader;snapshot:DesignSnapshot}

@@ -4,7 +4,7 @@ import { fontsVersion } from '../../fonts/fonts'
 import { layoutText } from '../../text/layout'
 import {coverCrop} from '../../canvas/cover'
 import { labels } from '../catalog'
-import { backgroundField,backgroundColor,serial, checkRange, type Field, type Values } from './data'
+import { backgroundField,backgroundColor,cropPositions,type Selection,serial, checkRange, type Field, type Values } from './data'
 
 const marker = /\{\{\s*([a-z][a-z0-9_]{0,30})\s*\}\}/gi
 const reserved = new Set(['constructor', 'prototype', '__proto__'])
@@ -76,7 +76,7 @@ function fit(el: TextElement, height: number) {
 // Match the OpenTempl BulkPanel's group and connector remapping. The result
 // remains in memory until the user explicitly creates an independent document.
 export function prepareBatch(source: DesignSnapshot, pageIds: string[], bindings: Map<string, LayerBinding>,
-  rows: Values[], start: number, images = new Map<string,Asset>()): Prepared {
+  rows: Values[], start: number, images = new Map<string,Asset>(), choices:Selection={}): Prepared {
   const layerCount = pageIds.reduce((sum, id) => sum + source.pages[id].elementIds.length, 0)
   checkRange(start, rows.length, pageIds.length, layerCount)
   if (!rows.length || !pageIds.length) throw Error('Cần ít nhất một dòng và một trang nguồn.')
@@ -102,9 +102,14 @@ export function prepareBatch(source: DesignSnapshot, pageIds: string[], bindings
         const binding = bindings.get(originals[index].id)
         const cell=binding&&values[binding.keys[0]]
         if (copy.type==='qr' && cell) copy.value=cell
-        if (copy.type==='image' && cell) {
+        if (copy.type==='image' && binding && cell) {
           const asset=images.get(cell)
-          if (asset) {copy.assetId=asset.id;copy.crop=coverCrop(asset.width,asset.height,copy.w,copy.h)}
+          if (asset) {
+            const crop=coverCrop(asset.width,asset.height,copy.w,copy.h)
+            const [x,y]=cropPositions[choices[binding.keys[0]]?.crop??'center']
+            copy.assetId=asset.id
+            copy.crop={...crop,x:(1-crop.w)*x,y:(1-crop.h)*y}
+          }
         }
         if (copy.type === 'text') {
           if (binding && binding.keys.some(key => Object.hasOwn(values, key))) {

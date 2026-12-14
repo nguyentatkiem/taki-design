@@ -115,3 +115,6 @@
 .batch-transform label{display:block}
 .batch-transform .batch-blank{display:flex}
 .batch-transform .batch-blank input{width:auto;margin:0 7px 0 0}
+
+.batch-library{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:6px 0 12px}
+.batch-library small:last-child{flex-basis:100%}
