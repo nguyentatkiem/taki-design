@@ -23,7 +23,7 @@ it('opens each locked definition, preserves every editable layer and resolves lo
    styles++
   }
  }
- expect([catalog.length,pages,layers,styles]).toEqual([957,1773,78119,1201])
+ expect([catalog.length,pages,layers,styles]).toEqual([961,1777,78165,1205])
 },20000)
 it('fills Vietnamese labels on all Canvix styles while keeping the source immutable',()=>{
  for(const card of catalog.filter(isCanvix)){

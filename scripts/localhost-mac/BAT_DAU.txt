@@ -1,8 +1,8 @@
-TAKI DESIGN 2.2 · Bản dùng thử localhost cho Mac
+TAKI DESIGN · Bản dùng thử localhost cho Mac
 
 1. Nếu bản cũ đang chạy, nhấn Control+C trong Terminal của bản cũ. Giải nén toàn bộ ZIP vào thư mục mới. Giữ tệp Mo_TAKI.command cùng thư mục Web và Launcher.
 2. Nhấp đúp Mo_TAKI.command. Trình khởi chạy mở Chrome tại http://127.0.0.1:4187/ và mở trình duyệt mặc định nếu máy không có Chrome.
-3. Chọn Bộ chiến dịch → Tạo bộ chiến dịch để thử bộ khai giảng, ra mắt sản phẩm, tuyển dụng hoặc khuyến mãi. Chọn một ấn phẩm để tiếp tục chỉnh sửa. Trong Kho mẫu, chọn một trong 817 mẫu để điền nội dung hoặc thay ảnh.
+3. Mở Kho mẫu. Chọn Khai giảng, Tuyển sinh, Livestream hoặc Phòng khám để tìm mẫu. Mở một mẫu để điền nội dung, hoặc chọn Mở bộ để điền thông tin chung cho nhiều ấn phẩm.
 4. Trong trình sửa, chọn Xuất ảnh → PDF → Xem bản in vector → In / Lưu PDF để lưu chữ tiếng Việt có thể chọn và sao chép.
 5. Trên trang chủ chọn Nhập PowerPoint / PDF. Mở tệp .pptx, chọn một bảng hoặc biểu đồ để sửa số liệu, rồi bấm PowerPoint → Tải PowerPoint (.pptx).
 6. Chọn Tách chữ từ ảnh và PDF → Nhận dạng chữ. Soát và chọn từng dòng hoặc khoanh thêm vùng còn thiếu, rồi Áp dụng các vùng đã chọn. Vào Lưu dự án → Lưu thành mẫu riêng để dùng lại.

@@ -24,6 +24,14 @@ for(const file of stockLicenses){
 fs.copyFileSync(fileURLToPath(import.meta.url),path.join(out,'source','adapter.mjs.txt'))
 fs.copyFileSync(path.join(root,'apps/editor/src/taki/catalog.ts'),path.join(out,'source','catalog.ts.txt'))
 
+const translations=JSON.parse(fs.readFileSync(path.join(root,'scripts/catalog/hycanvas.vi.json'),'utf8'))
+fs.copyFileSync(path.join(root,'scripts/catalog/hycanvas.vi.json'),path.join(out,'source','hycanvas.vi.json'))
+function translated(table,key){
+  const value=translations[table][key]
+  if(typeof value!=='string'||!value.trim())throw Error('Missing Vietnamese '+table+': '+key)
+  return value
+}
+
 const round=n=>Number(n.toFixed(3))
 function color(value){
   const c=value?.srgb
@@ -95,8 +103,8 @@ function nativeLayer(node){
 }
 for(const {template,file} of seed){
   const {id,title,categories,tags,style,format}=template
-  const key='hycanvas:'+id
-  const fieldSpecs=new Map(template.fillableFields.map((f,i)=>[f.nodeId,{key:'q_hc_'+sha(id).slice(0,12)+'_'+i,label:f.label}]))
+  const key='hycanvas:'+id, name=translated('titles',id)
+  const fieldSpecs=new Map(template.fillableFields.map((f,i)=>[f.nodeId,{key:'q_hc_'+sha(id).slice(0,12)+'_'+i,label:translated('labels',f.label)}]))
   const defaults=[]
   const pages=file.pages.map(p=>({
     name:p.name,background:paint(p.background),elements:p.children.flatMap(n=>flatten(n)).map(node=>{
@@ -112,12 +120,12 @@ for(const {template,file} of seed){
     })
   }))
   const group=groups[categories[0]]
-  const definition={id:key,name:title,category:group,width:format.width,height:format.height,pages}
+  const definition={id:key,name,category:group,width:format.width,height:format.height,pages}
   const payload=JSON.stringify({base:definition}),pack=sha(payload)
   fs.writeFileSync(path.join(packs,pack+'.json'),payload)
   fs.copyFileSync(path.join(upstream,'scripts/templates',id+'.json'),path.join(out,'source',id+'.json'))
   quick[key]=defaults
-  cards.push({key,name:title,original:title,slug:id,group,w:format.width,h:format.height,pages:pages.length,
+  cards.push({key,name,original:title,slug:id,group,w:format.width,h:format.height,pages:pages.length,
     layers:pages.reduce((n,p)=>n+p.elements.length,0),fields:defaults.map(f=>f.key),pack,
     industries:[...new Set(categories.map(c=>industries[c]).filter(Boolean))],
     tags:[...categories.flatMap(c=>[c,groups[c]]),...tags,...style.styleTags]})

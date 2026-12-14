@@ -1,4 +1,5 @@
 import {catalog as cards,sourceNames,sourceOf} from './catalog-index'
+import {campaigns,type CampaignKind} from './campaign-presets'
 import industries from './industries.json'
 export {industries}
 import type { Card, Style } from './catalog'
@@ -27,17 +28,37 @@ const synonyms = [
   ['trích dẫn','quote'], ['hóa đơn','invoice'], ['bìa tạp chí','magazine'],
   ['mạng xã hội','social'], ['sự kiện','event'], ['kế hoạch','planner']
 ].map(words => words.map(normalize))
+const courseCards = ['vn:ai-sales','cv:course-intro','hycanvas:course-launch-wide','hycanvas:coding-bootcamp-banner',
+  ...Array.from({length:10},(_,i)=>'vn:viet-class-'+(i+1))]
+const needs = [
+  {kind:'training',phrases:['khai giảng','mở lớp'],keys:courseCards},
+  {kind:'enrollment',phrases:['tuyển sinh','chiêu sinh','ghi danh'],keys:[...courseCards,'hycanvas:summer-camp-poster','hycanvas:music-lesson-flyer','hycanvas:photography-workshop-post','vn:nganh-18-9']},
+  {kind:'livestream',phrases:['livestream','live stream','phát trực tiếp','bán hàng trực tiếp'],keys:['vn:live-schedule','vn:live-cover','hycanvas:webinar-yt-cover']},
+  {kind:'clinic',phrases:['phòng khám','đặt lịch khám','lịch khám','nhắc lịch hẹn'],keys:['vn:clinic-week','vn:clinic-appointment']}
+] satisfies {kind:CampaignKind;phrases:string[];keys:string[]}[]
+const needPhrases=needs.flatMap(need=>need.phrases.map(normalize))
+export const suggestedNeeds=needs.map(need=>campaigns[need.kind].name)
+export function matchingCampaigns(query:string):CampaignKind[]{
+  const q=normalize(query)
+  if(!q)return []
+  return (Object.keys(campaigns) as CampaignKind[]).filter(kind=>{
+    const terms=needs.find(need=>need.kind===kind)?.phrases??[campaigns[kind].name]
+    return terms.some(term=>(' '+q+' ').includes(' '+normalize(term)+' '))
+  })
+}
 const index = cards.map((card, order) => {
   const title = normalize(card.name)
   const group = normalize(card.group)
   const tags = normalize(card.slug + ' ' + card.original + ' ' + (card.tags??[]).join(' ') + ' ' + (card.fields.length ? 'điền nhanh' : ''))
+  const needTags = needs.filter(need=>need.keys.includes(card.key)).flatMap(need=>need.phrases.map(normalize))
   const source = sourceOf(card)
   const vocabulary = [title, group, tags].join(' ')
   const aliases = synonyms.filter(words => words.some(word => (' '+vocabulary+' ').includes(' '+word+' '))).flat()
-  return {card, order, title, tags, group, source, vocabulary: [vocabulary,...card.industries.map(id=>normalize(industries[id as keyof typeof industries])),...aliases, normalize(sourceNames[source])].join(' ')}
+  return {card, order, title, tags, group, source, needTags, vocabulary: [vocabulary,...needTags,...card.industries.map(id=>normalize(industries[id as keyof typeof industries])),...aliases, normalize(sourceNames[source])].join(' ')}
 })
 export function findCards(query: string, group = '', filters = emptyFilters(), allowed?: ReadonlySet<string>) {
   const q = normalize(query), words = q.split(' ').filter(Boolean)
+  const phrases=needPhrases.filter(phrase=>(' '+q+' ').includes(' '+phrase+' '))
   const rows = index.filter(row => {
     const c = row.card
     if (allowed && !allowed.has(c.key)) return false
@@ -48,6 +69,8 @@ export function findCards(query: string, group = '', filters = emptyFilters(), a
     if (filters.ratio.length && !filters.ratio.includes(ratio)) return false
     if (filters.content.length && !filters.content.some(kind =>
         kind === 'fields' ? c.fields.length > 0 : kind === 'multi' ? c.pages > 1 : c.pages === 1)) return false
+    // Keep a known expression together: 'lịch khám' should not match 'du lịch' plus 'khám phá'.
+    if (!phrases.every(phrase=>(' '+row.vocabulary+' ').includes(' '+phrase+' '))) return false
     return words.every(word => row.vocabulary.includes(word))
   })
   if (!q) return rows.map(row => row.card)
@@ -55,7 +78,7 @@ export function findCards(query: string, group = '', filters = emptyFilters(), a
     if (row.title === q) return 5
     if (row.title.startsWith(q)) return 4
     if (words.every(word => row.title.includes(word))) return 3
-    if (words.every(word => row.tags.includes(word))) return 2
+    if (row.needTags.includes(q) || words.every(word => row.tags.includes(word))) return 2
     return 1
   }
   const ranked = rows.map(row => ({row, score: rank(row)}))

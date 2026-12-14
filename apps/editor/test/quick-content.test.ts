@@ -29,5 +29,5 @@ it('điền đúng lớp trong toàn bộ mẫu bổ sung ở mọi kiểu phố
       }
     }
   }
-  expect([templates,styles]).toEqual([493,713])
+  expect([templates,styles]).toEqual([497,717])
 })

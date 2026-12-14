@@ -12,11 +12,13 @@ covers.mkdir(exist_ok=True)
 cards = json.loads((editor/'src/taki/catalog.vi.json').read_text())
 cards += json.loads((editor/'src/taki/generated/hycanvas.json').read_text())['cards']
 hy_only = os.getenv('TAKI_HYCANVAS_ONLY') == '1'
+use_cases = os.getenv('TAKI_USE_CASES_ONLY') == '1'
 queue = asyncio.Queue()
 local_only = os.getenv('TAKI_VN_ONLY') == '1'
 new_only = os.getenv('TAKI_VN_ONLY') == '8'
 sector_only = os.getenv('TAKI_VN_ONLY') == '9'
 for index, card in enumerate(cards):
+    if use_cases and not card['key'].startswith(('vn:clinic-','vn:live-')): continue
     if hy_only and not card['key'].startswith('hycanvas:'): continue
     if sector_only and not card['key'].startswith('vn:nganh-'): continue
     if new_only and not card['key'].startswith('vn:viet-'): continue
@@ -60,7 +62,7 @@ async def run(url):
         await browser.close()
         (out/'renders.json').write_text(json.dumps(dict(results=results,errors=errors),indent=2))
         print(len(results),sum(row['pages'] for row in results),sum(row['layers'] for row in results),len(errors),flush=True)
-        assert not errors and len(results)==(140 if hy_only else 200 if sector_only else 100 if new_only else 312 if local_only else 1201) and sum(row['pages'] for row in results)==(538 if hy_only else 200 if sector_only else 140 if new_only else 352 if local_only else 2057)
+        assert not errors and len(results)==(4 if use_cases else 140 if hy_only else 200 if sector_only else 100 if new_only else 316 if local_only else 1205) and sum(row['pages'] for row in results)==(4 if use_cases else 538 if hy_only else 200 if sector_only else 140 if new_only else 356 if local_only else 2061)
 
 with socket.socket() as listener:
     listener.bind(('127.0.0.1',0))

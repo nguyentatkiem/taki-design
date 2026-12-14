@@ -22,15 +22,15 @@ try:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.set_viewport_size({'width':390,'height':844})
         page.goto(base+'#/home')
-        entry=page.get_by_role('link',name='Mở kho 957 mẫu',exact=True)
+        entry=page.get_by_role('link',name='Mở kho 961 mẫu',exact=True)
         expect(entry).to_be_in_viewport()
         assert entry.get_attribute('href')=='#/templates'
         entry.click()
         tiles=page.locator('.tk-card')
-        expect(tiles).to_have_count(957)
+        expect(tiles).to_have_count(961)
         keys=tiles.evaluate_all('(els)=>els.map(e=>e.dataset.key)')
-        assert len(set(keys))==957
-        for prefix,count in [('vn',312),('ot',383),('cv',122),('hycanvas',140)]:
+        assert len(set(keys))==961
+        for prefix,count in [('vn',316),('ot',383),('cv',122),('hycanvas',140)]:
             assert sum(key.startswith(prefix+':') for key in keys)==count
         first=tiles.first
         expect(first.locator('img')).to_have_js_property('complete',True)
@@ -48,8 +48,8 @@ try:
         page.set_viewport_size({'width':1440,'height':950})
         page.goto(base+'#/templates?source=hycanvas')
         expect(tiles).to_have_count(140)
-        page.get_by_role('link',name='Xem toàn bộ 957 mẫu',exact=True).click()
-        expect(page.locator('.tk-heading')).to_contain_text('957 mẫu')
+        page.get_by_role('link',name='Xem toàn bộ 961 mẫu',exact=True).click()
+        expect(page.locator('.tk-heading')).to_contain_text('961 mẫu')
         search=page.get_by_role('combobox',name='Tìm kiếm')
         search.fill('Main Street Startup Pitch')
         search.press('Escape')
@@ -57,7 +57,7 @@ try:
         card.locator('.tk-card-main').click()
         dialog=page.get_by_role('dialog')
         expect(dialog).to_contain_text('HyCanvas')
-        dialog.get_by_label('Company',exact=True).fill('TAKI Academy')
+        dialog.get_by_label('Công ty',exact=True).fill('TAKI Academy')
         expect(dialog.locator('.tk-preview')).to_contain_text('TAKI Academy')
         dialog.get_by_role('button',name='Dùng mẫu này').click()
         stages=page.locator('.page-stage')
@@ -66,13 +66,13 @@ try:
         originals=stages.evaluate_all("(nodes)=>nodes.map(n=>[n.dataset.pageId,n.textContent])")
         page.locator('.tk-rail').get_by_role('button',name='Chèn mẫu').click()
         panel=page.locator('.tk-panel-body')
-        expect(panel).to_contain_text('957 mẫu')
-        expect(panel.locator('.tk-insert-grid button')).to_have_count(957)
+        expect(panel).to_contain_text('961 mẫu')
+        expect(panel.locator('.tk-insert-grid button')).to_have_count(961)
         panel.get_by_label('Nguồn mẫu để chèn').select_option('hycanvas')
         expect(panel.locator('.tk-insert-grid button')).to_have_count(140)
         expect(panel).to_contain_text('140 mẫu')
         panel.get_by_label('Tìm mẫu',exact=True).fill('Main Street Startup Pitch')
-        panel.get_by_title('Main Street Startup Pitch',exact=True).click()
+        panel.get_by_title('Hồ sơ gọi vốn Main Street',exact=True).click()
         select=dialog.get_by_label('Chọn trang xem trước')
         select.select_option(label='2')
         expect(select).to_have_value('1')
@@ -96,6 +96,6 @@ try:
         expect(page.locator('.tk-heading')).to_contain_text('140 mẫu')
         assert not errors,errors
         browser.close()
-        print('PASS 957 unified entries, source filter, editable fields, one selected page, original pages intact, undo, redo, persistence, old gallery link')
+        print('PASS 961 unified entries, source filter, editable fields, one selected page, original pages intact, undo, redo, persistence, old gallery link')
 finally:
     server.shutdown()

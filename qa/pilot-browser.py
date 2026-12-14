@@ -20,7 +20,7 @@ with sync_playwright() as pw:
  t.on('pageerror',lambda e: errors.append(str(e)))
  t.on('request',lambda r: foreign.add(r.url.split('?')[0]) if r.url.startswith(('http://','https://')) and not r.url.startswith(url+'/') else None)
  t.goto(url+'/#/templates');t.wait_for_selector('.tk-card-main');t.evaluate('document.fonts.ready');t.screenshot(path=str(out/'gallery.png'))
- assert t.locator('.tk-card-main').count()==957
+ assert t.locator('.tk-card-main').count()==961
  results=[]
  for card in cards:
   k=card['key'];slug=k.replace(':','_');print(k,flush=True)

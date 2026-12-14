@@ -11153,6 +11153,94 @@
     "pack": "b6880297f88790920c1b21f612d64e4948ab036b0036fe5d9cbd4d9adacbb807"
   },
   {
+    "key": "vn:clinic-week",
+    "name": "Lịch tiếp nhận trong tuần của phòng khám",
+    "group": "Lịch làm việc",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 14,
+    "slug": "clinic-week",
+    "fields": [
+      "q_d87b92878bbd_1",
+      "q_d87b92878bbd_2",
+      "q_d87b92878bbd_3",
+      "q_d87b92878bbd_4",
+      "q_d87b92878bbd_5"
+    ],
+    "industries": [
+      "wellness"
+    ],
+    "original": "TAKI Việt Nam Lịch tiếp nhận trong tuần của phòng khám",
+    "pack": "71ba0dc351db1d24ddb998f039581b754f11ef06a808c53c9497bcabadb00776"
+  },
+  {
+    "key": "vn:clinic-appointment",
+    "name": "Phiếu nhắc lịch hẹn phòng khám",
+    "group": "Phiếu hẹn",
+    "w": 1080,
+    "h": 1080,
+    "pages": 1,
+    "layers": 11,
+    "slug": "clinic-appointment",
+    "fields": [
+      "q_2e32e4eb7e7e_1",
+      "q_2e32e4eb7e7e_2",
+      "q_2e32e4eb7e7e_3",
+      "q_2e32e4eb7e7e_4",
+      "q_2e32e4eb7e7e_5"
+    ],
+    "industries": [
+      "wellness"
+    ],
+    "original": "TAKI Việt Nam Phiếu nhắc lịch hẹn phòng khám",
+    "pack": "64ff8a6a141ade18b152b12f6d94e288a0301949d6078937b7a2d179314926f4"
+  },
+  {
+    "key": "vn:live-schedule",
+    "name": "Lịch livestream bán hàng",
+    "group": "Bán hàng",
+    "w": 1080,
+    "h": 1350,
+    "pages": 1,
+    "layers": 11,
+    "slug": "live-schedule",
+    "fields": [
+      "q_5d2fbdc1f238_1",
+      "q_5d2fbdc1f238_2",
+      "q_5d2fbdc1f238_3",
+      "q_5d2fbdc1f238_4",
+      "q_5d2fbdc1f238_5",
+      "q_5d2fbdc1f238_6"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Lịch livestream bán hàng",
+    "pack": "785adb1ca246111cdd52eac34882419b25fc7ed77e870286b92030cc794d1d69"
+  },
+  {
+    "key": "vn:live-cover",
+    "name": "Ảnh bìa phiên livestream bán hàng",
+    "group": "Ảnh bìa",
+    "w": 1080,
+    "h": 608,
+    "pages": 1,
+    "layers": 10,
+    "slug": "live-cover",
+    "fields": [
+      "q_d67245d140b3_1",
+      "q_d67245d140b3_2",
+      "q_d67245d140b3_3",
+      "q_d67245d140b3_4"
+    ],
+    "industries": [
+      "retail"
+    ],
+    "original": "TAKI Việt Nam Ảnh bìa phiên livestream bán hàng",
+    "pack": "b48460f10754668a095afe5137b50858c9a251cb4d47ca9e526ba05f4bba74f9"
+  },
+  {
     "key": "vn:ai-sales",
     "name": "Lớp AI cho đội bán hàng",
     "group": "Đào tạo",

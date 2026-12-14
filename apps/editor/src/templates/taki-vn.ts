@@ -29,6 +29,41 @@ function poster(id:string,name:string,industry:string,group:string,height:number
 const forest='#0C4937', gold='#FFC94B', pink='#FFBBD7', orange='#FF5F32', blue='#254DFF'
 const serif='Playfair Display'
 export const VIETNAM = [
+  poster('clinic-week','Lịch tiếp nhận trong tuần của phòng khám','wellness','Lịch làm việc',1350,'#F2F8F3',[
+    rect(0,0,1080,190,'#0B4943'),text('Phòng khám An Tâm',72,62,760,48,white,750),
+    rect(920,56,26,78,'#ADDFB3'),rect(894,82,78,26,'#ADDFB3'),
+    text('Lịch tiếp nhận',65,250,950,112,'#0B4943',800),text('Tuần 12–17 tháng 4',74,420,900,54,'#26655C'),
+    rule(547,'#81AA9B'),text('THỨ HAI – THỨ SÁU',74,614,930,35,'#26655C',750),
+    text('08:00 – 17:00',70,684,940,92,navy,750),rule(842,'#81AA9B'),
+    text('THỨ BẢY',74,912,650,35,'#26655C',750),text('08:00 – 12:00',70,974,950,78,navy,750),
+    rect(0,1156,1080,194,'#0B4943'),text('Đặt lịch qua quầy tiếp nhận',72,1221,936,43,white),
+  ]),
+  poster('clinic-appointment','Phiếu nhắc lịch hẹn phòng khám','wellness','Phiếu hẹn',1080,'#EEEAFB',[
+    text('Phòng khám An Tâm',72,64,840,40,'#3A285D',750),rule(154,'#B3A4D2'),
+    text('Nhắc lịch hẹn',69,209,935,103,'#352356',800),
+    rect(70,393,940,425,white,32),rect(70,422,10,360,'#775CB2'),
+    text('NGÀY HẸN',115,448,455,29,'#684F8E',750),text('17 tháng 4',110,500,550,75,'#352356',750),
+    text('GIỜ HẸN',697,448,280,29,'#684F8E',750),text('09:30',688,514,276,68,'#352356',750),
+    text('Quầy tiếp nhận · Tầng 1',117,700,815,43,'#4F4169'),
+    text('Đổi lịch qua bộ phận lễ tân',73,902,936,42,'#493463'),
+  ]),
+  poster('live-schedule','Lịch livestream bán hàng','retail','Bán hàng',1350,'#241941',[
+    rect(75,66,182,62,'#DAFF57',31),text('LÊN SÓNG',83,82,166,24,'#241941',800,'center'),
+    text('Mộc Studio',574,68,432,43,white,700,'right'),text('Lịch livestream',66,205,958,108,white,800),
+    text('Bộ sưu tập mùa hè',73,377,926,58,'#D3C6F7'),rule(524,'#8D77B3'),
+    text('THỨ SÁU',74,606,500,44,'#DAFF57',800),text('20:00',64,688,910,166,white,850),
+    text('Ngày 16 tháng 4',76,912,928,45,'#D3C6F7'),rect(72,1100,936,128,'#DAFF57',62),
+    text('Xem tại kênh Mộc Studio',106,1140,868,39,'#241941',750,'center'),
+  ]),
+  poster('live-cover','Ảnh bìa phiên livestream bán hàng','retail','Ảnh bìa',608,'#151B33',[
+    rect(772,0,308,608,'#F88F70'),dot(795,157,256,'#FCB8A0'),dot(834,196,178,'#F88F70'),
+    shape('triangle',889,249,74,75,'#151B33',90),
+    text('Mộc Studio',58,43,645,34,'#FFD4C4',720),text('LIVESTREAM',55,136,665,79,white,850),
+    text('Chọn quà cuối tuần',58,262,666,55,white,700),rect(58,389,630,3,'#F88F70'),
+    text('20:00 · Thứ Sáu',59,434,630,44,'#FFD4C4',750),
+    text('Gặp nhau trên kênh Mộc Studio',60,521,650,32,white),
+  ]),
+
   poster('ai-sales','Lớp AI cho đội bán hàng','education','Đào tạo',1350,'#121C43',[
     text('{{organisation}}',70,62,620,35,white,750),text('LỚP TRỰC TUYẾN',680,72,326,24,lemon,700,'right'),rule(142,'#667097'),
     text('AI cho đội\nbán hàng',60,190,1000,164,white,830),

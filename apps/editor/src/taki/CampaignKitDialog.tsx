@@ -7,8 +7,8 @@ import {preparePhoto} from '../io/upload'
 import type {Asset} from '../doc/types'
 
 import {campaigns,type CampaignKind} from './campaign-presets'
-export default function CampaignKitDialog({close,open}:{close:()=>void;open:(id:string)=>void}){
-  const [kind,setKind]=useState<CampaignKind>('training')
+export default function CampaignKitDialog({initialKind='training',close,open}:{initialKind?:CampaignKind;close:()=>void;open:(id:string)=>void}){
+  const [kind,setKind]=useState<CampaignKind>(initialKind)
   const [forms,setForms]=useState<Partial<Record<CampaignKind,CampaignBrief>>>({})
   const {labels,example}=campaigns[kind], form=forms[kind]??example
   const [kit,setKit]=useState<KitItem[]>([])

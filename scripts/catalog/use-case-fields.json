@@ -1,0 +1,90 @@
+{
+  "vn:clinic-week": [
+    [
+      "Phòng khám An Tâm",
+      "Tên phòng khám"
+    ],
+    [
+      "Tuần 12–17 tháng 4",
+      "Tuần áp dụng"
+    ],
+    [
+      "08:00 – 17:00",
+      "Giờ ngày thường"
+    ],
+    [
+      "08:00 – 12:00",
+      "Giờ thứ Bảy"
+    ],
+    [
+      "Đặt lịch qua quầy tiếp nhận",
+      "Cách đặt lịch"
+    ]
+  ],
+  "vn:clinic-appointment": [
+    [
+      "Phòng khám An Tâm",
+      "Tên phòng khám"
+    ],
+    [
+      "17 tháng 4",
+      "Ngày hẹn"
+    ],
+    [
+      "09:30",
+      "Giờ hẹn"
+    ],
+    [
+      "Quầy tiếp nhận · Tầng 1",
+      "Nơi tiếp nhận"
+    ],
+    [
+      "Đổi lịch qua bộ phận lễ tân",
+      "Cách đổi lịch"
+    ]
+  ],
+  "vn:live-schedule": [
+    [
+      "Mộc Studio",
+      "Thương hiệu"
+    ],
+    [
+      "Bộ sưu tập mùa hè",
+      "Chủ đề livestream"
+    ],
+    [
+      "THỨ SÁU",
+      "Thứ phát sóng"
+    ],
+    [
+      "20:00",
+      "Giờ lên sóng"
+    ],
+    [
+      "Ngày 16 tháng 4",
+      "Ngày phát sóng"
+    ],
+    [
+      "Xem tại kênh Mộc Studio",
+      "Kênh phát sóng"
+    ]
+  ],
+  "vn:live-cover": [
+    [
+      "Mộc Studio",
+      "Thương hiệu"
+    ],
+    [
+      "Chọn quà cuối tuần",
+      "Tên phiên livestream"
+    ],
+    [
+      "20:00 · Thứ Sáu",
+      "Lịch phát sóng"
+    ],
+    [
+      "Gặp nhau trên kênh Mộc Studio",
+      "Lời mời xem"
+    ]
+  ]
+}

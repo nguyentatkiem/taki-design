@@ -8,6 +8,7 @@ import {root, readJSON, sourceCatalog} from './catalog-input.mjs'
 const sha = data => createHash('sha256').update(data).digest('hex')
 const priority = readJSON('../../scripts/catalog/quick-priority.json')
 const reviewed = readJSON('../../scripts/catalog/quick-reviewed.json')
+const useCases = readJSON('../../scripts/catalog/use-case-fields.json')
 const quick = {}
 const records = readJSON('../../scripts/catalog/records.json')
 const translations = readJSON('../../scripts/catalog/content.vi.json')
@@ -66,7 +67,7 @@ for (const card of records) {
       if (!entry.templates.includes(card.key)) entry.templates.push(card.key)
     }
   }
-  const fields = addQuickFields(card,definitions,priority[card.key] ?? reviewed[card.key])
+  const fields = addQuickFields(card,definitions,priority[card.key] ?? reviewed[card.key] ?? useCases[card.key])
   if(fields.length) quick[card.key] = fields
   const payload = JSON.stringify(definitions)
   const pack = sha(payload)
@@ -74,7 +75,7 @@ for (const card of records) {
   files.add(pack+'.json')
   cards.push({...card, pack})
 }
-assert.deepEqual([new Set(cards.map(c=>c.key)).size, choices,totalPages,totalLayers,assets.size],[817,1061,1519,29465,140])
+assert.deepEqual([new Set(cards.map(c=>c.key)).size, choices,totalPages,totalLayers,assets.size],[821,1065,1523,29511,140])
 for (const name of readdirSync(packs)) {
   if (/^[a-f0-9]{64}\.json$/.test(name) && !files.has(name)) rmSync(resolve(packs,name))
 }

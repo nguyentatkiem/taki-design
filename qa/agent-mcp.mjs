@@ -29,11 +29,13 @@ try{
   await client.connect(transport)
   assert.deepEqual((await client.listTools()).tools.map(t=>t.name).sort(),['create_design','get_template','search_templates'])
   const {value:all}=await call('search_templates',{limit:1})
-  assert.equal(all.total,957);assert.equal(all.templates.length,1)
-  for(const [source,total] of [['vn',312],['ot',383],['cv',122],['hycanvas',140]]){
+  assert.equal(all.total,961);assert.equal(all.templates.length,1)
+  for(const [source,total] of [['vn',316],['ot',383],['cv',122],['hycanvas',140]]){
     assert.equal((await call('search_templates',{source})).value.total,total)
   }
-  const end=await call('search_templates',{offset:956,limit:10});assert.equal(end.value.templates.length,1)
+  const end=await call('search_templates',{offset:all.total-1,limit:10});assert.equal(end.value.templates.length,1)
+  const {value:clinic}=await call('search_templates',{query:'phong kham'})
+  assert.deepEqual(clinic.templates.map(t=>t.id).sort(),['vn:clinic-appointment','vn:clinic-week'])
   const result=await call('search_templates',{query:'lop ai cho doi ban hang',source:'vn'})
   assert.equal(result.value.templates[0].id,'vn:ai-sales')
   const {value:template,content}=await call('get_template',{templateId:'vn:ai-sales',preview:true})
@@ -48,15 +50,15 @@ try{
   assert.deepEqual(poster.value.sampleFields,[]);assert.deepEqual(poster.value.checkTextFit,[])
   assert.ok(poster.elements.some(e=>e.text===config.title))
   assert.ok(poster.elements.some(e=>e.text==='21/01/2027'&&e.takiPattern==='{{date}}'))
-  console.log('PASS real MCP stdio, 957 templates, paginated search, cover and editable Vietnamese poster')
+  console.log('PASS real MCP stdio, 961 templates, paginated search, cover and editable Vietnamese poster')
   const hits=await call('search_templates',{source:'hycanvas',query:'Main Street Startup Pitch'})
   const pitchId=hits.value.templates[0].id
   assert.equal(pitchId,'hycanvas:startup-pitch-deck')
   const pitch=await call('get_template',{templateId:pitchId,preview:true})
   assert.equal(pitch.value.pages.length,9)
   assert.equal(Buffer.from(pitch.content[1].data,'base64').subarray(8,12).toString(),'WEBP')
-  const company=pitch.value.fields.find(f=>f.label==='Company')
-  const title=pitch.value.fields.find(f=>f.label==='Title')
+  const company=pitch.value.fields.find(f=>f.label==='Công ty')
+  const title=pitch.value.fields.find(f=>f.label==='Tiêu đề')
   const filled=await project({templateId:pitchId,title:'Giới thiệu TAKI Academy',fields:{[company.key]:'TAKI Academy',[title.key]:'Đào tạo AI cho doanh nghiệp'}})
   assert.equal(filled.meta.takiTemplate,pitchId);assert.equal(filled.pages,9)
   for(const [key,value] of [[company.key,'TAKI Academy'],[title.key,'Đào tạo AI cho doanh nghiệp']]){
@@ -90,7 +92,7 @@ try{
       const {value}=await call('search_templates',{offset,limit:30})
       for(const card of value.templates)for(const style of card.styles)styles.push({card,style})
     }
-    assert.equal(styles.length,1201)
+    assert.equal(styles.length,1205)
     let next=0
     async function inspect(){
       while(next<styles.length){

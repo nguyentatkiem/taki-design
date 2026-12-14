@@ -1,5 +1,9 @@
 # Lộ trình tích hợp TAKI DESIGN
 
+## Mốc 2.8 · Tìm mẫu theo nhu cầu
+
+Kho có 961 mẫu. Bốn lối tắt khai giảng, tuyển sinh, livestream và phòng khám dẫn tới mẫu riêng và bộ chiến dịch tương ứng. Cả 140 tên mẫu HyCanvas và nhãn của 919 ô điền hiển thị tiếng Việt. Bài thử `qa/use-case-browser.py` đi từ tìm kiếm trên màn hình điện thoại đến tạo và mở lại dự án.
+
 ## Mốc 2.7 · Chia phần và kiểm tra dữ liệu hàng loạt
 
 Cùng danh sách và bộ mẫu có thể xuất nhiều ZIP hoặc PDF. Máy theo dõi khoảng đã xuất trong hộp thoại, hỗ trợ sửa các dòng còn lại và tiếp tục khi hủy. Kiểm tra toàn bộ đo chữ, đọc ảnh và báo lỗi theo số dòng trong dữ liệu nguồn. Bài thử tích hợp đặt tại `qa/batch-scale-browser.py`.

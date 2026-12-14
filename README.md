@@ -1,6 +1,12 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.7.0
+# TAKI DESIGN · Phiên bản nội bộ 2.8.0
 
-Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 957 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 961 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Kho mẫu theo nhu cầu trong bản 2.8
+
+Vào **Kho mẫu** và chọn **Khai giảng**, **Tuyển sinh**, **Livestream** hoặc **Phòng khám**. Mỗi kết quả cho phép mở một mẫu riêng hoặc chọn bộ chiến dịch phù hợp. Nhập từ khóa có dấu hoặc không dấu ở trang chủ, kho mẫu hay bảng chèn trong trình sửa. Bộ lọc nguồn và tỷ lệ áp dụng cho các mẫu riêng.
+
+Bốn mẫu Việt mới gồm lịch tiếp nhận phòng khám, phiếu nhắc hẹn, lịch livestream bán hàng và ảnh bìa phiên livestream. Trong bộ chiến dịch, nhập thông tin chung một lần để tạo poster, story, ảnh bìa và slide. Bộ khai giảng có thêm chứng nhận. Kho HyCanvas có 140 tên mẫu và 919 ô điền đã Việt hóa nhãn.
 
 ## Chia lượt xuất và sửa dữ liệu trong bản 2.7
 
@@ -23,7 +29,7 @@ Sau khi dựng ứng dụng, chạy `python qa/batch-scale-browser.py` để ki�
 
 ## Mở toàn bộ kho mẫu trong bản 2.5.1
 
-Trên trang chủ, chọn **Mở kho 957 mẫu**. Cuộn để xem toàn bộ kết quả. Ảnh bìa tải dần theo vị trí cuộn. Bảng **Chèn mẫu** trong trình sửa cũng mở toàn bộ kho. Khi đang tìm kiếm hoặc lọc theo ngành, chủ đề hay nguồn, bấm **Xem toàn bộ 957 mẫu** trong Kho mẫu để quay lại danh sách đầy đủ.
+Trên trang chủ, chọn **Mở kho 961 mẫu**. Cuộn để xem toàn bộ kết quả. Ảnh bìa tải dần theo vị trí cuộn. Bảng **Chèn mẫu** trong trình sửa cũng mở toàn bộ kho. Khi đang tìm kiếm hoặc lọc theo ngành, chủ đề hay nguồn, bấm **Xem toàn bộ 957 mẫu** trong Kho mẫu để quay lại danh sách đầy đủ.
 
 ## Quản trị nhóm và thương hiệu trong bản 2.5
 
@@ -38,7 +44,7 @@ Phạm vi kiểm tra gồm các thuộc tính màu và phông của trang và l�
 
 ## Kho mẫu thống nhất trong bản 2.4
 
-Mở **Kho mẫu** để tìm trong 957 mẫu. Lối tắt **Mẫu HyCanvas** mở cùng kho với bộ lọc HyCanvas đã chọn. Mở một mẫu để xem từng trang, sửa các ô điền rồi tạo dự án. Tên mẫu, nhãn trường và nội dung ví dụ HyCanvas giữ ngôn ngữ của bản gốc.
+Mở **Kho mẫu** để tìm trong 961 mẫu. Lối tắt **Mẫu HyCanvas** mở cùng kho với bộ lọc HyCanvas đã chọn. Mở một mẫu để xem từng trang, sửa các ô điền rồi tạo dự án. Từ bản 2.8, tên mẫu và nhãn ô điền hiển thị tiếng Việt. Có thể tìm lại bằng tên tiếng Anh. Nội dung ví dụ bên trong thiết kế giữ nguyên bản gốc.
 
 Trong một dự án, chọn **Chèn mẫu → Nguồn mẫu để chèn → HyCanvas**. Ví dụ, tìm **Main Street Startup Pitch**, chọn trang 2 trong **Chọn trang xem trước** rồi bấm **Chèn vào thiết kế**. Mặc định chỉ chèn trang đang xem. Có thể chọn chèn cả 9 trang. Trang vừa chèn thích ứng với kích thước dự án và có thể hoàn tác.
 
