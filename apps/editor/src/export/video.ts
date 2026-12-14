@@ -1,7 +1,7 @@
 import { ArrayBufferTarget, Muxer } from 'mp4-muxer';
 import type { DesignDoc } from '../doc/design';
 import type { DesignSnapshot, Id, VideoElement } from '../doc/types';
-import { pageAnimationLength } from '../render/animate';
+import {drawTransition,motionDuration} from '../render/motion';
 import { captionText, sceneMs } from '../io/captions';
 import { drawCaption } from '../render/captions';
 import { clipTime, frameDataUrl, loadVideo, mediaUrl } from '../io/media';
@@ -32,7 +32,7 @@ export async function renderAnimationVideo(
   let elapsedMs = 0, assignedFrames = 0;
   const plans = pageIds.map((id) => {
     const page = snap.pages[id];
-    const animLen = pageAnimationLength(page.elementIds.map((e) => snap.elements[e]?.anim));
+    const animLen = motionDuration(page.elementIds.map(e=>snap.elements[e]));
     const clips = clipsOf(id);
     const startMs = elapsedMs;
     elapsedMs += sceneMs(page);
@@ -93,7 +93,6 @@ export async function renderAnimationVideo(
 
     const total = plans.reduce((a, p) => a + p.frames, 0);
     let n = 0;
-    let previous: HTMLCanvasElement | null = null;
     const out = document.createElement('canvas');
     out.width = width;
     out.height = height;
@@ -102,7 +101,6 @@ export async function renderAnimationVideo(
     let lastCaption = '';
 
     for (const plan of plans) {
-      let finalFrame:HTMLCanvasElement|null=null;
       let still: HTMLCanvasElement | null = null;
       for (let f = 0; f < plan.frames; f++) {
         opts.signal?.throwIfAborted();
@@ -123,15 +121,7 @@ export async function renderAnimationVideo(
           canvas = await rasterize(svg, snap.meta.width, snap.meta.height, scale, '#FFFFFF');
           if (t > plan.animLen + 50 && !plan.clips.length) still = canvas;
         }
-        finalFrame=canvas;
-        ctx.globalAlpha = 1;
-        ctx.drawImage(canvas, 0, 0, width, height);
-        // Cross fade from the previous page for pages with a fade transition.
-        if (previous && plan.transition !== 'none' && t < 450) {
-          ctx.globalAlpha = 1 - t / 450;
-          ctx.drawImage(previous, 0, 0, width, height);
-          ctx.globalAlpha = 1;
-        }
+        drawTransition(ctx,canvas,plan===plans[0]?'none':plan.transition,t);
         if (opts.captions !== false) {
           const text = captionText(snap.pages[plan.id].captions, t);
           if (text) {
@@ -157,7 +147,6 @@ export async function renderAnimationVideo(
         // Let the encoder drain so memory stays flat on long videos.
         while (encoder.encodeQueueSize > 8) { opts.signal?.throwIfAborted(); if (failed) throw failed; await new Promise(r=>setTimeout(r,2)); }
       }
-      previous = finalFrame;
     }
     await encoder.flush();
     if (failed) throw failed;

@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { useDoc, useFontsVersion, useUI } from '../editor/hooks';
 import { PageView } from '../render/PageView';
 import { RenderContext, type RenderEnv } from '../render/RenderContext';
-import { pageAnimationLength } from '../render/animate';
+import {motionDuration,transitionAt,transitionMs} from '../render/motion';
 import { Icon } from '../ui/icons';
 import { CaptionOverlay } from './CaptionOverlay';
 import { presentChannel } from './Presenter';
@@ -112,9 +112,10 @@ export function Present() {
   }, [editor]);
 
   // Animation clock: restarts on every page.
+  useLayoutEffect(() => { setTime(0); }, [page?.id]);
   useEffect(() => {
     if (!page) return;
-    const len = pageAnimationLength(page.elementIds.map((id) => elements[id]?.anim));
+    const len=Math.max(motionDuration(page.elementIds.map(id=>elements[id])),transitionMs[page.transition]);
     const t0 = performance.now();
     let raf = 0;
     const tick = () => {
@@ -164,6 +165,7 @@ export function Present() {
     [editor, fontsVersion, time],
   );
   if (!page) return <div className="present"><button className="tk-primary" onClick={exit}>Không có trang hiện · Thoát</button></div>;
+  const transition=transitionAt(index===0||window.matchMedia('(prefers-reduced-motion: reduce)').matches?'none':page.transition,time);
   const scale = Math.min(size.w / meta.width, size.h / meta.height);
 
   const onClick = (e: React.MouseEvent) => {
@@ -179,10 +181,14 @@ export function Present() {
 
   return (
     <div ref={root} className={`present ${cursor ? 'show-cursor' : ''}`} onClick={onClick}>
-      <div key={index} className={`present-stage ${page.transition !== 'none' ? `pt-${page.transition}` : ''}`} style={{ width: meta.width * scale, height: meta.height * scale }}>
+      <div key={index} className="present-stage" style={{ width: meta.width * scale, height: meta.height * scale,overflow:'hidden',position:'relative' }}>
+        <div style={{height:'100%',position:'relative',opacity:transition.alpha,
+        transform:`translateX(${transition.x*100}%) scale(${transition.sx},${transition.sy})`,
+        clipPath:transition.radius<1?`circle(${transition.radius*Math.hypot(meta.width,meta.height)*scale/2}px at center)`:undefined }}>
         <RenderContext.Provider value={env}>
           <PageView page={page} elements={elements} width={meta.width} height={meta.height} displayWidth={meta.width * scale} displayHeight={meta.height * scale} />
         </RenderContext.Provider>
+        </div>
         {!!page.captions?.length && <CaptionOverlay cues={page.captions} started={pageStarted}
           duration={sceneSeconds(page.duration)*1000} width={Math.max(1,Math.round(meta.width*scale))}
           height={Math.max(1,Math.round(meta.height*scale))}/>}

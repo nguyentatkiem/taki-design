@@ -55,7 +55,9 @@ export interface PageSvgOptions {
   videoFrames?: Record<Id, string>; // video clips: the frame to show, as data URLs
 }
 
-export async function pageSvg(doc: DesignDoc, snap: DesignSnapshot, pageId: Id, opts: PageSvgOptions = {}) {
+export type AssetReader = Pick<DesignDoc,'getAsset'>
+
+export async function pageSvg(doc: AssetReader, snap: DesignSnapshot, pageId: Id, opts: PageSvgOptions = {}) {
   const page = snap.pages[pageId];
   const families = fontsUsed(page, snap.elements);
   await Promise.all(families.map((f) => ensureFont(f)));
@@ -135,7 +137,7 @@ export function canvasToBlob(canvas: HTMLCanvasElement, type: string, quality?: 
 }
 
 export async function renderPageBlob(
-  doc: DesignDoc,
+  doc: AssetReader,
   snap: DesignSnapshot,
   pageId: Id,
   opts: { type: 'png' | 'jpg' | 'webp'; scale: number; transparent?: boolean; quality?: number },

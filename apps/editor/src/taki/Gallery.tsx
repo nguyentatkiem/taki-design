@@ -6,7 +6,7 @@ import {PersonalTemplates} from './PersonalTemplates'
 import {Projects,ProjectCard} from './Projects'
 import {BrandsPanel} from './Brands'
 import {Settings} from './Settings'
-import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
+import {memo,useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {createDesign,listDesigns,onDesignsChange,type DesignEntry} from '../io/designs'
 import {db,changeSettingList} from '../io/db'
 import {Icon} from '../ui/icons'
@@ -32,12 +32,12 @@ function go(hash:string, replace=false){
   if(replace){history.replaceState(history.state,'',hash);window.dispatchEvent(new Event('hashchange'))}
   else location.hash=hash
 }
-function CatalogCard({card,favorite,onOpen,onToggle}:{card:Card;favorite:boolean;onOpen:()=>void;onToggle:()=>void}){
-  return <article className="tk-card" data-key={card.key}><button className="tk-card-main" onClick={onOpen}>
+const CatalogCard=memo(function CatalogCard({card,favorite,onOpen,onToggle}:{card:Card;favorite:boolean;onOpen:(c:Card)=>void;onToggle:(c:Card)=>void}){
+  return <article className="tk-card" data-key={card.key}><button className="tk-card-main" onClick={()=>onOpen(card)}>
     <div className="tk-cover"><img src={coverUrl(card)} alt="" loading="lazy" decoding="async"/>
       {card.pages>1&&<small>{card.pages} trang</small>}</div><strong>{card.name}</strong><span className="card-group">{card.group}</span></button>
-    <button className="tk-heart" aria-label={'Yêu thích '+card.name} aria-pressed={favorite} onClick={onToggle}><Icon name="heart" size={14}/></button></article>
-}
+    <button className="tk-heart" aria-label={'Yêu thích '+card.name} aria-pressed={favorite} onClick={()=>onToggle(card)}><Icon name="heart" size={14}/></button></article>
+})
 export function Gallery({hash}:{hash:string}){
   const state=useMemo(()=>readBrowse(hash),[hash]), {section,q,group,filters}=state
   const route=browseHash(state)
@@ -77,11 +77,11 @@ export function Gallery({hash}:{hash:string}){
   },[route])
   function update(patch:Partial<BrowseState>,replace=false){go(browseHash({...state,...patch}),replace)}
   function reset(){update({q:'',group:'',filters:emptyFilters()})}
-  function showDetail(c:Card){
+  const showDetail=useCallback((c:Card)=>{
     const params=new URLSearchParams(route.split('?')[1]);params.set('m',c.key)
     if(!selected)detailOrigin.current=route
     go(route.split('?')[0]+'?'+params.toString(),!!selected)
-  }
+  },[selected,route])
   function closeDetail(){
     if(detailOrigin.current===route){detailOrigin.current='';history.back()}else go(route,true)
   }
@@ -98,17 +98,18 @@ export function Gallery({hash}:{hash:string}){
     catch(e){setProblem(e instanceof Error?e.message:'Không thể mở dự án.')}
     finally{pending.current=false;setBusy(false);setImportStatus('')}
   }
-  async function toggle(card:Card){
+  const toggle=useCallback(async(card:Card)=>{
     try{setFavorites(await changeSettingList('taki:favorites',[card.key],true))}
     catch{setProblem('Không lưu được lựa chọn yêu thích.')}
-  }
+  },[])
   async function markRead(ids:string[]){
     try{setRead(await changeSettingList('taki:news-read',ids,false))}
     catch{setProblem('Không lưu được trạng thái thông báo.')}
   }
   function showPanel(next:typeof panel){setProblem('');setPanel(next)}
+  const favoriteIds=useMemo(()=>new Set(favorites),[favorites])
   function cardGrid(list:Card[]){
-    return <div className="tk-grid">{list.map(c=><CatalogCard key={c.key} card={c} favorite={favorites.includes(c.key)} onOpen={()=>showDetail(c)} onToggle={()=>void toggle(c)}/>)}</div>
+    return <div className="tk-grid">{list.map(c=><CatalogCard key={c.key} card={c} favorite={favoriteIds.has(c.key)} onOpen={showDetail} onToggle={toggle}/>)}</div>
   }
   const search=<BrowseSearch key={section} value={typed} projects={isProjects} hero={home} suggestions={suggestions}
     onChange={v=>home?setHomeQuery(v):update({q:v},true)}
@@ -130,7 +131,7 @@ export function Gallery({hash}:{hash:string}){
     <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
       <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
     {problem&&!panel&&<p role="alert">{problem}</p>}
-    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 2.5.1</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<div className="hero-actions"><a className="catalog-entry" href="#/templates"><Icon name="nav-templates" size={18}/>Mở kho {catalog.length} mẫu</a><button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showPanel('campaign')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div></div>
+    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 2.6.0</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<div className="hero-actions"><a className="catalog-entry" href="#/templates"><Icon name="nav-templates" size={18}/>Mở kho {catalog.length} mẫu</a><button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showPanel('campaign')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div></div>
         <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 312 mẫu Việt">
           {['class-1','menu-2','offer-1'].map(id=><img key={id} src={'./covers/vn-viet-'+id+'-base.webp'} alt=""/>)}
         </a></section>

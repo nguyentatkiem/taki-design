@@ -1,7 +1,8 @@
 import { cloneElements, newId } from '../../doc/design'
-import type { DesignSnapshot, TextElement } from '../../doc/types'
+import type { Asset, DesignSnapshot, TextElement } from '../../doc/types'
 import { fontsVersion } from '../../fonts/fonts'
 import { layoutText } from '../../text/layout'
+import {coverCrop} from '../../canvas/cover'
 import { labels } from '../catalog'
 import { serial, checkRange, type Field, type Values } from './data'
 
@@ -17,7 +18,14 @@ export function findFields(source: DesignSnapshot, pageIds: string[]) {
   for (const pageId of pageIds) {
     for (const id of source.pages[pageId].elementIds) {
       const el = source.elements[id]
-      if (el.type !== 'text' || el.hidden || el.locked) continue
+      if (el.hidden || el.locked) continue
+      if (el.type==='image' || el.type==='qr') {
+        const key=el.type+'-'+extra.length
+        extra.push({key,label:(el.type==='image'?'Ảnh':'QR')+' · '+(el.name || 'Trang '+(pageIds.indexOf(pageId)+1)),kind:el.type,optional:true})
+        bindings.set(id,{pattern:'',keys:[key]})
+        continue
+      }
+      if (el.type !== 'text') continue
       const pattern = typeof el.takiPattern === 'string' ? el.takiPattern : el.text
       const keys = [...new Set(Array.from(pattern.matchAll(marker), m => m[1].toLowerCase()))]
       if (keys.length && !keys.some(key => reserved.has(key))) {
@@ -67,7 +75,7 @@ function fit(el: TextElement, height: number) {
 // Match the OpenTempl BulkPanel's group and connector remapping. The result
 // remains in memory until the user explicitly creates an independent document.
 export function prepareBatch(source: DesignSnapshot, pageIds: string[], bindings: Map<string, LayerBinding>,
-  rows: Values[], start: number): Prepared {
+  rows: Values[], start: number, images = new Map<string,Asset>()): Prepared {
   const layerCount = pageIds.reduce((sum, id) => sum + source.pages[id].elementIds.length, 0)
   checkRange(start, rows.length, pageIds.length, layerCount)
   if (!rows.length || !pageIds.length) throw Error('Cần ít nhất một dòng và một trang nguồn.')
@@ -89,6 +97,12 @@ export function prepareBatch(source: DesignSnapshot, pageIds: string[], bindings
       snapshot.pages[id] = { ...structuredClone(page), id, name, elementIds: copies.map(el => el.id) }
       copies.forEach((copy, index) => {
         const binding = bindings.get(originals[index].id)
+        const cell=binding&&values[binding.keys[0]]
+        if (copy.type==='qr' && cell) copy.value=cell
+        if (copy.type==='image' && cell) {
+          const asset=images.get(cell)
+          if (asset) {copy.assetId=asset.id;copy.crop=coverCrop(asset.width,asset.height,copy.w,copy.h)}
+        }
         if (copy.type === 'text') {
           if (binding && binding.keys.some(key => Object.hasOwn(values, key))) {
             const { pattern, keys } = binding

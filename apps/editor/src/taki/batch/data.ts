@@ -1,15 +1,16 @@
-import { csvToFieldRows, parseCsv } from '../../vendor/canvix/src/lib/templates/fields'
+import { csvToFieldRows, parseSheetGrid } from '../../vendor/canvix/src/lib/templates/fields'
 
+export const MAX_ROWS = 1000
 export const MAX_BYTES = 2_000_000
 export type Separator = ',' | ';' | '\t' | 'names'
 export type Table = { headers: string[]; rows: string[][]; lines: number[] }
-export type Field = { key: string; label: string; optional: boolean }
+export type Field = { key: string; label: string; optional: boolean; kind?: 'image' | 'qr' }
 export type Choice = { column: string; value: string }
 export type Selection = Record<string, Choice>
 export type Values = Record<string, string>
 
 export function splitNotice(count: number) {
-  return 'Có ' + count + ' dòng. Hãy chia thành các lô tối đa 50 dòng và chọn số bắt đầu cho từng lô.'
+  return 'Có ' + count + ' dòng. Giới hạn mỗi danh sách là '+MAX_ROWS+' dòng.'
 }
 
 export function checkSize(text: string) {
@@ -52,7 +53,7 @@ function asCsv(text: string, separator: Exclude<Separator, 'names'>) {
       if (cells.some(cell => (cell.startsWith('"') ? cell.slice(1, -1) : cell).trim())) {
         lines.push(first)
         records.push(cells.join(','))
-        if (records.length > 501) throw Error('Hãy tách danh sách thành các lô tối đa 50 dòng.')
+        if (records.length > MAX_ROWS + 1) throw Error(splitNotice(records.length - 1))
       }
       cells = []
       if (ch === '\r' && text[i + 1] === '\n') i++
@@ -74,15 +75,16 @@ export function readTable(raw: string, separator: Separator): Table {
       if (name.trim()) { rows.push([name.trim()]); lines.push(index + 1) }
     })
     if (!rows.length) throw Error('Nhập ít nhất một tên.')
-    if (rows.length > 50) throw Error(splitNotice(rows.length))
+    if (rows.length > MAX_ROWS) throw Error(splitNotice(rows.length))
     return { headers: ['Họ tên'], rows, lines }
   }
   const { records, lines } = asCsv(text, separator)
-  if (records.length > 51) throw Error(splitNotice(records.length - 1))
+  if (records.length > MAX_ROWS + 1) throw Error(splitNotice(records.length - 1))
   if (records.length < 2) throw Error('Cần một dòng tiêu đề và ít nhất một dòng dữ liệu.')
   const normalized = records.join('\n')
   if (normalized.length > MAX_BYTES) throw Error('Danh sách vượt giới hạn sau khi đổi dấu phân cách.')
-  const [header, ...rows] = parseCsv(normalized)
+  // asCsv validated the row and column limits and removed empty records.
+  const [header, ...rows] = parseSheetGrid(normalized, ',')
   const headers = header.map(h => h.trim())
   const seen = new Set<string>()
   headers.forEach((h, i) => {

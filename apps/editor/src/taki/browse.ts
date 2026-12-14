@@ -50,15 +50,16 @@ export function findCards(query: string, group = '', filters = emptyFilters(), a
         kind === 'fields' ? c.fields.length > 0 : kind === 'multi' ? c.pages > 1 : c.pages === 1)) return false
     return words.every(word => row.vocabulary.includes(word))
   })
+  if (!q) return rows.map(row => row.card)
   const rank = (row: typeof index[number]) => {
-    if (!q) return 0
     if (row.title === q) return 5
     if (row.title.startsWith(q)) return 4
     if (words.every(word => row.title.includes(word))) return 3
     if (words.every(word => row.tags.includes(word))) return 2
     return 1
   }
-  return rows.sort((a,b) => rank(b)-rank(a) || a.order-b.order).map(row => row.card)
+  const ranked = rows.map(row => ({row, score: rank(row)}))
+  return ranked.sort((a,b) => b.score-a.score || a.row.order-b.row.order).map(({row}) => row.card)
 }
 export type BrowseState = {section:Section; q:string; group:string; filters:Filters}
 export function readBrowse(hash: string): BrowseState {

@@ -23,6 +23,7 @@ import { ImageFilterDef, fillDef, fillRef, filtersActive, combinedFilters } from
 import { useRenderEnv } from './RenderContext';
 import { elementPath, shapePath } from './shapes';
 import { ChartView } from './ChartView';
+import { motionAt } from './motion';
 import { animState } from './animate';
 import { safeColor, sanitizeSvg } from './safe';
 
@@ -35,8 +36,10 @@ export const ElementView = memo(function ElementView({ el }: { el: Element }) {
   const cy = el.h / 2;
   const sx = el.flipX ? -1 : 1;
   const sy = el.flipY ? -1 : 1;
+  const move = env.time !== undefined && el.motion?.length ? motionAt(el.motion,env.time) : undefined;
   const transform =
-    `translate(${el.x} ${el.y})` +
+    `translate(${el.x+(move?.x??0)} ${el.y+(move?.y??0)})` +
+    (move ? ` translate(${cx} ${cy}) scale(${move.scale}) translate(${-cx} ${-cy})` : '') +
     (el.rotation ? ` rotate(${el.rotation} ${cx} ${cy})` : '') +
     (el.flipX || el.flipY ? ` translate(${cx} ${cy}) scale(${sx} ${sy}) translate(${-cx} ${-cy})` : '');
   const filterId = el.shadow || el.blur ? `fx-${uid}` : undefined;
@@ -49,7 +52,7 @@ export const ElementView = memo(function ElementView({ el }: { el: Element }) {
   return (
     <g
       transform={transform}
-      opacity={el.opacity}
+      opacity={el.opacity*(move?.opacity??1)}
       style={el.blend ? { mixBlendMode: el.blend as React.CSSProperties['mixBlendMode'] } : undefined}
       data-id={el.id}
       role={el.alt ? 'img' : undefined}
@@ -415,11 +418,12 @@ function qrPath(value: string) {
     const size = qr.modules.size;
     let d = '';
     for (let y = 0; y < size; y++)
-      for (let x = 0; x < size; x++) if (qr.modules.get(x, y)) d += `M${x} ${y}h1v1h-1z`;
+      for (let x = 0; x < size; x++) if (qr.modules.get(y, x)) d += `M${x} ${y}h1v1h-1z`;
     hit = { d, size };
   } catch {
     hit = { d: '', size: 21 };
   }
+  if (qrCache.size >= 128) qrCache.delete(qrCache.keys().next().value!);
   qrCache.set(value, hit);
   return hit;
 }

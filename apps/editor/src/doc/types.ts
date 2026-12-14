@@ -43,7 +43,10 @@ export interface ElementAnimation {
   duration: number; // ms
 }
 
+export interface MotionPoint { ms:number; x:number; y:number; scale:number; opacity:number }
+
 interface BaseElement {
+  motion?: MotionPoint[];
   id: Id;
   name?: string;
   x: number;

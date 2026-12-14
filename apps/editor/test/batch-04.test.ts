@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {describe, expect, it} from 'vitest'
 import {checkRange, mapRows, readTable, type Field} from '../src/taki/batch/data'
-import {pageFilename} from '../src/taki/batch/output'
+import {fileNames,pageFilename} from '../src/taki/batch/output'
 import {findFields} from '../src/taki/batch/prepare'
 import {catalog, initialValues, resolveCard} from '../src/taki/catalog'
 import {makeTemplate} from '../src/templates'
@@ -26,7 +26,7 @@ describe('Danh sách cho thiết kế hàng loạt', () => {
   it.each([
     ['A, a\n1,2', 'Trùng'], ['a,b\n1,2\n3', 'Dòng 3'], ['a,b\n1,"x', 'nháy đóng'],
     ['a,b\n1,"x"y', 'sai vị trí'], ['a,b\n1,y"z', 'sai vị trí'], ['a,\n1,2', 'tiêu đề'],
-    ['a\n' + '1\n'.repeat(51), '51 dòng'], ['a\n' + '1,'.repeat(40) + '2', '40 cột'],
+    ['a\n' + '1\n'.repeat(1001), '1001 dòng'], ['a\n' + '1,'.repeat(40) + '2', '40 cột'],
     ['a\n' + 'ế'.repeat(666667), '2 MB']
   ])('chặn lỗi bảng dữ liệu số %#', (raw, error) => {
     expect(() => readTable(raw, ',')).toThrow(error)
@@ -75,5 +75,22 @@ describe('Danh sách cho thiết kế hàng loạt', () => {
       }
     }
     expect(total).toBe(348)
+  })
+})
+
+describe('Lô lớn và tên tệp theo dữ liệu', () => {
+  it('đọc đúng 1.000 bản ghi với số dòng gốc', () => {
+    const data = readTable('ID\n'+Array.from({length:1000},(_,i)=>'HV'+i).join('\n'), ',')
+    expect(data.rows).toHaveLength(1000)
+    expect(data.lines.at(-1)).toBe(1001)
+    const mapped=mapRows(data,[{key:'id',label:'ID',optional:false}],{id:{column:':ID',value:''}},false)
+    expect(mapped.values.at(-1)).toEqual({id:'HV999'})
+  })
+  it('tránh tên trùng sau khi thay dấu phân cách thư mục hoặc chuẩn hóa Unicode', () => {
+    const sample = (rows:string[][]) => ({headers:['Tên'], rows, lines:rows.map((_,i)=>i+2)})
+    expect(fileNames(sample([['Hà/A']]),'{Tên}')).toEqual(['Hà-A'])
+    expect(()=>fileNames(sample([['Hà/A'],['Ha\u0300-A']]),'{Tên}')).toThrow('dòng 3')
+    expect(()=>fileNames(sample([['CON']]),'{Tên}')).toThrow('dòng 2')
+    expect(()=>fileNames(sample([['HV01']]),'{ID}')).toThrow('ID')
   })
 })

@@ -2,7 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import { useEditor } from '../editor/Editor';
 import { startDrag, useDoc, useFontsVersion, useUI } from '../editor/hooks';
 import { clipLength, formatTime } from '../io/media';
-import { pageAnimationLength } from '../render/animate';
+import {motionDuration} from '../render/motion';
 import { PageView } from '../render/PageView';
 import { RenderContext, type RenderEnv } from '../render/RenderContext';
 import { musicWindow, sceneSeconds } from '../io/soundtrack';
@@ -62,7 +62,7 @@ export function Timeline() {
   // Shortest a page can sensibly be: its animations and video clips.
   const floor = (id: string) => {
     const els = pages[id].elementIds.map((e) => elements[e]).filter(Boolean);
-    const anim = pageAnimationLength(els.map((e) => e.anim)) / 1000;
+    const anim = motionDuration(els) / 1000;
     const clip = Math.max(0, ...els.map((e) => (e.type === 'video' ? clipLength(e) : 0)));
     return Math.max(anim, clip);
   };

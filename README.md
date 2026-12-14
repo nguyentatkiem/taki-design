@@ -1,6 +1,16 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.5.1
+# TAKI DESIGN · Phiên bản nội bộ 2.6.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 957 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Tạo hàng loạt, chuyển động và album trong bản 2.6
+
+- **Chứng nhận từ Excel.** Trong thiết kế có chữ, khung ảnh và QR, mở **Hàng loạt**, nhập XLSX và chọn trang tính. Liên kết cột tên với chữ, cột tên ảnh với khung và cột URL với QR. Chọn thư mục ảnh hoặc các ảnh trên máy. Có thể đặt tên PNG theo mẫu `{MaHocVien}-{HoTen}`. Với mã như `001`, đặt kiểu ô Excel là văn bản. Xem trước từng dòng rồi xuất ZIP ảnh hoặc PDF. Ứng dụng xử lý lần lượt từng dòng.
+- **Giới hạn mỗi lượt.** Tối đa 1.000 dòng, 40 cột, 8 MiB mỗi tệp XLSX hoặc ảnh. Ngân sách xuất là 190 MiB. Dự án hàng loạt để sửa tiếp có giới hạn 250 trang và 100.000 lớp. Thiết kế nhiều trang hoặc ảnh độ phân giải lớn có thể cần chia danh sách thành nhiều lượt.
+- **Hiệu ứng.** Chọn một lớp rồi mở **Chuyển động → Mốc chuyển động**. Thêm mốc thời gian và đặt độ dịch ngang/dọc, tỷ lệ phóng và độ hiện. Để tạo chuyển cảnh, chọn chuyển trang trong bảng Chuyển động. Trình chiếu, MP4 và GIF dùng chung cách tính năm hiệu ứng chuyển trang.
+- **Album.** Mở **Khung ảnh → Album nhiều trang**, chọn ảnh, xếp lại thứ tự và chọn bố cục. Ảnh được chia thành các trang mới sau trang hiện tại. Bấm vào nhóm ảnh trên trang để đổi bố cục cùng số ô, chỉnh đường chia hoặc hoán đổi hai ảnh. Mỗi lượt nhận tối đa 100 ảnh.
+- **Kho mẫu.** Kho vẫn có 957 mẫu. Trình duyệt trì hoãn bố trí các thẻ ngoài vùng cuộn và tái sử dụng những thẻ có nội dung giữ nguyên khi đánh dấu yêu thích.
+
+Sau khi dựng ứng dụng, chạy `python qa/batch-scale-browser.py` để kiểm tra 300 chân dung và giải mã từng QR trong ZIP. Bài thử dùng Python Playwright, Pillow, openpyxl, pyzbar và thư viện hệ thống ZBar. Chạy `python qa/album-motion-browser.py` để kiểm tra album và đọc lại khung hình MP4/GIF bằng FFmpeg và Pillow.
 
 ## Mở toàn bộ kho mẫu trong bản 2.5.1
 

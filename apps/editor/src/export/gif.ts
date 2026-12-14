@@ -3,7 +3,7 @@ import { GIFEncoder, quantize, applyPalette } from 'gifenc';
 import type { DesignDoc } from '../doc/design';
 import type { DesignSnapshot, Id } from '../doc/types';
 import { sceneSeconds } from '../io/soundtrack';
-import { pageAnimationLength } from '../render/animate';
+import {drawTransition,motionDuration,transitionMs} from '../render/motion';
 import { pageSvg, rasterize } from './render';
 
 // Animated GIF of pages and their entrance animations. 15 frames a second and
@@ -23,20 +23,23 @@ export async function renderGif(
   const gif = GIFEncoder();
   const plans = pageIds.map((id) => {
     const page = snap.pages[id];
-    const animLen = pageAnimationLength(page.elementIds.map((e) => snap.elements[e]?.anim));
+    const animLen=Math.max(motionDuration(page.elementIds.map(e=>snap.elements[e])),id===pageIds[0]?0:transitionMs[page.transition]);
     const hold = Math.max(10, Math.round(sceneSeconds(page.duration) * 100) * 10);
     const frames = Math.min(Math.ceil(hold / 1000 * FPS), Math.ceil(animLen / 1000 * FPS) + 1);
     return { id, hold, frames };
   });
   const total = plans.reduce((a, p) => a + p.frames, 0);
   let n = 0;
+  const out=document.createElement('canvas');out.width=width;out.height=height;
+  const ctx=out.getContext('2d',{willReadFrequently:true})!;
   for (const plan of plans) {
     for (let f = 0; f < plan.frames; f++) {
       opts.signal?.throwIfAborted();
       const t = Math.round(f * 100 / FPS) * 10;
       const svg = await pageSvg(doc, snap, plan.id, { time: t, idPrefix: `g${n}-` });
       const canvas = await rasterize(svg, snap.meta.width, snap.meta.height, scale, '#FFFFFF');
-      const data = canvas.getContext('2d')!.getImageData(0, 0, width, height).data;
+      drawTransition(ctx,canvas,plan.id===pageIds[0]?'none':snap.pages[plan.id].transition,t);
+      const data = ctx.getImageData(0, 0, width, height).data;
       const palette = quantize(data, 256);
       const index = applyPalette(data, palette);
       // The last frame of a page holds for the rest of its duration.

@@ -156,6 +156,7 @@ with sync_playwright() as pw:
         movie('baseline.mp4',burn=False)
         movie('subtitles.mp4')
         movie('current.mp4',current=True)
+        movie('current-plain.mp4',current=True,burn=False)
         times=[0.1,0.7,1.5,1.9,2.1,2.4,3.1,3.8,4.9,5.8]
         baseline,with_text=frames(out/'baseline.mp4',times),frames(out/'subtitles.mp4',times)
         diff=np.max(abs(baseline-with_text),axis=3)
@@ -164,10 +165,18 @@ with sync_playwright() as pw:
             assert (n>300) if visible else (n<65), changed
         # A two-line overlap begins/ends at the same local time in a single-scene export.
         single=frames(out/'current.mp4',[0.1,0.4,1.1,1.8])
+        single_plain=frames(out/'current-plain.mp4',[0.1,0.4,1.1,1.8])
+        def glyphs(frame,plain):
+            # Only count bright strokes added by captions. Single-scene export skips the incoming transition.
+            region=frame[286:334,20:268,:]
+            background=plain[286:334,20:268,:]
+            return (region.min(axis=2)>210) & ((region-background).max(axis=2)>60)
         for i,j in enumerate([4,5,6,7]):
-            # Exclude the animated background. Compare high-contrast subtitle glyphs.
-            band=lambda frame: (frame[286:334,20:268,:].min(axis=2)>223)
-            a,b=band(single[i]),band(with_text[j])
+            a,b=glyphs(single[i],single_plain[i]),glyphs(with_text[j],baseline[j])
+            if i<3:
+                assert a.sum()>120 and b.sum()>120,(i,a.sum(),b.sum())
+            else:
+                assert a.sum()<30 and b.sum()<30,(i,a.sum(),b.sum())
             assert np.count_nonzero(a!=b)<95,(i,np.count_nonzero(a!=b))
         print('PASS exported 180 full / 60 excerpt frames; subtitle pixels by time:',changed.tolist(),flush=True)
         page.locator('.page-wrap').nth(1).get_by_title('Đưa lên',exact=True).click()

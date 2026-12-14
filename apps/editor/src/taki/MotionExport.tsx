@@ -39,7 +39,7 @@ export function MotionExport({close}:{close:()=>void}){
       {[720,1280,1920].map(v=><option value={v} key={v}>{v} px</option>)}</select></label>}
     {format==='mp4'&&<label><input type="checkbox" checked={audio} disabled={busy} onChange={e=>setAudio(e.target.checked)}/> Xuất kèm âm thanh</label>}
     {format==='mp4'&&hasCaptions&&<label><input type="checkbox" checked={captions} disabled={busy} onChange={e=>setCaptions(e.target.checked)}/> In phụ đề lên video</label>}
-    <p>{format==='gif' ?'GIF giữ chuyển động lớp và thời lượng trang, cạnh dài tối đa 720 px.':'MP4 giữ chuyển động lớp. Các kiểu chuyển trang dùng hiệu ứng mờ dần.'}</p>
+    <p>{format==='gif' ?'GIF giữ chuyển động lớp và thời lượng trang, cạnh dài tối đa 720 px.':'MP4 giữ chuyển động lớp. Dùng kiểu chuyển trang đã chọn khi trình chiếu.'}</p>
     {error&&<p role="alert">{error}</p>}
     {busy?<><progress value={progress} max={100}/><button onClick={()=>pending.current?.abort()}>Hủy xuất</button></>:
       <button className="tk-primary" onClick={()=>void save()}>Tải {format.toUpperCase()}</button>}

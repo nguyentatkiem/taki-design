@@ -1,7 +1,7 @@
 import {useRef, useState} from 'react'
 import {Icon} from '../../ui/icons'
 import {download} from '../download'
-import {checkSize, MAX_BYTES, readTable, type Separator, type Field, type Table} from './data'
+import {checkSize, MAX_BYTES, MAX_ROWS, readTable, type Separator, type Field, type Table} from './data'
 
 export type Input = { raw: string; separator: Separator; name: string }
 export const emptyInput: Input = {raw: '', separator: ',', name: ''}
@@ -21,6 +21,7 @@ export function InputList({draft, fields, pageCount, onePage, onScope, onReady}:
   const [error, setError] = useState('')
   const [reading, setReading] = useState(false)
   const file = useRef<HTMLInputElement>(null)
+  const [book,setBook]=useState<{file:File;sheets:string[]}>()
   const {raw, separator} = input
   const names = separator === 'names'
 
@@ -38,10 +39,31 @@ export function InputList({draft, fields, pageCount, onePage, onScope, onReady}:
       setError(e instanceof Error ? e.message : 'Hãy kiểm tra danh sách.')
     }
   }
+  async function openSheet(f: File, sheet: string) {
+    const {default: readSheet} = await import('read-excel-file')
+    const cells = await readSheet(f,{sheet})
+    if (cells.length > MAX_ROWS+1 || cells.some(row=>row.length>40)) throw Error('Excel hỗ trợ tối đa 1.000 dòng dữ liệu và 40 cột.')
+    const csv=cells.map(row=>row.map(cell=>{
+      const value=cell instanceof Date?cell.toISOString().slice(0,10):String(cell??'')
+      return '"' + value.replaceAll('"','""') + '"'
+    }).join(',')).join('\n')
+    const value:Input={raw:csv,separator:',',name:f.name+' · '+sheet}
+    setInput(value);setEditing(true);read(value)
+  }
   async function upload(f: File) {
     setReading(true)
     change({raw: '', name: f.name})
     try {
+      setBook(undefined)
+      if (/\.xlsx$/i.test(f.name)) {
+        if (f.size>8*1024*1024) throw Error('Tệp Excel vượt 8 MiB.')
+        const {readSheetNames}=await import('read-excel-file')
+        const sheets=await readSheetNames(f)
+        if (!sheets.length) throw Error('Tệp Excel không có trang tính.')
+        if (sheets.length===1) await openSheet(f,sheets[0])
+        else setBook({file:f,sheets})
+        return
+      }
       if (f.size > MAX_BYTES) throw Error('Tệp vượt quá 2 MB. Hãy chia nhỏ tệp.')
       const text = new TextDecoder('utf-8', {fatal: true}).decode(await f.arrayBuffer())
       checkSize(text)
@@ -68,7 +90,7 @@ export function InputList({draft, fields, pageCount, onePage, onScope, onReady}:
   }
   return <div className="batch-input">
     <h3>Nhập danh sách</h3>
-    <p>Mỗi dòng tạo một bản. Tối đa 50 dòng mỗi lô và 2 MB mỗi tệp.</p>
+    <p>Mỗi dòng tạo một bản. Tối đa 1.000 dòng. Tệp CSV đến 2 MB hoặc Excel đến 8 MiB.</p>
     {pageCount > 1 && <label>Trang nguồn
       <select value={onePage ? 'one' : 'all'} disabled={reading} onChange={e => onScope(e.target.value === 'one')}>
         <option value="one">Chỉ trang đang mở</option><option value="all">Cả {pageCount} trang</option>
@@ -83,12 +105,16 @@ export function InputList({draft, fields, pageCount, onePage, onScope, onReady}:
         <option value=",">Dấu phẩy (,)</option><option value=";">Dấu chấm phẩy (;)</option><option value={'\t'}>Tab · Excel</option>
       </select>
     </label>}
-    <input ref={file} type="file" hidden accept=".csv,.txt,.tsv,text/csv,text/plain"
+    <input ref={file} type="file" hidden accept=".xlsx,.csv,.txt,.tsv,text/csv,text/plain"
       onChange={e => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void upload(f) }}/>
     <button className="batch-upload" disabled={reading || !fields.length} onClick={() => file.current?.click()}>
-      <Icon name="bulk" size={24}/><strong>{reading ? 'Đang đọc…' : names ? 'Chọn tệp danh sách' : 'Chọn tệp CSV'}</strong>
+      <Icon name="bulk" size={24}/><strong>{reading ? 'Đang đọc…' : names ? 'Chọn tệp danh sách' : 'Chọn tệp CSV hoặc Excel'}</strong>
       <span>Đọc trên thiết bị · UTF-8</span>
     </button>
+    {book&&<label>Trang tính<select disabled={reading} value="" onChange={async e=>{
+      const sheet=e.target.value;if(!sheet)return;setReading(true);setError('')
+      try{await openSheet(book.file,sheet)}catch(e){setError((e as Error).message)}finally{setReading(false)}
+    }}><option value="">Chọn trang tính</option>{book.sheets.map(s=><option key={s}>{s}</option>)}</select></label>}
     {!names && <div className="batch-links">
       <button onClick={() => setEditing(!editing)}>{editing ? 'Thu gọn ô nhập' : 'Dán bảng dữ liệu'}</button>
       <button onClick={sample}>Tải CSV mẫu</button>

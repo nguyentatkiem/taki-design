@@ -1,7 +1,7 @@
 {
   "name": "@opentempl/editor",
   "private": true,
-  "version": "2.5.1",
+  "version": "2.6.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5181",
@@ -30,6 +30,7 @@
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "read-excel-file": "^6.0.3",
     "tesseract.js": "^7.0.0",
     "y-indexeddb": "^9.0.12",
     "y-protocols": "^1.0.7",

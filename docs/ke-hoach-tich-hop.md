@@ -1,5 +1,9 @@
 # Lộ trình tích hợp TAKI DESIGN
 
+## Mốc 2.6 · Tạo hàng loạt, hiệu ứng và ghép ảnh
+
+Luồng Excel ghép chữ, ảnh và QR theo dòng. Album dùng lại bộ lưới và cơ chế cắt ảnh của trình sửa. Các mốc chuyển động và chuyển trang dùng chung hàm tính vị trí, tỷ lệ và độ hiện giữa trình chiếu và hai bộ xuất MP4/GIF.
+
 ## Mốc 2.5 · Quản trị nhóm và thương hiệu
 
 Chủ nhóm có thể giới hạn người xem và người sửa ngay khi tạo thiết kế hoặc thay đổi sau đó. Tài khoản định danh, kiểm tra màu/phông theo bộ nhận diện và lịch sử duyệt hoạt động trên máy chủ nhóm. Dự án cũ giữ nguyên quyền ban đầu. Các bài kiểm tra cho luồng này nằm trong `qa/team-server.mjs` và `qa/team-hycanvas-browser.py`.

@@ -32,6 +32,9 @@ try:
         assert len(set(keys))==957
         for prefix,count in [('vn',312),('ot',383),('cv',122),('hycanvas',140)]:
             assert sum(key.startswith(prefix+':') for key in keys)==count
+        first=tiles.first
+        expect(first.locator('img')).to_have_js_property('complete',True)
+        assert first.evaluate("el=>getComputedStyle(el).contentVisibility")=='auto'
         tail=tiles.last
         tail.scroll_into_view_if_needed()
         expect(tail.locator('img')).to_have_js_property('complete',True)

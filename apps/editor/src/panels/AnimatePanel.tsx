@@ -3,6 +3,7 @@ import { useEditor } from '../editor/Editor';
 import { useDoc, useUI } from '../editor/hooks';
 import type { AnimationKind, Element, PageTransition } from '../doc/types';
 import { ANIMATIONS, animState } from '../render/animate';
+import {MotionPoints} from './MotionPoints'
 import { Section, Slider } from './controls';
 
 // Each tile plays its animation on hover, using the same maths as Present mode.
@@ -122,6 +123,7 @@ export default function AnimatePanel() {
               <Slider label="Độ trễ" value={anim.delay / 1000} min={0} max={8} step={0.05} unit="s" onChange={(v) => editor.updateSelected((e) => (e.anim ? { anim: { ...e.anim, delay: Math.round(v * 1000) } } : null))} />
             </div>
           ) : null}
+        {!pageMode&&el&&!el.locked&&<MotionPoints key={el.id} el={el} duration={page.duration} save={motion=>editor.update(el.id,{motion})}/>}
       </Section>
     </>
   );

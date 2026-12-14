@@ -7,10 +7,11 @@ import {shapePath} from '../render/shapes'
 import {GRIDS,gridElements} from '../panels/collage'
 import {dragProps,addLibraryItem,type LibraryItem} from '../panels/library'
 import {Section,Slider} from '../panels/controls'
+import {CollageAlbum,gridNames} from './CollageAlbum'
 import {shapeNames} from './shape-names'
 
 const frames:ShapeKind[]=['rect','ellipse','arch','squircle','heart','flower','hexagon','blob','diamond','star','triangle','cloud']
-const names = ['Hai ảnh dọc','Hai ảnh ngang','Bốn ô vuông','Một lớn hai nhỏ','Một trên ba dưới','Ba cột']
+const names=gridNames
 
 function FillFrames({empty}:{empty:ImageElement[]}){
   const editor=useEditor()
@@ -112,6 +113,7 @@ export function FramePanel({el}:{el?:ImageElement}){
       </div>
       <div><span className="label">Khe giữa các ô mới</span>
         <Slider label="Khe giữa các ô mới" min={0} max={90} value={gap} onChange={setGap}/></div>
+      <CollageAlbum photos={photos} gap={gap}/>
       {photos.length>1 && <div className="studio-list">{photos.map((e,i)=>
         <button key={e.id} className="tk-item" onClick={()=>open(e.id)}>Ô {i+1} · {e.assetId?'Thay ảnh':'Chọn ảnh'}</button>)}</div>}
     </Section>
