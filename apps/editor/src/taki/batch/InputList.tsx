@@ -3,7 +3,7 @@ import {Icon} from '../../ui/icons'
 import {download} from '../download'
 import {checkSize, MAX_BYTES, MAX_ROWS, readTable, type Separator, type Field, type Table} from './data'
 
-export type Input = { raw: string; separator: Separator; name: string }
+export type Input = { raw: string; separator: Separator; name: string; sourceLines?:number[] }
 export const emptyInput: Input = {raw: '', separator: ',', name: ''}
 
 interface Props {
@@ -26,7 +26,7 @@ export function InputList({draft, fields, pageCount, onePage, onScope, onReady}:
   const names = separator === 'names'
 
   function change(patch: Partial<Input>) {
-    setInput({...input, ...patch})
+    setInput({...input, sourceLines:undefined, ...patch})
     setError('')
   }
   function read(value: Input) {
@@ -34,20 +34,22 @@ export function InputList({draft, fields, pageCount, onePage, onScope, onReady}:
       const table = readTable(value.raw, value.separator)
       if (value.separator === ',' && table.headers.length === 1 && /[;\t]/.test(table.headers[0]))
         throw Error('Kiểm tra dấu phân cách cột. Bạn có thể chọn dấu chấm phẩy hoặc Tab.')
+      if (value.sourceLines?.length===table.rows.length) table.lines=value.sourceLines
       onReady(value, table)
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Hãy kiểm tra danh sách.')
     }
   }
   async function openSheet(f: File, sheet: string) {
-    const {default: readSheet} = await import('read-excel-file')
-    const cells = await readSheet(f,{sheet})
-    if (cells.length > MAX_ROWS+1 || cells.some(row=>row.length>40)) throw Error('Excel hỗ trợ tối đa 1.000 dòng dữ liệu và 40 cột.')
+    const {workbookSheet} = await import('./workbook')
+    const cells = await workbookSheet(f,sheet)
+    const sourceLines=cells.flatMap((r,i)=>r.some(c=>String(c??'').trim())?[i+1]:[])
+    if (sourceLines.length > MAX_ROWS+1 || cells.some(row=>row.length>40)) throw Error('Excel hỗ trợ tối đa 1.000 dòng dữ liệu và 40 cột.')
     const csv=cells.map(row=>row.map(cell=>{
       const value=cell instanceof Date?cell.toISOString().slice(0,10):String(cell??'')
       return '"' + value.replaceAll('"','""') + '"'
     }).join(',')).join('\n')
-    const value:Input={raw:csv,separator:',',name:f.name+' · '+sheet}
+    const value:Input={raw:csv,separator:',',name:f.name+' · '+sheet,sourceLines:sourceLines.slice(1)}
     setInput(value);setEditing(true);read(value)
   }
   async function upload(f: File) {

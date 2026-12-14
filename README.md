@@ -1,6 +1,15 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.6.0
+# TAKI DESIGN · Phiên bản nội bộ 2.7.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 957 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Chia lượt xuất và sửa dữ liệu trong bản 2.7
+
+Trong **Hàng loạt**, nhập danh sách một lần, ghép cột, chọn ảnh rồi bấm **Kiểm tra toàn bộ**. Ứng dụng thử đọc ảnh và đo chữ trên từng bản. Dùng **Dòng cần sửa** để chuyển tới bản có vấn đề, sửa ngay từng ô hoặc tải CSV ghi số dòng nguồn, tên trường và lỗi. Các chỉnh sửa áp dụng cho danh sách đang mở. Tệp Excel/CSV trên máy vẫn là bản gốc.
+
+Chọn đầu ra ZIP ảnh hoặc PDF và bật **Chia thành nhiều tệp**. Số bản là số người hoặc mặt hàng trên mỗi tệp. Các trang của cùng một người luôn đi cùng nhau. Ví dụ, danh sách 300 học viên với 100 bản mỗi tệp tạo ba tệp cho các khoảng 0001–0100, 0101–0200 và 0201–0300. Nếu một tệp vượt 190 MiB, ứng dụng thử lại với ít bản hơn. Một bản riêng lẻ vượt giới hạn cần giảm kích thước thiết kế.
+
+- **Tải phần tiếp theo** tải từng phần trên web và ứng dụng máy tính. Trên Chromium có hỗ trợ chọn thư mục, **Lưu các phần vào thư mục** ghi lần lượt tất cả phần còn lại vào một thư mục con mới.
+- Có thể hủy giữa chừng và tiếp tục từ phần chưa lưu khi hộp thoại còn mở. Sửa một dòng chưa xuất vẫn giữ tiến độ. Sửa bản đã xuất hoặc đổi cấu hình ghép cột, ảnh, số bắt đầu hay định dạng sẽ bắt đầu lượt xuất mới.
 
 ## Tạo hàng loạt, chuyển động và album trong bản 2.6
 
@@ -10,7 +19,7 @@
 - **Album.** Mở **Khung ảnh → Album nhiều trang**, chọn ảnh, xếp lại thứ tự và chọn bố cục. Ảnh được chia thành các trang mới sau trang hiện tại. Bấm vào nhóm ảnh trên trang để đổi bố cục cùng số ô, chỉnh đường chia hoặc hoán đổi hai ảnh. Mỗi lượt nhận tối đa 100 ảnh.
 - **Kho mẫu.** Kho vẫn có 957 mẫu. Trình duyệt trì hoãn bố trí các thẻ ngoài vùng cuộn và tái sử dụng những thẻ có nội dung giữ nguyên khi đánh dấu yêu thích.
 
-Sau khi dựng ứng dụng, chạy `python qa/batch-scale-browser.py` để kiểm tra 300 chân dung và giải mã từng QR trong ZIP. Bài thử dùng Python Playwright, Pillow, openpyxl, pyzbar và thư viện hệ thống ZBar. Chạy `python qa/album-motion-browser.py` để kiểm tra album và đọc lại khung hình MP4/GIF bằng FFmpeg và Pillow.
+Sau khi dựng ứng dụng, chạy `python qa/batch-scale-browser.py` để kiểm tra 300 chân dung và giải mã từng QR trong ZIP. Bài thử dùng Python Playwright, Pillow, openpyxl, pyzbar, PyMuPDF và thư viện hệ thống ZBar. Chạy `python qa/album-motion-browser.py` để kiểm tra album và đọc lại khung hình MP4/GIF bằng FFmpeg và Pillow.
 
 ## Mở toàn bộ kho mẫu trong bản 2.5.1
 

@@ -8,6 +8,7 @@ export type Field = { key: string; label: string; optional: boolean; kind?: 'ima
 export type Choice = { column: string; value: string }
 export type Selection = Record<string, Choice>
 export type Values = Record<string, string>
+export type RowProblem = {row:number; field:string; reason:string}
 
 export function splitNotice(count: number) {
   return 'Có ' + count + ' dòng. Giới hạn mỗi danh sách là '+MAX_ROWS+' dòng.'
@@ -100,6 +101,17 @@ export function readTable(raw: string, separator: Separator): Table {
   return { headers, rows, lines: lines.slice(1) }
 }
 
+export function editTableRow(table:Table, row:number, cells:string[], separator:Separator) {
+  if (!cells.some(c=>c.trim())) throw Error('Dòng dữ liệu cần có ít nhất một ô có nội dung.')
+  if (separator==='names' && /[\r\n]/.test(cells[0])) throw Error('Mỗi tên phải nằm trên một dòng.')
+  const rows=table.rows.map((old,i)=>i===row?cells:old)
+  const quote=(cell:string)=>cell.includes(separator)||/["\r\n]/.test(cell)?'"'+cell.replaceAll('"','""')+'"':cell
+  const raw=separator==='names'?rows.map(c=>c[0]).join('\n'):
+    [table.headers,...rows].map(record=>record.map(quote).join(separator)).join('\n')
+  checkSize(raw)
+  return {raw,table:{...table,rows}}
+}
+
 export function mapRows(table: Table, fields: Field[], choices: Selection, allowBlank: boolean) {
   const keys: string[] = [], indices: number[] = []
   const fixed: Values = Object.create(null)
@@ -117,6 +129,7 @@ export function mapRows(table: Table, fields: Field[], choices: Selection, allow
   if (!issues.length && !keys.length) issues.push('Hãy ghép ít nhất một cột với nội dung trên mẫu.')
   const selected = table.rows.map(row => indices.map(i => row[i]))
   const { rows } = csvToFieldRows([keys, ...selected], keys)
+  const problems: RowProblem[] = []
   const invalid = new Set<number>()
   let blanks = 0
   const values = rows.map((row, i) => {
@@ -124,18 +137,17 @@ export function mapRows(table: Table, fields: Field[], choices: Selection, allow
     for (const field of fields) {
       const value = record[field.key]
       if (value === undefined) continue
-      const prefix = 'Dòng ' + table.lines[i] + ' · ' + field.label
       if (!value.trim()) {
         blanks++
-        if (!allowBlank) invalid.add(i)
+        if (!allowBlank) problems.push({row:i,field:field.label,reason:'Ô trống.'})
       } else if (value.length > 500 || /\{\{[^}]*\}\}/.test(value)) {
-        issues.push(prefix + (value.length > 500 ? ' vượt 500 ký tự.' : ' còn biến chưa điền.'))
-        invalid.add(i)
+        problems.push({row:i,field:field.label,reason:value.length > 500 ? 'Vượt 500 ký tự.' : 'Còn biến chưa điền.'})
       }
     }
     return record
   })
-  return { values, issues, invalid, blanks }
+  for (const problem of problems) invalid.add(problem.row)
+  return { values, issues, invalid, blanks, problems }
 }
 
 export function serial(n: number) {

@@ -103,3 +103,10 @@
   .tk-editor-header .tk-title, .tk-editor-header .tk-divider { display: none }
   .batch-caption span { display: none }
 }
+
+.batch-checks, .batch-parts { display:grid; gap:10px; margin-top:16px; border-top:1px solid var(--tk-line); padding-top:12px }
+.batch-checks button, .batch-parts button { justify-self:start; text-align:left }
+.batch-row-editor { display:grid; gap:9px; padding:12px; background:#f4f7fc; border-radius:8px }
+.batch-row-editor textarea { min-width:0; width:100%; padding:6px; box-sizing:border-box; resize:vertical; font:inherit }
+.batch-parts p { margin:0; font-size:13px }
+.batch-result { min-width:0; overflow-wrap:anywhere }

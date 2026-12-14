@@ -1,5 +1,9 @@
 # Lộ trình tích hợp TAKI DESIGN
 
+## Mốc 2.7 · Chia phần và kiểm tra dữ liệu hàng loạt
+
+Cùng danh sách và bộ mẫu có thể xuất nhiều ZIP hoặc PDF. Máy theo dõi khoảng đã xuất trong hộp thoại, hỗ trợ sửa các dòng còn lại và tiếp tục khi hủy. Kiểm tra toàn bộ đo chữ, đọc ảnh và báo lỗi theo số dòng trong dữ liệu nguồn. Bài thử tích hợp đặt tại `qa/batch-scale-browser.py`.
+
 ## Mốc 2.6 · Tạo hàng loạt, hiệu ứng và ghép ảnh
 
 Luồng Excel ghép chữ, ảnh và QR theo dòng. Album dùng lại bộ lưới và cơ chế cắt ảnh của trình sửa. Các mốc chuyển động và chuyển trang dùng chung hàm tính vị trí, tỷ lệ và độ hiện giữa trình chiếu và hai bộ xuất MP4/GIF.

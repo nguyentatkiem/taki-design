@@ -26,7 +26,12 @@ export async function rowPhotos(row:Values,fields:Field[],files:ReturnType<typeo
     if(!file)throw Error(photoProblem(name,files))
     let asset=cache.get(file)
     if(!asset){
-      asset=await preparePhoto(file);cache.set(file,asset)
+      try {asset=await preparePhoto(file)}
+      catch (error) {
+        if (error instanceof DOMException) throw Error('Không đọc được ảnh '+file.name+'. Hãy kiểm tra hoặc thay tệp ảnh.')
+        throw error
+      }
+      cache.set(file,asset)
       if(cache.size>cacheLimit)cache.delete(cache.keys().next().value!)
     }
     assets.set(name,asset)

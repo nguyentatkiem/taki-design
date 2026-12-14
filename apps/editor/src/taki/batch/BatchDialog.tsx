@@ -5,10 +5,13 @@ import {renderPageBlob,type AssetReader} from '../../export/render'
 import {ensureFont} from '../../fonts/fonts'
 import {createIndependentDesign, persistDesignNow} from '../../io/designs'
 import {Modal} from '../Modal'
-import {checkRange,mapRows, serial, type Field, type Selection, type Table} from './data'
+import {checkRange,editTableRow,mapRows, serial, type Field, type Selection, type RowProblem, type Table} from './data'
 import {findFields, prepareBatch} from './prepare'
 import {indexPhotos,photoProblem,rowPhotos} from './photos'
-import {fileNames,exportRows, type BatchFormat} from './output'
+import {checkFileNames,exportRows,problemReport,type BatchFormat} from './output'
+import {canSaveFolder,exportParts,newBatchFolder,savePart} from './parts'
+import {download} from '../download'
+import {RowEditor} from './RowEditor'
 import {InputList, emptyInput, type Input} from './InputList'
 import './batch.css'
 
@@ -65,13 +68,18 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
   const [row, setRow] = useState(0)
   const [page, setPage] = useState(0)
   const [output, setOutput] = useState<Output>('zip')
-  const [busy, setBusy] = useState<'exporting' | 'saving' | null>(null)
+  const [busy, setBusy] = useState<'exporting' | 'saving' | 'checking' | null>(null)
   const [progress, setProgress] = useState(0)
   const [error, setError] = useState('')
   const [status, setStatus] = useState('')
   const [success, setSuccess] = useState(false)
   const job = useRef<AbortController | null>(null)
   const previous = useRef<string>('')
+  const [partSize,setPartSize] = useState(0)
+  const [completed,setCompleted] = useState(0)
+  const [partEnd,setPartEnd] = useState(0)
+  const [scanProblems,setScanProblems] = useState<RowProblem[]>([])
+  const folder = useRef<FileSystemDirectoryHandle|null>(null)
 
   useEffect(() => {
     let live = true
@@ -86,6 +94,12 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
     setStatus('')
     setSuccess(false)
   }
+  function resetExport() {
+    clearFeedback()
+    setCompleted(0)
+    folder.current=null
+    setScanProblems([])
+  }
   function showMapping(next: Input, parsed: Table) {
     const signature = JSON.stringify([pages, next.separator, parsed.headers])
     if (previous.current !== signature) setChoices(guessColumns(fields, parsed, next.separator === 'names'))
@@ -95,7 +109,7 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
     setRow(0)
     setPage(0)
     setTable(parsed)
-    clearFeedback()
+    resetExport()
   }
   function editInput(nextBatch = false) {
     if (nextBatch) {
@@ -105,7 +119,7 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
     setTable(undefined)
     setRow(0)
     setPage(0)
-    clearFeedback()
+    resetExport()
   }
   const [pattern,setPattern]=useState('')
   const [files,setFiles]=useState<File[]>([])
@@ -119,14 +133,15 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
       for(const field of fields){
         if(field.kind!=='image'||!record[field.key])continue
         const problem=photoProblem(record[field.key],photos)
-        if(problem){mapped.invalid.add(i);mapped.issues.push('Dòng '+table.lines[i]+' · '+problem)}
+        if(problem) mapped.problems.push({row:i,field:field.label,reason:problem})
       }
     }
     try{
-      const names=output==='zip'?fileNames(table,pattern):undefined
+      const naming=output==='zip'?checkFileNames(table,pattern):undefined
+      if(naming) mapped.problems.push(...naming.problems)
       checkRange(start,mapped.values.length,0,0)
       if(output==='project')checkRange(start,mapped.values.length,pages.length,pages.reduce((n,id)=>n+source.pages[id].elementIds.length,0))
-      return {mapped,names}
+      return {mapped,names:naming?.names}
     }catch(e){return {mapped,issue:message(e)}}
   },[table,fontsReady,fields,choices,allowBlank,photos,pattern,output,start,pages,source])
   const mapped=checked?.mapped
@@ -134,7 +149,7 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
   const [photoError,setPhotoError]=useState('')
   useEffect(()=>{
     let live=true;setPhotoError('');setPreviewAssets(new Map())
-    if(record&&fields.some(f=>f.kind==='image'&&record[f.key])&&!mapped?.invalid.has(row)){
+    if(record&&fields.some(f=>f.kind==='image'&&record[f.key])&&!mapped?.problems.some(p=>p.row===row)){
       rowPhotos(record,fields,photos,cache.current).then(result=>{if(live)setPreviewAssets(result)}).catch(e=>{if(live)setPhotoError(message(e))})
     }
     return ()=>{live=false}
@@ -145,20 +160,58 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
   }
   const previewDoc=useMemo(()=>reader(previewAssets),[doc,previewAssets])
   const preview=useMemo(()=>{
-    if(!record||mapped?.issues.length||checked?.issue)return {}
+    if(!record||mapped?.issues.length)return {}
     try{return {value:prepareBatch(source,pages,bindings,[record],start+row,previewAssets)}}
     catch(e){return {issue:message(e)}}
   },[record,checked,mapped,source,pages,bindings,start,row,previewAssets])
   const prepared=preview.value
   const rowCount=table?.rows.length??0,total=pages.length*rowCount
   const view=prepared?.snapshot??source,viewId=prepared?view.pageOrder[page]:pages[page]
-  const issue=checked?.issue||mapped?.issues[0]||preview.issue||photoError
-  const badRows=new Set(mapped?.invalid)
-  if(prepared?.overflow.length)badRows.add(row)
-  const firstBad=Math.min(...badRows)
-  const valid=Boolean(prepared&&!issue&&!badRows.size)
-  async function run() {
-    if (!prepared || !mapped || !table || !valid || busy || job.current) return
+  const problems=useMemo(()=>{
+    const items=[...(mapped?.problems??[]),...scanProblems]
+    return items.sort((a,b)=>a.row-b.row)
+  },[mapped,scanProblems])
+  const badRows=useMemo(()=>[...new Set(problems.map(p=>p.row))],[problems])
+  const selectedProblem=problems.find(p=>p.row===row)??problems[0]
+  const issue=checked?.issue||mapped?.issues[0]||preview.issue||(photoError&&table?'Dòng '+table.lines[row]+' · '+photoError:'')||
+    (selectedProblem&&table?'Dòng '+table.lines[selectedProblem.row]+' · '+selectedProblem.field+' · '+selectedProblem.reason:'')
+  const valid=Boolean(prepared&&!issue&&!badRows.length&&!prepared.overflow.length)
+  const split=output!=='project' && partSize>0
+  const finished=split && completed===rowCount && rowCount>0
+
+  async function checkAll() {
+    if (!table || !mapped || job.current) return
+    const controller=new AbortController()
+    job.current=controller
+    clearFeedback()
+    setBusy('checking')
+    setProgress(0)
+    const found:RowProblem[]=[]
+    const invalid=new Set(mapped.problems.map(p=>p.row))
+    try {
+      for (const [i,values] of mapped.values.entries()) {
+        controller.signal.throwIfAborted()
+        if (!invalid.has(i)) {
+          try {
+            const assets=await rowPhotos(values,fields,photos,cache.current)
+            const result=prepareBatch(source,pages,bindings,[values],start+i,assets)
+            if (result.overflow.length) found.push({row:i,field:'Văn bản',reason:'Chữ quá dài so với khung.'})
+          } catch(e) { found.push({row:i,field:'Dữ liệu',reason:message(e)}) }
+        }
+        setProgress(i+1)
+        if (i%8===0) await new Promise(resolve=>setTimeout(resolve,0))
+      }
+      controller.signal.throwIfAborted()
+      setScanProblems(found)
+      const errors=[...mapped.problems,...found].sort((a,b)=>a.row-b.row)
+      if (errors.length) setRow(errors[0].row)
+      setStatus('Đã kiểm tra '+rowCount+' bản · '+new Set(errors.map(e=>e.row)).size+' bản cần sửa.')
+    } catch(e) {setStatus(controller.signal.aborted?'Đã hủy kiểm tra.':message(e))}
+    finally {job.current=null;setBusy(null)}
+  }
+
+  async function run(toFolder=false) {
+    if (!prepared || !mapped || !table || !valid || finished || job.current) return
     const controller = new AbortController()
     job.current = controller
     clearFeedback()
@@ -166,13 +219,22 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
     try {
       const rows=mapped.values, lines=table.lines
       const exportCache=output==='project'?new Map(cache.current):cache.current
-      async function* generate(){
-        for(const [i,values] of rows.entries()){
+      async function* generate(first=0,end=rows.length){
+        for(let i=first;i<end;i++){
+          const values=rows[i]
           controller.signal.throwIfAborted()
-          const assets=await rowPhotos(values,fields,photos,exportCache,output==='project'?Infinity:8)
-            .catch(e=>{throw Error('Dòng '+lines[i]+': '+message(e))})
-          const result=prepareBatch(source,pages,bindings,[values],start+i,assets)
-          if(result.overflow.length)throw Error('Chữ quá dài ở dòng '+lines[i]+'. Hãy sửa nội dung hoặc khung chữ.')
+          let assets:Map<string,Asset>
+          let result:ReturnType<typeof prepareBatch>
+          try {
+            assets=await rowPhotos(values,fields,photos,exportCache,output==='project'?Infinity:8)
+            result=prepareBatch(source,pages,bindings,[values],start+i,assets)
+            if(result.overflow.length)throw Error('Chữ quá dài. Hãy sửa nội dung hoặc khung chữ.')
+          } catch(e) {
+            if(controller.signal.aborted)throw e
+            setRow(i)
+            setScanProblems(previous=>[...previous.filter(p=>p.row!==i),{row:i,field:'Dữ liệu',reason:message(e)}])
+            throw Error('Dòng '+lines[i]+' · '+message(e))
+          }
           yield {snapshot:result.snapshot,doc:reader(assets),assets}
         }
       }
@@ -195,15 +257,32 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
         onCreated(id)
       } else {
         setBusy('exporting')
-        const metadata={...source,meta:{...source.meta,takiBatch:{start,pagesPerRow:pages.length}}}
-        const saved=await exportRows(metadata,total,generate(),output,controller.signal,setProgress,checked?.names)
-        if (saved) {
+        if (toFolder && !folder.current) folder.current=await newBatchFolder()
+        const destination=toFolder?folder.current:null
+        const renderPart=(first:number,end:number)=>{
+          setProgress(first*pages.length)
+          setPartEnd(end*pages.length)
+          const metadata={...source,meta:{...source.meta,takiBatch:{start:start+first,pagesPerRow:pages.length}}}
+          return exportRows(metadata,(end-first)*pages.length,generate(first,end),output,controller.signal,
+            n=>setProgress(first*pages.length+n),checked?.names?.slice(first,end),
+            (blob,name)=>savePart(destination,blob,name,controller.signal))
+        }
+        if (split) {
+          const saved=await exportParts({offset:completed,count:rowCount,limit:partSize,all:toFolder,
+            signal:controller.signal,exportPart:renderPart,onSaved:(end,limit)=>{
+              setCompleted(end)
+              setPartSize(limit)
+              setSuccess(end===rowCount)
+              setStatus('Đã xuất '+end+'/'+rowCount+' bản'+(destination?' vào '+destination.name:'')+'.')
+            }})
+          if (!saved) setStatus('Đã hủy lưu. Có thể xuất lại phần này.')
+        } else if (await renderPart(0,rowCount)) {
           setSuccess(true)
           setStatus('Đã xuất ' + total + ' trang · ' + serial(start) + '–' + serial(start + rowCount - 1))
         } else setStatus('Đã hủy lưu tệp.')
       }
     } catch (e) {
-      if (controller.signal.aborted) setStatus('Đã hủy xuất. Danh sách vẫn ở đây để thử lại.')
+      if (controller.signal.aborted || (e instanceof DOMException && e.name==='AbortError')) setStatus('Đã hủy xuất. Danh sách vẫn ở đây để thử lại.')
       else setError(message(e))
     } finally {
       setBusy(null)
@@ -219,7 +298,7 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
     function update(patch: Partial<typeof choice>) {
       setChoices({...choices, [key]: {...choice, ...patch}})
       setAllowBlank(false)
-      clearFeedback()
+      resetExport()
     }
     const value = table.rows[row][table.headers.indexOf(choice.column.slice(1))]
     return <div className="batch-field" key={key}>
@@ -261,39 +340,69 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
         <div className="batch-summary"><strong>{rowCount} bản · {total} trang</strong>
           <button onClick={() => editInput()}>Sửa danh sách</button></div>
         <p title={input.name}>{input.name || 'Danh sách đã dán'} · {table.headers.length} cột</p>
-        <label>Số bắt đầu<input type="number" value={start || ''} min="1" max="999999" onChange={e => { setStart(Number(e.target.value)); clearFeedback() }}/></label>
+        <label>Số bắt đầu<input type="number" value={start || ''} min="1" max="999999" onChange={e => { setStart(Number(e.target.value)); resetExport() }}/></label>
         <div className="batch-column-title"><strong>Nội dung trên mẫu</strong><strong>Cột dữ liệu</strong></div>
         {!required.length && <p>Chọn cột cho từng lớp chữ cần thay. Các lớp còn lại giữ nguyên nội dung.</p>}
         {required.map(fieldInput)}
         {extra.filter(f=>f.kind).map(fieldInput)}
         {extraText.length > 0 && (required.length ? <details><summary>Các lớp chữ khác ({extraText.length})</summary>{extraText.map(fieldInput)}</details> : extraText.map(fieldInput))}
         {fields.some(f=>f.kind==='image')&&<div>
-          <label>Ảnh theo dữ liệu<input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={e=>{setFiles(Array.from(e.target.files??[]));clearFeedback()}}/></label>
-          <label>Chọn thư mục ảnh<input type="file" multiple ref={el=>{el?.setAttribute('webkitdirectory','')}} onChange={e=>{setFiles(Array.from(e.target.files??[]));clearFeedback()}}/></label>
+          <label>Ảnh theo dữ liệu<input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={e=>{setFiles(Array.from(e.target.files??[]));resetExport()}}/></label>
+          <label>Chọn thư mục ảnh<input type="file" multiple ref={el=>{el?.setAttribute('webkitdirectory','')}} onChange={e=>{setFiles(Array.from(e.target.files??[]));resetExport()}}/></label>
           <small>{files.length} tệp · Ghép tên ảnh hoặc mã trùng tên tệp.</small></div>}
-        {output==='zip'&&<label>Tên tệp PNG<input placeholder="{MaHocVien}-{HoTen}" value={pattern} onChange={e=>{setPattern(e.target.value);clearFeedback()}}/></label>}
+        {output==='zip'&&<label>Tên tệp PNG<input placeholder="{MaHocVien}-{HoTen}" value={pattern} onChange={e=>{setPattern(e.target.value);resetExport()}}/></label>}
         {mapped && mapped.blanks > 0 && <label className="batch-blank"><input type="checkbox" checked={allowBlank}
-          onChange={e => { setAllowBlank(e.target.checked); clearFeedback() }}/>Cho phép để trống {mapped.blanks} ô</label>}
-        {badRows.size > 0 && <button className="batch-warning" onClick={() => setRow(firstBad)}>
-          {badRows.size} bản cần sửa · Xem dòng {table.lines[firstBad]}</button>}
+          onChange={e => { setAllowBlank(e.target.checked); resetExport() }}/>Cho phép để trống {mapped.blanks} ô</label>}
+        <div className="batch-checks">
+          <RowEditor key={row} table={table} row={row} onApply={cells=>{
+            if(cells.every((cell,i)=>cell===table.rows[row][i]))return
+            const edited=editTableRow(table,row,cells,input.separator)
+            setTable(edited.table)
+            setInput({...input,raw:edited.raw,sourceLines:table.lines})
+            if(row<completed) {
+              resetExport()
+              setStatus('Đã sửa bản thuộc phần đã xuất. Lượt xuất mới bắt đầu từ bản đầu.')
+            } else {
+              clearFeedback()
+              setScanProblems(old=>old.filter(p=>p.row!==row))
+            }
+          }}/>
+          <button disabled={!mapped||!!mapped.issues.length||!!checked?.issue} onClick={checkAll}>Kiểm tra toàn bộ</button>
+          {badRows.length>0 && <><label>Dòng cần sửa<select value={badRows.includes(row)?row:''} onChange={e=>setRow(+e.target.value)}>
+            <option value="" disabled>Chọn trong {badRows.length} dòng</option>
+            {badRows.map(i=><option key={i} value={i}>Dòng {table.lines[i]}</option>)}</select></label>
+            <button onClick={async()=>{
+              try { await download(new Blob([problemReport(table,problems)],{type:'text/csv;charset=utf-8'}),'TAKI-loi-du-lieu.csv') }
+              catch(e){setError(message(e))}
+            }}>Tải danh sách lỗi CSV</button></>}
+        </div>
         {!!prepared?.overflow.length && <p role="alert">Chữ quá dài ở dòng {table.lines[row]}. Rút gọn nội dung hoặc nới rộng khung chữ.</p>}
         {!!prepared?.reduced.length && <button className="batch-note" onClick={() => setRow(row)}>
           Đã thu nhỏ chữ ở bản đang xem để vừa khung.</button>}
         {issue && <p role="alert">{issue}</p>}
+        {output!=='project'&&<div className="batch-parts">
+          <label className="batch-blank"><input type="checkbox" checked={split} onChange={e=>{resetExport();setPartSize(e.target.checked?50:0)}}/>Chia thành nhiều tệp</label>
+          {split&&<><label>Số bản tối đa mỗi tệp<input type="number" min={1} max={1000} value={partSize}
+            onChange={e=>{const n=e.target.valueAsNumber;if(Number.isInteger(n)&&n>=1&&n<=1000){setPartSize(n);clearFeedback()}}}/></label>
+            <p>{completed}/{rowCount} bản đã xuất{!finished?' · Phần kế tiếp '+serial(start+completed)+'–'+serial(start+Math.min(rowCount,completed+partSize)-1):''}</p>
+            {completed>0&&<button onClick={resetExport}>Xuất lại từ đầu</button>}</>}
+        </div>}
       </fieldset>}
     </div>
     {table && <div className="batch-footer">
-      {busy ? <><progress max={total} value={progress}/><span>{progress === total ? 'Đang đóng gói…' : 'Đang xuất ' + progress + ' / ' + total}</span>
-        <button onClick={() => job.current?.abort()}>Hủy xuất</button></> :
+      {busy ? <><progress max={busy==='checking'?rowCount:total} value={progress}/><span>{busy==='checking'?'Đang kiểm tra '+progress+' / '+rowCount:
+        busy==='exporting' && progress===partEnd ? 'Đang đóng gói…' : 'Đang xuất '+progress+' / '+total}</span>
+        <button onClick={() => job.current?.abort()}>{busy==='checking'?'Hủy kiểm tra':'Hủy xuất'}</button></> :
       <><div className="batch-result">
         {error ? <span role="alert">{error}</span> : <span role="status">{status || (valid ? rowCount + ' bản hợp lệ' : 'Kiểm tra cột dữ liệu')}</span>}
-        {success && <button onClick={() => editInput(true)}>Nhập lô tiếp theo</button>}
+        {(success||finished) && <button onClick={() => editInput(true)}>Nhập lô tiếp theo</button>}
       </div>
-      <select aria-label="Đầu ra" value={output} disabled={!!busy} onChange={e => { setOutput(e.target.value as Output); clearFeedback() }}>
+      <select aria-label="Đầu ra" value={output} disabled={!!busy} onChange={e => { setOutput(e.target.value as Output); resetExport() }}>
         <option value="zip">Ảnh PNG · ZIP</option><option value="pdf">PDF nhiều trang</option><option value="project">Dự án chỉnh sửa được</option>
       </select>
-      <button className="tk-primary" disabled={!valid || !!busy} onClick={() => void run()}>
-        {busy ? 'Đang tạo…' : output === 'project' ? 'Tạo dự án mới' : output === 'pdf' ? 'Xuất PDF' : 'Xuất ZIP'}</button></>}
+      {split&&canSaveFolder()&&<button disabled={!valid||finished} onClick={()=>void run(true)}>{folder.current?'Tiếp tục lưu vào thư mục':'Lưu các phần vào thư mục'}</button>}
+      <button className="tk-primary" disabled={!valid || finished || !!busy} onClick={() => void run()}>
+        {busy ? 'Đang tạo…' : output === 'project' ? 'Tạo dự án mới' : split ? 'Tải phần tiếp theo' : output === 'pdf' ? 'Xuất PDF' : 'Xuất ZIP'}</button></>}
     </div>}
   </Modal>
 }
