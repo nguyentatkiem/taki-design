@@ -62,3 +62,18 @@ test('incomplete stream and quota failure retain a recoverable error',async()=>{
   await assert.rejects(readResult(new Response('data: {"type":"response.output_text.delta","delta":"partial"}\n')),/gián đoạn/)
   await assert.rejects(readResult(new Response('',{status:429})),/Hết hạn mức/)
 })
+
+test('visual design requests send only a validated attached image and opt out of response storage',async t=>{
+ const previous=global.fetch;t.after(()=>{global.fetch=previous})
+ const call=createChatGPT({load:async()=>({access:'test-session',expires:Date.now()+900000,scopes:['chatgpt.tokens.use.direct']}),save:async()=>{},hostId:async()=>'local-test'})
+ const pic='data:image/jpeg;base64,/9j/2Q=='
+ let calls=0
+ global.fetch=async(_url,options)=>{
+   calls++;const body=JSON.parse(options.body);assert.equal(body.store,false)
+   assert.deepEqual(body.input[0].content,[{type:'input_text',text:'Review page'},{type:'input_image',image_url:pic,detail:'high'}])
+   return new Response('data: {"type":"response.output_text.delta","delta":"{}"}\n\ndata: {"type":"response.completed"}\n')
+ }
+ assert.equal(await call('design',{model:'test',prompt:'Review page',image:pic}),'{}')
+ await assert.rejects(call('design',{model:'test',prompt:'Review page',image:'https://example.org/picture.jpg'}))
+ assert.equal(calls,1)
+})

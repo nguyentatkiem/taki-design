@@ -10,6 +10,7 @@ import {ensureFont} from '../../fonts/fonts'
 import {campaigns,type CampaignKind,type CampaignBrief} from '../campaign-presets'
 import {campaignKit,kitFormats,type KitItem} from '../campaign-kit'
 
+import type {OutputSpec} from '../assistant/plan'
 type Layout='split'|'band'|'column'|'frame'
 type Look={layout:Layout;paper:string;ink:string;accent:string;photo:string;font:string}
 const look=(layout:Layout,paper:string,ink:string,accent:string,photo:string,font='Inter'):Look=>({layout,paper,ink,accent,photo,font})
@@ -28,8 +29,8 @@ export const looks:Record<CampaignKind,Look>={
   event:look('column','#eff0ff','#302046','#684692','crowd-gig')
 }
 export type Shared=CampaignBrief & {sku:string;price:string;qr:string}
-export type Variant={values?:Partial<Shared>;focus?:number;titleScale?:number}
-export type Campaign={id:string;rev:number;kind:CampaignKind;brief:Shared;tone:string;mode:'library'|'photo'|'vector';photo?:Asset;logo?:Asset;variants:Record<string,Variant>;safe?:{x:number;y:number;w:number;h:number}}
+export type Variant={layout?:Layout;values?:Partial<Shared>;focus?:number;titleScale?:number}
+export type Campaign={outputs?:OutputSpec[];approved?:string[];id:string;rev:number;kind:CampaignKind;brief:Shared;tone:string;mode:'library'|'photo'|'vector';photo?:Asset;logo?:Asset;variants:Record<string,Variant>;safe?:{x:number;y:number;w:number;h:number}}
 type Entry={id:string;name:string;rev:number;kind:CampaignKind}
 const indexKey='taki:campaign-list:1'
 export const listCampaigns=async()=>await db.get<Entry[]>('settings',indexKey)??[]
@@ -61,16 +62,38 @@ export function coversLabel(crop:{x:number;y:number;w:number;h:number},safe:NonN
  return crop.x<=safe.x+e&&crop.y<=safe.y+e&&crop.x+crop.w+e>=safe.x+safe.w&&crop.y+crop.h+e>=safe.y+safe.h
 }
 export function affected(c:Campaign,key:keyof Shared){
- return kitFormats.filter(f=>{
+ const formats=c.outputs?.map(o=>({...kitFormats.find(f=>f.key===o.format)!,key:o.id,source:o.format,label:o.label}))??kitFormats.map(f=>({...f,source:f.key}))
+ return formats.filter(f=>{
    if(Object.hasOwn(c.variants[f.key]?.values??{},key))return false
-   if(f.key==='certificate')return ['certificate','training'].includes(c.kind)&&['title','brand','speaker','date','recipient','qr'].includes(key)
-   return key!=='recipient'||(f.key==='slides'&&c.kind!=='training')
+   if(f.source==='certificate')return (!!c.outputs||['certificate','training'].includes(c.kind))&&['title','brand','speaker','date','recipient','qr'].includes(key)
+   return key!=='recipient'||(f.source==='slides'&&c.kind!=='training')
  })
 }
 export async function renderCampaign(c:Campaign):Promise<KitItem[]>{
+ if(!c.outputs)return renderSet(c)
+ const result:KitItem[]=[]
+ try{
+   // Build variants that share a layout pass together, including repeated stories.
+   const pending=[...c.outputs]
+   while(pending.length){
+     const keys=new Set<string>(),group=pending.filter(o=>!keys.has(o.format)&&!!keys.add(o.format))
+     const variants=Object.fromEntries(group.map(o=>[o.format,c.variants[o.id]??{}]))
+     const items=await renderSet({...c,variants},group.some(o=>o.format==='certificate'))
+     for(const item of items){
+       const spec=group.find(o=>o.format===item.format.key)
+       if(!spec){item.doc.destroy();continue}
+       item.slot=spec.id;item.format={...item.format,label:spec.label} as KitItem['format'];item.doc.setMeta({title:(c.variants[spec.id]?.values?.title??c.brief.title)+' · '+spec.label})
+       result.push(item);pending.splice(pending.indexOf(spec),1)
+     }
+     if(group.some(o=>pending.includes(o)))throw Error('Không dựng được khổ đã yêu cầu.')
+   }
+   return c.outputs.map(o=>result.find(i=>i.slot===o.id)!)
+ }catch(e){result.forEach(i=>i.doc.destroy());throw e}
+}
+async function renderSet(c:Campaign,certificate=false):Promise<KitItem[]>{
  const hero=c.mode==='library'?await Promise.resolve(campaignPhoto(c)).catch(()=>undefined):await campaignPhoto(c),preset=looks[c.kind]
  await Promise.all([ensureFont(preset.font,700),ensureFont('Inter',500),ensureFont('Inter',800)])
- const base=await campaignKit(c.brief,c.tone,c.logo,c.kind)
+ const base=await campaignKit(c.brief,c.tone,c.logo,c.kind,certificate)
  try{
    const portrait=kitFormats.find(f=>f.key==='portrait')!,doc=new DesignDoc()
    base.splice(1,0,{format:portrait,doc});doc.setMeta({width:portrait.w,height:portrait.h,title:c.brief.title+' · '+portrait.label,unit:'px'});doc.addPage({name:portrait.label})
@@ -79,7 +102,7 @@ export async function renderCampaign(c:Campaign):Promise<KitItem[]>{
      if(key==='certificate'||key==='slides'){
        // Rebuild the accessory pages with local copy overrides as well.
        if(v.values&&Object.keys(v.values).length){
-         const revised=await campaignKit(a,c.tone,c.logo,c.kind)
+         const revised=await campaignKit(a,c.tone,c.logo,c.kind,certificate)
          try{const replacement=revised.find(r=>r.format.key===key)!;doc.load(replacement.doc.toSnapshot(),[...replacement.doc.assets.values()])}finally{revised.forEach(r=>r.doc.destroy())}
        }
      }
@@ -92,7 +115,7 @@ export async function renderCampaign(c:Campaign):Promise<KitItem[]>{
      doc.deleteElements([...doc.snapshot.pages[page].elementIds])
      const accent=c.tone==='red'?'#862839':c.tone==='green'?'#20644a':c.tone==='blue'?'#314fc8':preset.accent
      doc.updatePage(page,{background:{type:'solid',color:preset.paper}})
-     const elements:Element[]=[],wide=w>h,layout=preset.layout
+     const elements:Element[]=[],wide=w>h,layout=v.layout??preset.layout
      const rect=(x:number,y:number,bw:number,bh:number,color:string)=>elements.push(makeShape('rect',{x:x*w,y:y*h,w:bw*w,h:bh*h,fill:{type:'solid',color},locked:true}))
      const line=(value:string,name:string,x:number,y:number,bw:number,bh:number,fs:number,color:string,weight=550,extra:Partial<TextElement>={})=>{
        if(!value.trim())return
@@ -128,7 +151,7 @@ export async function renderCampaign(c:Campaign):Promise<KitItem[]>{
      line(a.speaker,'Thông điệp',.055,.745,.88,.08,.04,accent,650)
      rect(.055,.841,.89,.002,preset.ink)
      line([a.date,a.venue].filter(Boolean).join('   ·   '),'Ngày và địa điểm',.055,.85,.70,.05,.03,preset.ink)
-     line([a.sku,a.price,a.contact].filter(Boolean).join('   ·   '),'Mã hàng, giá và liên hệ',.055,.908,.80,.065,.028,preset.ink)
+     line([a.sku,a.price,a.contact].filter(Boolean).join('   ·   '),'Mã hàng, giá và liên hệ',.055,.908,.80,.065,.028,preset.ink,550,{locked:!!c.outputs&&(!!a.sku||!!a.price)})
      if(a.qr){const d=Math.min(h*.125,w*.13);elements.push(makeQr(a.qr,{name:'QR chiến dịch',x:w*.95-d,y:h*.973-d,w:d,h:d}))}
      doc.addElements(page,elements)
    }

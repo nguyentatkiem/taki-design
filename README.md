@@ -1,6 +1,16 @@
-# TAKI DESIGN · Phiên bản nội bộ 4.2.0
+# TAKI DESIGN · Phiên bản nội bộ 4.3.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 961 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Chat và chiến dịch trong bản 4.3
+
+![Chat thiết kế theo dự án trong TAKI Design 4.3](docs/screens/chat-4.3.webp)
+
+Mở một dự án, chọn **Trợ lý AI**. Hội thoại lưu trên thiết bị theo từng dự án. Bấm **Góp ý trên điện thoại** để xem vùng chữ cần cân nhắc và so hai phương án. Nguồn tại máy dùng kích thước chữ và màu nền trang. Trong **Nguồn xử lý và phạm vi**, kết nối ChatGPT, chọn **Hạn mức ChatGPT** và bật **Gửi ảnh trang hiện tại** để hỏi về bản dựng thật. Khi dùng ChatGPT, ứng dụng gửi mô tả lớp, lịch sử gần đây và các đặc điểm mẫu chuẩn đã chọn. Ảnh được gửi theo lựa chọn của người dùng. Gợi ý cần được duyệt trước khi thay trang gốc.
+
+Dùng **Xem lại bản duyệt** hoặc nhập “Dùng phương án hôm qua cho story” để tạo thiết kế riêng 1080 × 1920 từ lần duyệt đó. Trong **Mẫu chuẩn đã duyệt**, chọn tối đa 10 thiết kế. TAKI ghi nhận bố cục trang, phông và màu theo vai trò tiêu đề, nội dung, hình chính và lời kêu gọi hành động. Chọn một mẫu cụ thể trong trình sửa hoặc **Thiết kế từ mô tả → Nhận diện, ảnh và nguồn AI**. Thư viện tham chiếu nằm trên thiết bị.
+
+Trong chat hoặc **Bộ chiến dịch → Tạo chiến dịch bằng một yêu cầu**, nhập “Ra mắt đèn HULAKO SW02, một poster, hai story và một ảnh bìa”. Thêm ảnh, logo, chọn dòng và cột từ Excel/CSV. Có thể dùng bố cục tại máy hoặc ChatGPT. Xem trước từng bản, đánh dấu bản duyệt rồi xuất ZIP. Giá và SKU lấy theo dòng nguồn đã chọn. Khi sửa nội dung chiến dịch, duyệt lại các bản trước khi xuất. Lịch sử dự án có liên kết mở lại bộ đã tạo.
 
 ## Làm việc với bản 4.2
 

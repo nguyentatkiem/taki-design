@@ -38,7 +38,7 @@ try:
         page.locator('.cmdk-item').filter(has_text='Thêm tiêu đề').first.click()
         btn('Trợ lý thiết kế').click()
         label('Yêu cầu chỉnh sửa').fill('Đổi chữ thành “Lớp AI mới”')
-        btn('Xem thay đổi').click()
+        btn('Gửi tin nhắn').click()
         expect(page.get_by_alt_text('Sau chỉnh sửa')).to_be_visible()
         label('Xem trước khi sửa').check()
         expect(page.get_by_alt_text('Trước chỉnh sửa')).to_be_visible()

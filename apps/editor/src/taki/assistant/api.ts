@@ -31,7 +31,7 @@ export function external(action:'openChat'|'usage'){
   window.open(action==='openChat'?'https://chatgpt.com/':'https://chatgpt.com/settings/usage','_blank','noopener')
 }
 export const models=()=>call<Model[]>('models')
-export async function ask(model:string,prompt:string){
-  const answer=await call<string>('design',{model,prompt})
+export async function ask(model:string,prompt:string,image?:string){
+  const answer=await call<string>('design',{model,prompt,image})
   return JSON.parse(answer.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')) as unknown
 }

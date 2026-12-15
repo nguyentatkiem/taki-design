@@ -18,7 +18,7 @@ export const kitFormats = [
   {key:'slides',label:'Slide giới thiệu',w:1600,h:900},
   {key:'certificate',label:'Chứng nhận',w:1600,h:1132}
 ] as const
-export type KitItem = { format:typeof kitFormats[number]; doc:DesignDoc }
+export type KitItem = { slot?:string;format:typeof kitFormats[number]; doc:DesignDoc }
 const ink='#122644',paper='#F3F4ED',light='#FFFFFF'
 const rect=(x:number,y:number,w:number,h:number,color:string)=>makeShape('rect',{x,y,w,h,fill:{type:'solid',color},locked:true})
 const disk=(x:number,y:number,size:number,color:string)=>makeShape('ellipse',{x,y,w:size,h:size,fill:{type:'solid',color},locked:true})
@@ -33,14 +33,14 @@ function rings(x:number,y:number,d:number,outer:string,inner:string) {
   return [disk(x,y,d,outer),disk(x+d*.14,y+d*.14,d*.72,inner),disk(x+d*.3,y+d*.3,d*.4,outer)]
 }
 
-export async function campaignKit(input:CampaignBrief,tone:string,logo?:Asset,kind:CampaignKind='training'):Promise<KitItem[]> {
+export async function campaignKit(input:CampaignBrief,tone:string,logo?:Asset,kind:CampaignKind='training',includeCertificate=false):Promise<KitItem[]> {
   await Promise.all([400,600,700,800].map(weight=>ensureFont('DM Sans',weight)))
   const [blue,mint]=tone==='green'?['#116047','#F2DD8F']:tone==='red'?['#8E2047','#FFCC95']:['#214EE8','#B5F47B']
   const a=input
   const kit:KitItem[]=[]
   try {
     for (const format of kitFormats) {
-      if(format.key==='portrait'||(kind!=='training'&&kind!=='certificate'&&format.key==='certificate'))continue
+      if(format.key==='portrait'||(!includeCertificate&&kind!=='training'&&kind!=='certificate'&&format.key==='certificate'))continue
       const doc=new DesignDoc()
       kit.push({doc,format})
       doc.setMeta({title:a.title+' · '+format.label,width:format.w,height:format.h,unit:'px'})
@@ -131,8 +131,8 @@ export async function campaignKit(input:CampaignBrief,tone:string,logo?:Asset,ki
 export async function exportCampaign(kit:KitItem[],name:string){
   const {default:Zip}=await import('jszip')
   const zip=new Zip()
-  for(const {doc,format} of kit){
-    const folder=zip.folder(format.key)!
+  for(const {doc,format,slot} of kit){
+    const folder=zip.folder(slot??format.key)!
     folder.file(format.key+'.takidesign',await writeTavlaFile(doc))
     const snap=doc.toSnapshot()
     for(const [i,id] of snap.pageOrder.entries())

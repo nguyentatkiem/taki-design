@@ -158,7 +158,9 @@ export async function deleteDesign(id:string,permanent=false){
     if(!entry.deletedAt)throw Error('Chỉ xóa vĩnh viễn dự án trong thùng rác.')
     await updateEntry(id,{purging:true})
     await eraseDoc(id)
-    await workspaceWrite(['designs','thumbs','versions','media'],async tx=>{
+    await workspaceWrite(['designs','thumbs','versions','media','settings'],async tx=>{
+      const settings=tx.objectStore('settings')
+      settings.delete(IDBKeyRange.bound('chat43:'+id+':','chat43:'+id+':\uffff'))
       const versions=tx.objectStore('versions')
       const keys=await requestResult(versions.getAllKeys(IDBKeyRange.bound(id+':',id+':\uffff')))
       for(const key of keys)versions.delete(key)

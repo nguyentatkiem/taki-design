@@ -25,7 +25,7 @@ const server=http.createServer(async(req,res)=>{
     if(url.pathname==='/taki-assistant'){
       if(req.method!=='POST'||req.headers.origin!==origin||req.headers['content-type']!=='application/json'){res.writeHead(403);res.end();return}
       let size=0;const chunks=[]
-      for await(const chunk of req){size+=chunk.length;if(size>256000)throw Error('Yêu cầu quá lớn.');chunks.push(chunk)}
+      for await(const chunk of req){size+=chunk.length;if(size>2000000)throw Error('Yêu cầu quá lớn.');chunks.push(chunk)}
       const {action,data}=JSON.parse(Buffer.concat(chunks).toString())
       const result=await ai(action,data)
       res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({result}));return

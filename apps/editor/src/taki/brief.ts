@@ -1,4 +1,5 @@
 import {composeCover,type Direction} from './next/directions'
+import {referenceStyle,type Reference} from './assistant/references'
 import model from './brief-model.json'
 import {catalog, buildCard, initialValues} from './catalog'
 import {normalize} from './browse'
@@ -56,7 +57,7 @@ export function readBrief(value:string){
     .replace(/^(?:(?:một|mẫu)\s+)*(?:poster|story|bài đăng|bài vuông|ảnh bìa|áp phích)\s+(?:cho\s+|về\s+)?/iu,'').trim()
   return {title:(quoted||subject||value).slice(0,140),brand:brand?.trim()||'',website:website||'',date:date||''}
 }
-export type BriefAssets={brand?:BrandKit;photo?:Asset;blankDate?:boolean;direction?:Direction;lockFacts?:boolean;date?:string;price?:string}
+export type BriefAssets={reference?:Reference;brand?:BrandKit;photo?:Asset;blankDate?:boolean;direction?:Direction;lockFacts?:boolean;date?:string;price?:string}
 export async function buildBrief(card:Card,title:string,company:string,website:string,detail:string,format:string,options:BriefAssets={}){
   const values={...initialValues(card),company,website}
   const built=await buildCard(card,'base',values)
@@ -106,6 +107,11 @@ export async function buildBrief(card:Card,title:string,company:string,website:s
     layer.fontSize=fitInBox(layer)
   }
   if(options.direction)composeCover(snapshot,built.assets,{...options,direction:options.direction,title,company,website,detail})
+  if(options.reference){
+    const page=snapshot.pageOrder[0]
+    const {patches}=referenceStyle(snapshot,page,snapshot.pages[page].elementIds.map(id=>snapshot.elements[id]),[options.reference])
+    for(const [id,patch] of Object.entries(patches))Object.assign(snapshot.elements[id],patch)
+  }
   snapshot.meta.title=title
   return {snapshot,assets:[...new Map([...built.assets,...[options.photo,brand?.logos[0]].filter((a):a is Asset=>!!a)].map(a=>[a.id,a])).values()]}
 }
