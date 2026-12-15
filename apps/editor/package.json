@@ -1,7 +1,7 @@
 {
   "name": "@opentempl/editor",
   "private": true,
-  "version": "4.3.0",
+  "version": "4.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5181",
@@ -10,8 +10,8 @@
     "pretypecheck": "node ../../scripts/hycanvas-catalog.mjs",
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
-    "prebuild": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs && node ../../scripts/hycanvas-catalog.mjs",
-    "predev": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs && node ../../scripts/hycanvas-catalog.mjs",
+    "prebuild": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs && node ../../scripts/hycanvas-catalog.mjs && node ../../scripts/visual-index.mjs",
+    "predev": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs && node ../../scripts/hycanvas-catalog.mjs && node ../../scripts/visual-index.mjs",
     "pretest": "node ../../scripts/unpack-resources.mjs && node ../../scripts/build-catalog.mjs && node ../../scripts/hycanvas-catalog.mjs"
   },
   "dependencies": {
@@ -44,6 +44,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "sharp": "0.35.5"
   }
 }

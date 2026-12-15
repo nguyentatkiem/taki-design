@@ -5,8 +5,8 @@ import type {DesignDoc} from '../../doc/design'
 import {thumbnail} from '../../export/render'
 
 export type Patches=Record<string,Partial<Element>>
-export type Option={title:string;patches:Patches}
-export type Turn={id:string;prompt:string;answer:string;page:string;focus?:string;options:string[];approved?:number;approvalNote?:string;time:number;campaign?:string;project?:string}
+export type Option={title:string;patches:Patches;additions?:{page:string;elements:Element[]}}
+export type Turn={id:string;prompt:string;answer:string;page:string;focus?:string;options:string[];approved?:number;approvedAt?:number;approvalNote?:string;time:number;campaign?:string;project?:string}
 export type Evidence={source:DesignSnapshot;assets:Asset[];options:Option[];image:Blob;thumbnails:Blob[]}
 const prefix=(id:string)=>'chat43:'+id+':'
 export const readThread=async(id:string)=>(await db.get<Turn[]>('settings',prefix(id)+'turns'))??[]

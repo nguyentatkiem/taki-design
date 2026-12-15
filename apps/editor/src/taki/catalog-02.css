@@ -66,3 +66,6 @@
 .need-links{margin:0 0 16px;flex-wrap:wrap}
 .need-links button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 14px;border:1px solid #c6d3eb;border-radius:18px;background:#f4f7ff;color:#213f80;font:inherit;cursor:pointer}
 .need-links button:hover,.need-links button:focus-visible{background:#e4ecff;border-color:#859ac2}
+
+.browse-tools .visual-launch{width:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;white-space:nowrap;border-color:#dce0e7}
+@media(max-width:620px){.browse-tools .visual-launch{width:36px;padding:0}.visual-launch span{display:none}}

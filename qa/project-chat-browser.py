@@ -49,6 +49,13 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     label('Yêu cầu chỉnh sửa').fill('Vì sao tôi đã duyệt?');button('Gửi tin nhắn').click()
     expect(chat.get_by_text(re.compile('Lý do bạn ghi: Giá dễ đọc'))).to_be_visible()
     label('Yêu cầu chỉnh sửa').fill('Dùng phương án hôm qua cho story');button('Gửi tin nhắn').click()
+    expect(chat.get_by_text(re.compile('Không tìm thấy bản có thời điểm duyệt ngày'))).to_be_visible()
+    assert page.url==source
+    tomorrow=page.evaluate('() => {const d=new Date(); d.setDate(d.getDate()+1); return d.toISOString()}')
+    page.clock.set_fixed_time(tomorrow)
+    label('Yêu cầu chỉnh sửa').fill('Dùng phương án hôm qua cho story');button('Gửi tin nhắn').click()
+    expect(chat.get_by_text(re.compile('Bản duyệt ngày'))).to_be_visible();assert page.url==source
+    button('Dùng phương án cho story').click()
     expect(page.locator('.tk-dim')).to_contain_text('1080 × 1920')
     story=page.url;assert story!=source
     button('Trợ lý thiết kế').click();expect(chat.locator('.chat-turns article')).to_have_count(0)

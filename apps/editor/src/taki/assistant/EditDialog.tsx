@@ -5,7 +5,7 @@ import {useUI} from '../../editor/hooks'
 import {DesignDoc,newId} from '../../doc/design'
 import {AccountBox} from './AccountBox'
 import {ask} from './api'
-import {scopeLayers,checkEdits,applyEdits,offlineEdits} from './edits'
+import {scopeLayers,checkEdits,offlineEdits} from './edits'
 import {readBrandKits} from '../Brands'
 import type {BrandKit} from '../../panels/brand'
 import type {DesignSnapshot} from '../../doc/types'
@@ -15,6 +15,8 @@ import {readThread,evidence,writeTurn,pageImage,compatible,type Turn,type Eviden
 import {references,setReference,referenceStyle,type Reference} from './references'
 import {inspectPage} from './critique'
 import {campaignFormat} from './formats'
+import {applyOption,localActions,structuralOption,buttonIntent,groupIntent} from './structure'
+import {approvalDate,pickTurn,requestedDay} from './approval'
 import {fold} from './plan'
 import './studio-ai.css'
 const CampaignDialog=lazy(()=>import('../CampaignKitDialog'))
@@ -30,7 +32,7 @@ const wantsCampaign=(q:string)=>/chien dich|(?:poster|bai vuong).*(?:story|anh b
 const guidance='Hãy chọn lớp cần sửa hoặc hỏi “Phần nào khó đọc trên điện thoại?”. Bạn cũng có thể chọn ảnh, đổi chữ trong dấu ngoặc kép, căn giữa hoặc tạo bộ chiến dịch.'
 function draftOf(data:Pick<Evidence,'source'|'assets'>,option:Option){
  const doc=new DesignDoc()
- try{doc.load(data.source,data.assets);applyEdits(doc,option.patches);return doc}catch(e){doc.destroy();throw e}
+ try{doc.load(data.source,data.assets);applyOption(doc,option);return doc}catch(e){doc.destroy();throw e}
 }
 export default function EditDialog({close}:{close:()=>void}){
  const editor=useEditor(),page=useUI(s=>s.activePageId),selected=useUI(s=>s.selection),id=editor.doc.snapshot.meta.id
@@ -61,6 +63,7 @@ export default function EditDialog({close}:{close:()=>void}){
  async function reopen(turn:Turn,index=turn.approved??0){
    const data=await evidence(id,turn.id)
    if(!data)throw Error('Chưa đọc được bản xem trước đã lưu.')
+   if(data.options.length&&(!Number.isInteger(index)||index<0||index>=data.options.length))throw Error('Số phương án không có trong lượt chat này.')
    setView({turn,data,index});setNote(turn.approvalNote??'');setBefore(false)
    return {turn,data,index}
  }
@@ -74,32 +77,26 @@ export default function EditDialog({close}:{close:()=>void}){
      await record(turn);setPrompt('');location.hash='/d/'+newProject
    }finally{draft.destroy()}
  }
- function entryFor(q:string){
-   const n=fold(q).match(/phuong an\s*(\d+)/)?.[1]
-   const recent=[...turns].reverse(),yesterday=new Date()
-   yesterday.setDate(yesterday.getDate()-1)
-   const previousDay=/hom qua/.test(fold(q))?recent.find(t=>t.approved!==undefined&&new Date(t.time).toDateString()===yesterday.toDateString()):undefined
-   const entry=n?(previousDay??view?.turn??recent.find(t=>t.options.length>=Number(n))):previousDay??recent.find(t=>t.approved!==undefined)
-   return entry?{entry,index:n?Number(n)-1:entry.approved??0}:undefined
- }
  async function send(force?:'critique'|'campaign'|'style'){
    const q=prompt.trim()||(force==='critique'?'Trên điện thoại, phần nào khó đọc nhất?':force==='style'?'Áp dụng bố cục theo mẫu đã duyệt':'')
    if(force==='campaign'||(!force&&q&&wantsCampaign(q))){setCampaign({request:q});return}
    if(!page||!q)return
    const recall=/tai sao|vi sao|ly do|da duyet gi/.test(fold(q))
-   if(!online&&recall){
-     const last=[...turns].reverse().find(t=>t.approved!==undefined)
-     const answer=last?'Lần gần nhất bạn duyệt “'+last.options[last.approved!]+'”. '+(last.approvalNote?'Lý do bạn ghi: '+last.approvalNote:last.answer):'Dự án chưa có lần duyệt nào.'
+   const day=requestedDay(q)
+   const missing=day?'Không tìm thấy bản có thời điểm duyệt ngày '+day.toLocaleDateString('vi-VN')+'. Bạn có thể chọn bản khác trong lịch sử bên trên.':'Dự án chưa có phương án phù hợp.'
+   if(recall&&(!online||day)){
+     const last=pickTurn(day?'hôm qua':'',turns)?.entry
+     const answer=last?'Lần gần nhất bạn duyệt “'+last.options[last.approved!]+'”. '+(last.approvalNote?'Lý do bạn ghi: '+last.approvalNote:last.answer):missing
      await record({id:newId(),time:Date.now(),page,prompt:q,answer,options:[]});setPrompt('');return
    }
-   const restore=!force&&!recall&&/phuong an\s*\d|(?:dung|quay ve|lay|mo lai).*(?:phuong an|hom qua|ban da duyet)/.test(fold(q)),saved=restore?entryFor(q):undefined
-   if(restore&&!saved)throw Error('Dự án chưa có phương án phù hợp. Hãy mở một lượt chat đã lưu.')
+   const restore=!force&&!recall&&/phuong an\s*\d|(?:dung|quay ve|lay|mo lai).*(?:phuong an|hom qua|ban da duyet)/.test(fold(q)),saved=restore?pickTurn(q,turns,view?.turn):undefined
+   if(restore&&!saved){setView(undefined);await record({id:newId(),time:Date.now(),page,prompt:q,answer:missing,options:[]});setPrompt('');return}
    let seed:DesignDoc|undefined
    try{
      let active=page
      if(saved){const v=await reopen(saved.entry,saved.index)
        if(!v.data.options[v.index])throw Error('Số phương án không có trong lượt chat này.')
-       if(/story|9:16/.test(fold(q))){await copy(v,true);return}
+       if(/story|9:16/.test(fold(q))){setPrompt('');return}
        if(!/(sua|doi|thay|tang|giam|can |chu |mau )/.test(fold(q))){setPrompt('');return}
        seed=draftOf(v.data,v.data.options[v.index]);active=v.turn.page
      }
@@ -124,12 +121,20 @@ export default function EditDialog({close}:{close:()=>void}){
        const data=await ask(model,JSON.stringify({request:q,mode:critique?'visual-critique':'conversation',size:[source.meta.width,source.meta.height],page:active,
          history:turns.slice(-12).map(t=>({user:t.prompt,assistant:t.answer,options:t.options,approvalNote:t.approvalNote,approved:t.approved===undefined?null:t.approved+1})),
          layers:layers.map(e=>({id:e.id,name:e.name,type:e.type,x:e.x,y:e.y,w:e.w,h:e.h,...(e.type==='text'?{text:e.text,fontSize:e.fontSize,color:e.color}:{})})),
-         chosenImage:photo&&{id:photo.id,name:photo.name},brand:kit&&{name:kit.name,colors:kit.colors,fonts:kit.fonts,voice:kit.voice,avoid:banned},approvedReferences:refs,
-         output:'JSON {answer:string,focus?:layerId,options:[{title:string,changes:[{id,text?,color?,fontSize?,x?,y?,w?,h?,assetId?}]}]}. Reply conversationally in Vietnamese. For a question give an answer even without edits. On critique identify a visible layer, explain the evidence, give two distinct feasible fixes. Use supplied references when relevant. Change only listed layers. Preserve facts. A screenshot is provided only when attached.'}),vision?await pageImage(origin,source,active):undefined)
+         selectedLayerIds:selected.filter(id=>layers.some(e=>e.id===id)),chosenImage:photo&&{id:photo.id,name:photo.name},brand:kit&&{name:kit.name,colors:kit.colors,fonts:kit.fonts,voice:kit.voice,avoid:banned},approvedReferences:refs,
+         output:'JSON {answer:string,focus?:layerId,options:[{title:string,changes?:[{id,text?,color?,fontSize?,x?,y?,w?,h?,assetId?}],actions?:[{kind:"button",label,afterId?}|{kind:"group",ids:string[]}]}]}. Reply conversationally in Vietnamese. For a question give an answer even without edits. On critique identify a visible layer, explain the evidence, give two distinct feasible fixes. Use supplied references when relevant. If explicitly asked to add a button or group layers, return actions. afterId is the named anchor underneath which the new button goes. Group selected or uniquely identified existing layers on the active page. Ask for clarification when ambiguous. Change only listed layers. Preserve facts. A screenshot is provided only when attached.'}),vision?await pageImage(origin,source,active):undefined)
        if(!data||typeof data!=='object'||!('answer' in data)||typeof data.answer!=='string'||!data.answer.trim())throw Error('ChatGPT chưa trả lời đúng định dạng. Hãy gửi lại.')
        answer=data.answer.slice(0,4000)
        if('focus' in data&&typeof data.focus==='string'&&source.pages[active].elementIds.includes(data.focus))focus=data.focus
-       if('options' in data&&Array.isArray(data.options))options=data.options.slice(0,3).map(o=>({title:String(o.title??'Phương án').slice(0,100),patches:checkEdits(o.changes,source,layers,banned,photo)}))
+       if('options' in data&&Array.isArray(data.options))options=data.options.slice(0,3).map(o=>{
+         const patches=o.actions?.length&&!o.changes?.length?{}:checkEdits(o.changes,source,layers,banned,photo)
+         if(o.actions?.length)return structuralOption(o.actions,q,source,active,layers,banned,patches)
+         return {title:String(o.title??'Phương án').slice(0,100),patches}
+       })
+     }else if(!critique&&(buttonIntent(q)||groupIntent(q))){
+       const pageLayers=layers.filter(e=>source.pages[active].elementIds.includes(e.id))
+       options=[structuralOption(localActions(q,pageLayers,selected),q,source,active,pageLayers,banned)]
+       answer=options[0].title+'. Xem trước và duyệt để sửa trang.'
      }else if(critique){({answer,focus,options}=inspectPage(source,active,layers))}
      else{const changes=offlineEdits(q,layers,source.meta.width,photo)
        if(changes.length){options=[{title:'Sửa theo yêu cầu',patches:checkEdits(changes,source,layers,banned,photo)}];answer='Đã dựng bản xem trước cho '+changes.length+' lớp.'}
@@ -150,18 +155,18 @@ export default function EditDialog({close}:{close:()=>void}){
    const current=editor.doc.toSnapshot(),option=v.data.options[v.index]
    if(compatible(v.data.source,current)){
      for(const a of v.data.assets)if(!editor.doc.assets.has(a.id))editor.doc.addAsset(a)
-     applyEdits(editor.doc,option.patches)
+     applyOption(editor.doc,option)
    }else{
      const expected=draftOf(v.data,option)
      try{if(!compatible(expected.toSnapshot(),current))throw Error('Trang đã đổi. Mở phương án thành bản sao hoặc gửi lại yêu cầu trên bản hiện tại.')}finally{expected.destroy()}
    }
    await persistDesignNow(editor.doc)
-   const turn={...v.turn,approved:v.index,approvalNote:note.trim()}
+   const turn={...v.turn,approved:v.index,approvedAt:v.turn.approved===v.index?v.turn.approvedAt??Date.now():Date.now(),approvalNote:note.trim()}
    await record(turn);setView({...v,turn});editor.toast('Đã áp dụng và lưu phương án.')
  }
  const marked=view?.turn.focus?view.data.source.elements[view.turn.focus]:undefined
  return <aside className="chat-studio tk-form" role="dialog" aria-label="Trợ lý thiết kế" onKeyDown={e=>e.stopPropagation()}>
- <header><div><strong>Trợ lý thiết kế</strong><small>{editor.doc.snapshot.meta.title}</small></div><button aria-label="Đóng" onClick={close} disabled={!!busy}>×</button></header>
+ <header><div><strong>Trợ lý thiết kế</strong><small>{editor.doc.snapshot.meta.title} · {online?'ChatGPT':'Lệnh trên máy'}</small></div><button aria-label="Đóng" onClick={close} disabled={!!busy}>×</button></header>
  <details><summary>Nguồn xử lý và phạm vi</summary><AccountBox onModel={setModel}/>
  <label>Nguồn xử lý<select value={online?'chat':'local'} onChange={e=>setOnline(e.target.value==='chat')}><option value="local">Lệnh trên máy</option><option value="chat" disabled={!model}>Hạn mức ChatGPT</option></select></label>
  {online&&<label><input type="checkbox" checked={vision} onChange={e=>setVision(e.target.checked)}/>Gửi ảnh trang hiện tại cho ChatGPT</label>}
@@ -173,9 +178,10 @@ export default function EditDialog({close}:{close:()=>void}){
  {refSet.filter(r=>!entries.some(e=>e.id===r.id)).map(r=><button key={r.id} disabled={!!busy} onClick={()=>void act('Đang cập nhật…',async()=>setRefSet(await setReference(r.id,false,editor.doc,page!)))}>Bỏ mẫu · {r.name}</button>)}
  {refSet.length>0&&<label>Tham chiếu khi thiết kế<select value={refId} onChange={e=>setRefId(e.target.value)}><option value="">Tự chọn theo khổ</option><option value="none">Bỏ qua</option>{refSet.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label>}</details>
  <div className="chat-turns" aria-label="Hội thoại dự án">{turns.map(t=><article key={t.id}><p className="chat-user">{t.prompt}</p><p>{t.answer}</p>
- {t.approvalNote&&<small>Lý do duyệt · {t.approvalNote}</small>}{(t.options.length>0||t.focus)&&<button disabled={!!busy} onClick={()=>void act('Đang đọc…',async()=>{await reopen(t)})}>{t.approved===undefined?'Xem phương án':'Xem lại bản duyệt '+(t.approved+1)}</button>}
+ {t.approved!==undefined&&<small>{t.approvedAt?'Duyệt ngày ':'Tạo ngày '}{approvalDate(t)}</small>}{t.approvalNote&&<small>Lý do duyệt · {t.approvalNote}</small>}{(t.options.length>0||t.focus)&&<button disabled={!!busy} onClick={()=>void act('Đang đọc…',async()=>{await reopen(t)})}>{t.approved===undefined?'Xem phương án':'Xem lại bản duyệt '+(t.approved+1)}</button>}
  {t.campaign&&<button onClick={()=>setCampaign({id:t.campaign})}>Mở chiến dịch đã tạo</button>}{t.project&&<a href={'#/d/'+t.project}>Mở thiết kế đã tạo</a>}</article>)}</div>
- {view&&<div className="ai-paper"><div className="chat-candidates">{view.data.options.map((o,i)=><button key={i} aria-pressed={i===view.index} onClick={()=>{setView({...view,index:i});setBefore(false)}}>Phương án {i+1} · {o.title}</button>)}</div>
+ {view&&<div className="ai-paper">{view.turn.approved!==undefined&&<strong>{view.turn.approvedAt?'Bản duyệt ngày ':'Phương án tạo ngày '}{approvalDate(view.turn)}</strong>}<div className="chat-candidates">{view.data.options.map((o,i)=><button key={i} aria-pressed={i===view.index} onClick={()=>{setView({...view,index:i});setBefore(false)}}>Phương án {i+1} · {o.title}</button>)}</div>
+ {view.data.options[view.index]?.additions&&<small>{Object.entries(view.data.options[view.index].patches).filter(([,patch])=>patch.groupId).map(([id])=>{const el=view.data.source.elements[id];return el?.name||(el?.type==='text'?el.text:id)}).join(' · ')}</small>}
  <label><input type="checkbox" checked={before} onChange={e=>setBefore(e.target.checked)}/>Xem trước khi sửa</label>
  <div className="chat-figure"><BlobImage blob={before||!view.data.thumbnails[view.index]?view.data.image:view.data.thumbnails[view.index]} alt={before?'Trước chỉnh sửa':'Sau chỉnh sửa'}/>
  {marked&&before&&<i style={{left:100*marked.x/view.data.source.meta.width+'%',top:100*marked.y/view.data.source.meta.height+'%',width:100*marked.w/view.data.source.meta.width+'%',height:100*marked.h/view.data.source.meta.height+'%'}}/>}</div>

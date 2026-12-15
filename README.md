@@ -1,6 +1,14 @@
-# TAKI DESIGN · Phiên bản nội bộ 4.3.0
+# TAKI DESIGN · Phiên bản nội bộ 4.4.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 961 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Tìm mẫu bằng ảnh và chỉnh cấu trúc trong bản 4.4
+
+![Kết quả tìm từ ảnh poster trong kho mẫu](docs/screens/visual-search-4.4.webp)
+
+- Ở trang chủ hoặc kho mẫu, chọn **Tìm mẫu bằng ảnh** rồi thả một ảnh PNG, JPEG hoặc WebP. Kết quả được xếp theo màu sắc, phân bố vùng sáng tối và tỷ lệ khung. Có thể ưu tiên bảng màu hoặc bố cục, xem thêm kết quả và mở mẫu để sửa. Tìm trong kho mẫu tôn trọng bộ lọc hiện hành. Ảnh tham chiếu được đọc tại máy.
+- Trong **Trợ lý AI**, thử *Thêm nút “Đăng ký” dưới học phí, gom hai dòng thông tin thành một nhóm*. Nếu trang có nhiều dòng trùng tên, chọn đúng lớp hoặc nhóm lớp và nêu rõ trong câu lệnh. Xem trước rồi nhấn **Áp dụng thay đổi**. Nền nút và nhãn là các lớp chỉnh được. Một lần hoàn tác khôi phục cả thao tác. Nguồn xử lý đang dùng hiện ngay dưới tên trợ lý.
+- Với yêu cầu *Dùng phương án hôm qua cho story*, ứng dụng đối chiếu ngày duyệt trên thiết bị, hiển thị bản và chờ nhấn **Dùng phương án cho story**. Nếu ngày đó không có bản khớp, mở một lượt duyệt khác trong lịch sử. Những lượt duyệt từ trước 4.4 vẫn mở được thủ công và chỉ hiển thị ngày tạo.
 
 ## Chat và chiến dịch trong bản 4.3
 
@@ -8,7 +16,7 @@
 
 Mở một dự án, chọn **Trợ lý AI**. Hội thoại lưu trên thiết bị theo từng dự án. Bấm **Góp ý trên điện thoại** để xem vùng chữ cần cân nhắc và so hai phương án. Nguồn tại máy dùng kích thước chữ và màu nền trang. Trong **Nguồn xử lý và phạm vi**, kết nối ChatGPT, chọn **Hạn mức ChatGPT** và bật **Gửi ảnh trang hiện tại** để hỏi về bản dựng thật. Khi dùng ChatGPT, ứng dụng gửi mô tả lớp, lịch sử gần đây và các đặc điểm mẫu chuẩn đã chọn. Ảnh được gửi theo lựa chọn của người dùng. Gợi ý cần được duyệt trước khi thay trang gốc.
 
-Dùng **Xem lại bản duyệt** hoặc nhập “Dùng phương án hôm qua cho story” để tạo thiết kế riêng 1080 × 1920 từ lần duyệt đó. Trong **Mẫu chuẩn đã duyệt**, chọn tối đa 10 thiết kế. TAKI ghi nhận bố cục trang, phông và màu theo vai trò tiêu đề, nội dung, hình chính và lời kêu gọi hành động. Chọn một mẫu cụ thể trong trình sửa hoặc **Thiết kế từ mô tả → Nhận diện, ảnh và nguồn AI**. Thư viện tham chiếu nằm trên thiết bị.
+Dùng **Xem lại bản duyệt**, sau đó **Dùng phương án cho story** để tạo thiết kế riêng 1080 × 1920 từ lần duyệt đó. Trong **Mẫu chuẩn đã duyệt**, chọn tối đa 10 thiết kế. TAKI ghi nhận bố cục trang, phông và màu theo vai trò tiêu đề, nội dung, hình chính và lời kêu gọi hành động. Chọn một mẫu cụ thể trong trình sửa hoặc **Thiết kế từ mô tả → Nhận diện, ảnh và nguồn AI**. Thư viện tham chiếu nằm trên thiết bị.
 
 Trong chat hoặc **Bộ chiến dịch → Tạo chiến dịch bằng một yêu cầu**, nhập “Ra mắt đèn HULAKO SW02, một poster, hai story và một ảnh bìa”. Thêm ảnh, logo, chọn dòng và cột từ Excel/CSV. Có thể dùng bố cục tại máy hoặc ChatGPT. Xem trước từng bản, đánh dấu bản duyệt rồi xuất ZIP. Giá và SKU lấy theo dòng nguồn đã chọn. Khi sửa nội dung chiến dịch, duyệt lại các bản trước khi xuất. Lịch sử dự án có liên kết mở lại bộ đã tạo.
 
@@ -22,7 +30,7 @@ Trong chat hoặc **Bộ chiến dịch → Tạo chiến dịch bằng một y�
 - **Xuất thiết kế** có ba mục đích đăng mạng xã hội, gửi bản in và gửi bản sửa. **Công cụ → Đối chiếu tệp đã xuất** đọc lại PNG, từng trang PDF hoặc PNG trong ZIP bằng OCR Việt–Anh và bộ giải mã QR tại máy. Có thể dùng lại bảng dữ liệu ở màn hình hàng loạt. Nối các trường cần kiểm tra và cột tên tệp khi thứ tự ảnh khác thứ tự Excel. PDF nhiều trang dùng tên `ten.pdf#1`. Chọn mỗi dòng tương ứng một trang. OCR không chắc chắn cần người xem lại. Báo cáo CSV giữ số dòng nguồn.
 - **Đo với Canva** dùng cùng 3 đề tuyển sinh, bán đèn HULAKO và chứng nhận. Cho 5 nhân viên làm độc lập, đảo thứ tự hai công cụ, ghi thời gian từ nhận đề tới xuất đúng file. Mục tiêu thử nghiệm là 4/5 người xong trong 5 phút và thời gian trung vị giảm ít nhất 20%. Trộn ẩn tên công cụ khi chấm đầu ra về tính dễ đọc, độ chính xác và bố cục.
 
-## Dùng bản 4.2 trên máy cá nhân
+## Dùng bản 4.4 trên máy cá nhân
 
 Từ thư mục mã nguồn, chạy các lệnh dưới đây với Node.js theo phiên bản của repo. Trên Mac cũng có thể chạy bản Electron từ mã nguồn sau khi build. Địa chỉ Studio cá nhân là `http://127.0.0.1:5181`. Dùng lại cùng địa chỉ và trình duyệt để mở tiếp dữ liệu đã lưu.
 

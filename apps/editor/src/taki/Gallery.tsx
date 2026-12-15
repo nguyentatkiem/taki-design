@@ -1,4 +1,5 @@
 import {lazy,Suspense} from 'react'
+const VisualSearch=lazy(()=>import('./VisualSearch'))
 const OcrDialog=lazy(()=>import('./ocr/ImportDialog'))
 const CampaignKitDialog=lazy(()=>import('./CampaignKitDialog'))
 const BriefDialog=lazy(()=>import('./BriefDialog').then(m=>({default:m.BriefDialog})))
@@ -48,7 +49,7 @@ export function Gallery({hash}:{hash:string}){
   const route=browseHash(state)
   const selectedId=new URLSearchParams(hash.split('?')[1]).get('m')
   const selected=catalog.find(c=>c.key===selectedId)
-  const [panel,setPanel]=useState<''|'create'|'custom'|'brief'|'campaign'|'filters'|'updates'|'keys'|'ocr'>('')
+  const [panel,setPanel]=useState<''|'create'|'custom'|'brief'|'campaign'|'filters'|'updates'|'keys'|'ocr'|'visual'>('')
   const [campaignKind,setCampaignKind]=useState<CampaignKind>('training')
   const [favorites,setFavorites]=useState<string[]>([]),[read,setRead]=useState<string[]>([])
   const [projects,setProjects]=useState<DesignEntry[]>([]),[problem,setProblem]=useState(''),[busy,setBusy]=useState(false)
@@ -139,10 +140,10 @@ export function Gallery({hash}:{hash:string}){
     {busy&&importStatus&&<small role="status">{importStatus}</small>}
     <div className="tk-source"><OfflineButton/><a href="./credits.html" target="_blank" rel="noreferrer">Nguồn và ghi công ↗</a></div>
   </aside><main ref={main}><header className="browse-bar">{home||section==='brand'||section==='settings'?<strong>Không gian của tôi</strong>:search}
-    <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
+    <div className="browse-tools">{(home||section==='templates')&&<button className="visual-launch" title="Tìm mẫu bằng ảnh" aria-label="Tìm mẫu bằng ảnh" onClick={()=>showPanel('visual')}><Icon name="image" size={18}/><span>Tìm bằng ảnh</span></button>}<button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
       <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
     {problem&&!panel&&<p role="alert">{problem}</p>}
-    {home?<>{resumed&&<a className="v4-resume" href={'#/d/'+resumed.id}><Icon name="history" size={19}/><span>Tiếp tục thiết kế <strong>{resumed.title}</strong></span><span aria-hidden="true">→</span></a>}<section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 4.3.0</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<div className="hero-actions"><a className="catalog-entry" href="#/templates"><Icon name="nav-templates" size={18}/>Mở kho {catalog.length} mẫu</a><button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showCampaign('training')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div></div>
+    {home?<>{resumed&&<a className="v4-resume" href={'#/d/'+resumed.id}><Icon name="history" size={19}/><span>Tiếp tục thiết kế <strong>{resumed.title}</strong></span><span aria-hidden="true">→</span></a>}<section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 4.4.0</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<div className="hero-actions"><a className="catalog-entry" href="#/templates"><Icon name="nav-templates" size={18}/>Mở kho {catalog.length} mẫu</a><button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showCampaign('training')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div></div>
         <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 316 mẫu Việt">
           {['class-1','menu-2','offer-1'].map(id=><img key={id} src={'./covers/vn-viet-'+id+'-base.webp'} alt=""/>)}
         </a></section>
@@ -188,6 +189,7 @@ export function Gallery({hash}:{hash:string}){
   </main>
   {selected&&<TemplateDetail key={selected.key} card={selected} onClose={closeDetail} onRelated={showDetail} onCreate={enter}/>}
   {(panel==='create'||panel==='custom')&&<CreatePanel custom={panel==='custom'} busy={busy} error={problem} onClose={()=>{if(!busy)setPanel('')}} onCreate={(title,width,height,formatId)=>void open(()=>createDesign({meta:{title,width,height,formatId}}))}/>}
+  {panel==='visual'&&<Suspense fallback={<p role="status">Đang mở…</p>}><VisualSearch cards={home?catalog:matches} close={()=>setPanel('')} open={c=>{setPanel('');showDetail(c)}}/></Suspense>}
   {panel==='ocr'&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><OcrDialog close={()=>setPanel('')} open={enter}/></Suspense>}
   {panel==='campaign'&&<Suspense fallback={<p role="status">Đang mở…</p>}><CampaignKitDialog initialKind={campaignKind} close={()=>setPanel('')} open={enter}/></Suspense>}
   {panel==='brief'&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><BriefDialog close={()=>setPanel('')} open={enter}/></Suspense>}
