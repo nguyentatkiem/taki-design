@@ -131,6 +131,13 @@ async function api(req,res,url,bytes){
     return json(res,{room:describe(room,me),settings:{...settings,grants:me.role==='owner'?settings.grants:{}},
       history:room.history || [],report:brandReport()})
   }
+  if(method==='PUT'&&action==='pin'){
+    requireRole(me,['owner'])
+    const input=parseJson(bytes)
+    if(typeof input.pinned!=='boolean')fail(400,'Trạng thái ghim không hợp lệ.')
+    if(input.pinned&&(!room.approved||room.approved!==input.approved||(room.approvedPolicy||0)!==(room.policyRev||0)))fail(409,'Hãy duyệt mẫu theo bộ nhận diện hiện tại trước khi ghim.')
+    room.pinned=input.pinned;commit(next);return json(res,describe(room,me))
+  }
   if(method==='PUT'&&action==='settings'){
     requireRole(me,['owner'])
     const input=parseJson(bytes)
@@ -140,7 +147,7 @@ async function api(req,res,url,bytes){
     const accessChanged=previous.visibility!==settings.visibility || JSON.stringify(Object.entries(previous.grants).sort())!==JSON.stringify(Object.entries(settings.grants).sort())
     if(policyChanged || accessChanged){
       room.settings=settings;room.settingsRev=(room.settingsRev || 0)+1
-      if(policyChanged){room.policyRev=(room.policyRev || 0)+1;room.submitted=0;record(room,me,'policy')}
+      if(policyChanged){room.pinned=false;room.policyRev=(room.policyRev || 0)+1;room.submitted=0;record(room,me,'policy')}
       if(accessChanged)record(room,me,'access')
       commit(next)
     }

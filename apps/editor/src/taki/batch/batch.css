@@ -118,3 +118,5 @@
 
 .batch-library{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:6px 0 12px}
 .batch-library small:last-child{flex-basis:100%}
+
+.batch-trials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.batch-trials figure{margin:0}.batch-trials img{width:100%;object-fit:contain}.batch-trials figcaption{font-size:12px}

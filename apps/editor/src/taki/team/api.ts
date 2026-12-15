@@ -1,6 +1,6 @@
 export type Role='owner'|'editor'|'viewer'
 export type Member={id:string;name:string;role:Role;username?:string}
-export type Room={id:string;title:string;rev:number;submitted:number;approved:number;access:Role;settingsRev:number;policyRev:number;approvedPolicy:number}
+export type Room={id:string;title:string;rev:number;submitted:number;approved:number;access:Role;settingsRev:number;policyRev:number;approvedPolicy:number;pinned?:boolean}
 export type Workspace={me:Member;rooms:Room[];members:Member[]}
 export const roleName={owner:'Chủ nhóm',editor:'Biên tập viên',viewer:'Người xem'}
 const key='taki:team-access'

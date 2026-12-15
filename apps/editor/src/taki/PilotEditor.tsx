@@ -1,3 +1,4 @@
+import EditDialog from './assistant/EditDialog'
 import {exportBatch, type BatchFormat} from './batch/output'
 import {download} from './download'
 import {BatchDialog} from './batch/BatchDialog'
@@ -22,9 +23,10 @@ type PageFormat = 'png'|'jpg'|'webp'|'svg'|'pdf'
 
 export function EditorHeader(){
  const editor=useEditor(),meta=useDoc(s=>s.meta),active=useUI(s=>s.activePageId),exportOpen=useUI(s=>s.exportOpen)
- const [dialog,setDialog]=useState<'save'|'export'|'batch'|'slides'|'motion'|'template'|'staff'|null>(null),[name,setName]=useState(meta.title),[scale,setScale]=useState(1),[format,setFormat]=useState<PageFormat>('png'),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
+ const [dialog,setDialog]=useState<'save'|'export'|'batch'|'slides'|'motion'|'assistant'|'template'|'staff'|null>(null),[name,setName]=useState(meta.title),[scale,setScale]=useState(1),[format,setFormat]=useState<PageFormat>('png'),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false)
  const [printPages,setPrintPages]=useState<string[]|null>(null),[bleed,setBleed]=useState(false)
  const [transparent,setTransparent]=useState(false)
+ const missing=useDoc(s=>Object.values(s.elements).filter(el=>el.type==='text'&&!el.hidden&&!el.text.trim()&&el.takiPattern).map(el=>el.name).join(', '))
  const pageCount = useDoc(s => s.pageOrder.length)
  const [allPages, setAllPages] = useState<BatchFormat | ''>('')
  const [completed, setCompleted] = useState(0)
@@ -33,6 +35,7 @@ export function EditorHeader(){
  const session=autosaveOf(editor.doc)!
  const status=useSyncExternalStore(session.subscribe,session.getStatus)
  useEffect(()=>{db.get('settings','taki:export-format').then(v=>{if(v==='jpg')setFormat('jpg')}).catch(()=>{})},[])
+ useEffect(()=>{if(location.hash.startsWith('#/d/'))void db.set('settings','taki:last-open-design',meta.id).catch(()=>{})},[meta.id])
  const pending=useRef(false)
  function close(){if(!pending.current){setAllPages('');setDialog(null);editor.ui.set({exportOpen:false});setMsg('')}}
  function showSave(){setName(meta.title);setMsg('');setDialog('save')}
@@ -79,8 +82,9 @@ export function EditorHeader(){
   const blob=await renderPageBlob(editor.doc,editor.doc.toSnapshot(),active,{type:format,scale,transparent,quality:.92})
   if(!await download(blob,meta.title+'.'+format))return;editor.toast('Đã tạo ảnh '+format.toUpperCase())
  }
- return <><header className="topbar tk-editor-header"><a href={galleryReturn()} aria-label={'Về '+galleryLabel().toLocaleLowerCase('vi')} className="tk-mark">T</a><a className="tk-back" href={galleryReturn()}>{galleryLabel()}</a><span className="tk-divider"/><button className="tk-title" onClick={showSave}>{meta.title}</button><span className="tk-dim">{meta.width} × {meta.height}</span><span role="status" className={'save-status '+status}>{status==='saving'?'Đang lưu…':status==='error'?'Chưa lưu được':'Đã lưu trên máy'}</span><div className="tk-undo"><button aria-label="Hoàn tác" title="Hoàn tác" onClick={()=>editor.undo()}>↶</button><button aria-label="Làm lại" title="Làm lại" onClick={()=>editor.redo()}>↷</button></div><button className="pptx-open" onClick={()=>setDialog('slides')}><Icon name="present" size={16}/>PowerPoint</button><button className="batch-open" onClick={()=>setDialog('batch')}><Icon name="bulk" size={16}/>Hàng loạt</button><button onClick={showSave}>Lưu dự án</button><button className="tk-primary" onClick={()=>{setMsg('');setDialog('export')}}>Xuất ảnh</button></header>
+ return <><header className="topbar tk-editor-header"><a href={galleryReturn()} aria-label={'Về '+galleryLabel().toLocaleLowerCase('vi')} className="tk-mark">T</a><a className="tk-back" href={galleryReturn()}>{galleryLabel()}</a><span className="tk-divider"/><button className="tk-title" onClick={showSave}>{meta.title}</button><span className="tk-dim">{meta.width} × {meta.height}</span><span role="status" className={'save-status '+status}>{status==='saving'?'Đang lưu…':status==='error'?'Chưa lưu được':'Đã lưu trên máy'}</span><div className="tk-undo"><button aria-label="Hoàn tác" title="Hoàn tác" onClick={()=>editor.undo()}>↶</button><button aria-label="Làm lại" title="Làm lại" onClick={()=>editor.redo()}>↷</button></div><button aria-label="Tìm lệnh, mẫu và ảnh" title="Tìm lệnh, mẫu và ảnh" onClick={()=>editor.ui.set({commandOpen:true})}><Icon name="search" size={16}/></button><button aria-label="Trợ lý thiết kế" onClick={()=>setDialog('assistant')}>Trợ lý AI</button><button className="pptx-open" onClick={()=>setDialog('slides')}><Icon name="present" size={16}/>PowerPoint</button><button className="batch-open" onClick={()=>setDialog('batch')}><Icon name="bulk" size={16}/>Hàng loạt</button><button onClick={showSave}>Lưu dự án</button><button className="tk-primary" onClick={()=>{setMsg('');setDialog('export')}}>Xuất ảnh</button></header>
  {printPages && <VectorPrint doc={editor.doc} pageIds={printPages} bleed={bleed} close={()=>{setPrintPages(null);setDialog('export')}}/>}
+ {dialog==='assistant'&&<EditDialog close={close}/>}
  {dialog==='motion'&&<MotionExport close={close}/>}
  {dialog==='slides'&&<SlidesExport close={close}/>}
  {dialog==='batch'&&<BatchDialog doc={editor.doc} active={active} onClose={close} onCreated={id=>{close();location.hash='/d/'+id}}/>}
@@ -90,6 +94,7 @@ export function EditorHeader(){
  {(dialog==='save')&&<Modal title="Lưu dự án" onClose={close}><form className="tk-form" onSubmit={e=>{e.preventDefault();void act(()=>save(false))}}><label>Tên dự án<input value={name} required maxLength={160} onChange={e=>setName(e.target.value)}/></label><p>Lưu trên thiết bị để sửa tiếp. Tải tệp .takidesign để mở trên máy khác.</p>{msg&&<p role="alert">{msg}</p>}<button className="tk-primary" disabled={busy}>Lưu trên thiết bị</button><button type="button" disabled={busy} onClick={()=>void act(()=>save(true))}>Tải tệp dự án</button><button type="button" disabled={busy} onClick={()=>setDialog('template')}>Lưu thành mẫu riêng</button><button type="button" disabled={busy} onClick={()=>setDialog('staff')}>Phát mẫu cho nhân viên</button></form></Modal>}
  {(dialog==='export'||exportOpen)&&<Modal title="Xuất ảnh" onClose={close}>
    <div className="tk-form">
+     {missing&&<p role="alert">Trường còn trống · {missing}</p>}
      <button disabled={busy} onClick={()=>{close();editor.ui.set({panel:'check',tool:'select',editingTextId:null})}}>Kiểm tra thiết kế trước khi xuất</button>
      <button disabled={busy} onClick={()=>{editor.ui.set({exportOpen:false});setDialog('motion')}}>Xuất MP4 hoặc GIF</button>
      {pageCount > 1 && <label>Phạm vi

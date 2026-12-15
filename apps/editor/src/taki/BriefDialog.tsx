@@ -1,7 +1,15 @@
-import {useRef,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {Modal} from './Modal'
-import {coverUrl,normalize} from './browse'
-import {designFromBrief, readBrief, suggestDesigns} from './brief'
+import {normalize} from './browse'
+import {designFromBrief, readBrief, recommend} from './brief'
+import {catalog} from './catalog'
+import {AccountBox} from './assistant/AccountBox'
+import {ask} from './assistant/api'
+import {BriefCard} from './assistant/BriefCard'
+import type {Asset} from '../doc/types'
+import {preparePhoto} from '../io/upload'
+import {readBrandKits} from './Brands'
+import type {BrandKit} from '../panels/brand'
 import type {Card} from './catalog'
 
 export function BriefDialog({close,open}:{close:()=>void,open:(id:string)=>void}){
@@ -12,18 +20,41 @@ export function BriefDialog({close,open}:{close:()=>void,open:(id:string)=>void}
   const [detail,setDetail]=useState(''),[format,setFormat]=useState('original')
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   const lock=useRef(false)
-  function suggest(){
+  const [summary,setSummary]=useState(''),[why,setWhy]=useState<Record<string,string>>({})
+  const [kits,setKits]=useState<BrandKit[]>([]),[kitId,setKitId]=useState(''),[photo,setPhoto]=useState<Asset>()
+  const [model,setModel]=useState(''),[useAI,setUseAI]=useState(false)
+  const blankDate=/(?:để trống|chưa (?:có|điền)).{0,28}ngày|ngày.{0,30}(?:để trống|chưa điền)/iu.test(brief)
+  const kit=kits.find(k=>k.id===kitId)
+  useEffect(()=>{readBrandKits().then(setKits).catch(()=>{})},[])
+  async function suggest(){
+    if(lock.current)return
+    setBusy(true);lock.current=true
+    try{
     const fields=readBrief(brief)
-    const candidates=suggestDesigns(brief)
+    const ranked=recommend(brief)
+    let candidates=ranked.slice(0,3).map(x=>x.card)
+    let reasons=Object.fromEntries(ranked.slice(0,3).map(x=>[x.card.key,x.reason]))
+    if(useAI&&model){
+      const pool=ranked.length?ranked.slice(0,32).map(x=>x.card):catalog.slice(0,32)
+      const result=await ask(model,JSON.stringify({brief,brand:kit?.name,voice:kit?.voice,avoid:kit?.avoid,templates:pool.map(c=>({id:c.key,name:c.name,group:c.group})),output:'JSON {title:string,choices:[{id,reason}]} with three distinct IDs from templates and reasons in Vietnamese. Preserve supplied facts.'})) as {title?:string;choices?:{id:string;reason:string}[]}
+      if(!Array.isArray(result?.choices))throw Error('Phương án AI chưa hợp lệ.')
+      const seen=new Set<string>();candidates=[];reasons={}
+      for(const x of result.choices){const c=pool.find(item=>item.key===x?.id)
+        if(c&&!seen.has(c.key)&&candidates.length<3){seen.add(c.key);candidates.push(c);reasons[c.key]=String(x.reason??'').slice(0,160)}}
+      if(candidates.length<Math.min(3,pool.length))throw Error('AI chưa trả đủ phương án khác nhau.')
+      if(typeof result.title==='string'&&result.title.trim())fields.title=result.title.slice(0,140)
+    }
+    setSummary(ranked.length+' mẫu phù hợp trong '+catalog.length+' mẫu');setWhy(reasons)
     setError(candidates.length?'':'Hãy thêm ngành nghề hoặc chủ đề, chẳng hạn cà phê, tuyển dụng hoặc đào tạo AI.');
-    select(0);setMatches(candidates);setTitle(fields.title);setCompany(fields.brand)
+    select(0);setMatches(candidates);setTitle(fields.title);setCompany(fields.brand||kit?.name||'')
     setWebsite(fields.website);setDetail(fields.date?'Ngày '+fields.date:'')
     setFormat(/story|reels|9 16/.test(normalize(brief))?'story':/vuong|1 1/.test(normalize(brief))?'square':'original')
+    }catch(e){setError((e as Error).message)}finally{setBusy(false);lock.current=false}
   }
   async function create(){
     if(lock.current)return
     lock.current=true;setBusy(true);setError('')
-    try{open(await designFromBrief(matches[selected],title.trim(),company.trim(),website.trim(),detail.trim(),format))}
+    try{open(await designFromBrief(matches[selected],title.trim(),company.trim(),website.trim(),detail.trim(),format,{brand:kit,photo,blankDate}))}
     catch(err){setError(err instanceof Error?err.message:'Chưa tạo được thiết kế.')}
     finally{lock.current=false;setBusy(false)}
   }
@@ -31,9 +62,13 @@ export function BriefDialog({close,open}:{close:()=>void,open:(id:string)=>void}
     <div className="tk-form brief-form"><label>Yêu cầu bằng tiếng Việt
       <textarea rows={3} maxLength={1600} disabled={busy} value={brief} onChange={e=>{setBrief(e.target.value);setMatches([]);setError('')}}
         placeholder={'Tạo poster khóa học AI, tiêu đề “AI cho đội sales”, thương hiệu TAKI Academy, ngày 20/12, taki.vn'}/></label>
-      <button className="btn btn-outline" disabled={brief.trim().length<3||busy} onClick={suggest}>Gợi ý bố cục</button>
-      {matches.length>0&&<><div className="brief-options">{matches.map((card,index)=><button key={card.key} aria-pressed={selected===index} disabled={busy} onClick={()=>select(index)}>
-        <img src={coverUrl(card)} alt=""/><span>{card.name}</span></button>)}</div>
+      <details><summary>Nhận diện, ảnh và nguồn AI</summary><AccountBox onModel={setModel}/>
+      <label><input type="checkbox" checked={useAI} disabled={!model||busy} onChange={e=>setUseAI(e.target.checked)}/>Dùng ChatGPT chọn mẫu và viết tiêu đề</label>
+      <label>Nhận diện cho bản nháp<select disabled={busy} value={kitId} onChange={e=>setKitId(e.target.value)}><option value="">Theo mẫu</option>{kits.map(k=><option key={k.id} value={k.id}>{k.name}</option>)}</select></label>
+      <label>Ảnh dùng cho bản nháp<input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy} onChange={async e=>{const file=e.target.files?.[0];if(file)try{setPhoto(await preparePhoto(file))}catch(err){setError((err as Error).message)}}}/></label>
+      </details><button className="btn btn-outline" disabled={brief.trim().length<3||busy||(useAI&&!model)} onClick={()=>void suggest()}>Gợi ý bố cục</button>
+      {matches.length>0&&<><small>{summary}</small><div className="brief-options">{matches.map((card,index)=><button key={card.key} aria-pressed={selected===index} disabled={busy} onClick={()=>select(index)}>
+        <BriefCard {...{card,title,company,website,detail,format,brand:kit,photo,blankDate}}/><span>{card.name}</span><small>{why[card.key]}</small></button>)}</div>
       <label>Tiêu đề<input value={title} maxLength={140} onChange={e=>setTitle(e.target.value)}/></label>
       <label>Nội dung phụ<input value={detail} maxLength={240} placeholder="Dùng nội dung của mẫu" onChange={e=>setDetail(e.target.value)}/></label>
       <div className="tk-pair"><label>Thương hiệu<input value={company} maxLength={100} onChange={e=>setCompany(e.target.value)}/></label>

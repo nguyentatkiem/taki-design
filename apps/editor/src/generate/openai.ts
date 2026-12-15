@@ -66,11 +66,10 @@ function b64ToBlob(b64: string, mime = 'image/png') {
   return new Blob([bytes], { type: mime });
 }
 
-async function call(path: string, body: Record<string, unknown>, signal?: AbortSignal): Promise<Blob[]> {
-  const s = getSettings();
+async function call(path: string, body: Record<string, unknown>, signal?: AbortSignal, s: AiSettings = getSettings()): Promise<Blob[]> {
   if (!s.key) throw new Error('Connect your OpenAI key first');
   const res = await fetch(`https://api.openai.com/v1/images/${path}`, {
-    method: 'POST',
+    method: 'POST',redirect:'error',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${s.key}` },
     body: JSON.stringify(body),
     signal,
@@ -96,8 +95,7 @@ export interface GenerateRequest {
 }
 
 // Generates images. With references it uses the edit endpoint, which takes up to 16 input images.
-export async function generateImages(req: GenerateRequest): Promise<Blob[]> {
-  const s = getSettings();
+export async function generateImages(req: GenerateRequest, s: AiSettings = getSettings()): Promise<Blob[]> {
   const common: Record<string, unknown> = {
     model: s.model,
     prompt: req.prompt.slice(0, 32000),
@@ -107,11 +105,11 @@ export async function generateImages(req: GenerateRequest): Promise<Blob[]> {
     output_format: req.transparent ? 'png' : 'jpeg',
     ...(req.transparent ? { background: 'transparent' } : { output_compression: 90 }),
   };
-  if (!req.images?.length) return call('generations', common, req.signal);
+  if (!req.images?.length) return call('generations', common, req.signal,s);
   // Images on other sites (the Look's pins) go by URL and OpenAI fetches them; the rest are sent as data.
   const remote = (src: string | Blob) => typeof src === 'string' && /^https:\/\//.test(src) && !src.startsWith(location.origin);
   const images = await Promise.all(req.images.slice(0, 16).map(async (src) => ({ image_url: remote(src) ? (src as string) : await toDataUrl(src) })));
-  return call('edits', { ...common, images }, req.signal);
+  return call('edits', { ...common, images }, req.signal,s);
 }
 
 // Repaints only the masked areas of an image (transparent pixels in the mask are repainted).

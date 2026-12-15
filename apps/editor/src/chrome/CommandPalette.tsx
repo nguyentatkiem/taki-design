@@ -6,10 +6,15 @@ import { SHAPE_KINDS } from '../render/shapes';
 import { makeShape, makeChart, makeTable } from '../doc/factory';
 import { navigate } from '../App';
 import {shapeNames} from '../taki/shape-names';
-import {normalize} from '../taki/browse';
+import {findCards,normalize} from '../taki/browse';
 import { COBALT } from '../doc/colors';
 
+import {uploadIndex,getUpload,type UploadInfo} from '../io/uploads';
+import {buildCard,initialValues} from '../taki/catalog';
+import {insertPages} from '../taki/insert-pages';
+
 interface Command {
+  key?:string;
   label: string;
   group: string;
   kbd?: string;
@@ -109,7 +114,25 @@ export function CommandPalette() {
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
   const all = useMemo(commands, []);
-  const list = useMemo(
+  const [uploads,setUploads]=useState<UploadInfo[]>([]);
+  useEffect(()=>{let live=true;void uploadIndex().then(items=>{if(live)setUploads(items)}).catch(()=>{});return()=>{live=false}},[]);
+  const resources=useMemo<Command[]>(()=>{
+    if(!q.trim())return [];
+    return [...findCards(q).slice(0,6).map(c=>({key:c.key,label:c.name,group:'Mẫu',run:async(ed:Editor)=>{
+      const page=ed.state.activePageId;if(!page)return;
+      try{const b=await buildCard(c,'base',initialValues(c));if(ed.doc.ydoc.isDestroyed||ed.state.activePageId!==page)return;
+        insertPages(ed,b.snapshot,b.assets,page);ed.toast('Đã chèn mẫu.')}catch(e){ed.toast((e as Error).message)}
+    }})),...uploads.filter(a=>normalize((a.campaign??'')+' '+a.name).includes(normalize(q))).slice(0,6).map(a=>({key:a.id,label:a.name,group:'Ảnh tải lên',run:async(ed:Editor)=>{
+      const page=ed.state.activePageId,target=ed.state.selection.length===1?ed.state.selection[0]:null;
+      try{const asset=await getUpload(a.id);if(!asset||!page||ed.doc.ydoc.isDestroyed||ed.state.activePageId!==page)return;
+        if(!ed.doc.getAsset(asset.id))ed.doc.addAsset(asset);
+        const el=target?ed.s.elements[target]:null;
+        if(el?.type==='image'&&!el.locked&&!el.hidden&&ed.s.elementPage[el.id]===page)ed.replaceImage(el.id,asset.id,asset.width,asset.height);
+        else ed.addImageAsset(asset.id,asset.width,asset.height,undefined,false)
+      }catch(e){ed.toast((e as Error).message)}
+    }}))]
+  },[q,uploads]);
+  const matches = useMemo(
     () =>
       all
         .map((c) => ({ c, s: Math.max(score(q, c.label), score(q, c.group) * 0.5) }))
@@ -119,6 +142,7 @@ export function CommandPalette() {
         .map((x) => x.c),
     [all, q],
   );
+  const list=[...matches.slice(0,6),...resources,...matches.slice(6)];
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => inputRef.current?.focus(), []);
   useEffect(() => setActive(0), [q]);
@@ -135,7 +159,7 @@ export function CommandPalette() {
           <input
             ref={inputRef}
             value={q}
-            placeholder="Tìm lệnh hoặc công cụ"
+            placeholder="Tìm lệnh, mẫu và ảnh tải lên"
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
               e.stopPropagation();
@@ -155,9 +179,9 @@ export function CommandPalette() {
         </div>
         <div className="cmdk-list">
           {list.map((c, i) => (
-            <button key={c.label} className={`cmdk-item ${i === active ? 'is-active' : ''}`} onMouseEnter={() => setActive(i)} onClick={() => run(c)}>
+            <button key={c.group+':'+(c.key??c.label)} className={`cmdk-item ${i === active ? 'is-active' : ''}`} onMouseEnter={() => setActive(i)} onClick={() => run(c)}>
               <span>{c.label}</span>
-              {c.kbd ? <kbd>{c.kbd}</kbd> : null}
+              <kbd>{c.kbd??c.group}</kbd>
             </button>
           ))}
           {!list.length ? <div className="hint" style={{ padding: 16 }}>Không tìm thấy lệnh phù hợp.</div> : null}

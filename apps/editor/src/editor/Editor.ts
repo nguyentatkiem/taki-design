@@ -217,7 +217,7 @@ export class Editor {
     const el = this.s.elements[id] as ImageElement;
     if (!el || el.locked || el.type !== 'image') return;
     this.doc.undo.stopCapturing();
-    this.doc.updateElement(id, { assetId, crop: coverCrop(iw, ih, el.w, el.h) } as Partial<Element>);
+    this.doc.updateElement(id, { assetId, takiSourceAssetId:undefined, crop: coverCrop(iw, ih, el.w, el.h) } as Partial<Element>);
   }
 
   // ---------- updating ----------

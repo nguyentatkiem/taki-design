@@ -1,13 +1,14 @@
 {
   "name": "opentempl",
   "private": true,
-  "version": "2.11.0",
+  "version": "3.0.0",
   "description": "TAKI DESIGN · Kho 961 mẫu",
   "license": "MIT",
   "workspaces": [
     "apps/*"
   ],
   "scripts": {
+    "studio": "node scripts/studio-local.cjs",
     "dev": "npm run dev -w @opentempl/editor",
     "dev:site": "npm run dev -w @opentempl/site",
     "build": "npm run build -w @opentempl/editor",

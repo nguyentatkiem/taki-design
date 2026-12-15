@@ -48,6 +48,9 @@ export function Gallery({hash}:{hash:string}){
   const [campaignKind,setCampaignKind]=useState<CampaignKind>('training')
   const [favorites,setFavorites]=useState<string[]>([]),[read,setRead]=useState<string[]>([])
   const [projects,setProjects]=useState<DesignEntry[]>([]),[problem,setProblem]=useState(''),[busy,setBusy]=useState(false)
+  const [last,setLast]=useState('')
+  useEffect(()=>{let live=true;void db.get<string>('settings','taki:last-open-design').then(id=>{if(live)setLast(id??'')}).catch(()=>{});return()=>{live=false}},[section])
+  const resumed=projects.find(p=>p.id===last)
   const [homeQuery,setHomeQuery]=useState('')
   const main=useRef<HTMLElement>(null), input=useRef<HTMLInputElement>(null), pending=useRef(false)
   const [importStatus,setImportStatus]=useState('')
@@ -135,13 +138,13 @@ export function Gallery({hash}:{hash:string}){
     <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
       <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
     {problem&&!panel&&<p role="alert">{problem}</p>}
-    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 2.11.0</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<div className="hero-actions"><a className="catalog-entry" href="#/templates"><Icon name="nav-templates" size={18}/>Mở kho {catalog.length} mẫu</a><button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showCampaign('training')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div></div>
+    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 3.0.0</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<div className="hero-actions"><a className="catalog-entry" href="#/templates"><Icon name="nav-templates" size={18}/>Mở kho {catalog.length} mẫu</a><button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showCampaign('training')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div></div>
         <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 316 mẫu Việt">
           {['class-1','menu-2','offer-1'].map(id=><img key={id} src={'./covers/vn-viet-'+id+'-base.webp'} alt=""/>)}
         </a></section>
       <div className="format-bar">{presets.map(p=><button key={p.id} disabled={busy} onClick={()=>void open(()=>createDesign({meta:{title:p.label,width:p.w,height:p.h,formatId:p.id}}))}>
         <span><Icon name={p.icon} size={22}/></span>{p.label}</button>)}<button onClick={()=>showPanel('custom')}><span><Icon name="resize" size={21}/></span>Tùy chỉnh</button></div>
-      {projects.length>0&&<section className="home-section"><header><h2>Thiết kế gần đây</h2><a href="#/projects">Xem dự án →</a></header>
+      {projects.length>0&&<section className="home-section"><header><h2>Thiết kế gần đây</h2>{resumed&&<a href={'#/d/'+resumed.id}>Tiếp tục sửa · {resumed.title}</a>}<a href="#/projects">Xem dự án →</a></header>
         <div className="tk-grid">{projects.slice(0,5).map(p=><ProjectCard key={p.id} entry={p}/>)}</div></section>}
       <section className="home-section vn-collection"><header><h2>Thiết kế cho doanh nghiệp Việt</h2>
         <a href="#/templates?source=vn">Xem 316 mẫu Việt →</a></header>

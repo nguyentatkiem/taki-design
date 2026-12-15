@@ -15,6 +15,7 @@ import {indexPhotos,photoProblem,rowPhotos,type PhotoRef} from './photos'
 import {checkFileNames,exportRows,problemReport,type BatchFormat} from './output'
 import {canSaveFolder,exportParts,newBatchFolder,savePart} from './parts'
 import {download} from '../download'
+import {ColumnAssistant} from './ColumnAssistant'
 import {RowEditor} from './RowEditor'
 import {InputList, emptyInput, type Input} from './InputList'
 import './batch.css'
@@ -214,6 +215,32 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
   const split=output!=='project' && partSize>0
   const finished=split && completed===rowCount && rowCount>0
 
+  const [trial,setTrial]=useState(false)
+  const [samples,setSamples]=useState<{line:number;src?:string;error?:string}[]>([])
+  useEffect(()=>{
+    if(!trial||!mapped||!table||loadingLibrary||loadingLooks)return
+    let live=true
+    const urls:string[]=[]
+    setSamples([])
+    async function renderSamples(){
+      for(const [i,values] of mapped!.values.slice(0,3).entries()){
+        if(!live)return
+        const line=table!.lines[i]
+        try{
+          const issue=mapped!.issues[0]??mapped!.problems.find(p=>p.row===i)?.reason
+          if(issue)throw Error(issue)
+          const assets=await rowPhotos(values,fields,photos,cache)
+          const built=prepareBatch(source,pages,bindings,[values],start+i,assets,choices,looks)
+          const blob=await renderPageBlob(reader(assets),built.snapshot,built.snapshot.pageOrder[page],{type:'png',scale:Math.min(1,340/Math.max(source.meta.width,source.meta.height))})
+          if(!live)return
+          const src=URL.createObjectURL(blob);urls.push(src)
+          setSamples(s=>[...s,{line,src,error:built.overflow.length?'Chữ tràn khung':undefined}])
+        }catch(e){if(live)setSamples(s=>[...s,{line,error:message(e)}])}
+      }
+    }
+    void renderSamples()
+    return ()=>{live=false;urls.forEach(u=>URL.revokeObjectURL(u))}
+  },[trial,mapped,table,loadingLibrary,loadingLooks,fields,photos,cache,pages,bindings,looks,start,page,source,choices])
   async function checkAll() {
     if (!table || !mapped || job.current || loadingLibrary || loadingLooks) return
     const controller=new AbortController()
@@ -418,6 +445,12 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
         <div className="batch-summary"><strong>{rowCount} bản · {total} trang</strong>
           <button onClick={() => editInput()}>Sửa danh sách</button></div>
         <p title={input.name}>{input.name || 'Danh sách đã dán'} · {table.headers.length} cột</p>
+        <ColumnAssistant fields={fields} headers={table.headers} choices={choices} apply={pairs=>{
+          const next={...choices};for(const [key,h] of Object.entries(pairs))next[key]={...next[key],column:':'+h,value:''}
+          setChoices(next);setAllowBlank(false);resetExport()
+        }}/>
+        <button disabled={!mapped||loadingLibrary||loadingLooks} aria-expanded={trial} onClick={()=>setTrial(!trial)}>{trial?'Đóng bản thử':'Chạy thử 3 dòng đầu'}</button>
+        {trial&&<div className="batch-trials" aria-live="polite">{!samples.length?'Đang dựng bản thử…':samples.map(s=><figure key={s.line}>{s.src&&<img src={s.src} alt={'Bản thử dòng '+s.line}/>}<figcaption>Dòng {s.line} {s.error&&' · '+s.error}</figcaption></figure>)}</div>}
         <label>Số bắt đầu<input type="number" value={start || ''} min="1" max="999999" onChange={e => { setStart(Number(e.target.value)); resetExport() }}/></label>
         <div className="batch-column-title"><strong>Nội dung trên mẫu</strong><strong>Cột dữ liệu</strong></div>
         {!required.length && <p>Chọn cột cho từng lớp chữ cần thay. Các lớp còn lại giữ nguyên nội dung.</p>}

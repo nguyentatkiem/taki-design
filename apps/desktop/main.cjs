@@ -1,5 +1,5 @@
 // Desktop host derived from OpenTempl. Renderer and local document format are shared with the web app.
-const {app,BrowserWindow,Menu,protocol,net,ipcMain,session,dialog}=require('electron')
+const {app,BrowserWindow,Menu,protocol,net,ipcMain,session,dialog,shell,safeStorage}=require('electron')
 const fs=require('node:fs/promises')
 const path=require('node:path')
 const {pathToFileURL}=require('node:url')
@@ -61,6 +61,19 @@ if(!app.requestSingleInstanceLock()){app.quit()}else{
  })
  ipcMain.on('taki:ready',(e)=>{if(win&&e.sender===win.webContents){ready=true;void flush()}})
  app.whenReady().then(()=>{
+  const {profile}=require('./chatgpt-store.cjs')
+  const {createChatGPT}=require('./chatgpt.cjs')
+  const vault=profile(app.getPath('userData'),{
+    encrypt(text){if(!safeStorage.isEncryptionAvailable()||(process.platform==='linux'&&safeStorage.getSelectedStorageBackend?.()==='basic_text'))throw Error('Cần mở khóa kho bảo mật hệ điều hành.');return safeStorage.encryptString(text)},
+    decrypt:bytes=>safeStorage.decryptString(bytes)
+  })
+  const ai=createChatGPT({...vault,openBrowser:url=>shell.openExternal(url)})
+  ipcMain.handle('taki:assistant',(event,action,data)=>{
+    if(event.sender!==win?.webContents||event.senderFrame!==win.webContents.mainFrame||!event.senderFrame.url.startsWith('tavla://app/'))throw Error('Cửa sổ không hợp lệ.')
+    if(action==='openChat')return shell.openExternal('https://chatgpt.com/')
+    if(action==='usage')return shell.openExternal('https://chatgpt.com/settings/usage')
+    return ai(action,data)
+  })
   const allowed=new Set(['clipboard-sanitized-write','fullscreen'])
   session.defaultSession.setPermissionRequestHandler((_wc,permission,cb)=>cb(allowed.has(permission)))
   session.defaultSession.setPermissionCheckHandler((_wc,permission)=>allowed.has(permission))

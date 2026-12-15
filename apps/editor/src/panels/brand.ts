@@ -13,6 +13,9 @@ export interface BrandKit {
   colors: string[];
   fonts: { heading: string; subheading: string; body: string };
   logos: Asset[];
+  voice?: string;
+  avoid?: string;
+  safeMargin?: number;
 }
 
 export const DEFAULT_KIT: BrandKit = {

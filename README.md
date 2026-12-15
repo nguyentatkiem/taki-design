@@ -1,6 +1,26 @@
-# TAKI DESIGN · Phiên bản nội bộ 2.11.0
+# TAKI DESIGN · Phiên bản nội bộ 3.0.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 961 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
+
+## Dùng bản 3.0 trên máy cá nhân
+
+Từ thư mục mã nguồn, chạy các lệnh dưới đây với Node.js theo phiên bản của repo. Trên Mac cũng có thể chạy bản Electron từ mã nguồn sau khi build. Địa chỉ Studio cá nhân là `http://127.0.0.1:5181`. Dùng lại cùng địa chỉ và trình duyệt để mở tiếp dữ liệu đã lưu.
+
+```sh
+git submodule update --init --recursive
+npm ci
+npm run build
+npm run studio
+```
+
+- **Thiết kế từ mô tả** tìm trong 961 mẫu, so ba bản nháp, dùng ảnh đã chọn, logo, phông và màu của thương hiệu.
+- **Trợ lý AI** có lệnh tiếng Việt tại máy và tùy chọn **Continue with ChatGPT**. Chọn phạm vi, xem trước rồi áp dụng. Các lượt tiếp theo dùng bản vừa sửa. Đăng nhập và quyền sử dụng hạn mức là hai bước riêng. Thông tin xác thực được bảo vệ bằng kho hệ điều hành ở Electron hoặc nằm trong bộ nhớ của máy chủ localhost đến khi thoát. Khi dùng bản web tĩnh, người dùng có thể chỉnh thủ công và nhập ảnh từ ChatGPT.
+- **Đổi kích thước → Xuất nhiều khổ** liên kết nội dung từ bản gốc, cho xem trang di động và chỉnh vị trí riêng trước khi xuất. Các tệp đã tải là bản sao tại thời điểm xuất.
+- **Chỉnh ảnh → Studio ảnh sản phẩm** cho tô vùng thay nền, bảo vệ nhãn, thêm bóng và đưa kết quả vào kho. Có thể nhập ảnh nền đã tạo trong ChatGPT. Sinh nền trực tiếp qua Image API dùng API key riêng và có bước xem số ảnh, dự trù chi phí, trần cho phiên. Giá thực tế do nhà cung cấp tính. Chỉ mô tả nền được gửi trong luồng này.
+- **Hàng loạt → Trợ lý ghép cột Excel** gợi ý trên máy hoặc gửi tiêu đề cột đã chọn cho ChatGPT. Duyệt cặp ghép và chạy thử ba dòng đầu. Các giá trị Excel và khâu xuất được xử lý tại máy.
+- Nút tìm kiếm trong trình sửa tìm lệnh, mẫu và ảnh. Kho tải lên cho xếp ảnh theo chiến dịch. Chủ nhóm có thể ghim mẫu đã duyệt. Trang chủ có lối mở lại thiết kế gần nhất.
+
+Tài liệu tích hợp chính thức gồm [đăng nhập và cấp quyền](https://developers.openai.com/siwc/token-sharing-open-source/sign-in), [mô hình và hội thoại](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference) và [diện ứng dụng được hỗ trợ](https://developers.openai.com/siwc/quickstart). Cần xác nhận điều kiện với OpenAI trước khi cung cấp kết nối thuê bao dưới dạng dịch vụ lưu trữ từ xa.
 
 ## Lưu hiệu ứng ảnh và ghép từ Excel trong bản 2.11
 

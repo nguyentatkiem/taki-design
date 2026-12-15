@@ -222,6 +222,7 @@ export interface Crop {
 
 export interface ImageElement extends BaseElement {
   type: 'image';
+  takiSourceAssetId?: Id;
   assetId: Id | null; // null = empty frame waiting for a photo
   crop: Crop;
   filters: ImageFilters;
@@ -362,6 +363,8 @@ export interface DesignMeta {
   takiStaff?: StaffEdition;
   takiTemplate?: string;
   takiFieldLabels?: Record<string, string>;
+  takiSafeMargin?:number;
+  takiFormats?: Record<string, Record<Id, {x:number;y:number}>>;
   takiBatch?: { start: number; pagesPerRow: number };
   id: Id;
   title: string;

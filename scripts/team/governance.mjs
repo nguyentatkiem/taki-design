@@ -11,7 +11,7 @@ export function access(room, member) {
 }
 export function describe(room, member) {
   const {id,title,rev,submitted,approved} = room
-  return {id,title,rev,submitted,approved,access:access(room,member),settingsRev:room.settingsRev || 0,
+  return {id,title,rev,submitted,approved,pinned:!!room.pinned,access:access(room,member),settingsRev:room.settingsRev || 0,
     approvedPolicy:room.approvedPolicy || 0,policyRev:room.policyRev || 0}
 }
 export function record(room, member, action) {

@@ -1,6 +1,7 @@
 const {contextBridge,ipcRenderer}=require('electron')
 contextBridge.exposeInMainWorld('tavlaDesktop',{
  platform:process.platform,
+ assistant:(action,data)=>ipcRenderer.invoke('taki:assistant',action,data),
  saveFile:(name,bytes)=>ipcRenderer.invoke('taki:save-file',{name,bytes}),
  onOpenFile:cb=>{
   if(typeof cb!=='function')return

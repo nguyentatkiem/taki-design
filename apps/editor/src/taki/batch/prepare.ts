@@ -114,7 +114,7 @@ export function prepareBatch(source: DesignSnapshot, pageIds: string[], bindings
           if (asset) {
             const crop=coverCrop(asset.width,asset.height,copy.w,copy.h)
             const [x,y]=cropPositions[choices[binding.keys[0]]?.crop??'center']
-            copy.assetId=asset.id
+            copy.assetId=asset.id;delete copy.takiSourceAssetId
             copy.crop={...crop,x:(1-crop.w)*x,y:(1-crop.h)*y}
           }
         }

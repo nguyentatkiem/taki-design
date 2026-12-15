@@ -3,10 +3,12 @@ import {downloadUploadCatalog} from '../taki/batch/upload-catalog'
 import {useEditor} from '../editor/Editor'
 import {useDoc,useUI} from '../editor/hooks'
 import {importFiles,preparePhoto} from '../io/upload'
-import {addUpload,getUpload,onUploadsChange,removeUpload,uploadIndex,type UploadInfo} from '../io/uploads'
+import {addUpload,getUpload,onUploadsChange,setUploadCampaign,removeUpload,uploadIndex,type UploadInfo} from '../io/uploads'
 
 function UploadTile({item,place,remove}:{item:UploadInfo;place:()=>void;remove:()=>void}) {
   const [url,setUrl]=useState('')
+  const [folder,setFolder]=useState(item.campaign??''),[problem,setProblem]=useState('')
+  useEffect(()=>setFolder(item.campaign??''),[item.campaign])
   const [copied,setCopied]=useState(false)
   const codeInput=useRef<HTMLInputElement>(null)
   const code='taki:'+item.id
@@ -32,6 +34,9 @@ function UploadTile({item,place,remove}:{item:UploadInfo;place:()=>void;remove:(
         catch{codeInput.current?.focus();codeInput.current?.select()}
       }}>{copied?'Đã sao chép':'Sao chép mã'}</button>
     </details>
+    <details><summary>{item.campaign||'Xếp vào chiến dịch'}</summary>
+      <input aria-label={'Chiến dịch · '+item.name} maxLength={80} list="upload-campaigns" value={folder} onChange={e=>setFolder(e.target.value)}/>
+      <button onClick={()=>void setUploadCampaign(item.id,folder).then(()=>setProblem('')).catch(e=>setProblem(e.message))}>Lưu chiến dịch</button>{problem&&<small role="alert">{problem}</small>}</details>
     <button className="upload-remove" aria-label={'Gỡ khỏi kho '+item.name} onClick={remove}>×</button>
   </div>
 }
@@ -41,6 +46,7 @@ export function UploadLibrary() {
   const selected=useUI(s=>s.selection)
   const target=useDoc(s=>selected.length===1?s.elements[selected[0]]:undefined)
   const frame=target?.type==='image'&&!target.locked&&!target.hidden?target:null
+  const [group,setGroup]=useState(''),[newGroup,setNewGroup]=useState('')
   const [replace,setReplace]=useState(false)
   const [items,setItems]=useState<UploadInfo[]>([]),[search,setSearch]=useState(''),[limit,setLimit]=useState(16)
   const [busy,setBusy]=useState(false),[status,setStatus]=useState(''),[errors,setErrors]=useState<string[]>([])
@@ -67,7 +73,7 @@ export function UploadLibrary() {
     try{
       for(const [i,file] of files.entries()){
         setStatus('Đang nhập '+(i+1)+'/'+files.length+' · '+file.name)
-        try{await addUpload(await preparePhoto(file));saved++}
+        try{await addUpload(await preparePhoto(file),newGroup);saved++}
         catch(e){failed.push(file.name+' · '+(e instanceof DOMException && e.name==='InvalidStateError'?'Không đọc được dữ liệu ảnh.':e instanceof Error?e.message:'Không đọc được tệp.'))}
       }
       setStatus('Đã lưu '+saved+'/'+files.length+' ảnh vào kho.')
@@ -88,7 +94,7 @@ export function UploadLibrary() {
       setErrors([])
     }catch(e){setErrors([e instanceof Error?e.message:'Không chèn được ảnh.'])}
   }
-  const found=items.filter(a=>a.name.toLocaleLowerCase('vi').includes(search.trim().toLocaleLowerCase('vi')))
+  const found=items.filter(a=>(!group||group===a.campaign)&&a.name.toLocaleLowerCase('vi').includes(search.trim().toLocaleLowerCase('vi')))
   return <>
     <div className={'dropzone'+(over?' is-over':'')} onDragOver={e=>{e.preventDefault();setOver(true)}} onDragLeave={()=>setOver(false)}
       onDrop={e=>{e.preventDefault();setOver(false);void upload(Array.from(e.dataTransfer.files))}}>
@@ -110,6 +116,9 @@ export function UploadLibrary() {
       catch{setErrors(['Không chèn được '+file.name+'.'])}
       finally{setPlacingMedia(false)}
     }}/>
+    <datalist id="upload-campaigns">{[...new Set(items.map(i=>i.campaign).filter(Boolean))].map(n=><option value={n} key={n}/>)}</datalist>
+    <label>Chiến dịch cho ảnh mới<input maxLength={80} list="upload-campaigns" value={newGroup} onChange={e=>setNewGroup(e.target.value)}/></label>
+    <label>Lọc ảnh theo chiến dịch<select value={group} onChange={e=>{setGroup(e.target.value);setLimit(16)}}><option value="">Tất cả chiến dịch</option>{[...new Set(items.map(i=>i.campaign).filter(Boolean))].map(n=><option value={n} key={n}>{n}</option>)}</select></label>
     <label>Tìm trong kho tải lên<input type="search" value={search} onChange={e=>{setSearch(e.target.value);setLimit(16)}}/></label>
     {frame&&<div className="studio-options"><button aria-pressed={!replace} onClick={()=>setReplace(false)}>Chèn lớp mới</button>
       <button aria-pressed={replace} onClick={()=>setReplace(true)}>Thay trong khung đã chọn</button></div>}

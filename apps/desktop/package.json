@@ -2,7 +2,7 @@
   "name": "@opentempl/desktop",
   "productName": "TAKI DESIGN",
   "private": true,
-  "version": "2.11.0",
+  "version": "3.0.0",
   "description": "Ứng dụng thiết kế trên thiết bị",
   "main": "main.cjs",
   "author": "TAKI",
@@ -21,6 +21,8 @@
     "productName": "TAKI DESIGN",
     "files": [
       "main.cjs",
+      "chatgpt.cjs",
+      "chatgpt-store.cjs",
       "preload.cjs",
       "app/**/*"
     ],

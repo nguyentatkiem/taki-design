@@ -1,5 +1,5 @@
 import type { Asset } from '../doc/types';
-import { db } from './db';
+import { db,workspaceWrite } from './db';
 
 // The uploads library is shared by every design on this device, like Canva's
 // Uploads tab. Placing an upload copies its bytes into the design so the file
@@ -12,8 +12,8 @@ export function onUploadsChange(l: () => void) {
   return () => listeners.delete(l);
 }
 
-export async function addUpload(asset: Asset) {
-  await db.set('uploads', asset.id, { ...asset, addedAt: Date.now() });
+export async function addUpload(asset: Asset,campaign="") {
+  await db.set('uploads', asset.id, { ...asset, campaign:campaign.trim().slice(0,80), addedAt: Date.now() });
   listeners.forEach((l) => l());
 }
 
@@ -27,10 +27,19 @@ export async function removeUpload(id: string) {
   listeners.forEach((l) => l());
 }
 
-type StoredUpload=Asset & {addedAt:number}
-export type UploadInfo=Pick<StoredUpload,'id'|'name'|'width'|'height'|'addedAt'>
+export async function setUploadCampaign(id:string,name:string){
+  await workspaceWrite(['uploads'],tx=>new Promise<void>((resolve,reject)=>{
+    const store=tx.objectStore('uploads'),request=store.get(id)
+    request.onerror=()=>reject(request.error)
+    request.onsuccess=()=>{if(!request.result){reject(Error('Ảnh đã được gỡ khỏi kho.'));return}
+      store.put({...request.result,campaign:name.trim().slice(0,80)},id);resolve()}
+  }))
+  listeners.forEach(l=>l())
+}
+type StoredUpload=Asset & {addedAt:number;campaign?:string}
+export type UploadInfo=Pick<StoredUpload,'id'|'name'|'width'|'height'|'addedAt'|'campaign'>
 export async function uploadIndex() {
-  const rows=await db.all<StoredUpload,UploadInfo>('uploads',undefined,({id,name,width,height,addedAt})=>({id,name,width,height,addedAt}))
+  const rows=await db.all<StoredUpload,UploadInfo>('uploads',undefined,({id,name,width,height,addedAt,campaign})=>({id,name,width,height,addedAt,campaign}))
   return rows.map(row=>row.value).sort((a,b)=>b.addedAt-a.addedAt)
 }
 

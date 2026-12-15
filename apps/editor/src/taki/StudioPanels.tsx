@@ -236,9 +236,11 @@ export function PhotoPanel(props: Props) {
   </>
 }
 
+const ProductStudio=lazy(()=>import('./assistant/ProductStudio'))
 export function PhotoAdjust({el}: {el: Element}) {
   const editor = useEditor()
   const [ocr,setOcr]=useState(false)
+  const [product,setProduct]=useState(false)
   const [retouch,setRetouch]=useState<'erase'|'enlarge'|null>(null)
   return <>
     <div className="studio-options">
@@ -247,6 +249,8 @@ export function PhotoAdjust({el}: {el: Element}) {
       <button onClick={()=>editor.flip('y')}>Lật dọc</button>
     </div>
     {el.type==='image' && <><CutoutButton photo={el}/>
+      <button onClick={()=>setProduct(true)}>Studio ảnh sản phẩm</button>
+      {product&&<Suspense fallback={<span>Đang mở Studio…</span>}><ProductStudio photo={el} close={()=>setProduct(false)}/></Suspense>}
       <div className="studio-options"><button onClick={()=>setRetouch('erase')}>Xóa vật thể</button>
         <button onClick={()=>setRetouch('enlarge')}>Phóng ảnh</button></div>
       {retouch&&<Suspense fallback={<p role="status">Đang mở công cụ…</p>}><PhotoDialog key={el.id} photo={el} kind={retouch} close={()=>setRetouch(null)}/></Suspense>}

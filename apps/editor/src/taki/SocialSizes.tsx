@@ -2,13 +2,15 @@ import {useEffect,useRef,useState} from 'react'
 import {useEditor} from '../editor/Editor'
 import {DesignDoc} from '../doc/design'
 import {FORMATS} from '../doc/formats'
-import {socialResize} from '../canvas/social-resize'
+import {campaignFormat} from './assistant/formats'
+import {FormatPreview} from './assistant/FormatPreview'
 import {renderPageBlob} from '../export/render'
 import {writeTavlaFile} from '../export/tavlaFile'
 import {download} from './download'
 const choices=[['ig-square','Bài vuông'],['ig-post','Bài dọc'],['story','Story'],['yt-thumb','Ảnh YouTube'],['fb-cover','Bìa Facebook']]
 export function SocialSizes(){
   const editor=useEditor()
+  const [preview,setPreview]=useState(false)
   const [selected,setSelected]=useState(['ig-square','story'])
   const [busy,setBusy]=useState(false),[message,setMessage]=useState('')
   const controller=useRef<AbortController|null>(null)
@@ -29,7 +31,7 @@ export function SocialSizes(){
       }
       for(const key of selected){
         const format=FORMATS.find(f=>f.id===key)!
-        const next=socialResize(snap,format.width,format.height,id=>editor.doc.getAsset(id))
+        const next=campaignFormat(snap,key,format.width,format.height,id=>editor.doc.getAsset(id))
         next.meta={...next.meta,title:snap.meta.title+' · '+format.width+' × '+format.height,formatId:key}
         const copy=new DesignDoc()
         try{
@@ -50,6 +52,8 @@ export function SocialSizes(){
     finally{controller.current=null;setBusy(false)}
   }
   return <section className="social-sizes"><h4>Xuất nhiều khổ cùng lúc</h4>
+    <button aria-expanded={preview} onClick={()=>setPreview(!preview)}>Xem và chỉnh từng khổ</button>
+    {preview&&<FormatPreview formats={choices}/>}
     {choices.map(([id,name])=><label key={id}><input type="checkbox" checked={selected.includes(id)} disabled={busy}
       onChange={()=>setSelected(prev=>prev.includes(id)?prev.filter(k=>k!==id):[...prev,id])}/>{name}</label>)}
     <p>Mỗi khổ gồm ảnh PNG các trang đang hiện và một tệp dự án chỉnh sửa được.</p>

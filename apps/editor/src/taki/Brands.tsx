@@ -76,6 +76,9 @@ export function BrandsPanel({editor}:{editor?:Editor}){
       <label>Tên bộ nhận diện<input required maxLength={160} value={draft.name} onChange={e=>edit({...draft,name:e.target.value})}/></label>
       <label>Mã màu<input value={colors} onChange={e=>setColors(e.target.value)}/></label>
       {([['heading','Phông tiêu đề'],['subheading','Phông tiêu đề phụ'],['body','Phông nội dung']] as const).map(([key,title])=><label key={key}>{title}<select aria-label={title} value={draft.fonts[key]} onChange={e=>edit({...draft,fonts:{...draft.fonts,[key]:e.target.value}})}>{[...new Set([draft.fonts[key],...FONTS.map(x=>x.family)])].map(f=><option key={f}>{f}</option>)}</select></label>)}
+      <label>Vùng an toàn thương hiệu (%)<input type="number" min={0} max={20} value={draft.safeMargin??5} onChange={e=>edit({...draft,safeMargin:Math.min(20,Math.max(0,+e.target.value))})}/></label>
+      <label>Giọng văn thương hiệu<textarea maxLength={800} value={draft.voice??''} onChange={e=>edit({...draft,voice:e.target.value})}/></label>
+      <label>Từ cần tránh (phân cách bằng dấu phẩy)<input maxLength={500} value={draft.avoid??''} onChange={e=>edit({...draft,avoid:e.target.value})}/></label>
       <label>Thêm logo<input disabled={busy} type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file)void logo(file)}}/></label>
       {draft.logos.map(l=><div className="brand-row" key={l.id}><Logo asset={l}/><button type="button" onClick={()=>edit({...draft,logos:draft.logos.filter(x=>x.id!==l.id)})}>Bỏ logo</button></div>)}
       {error&&<p role="alert">{error}</p>}<button className="tk-primary" disabled={busy}>Lưu bộ nhận diện</button>
