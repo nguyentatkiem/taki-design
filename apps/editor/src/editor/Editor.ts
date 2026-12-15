@@ -45,7 +45,7 @@ export class Editor {
       ...initialEditorState,
       activePageId: doc.snapshot.pageOrder[0] ?? null,
       // On a phone the canvas comes first; panels open from the bottom bar.
-      panel: window.innerWidth < 760 ? null : initialEditorState.panel,
+      panel: window.innerWidth < 760 || !doc.snapshot.pages[doc.snapshot.pageOrder[0]]?.elementIds.length ? null : initialEditorState.panel,
     });
     // Pages can arrive later (live collaboration) or be deleted by someone else.
     doc.subscribe(() => {

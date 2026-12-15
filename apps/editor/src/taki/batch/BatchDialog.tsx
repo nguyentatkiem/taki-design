@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useRef, useState} from 'react'
+import {lazy,Suspense,useEffect, useMemo, useRef, useState} from 'react'
 import type {DesignDoc} from '../../doc/design'
 import type {Asset,DesignSnapshot} from '../../doc/types'
 import {renderPageBlob,type AssetReader} from '../../export/render'
@@ -19,6 +19,8 @@ import {ColumnAssistant} from './ColumnAssistant'
 import {RowEditor} from './RowEditor'
 import {InputList, emptyInput, type Input} from './InputList'
 import './batch.css'
+
+const ReviewOutput=lazy(()=>import('../next/ReviewOutput'))
 
 type Props = { doc: DesignDoc; active?: string | null; onClose: () => void; onCreated: (id: string) => void }
 type Output = BatchFormat | 'project'
@@ -70,6 +72,7 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
   const {fields, required, extra, bindings} = useMemo(() => findFields(source, pages), [source, pages])
   const [fontsReady, setFontsReady] = useState(false)
   const [input, setInput] = useState(emptyInput)
+  const [review,setReview]=useState(false)
   const [table, setTable] = useState<Table>()
   const [choices, setChoices] = useState<Selection>({})
   const [allowBlank, setAllowBlank] = useState(false)
@@ -417,6 +420,7 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
       </details>}
     </div>
   }
+  if(review&&table)return <Suspense fallback={<p>Đang mở đối chiếu…</p>}><ReviewOutput initialTable={table} close={()=>setReview(false)}/></Suspense>
   return <Modal wide title="Tạo hàng loạt" onClose={() => { if (!busy) onClose() }}>
     <div className="batch-workspace" onKeyDown={e => e.stopPropagation()}>
       <div className="batch-stage">
@@ -508,7 +512,7 @@ export function BatchDialog({doc, active, onClose, onCreated}: Props) {
         </div>}
       </fieldset>}
     </div>
-    {table && <div className="batch-footer">
+    {table && <div className="batch-footer"><button disabled={!!busy} onClick={()=>setReview(true)}>Đối chiếu tệp đã xuất</button>
       {busy ? <><progress max={busy==='checking'?rowCount:total} value={progress}/><span>{busy==='checking'?'Đang kiểm tra '+progress+' / '+rowCount:
         busy==='exporting' && progress===partEnd ? 'Đang đóng gói…' : 'Đang xuất '+progress+' / '+total}</span>
         <button onClick={() => job.current?.abort()}>{busy==='checking'?'Hủy kiểm tra':'Hủy xuất'}</button></> :

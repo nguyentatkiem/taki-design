@@ -1,5 +1,5 @@
 import CommentsPanel from '../panels/CommentsPanel'
-import {useState} from 'react'
+import {useState,useEffect,useRef} from 'react'
 import {useEditor} from '../editor/Editor'
 import {useDoc,useUI} from '../editor/hooks'
 import type {PanelId} from '../editor/state'
@@ -59,14 +59,25 @@ export function PilotTools(){
   const elements = useDoc(s=>s.elements)
   const ids = useDoc(s=>page?s.pages[page]?.elementIds:undefined) ?? []
   const current = selected.length===1 ? elements[selected[0]] : undefined
+  const [more,setMore]=useState(false)
+  const last=useRef<string|null>(null)
+  useEffect(()=>{
+    if(!current){last.current=null;return}
+    if(last.current===current.id)return
+    last.current=current.id
+    if(window.innerWidth<761||current.locked||editor.state.editingTextId||editor.state.cropId||!['text','image'].includes(current.type))return
+    if(editor.state.panel===null||['layers','adjust','text','photos'].includes(editor.state.panel))
+      editor.ui.set({panel:current.type==='text'?'text':'adjust'})
+  },[current,editor])
+  const mainPanels=['templates','uploads','layers','text','photos','brand']
   const props = {current,active:ids.map(id=>elements[id]).filter(Boolean)}
   function open(p:PanelId){
     editor.ui.set({panel:p,tool:p==='draw'?'draw':'select',editingTextId:null,cropId:null})
   }
   return <>
-    <nav className="rail tk-rail" aria-label="Công cụ">{tools.map(([id,icon,label])=>
+    <nav className="rail tk-rail" aria-label="Công cụ">{tools.filter(([id])=>more||mainPanels.includes(id!)).map(([id,icon,label])=>
       <button key={id} aria-pressed={panel===id || (panel==='adjust' && id==='photos')} onClick={()=>open(id)}>
-        <Icon name={icon} size={20}/>{label}</button>)}</nav>
+        <Icon name={icon} size={20}/>{label}</button>)}<button aria-expanded={more} onClick={()=>setMore(!more)}><Icon name="grid" size={20}/>{more?'Thu gọn công cụ':'Thêm công cụ'}</button></nav>
     <aside className={'panel tk-panel '+(panel?'is-open':'')}>{panel && <div className="panel-inner">
       <div className="panel-head"><h3>{tools.find(t=>t[0]===panel)?.[2] ?? 'Chỉnh ảnh'}</h3>
         <button aria-label="Thu gọn" onClick={()=>open(null)}>×</button></div>

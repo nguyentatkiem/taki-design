@@ -4,6 +4,7 @@ import http.server
 import io
 import json
 import os
+import re
 import subprocess
 import threading
 import zipfile
@@ -47,14 +48,14 @@ with sync_playwright() as pw:
         page.get_by_label('Yêu cầu bằng tiếng Việt').fill('Tạo bài vuông cho khóa học AI, tiêu đề “AI cho đội Sales”, thương hiệu TAKI Academy, ngày 20/12, taki.vn')
         button('Gợi ý bố cục').click()
         expect(page.locator('.brief-options button')).to_have_count(3)
-        expect(page.locator('.brief-options button').first).to_contain_text('Đào tạo AI')
+        expect(page.locator('.brief-options button').first).to_contain_text('Chân dung giảng viên')
         expect(page.get_by_label('Khổ thiết kế')).to_have_value('square')
         expect(page.get_by_label('Thương hiệu', exact=True)).to_have_value('TAKI Academy')
         page.screenshot(path=str(out/'brief.png'))
         button('Tạo thiết kế từ mô tả').click()
         stage=page.locator('.page-stage').first
         for value in ['AI cho đội Sales','TAKI Academy','20/12','taki.vn']:
-            expect(stage).to_contain_text(value)
+            expect(stage).to_contain_text(re.compile(r'\s*'.join(map(re.escape,value.split()))))
         expect(page.locator('.tk-dim')).to_contain_text('1080 × 1080')
         print('PASS offline prompt, semantic selection, Vietnamese title, brand, date and square dimensions',flush=True)
         button('Thương hiệu').click()
@@ -66,6 +67,7 @@ with sync_playwright() as pw:
         button('Hoàn tác').click()
         assert before==shapes.evaluate_all('nodes=>nodes.map(n=>n.getAttribute("fill"))')
         button('Áp dụng màu toàn thiết kế').click()
+        button('Thêm công cụ').click()
         button('Đổi cỡ').click()
         button('Tự căn bố cục và chữ').click()
         save('Xuất ZIP nhiều khổ','social.zip')
@@ -80,7 +82,7 @@ with sync_playwright() as pw:
         button('Chuyển động').click()
         button('Chuyển động · Bay lên').click()
         for fmt in ['gif','mp4']:
-            button('Xuất ảnh').click()
+            button('Xuất thiết kế').click()
             button('Xuất MP4 hoặc GIF').click()
             page.get_by_label('Định dạng chuyển động').select_option(fmt)
             save('Tải '+fmt.upper(),'campaign.'+fmt)
@@ -96,7 +98,7 @@ with sync_playwright() as pw:
         assert video['width']==720 and video['height']==720 and int(video['nb_frames'])>=150
         subprocess.run(['ffmpeg','-v','error','-i',str(out/'campaign.mp4'),'-f','null','-'],check=True)
         page.reload()
-        expect(stage).to_contain_text('AI cho đội Sales')
+        expect(stage).to_contain_text(re.compile(r'AI\s*cho\s*đội\s*Sales'))
         assert not external and not errors,(external,errors)
         (out/'result.json').write_text(json.dumps(dict(codec=video['codec_name'],frames=int(video['nb_frames']),size=[720,720],offline=True,errors=errors),indent=2))
         print('PASS decoded animated GIF and full MP4, offline reopen',video['codec_name'],flush=True)

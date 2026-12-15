@@ -10,3 +10,5 @@ import './taki/projects-03.css'
 import './taki/studio.css'
 import './taki/pro.css'
 import './taki/creative.css'
+
+import './taki/next/studio.css'

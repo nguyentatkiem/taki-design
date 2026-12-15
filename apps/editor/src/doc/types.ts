@@ -362,6 +362,7 @@ export interface StaffEdition {sourceId:string;revision:number;fields:StaffField
 export interface DesignMeta {
   takiStaff?: StaffEdition;
   takiTemplate?: string;
+  takiCampaignId?: string;
   takiFieldLabels?: Record<string, string>;
   takiSafeMargin?:number;
   takiFormats?: Record<string, Record<Id, {x:number;y:number}>>;

@@ -58,10 +58,10 @@ with sync_playwright() as pw:
         btn('Bộ chiến dịch').click()
         page.get_by_label('Tên chương trình',exact=True).fill('AI Business Systems')
         btn('Tạo bộ chiến dịch').click()
-        expect(page.locator('.kit-grid img')).to_have_count(5,timeout=30000)
+        expect(page.locator('.kit-grid img')).to_have_count(6,timeout=30000)
         kitfile=out/'TAKI_Bo_khai_giang.zip'
         save('Tải cả bộ ZIP',kitfile)
-        expected={'poster':(1080,1080,1),'story':(1080,1920,1),'cover':(1920,1005,1),'slides':(1600,900,3),'certificate':(1600,1132,1)}
+        expected={'poster':(1080,1080,1),'portrait':(1080,1350,1),'story':(1080,1920,1),'cover':(1920,1005,1),'slides':(1600,900,3),'certificate':(1600,1132,1)}
         with zipfile.ZipFile(kitfile) as z:
             assert z.testzip() is None
             for key,(w,h,n) in expected.items():
@@ -70,12 +70,13 @@ with sync_playwright() as pw:
                     with Image.open(io.BytesIO(z.read(f'{key}/{i+1:02}.png'))) as im:
                         assert im.size==(w,h)
                         assert len(im.resize((80,80)).getcolors(6400))>15
-            assert sum(n.endswith('.png') for n in z.namelist())==7
-        page.locator('.kit-grid button').filter(has_text='Poster Facebook').click()
+            assert sum(n.endswith('.png') for n in z.namelist())==8
+        btn('Mở bản sao · Poster Facebook').click()
+        btn('Thêm công cụ').click()
         stage=page.locator('.page-wrap.is-active .page-stage')
         expect(stage).to_contain_text(re.compile(r'AI\s*Business\s*Systems'))
         source=page.url
-        passed('5 editable projects and 7 offline PNGs at the requested dimensions')
+        passed('6 editable projects and 8 offline PNGs at the requested dimensions')
         btn('Bảng và biểu đồ').click()
         btn('Thêm bảng số liệu').click()
         cell=page.locator('.table-grid input')
@@ -129,8 +130,9 @@ with sync_playwright() as pw:
         passed('Spreadsheet paste, linked chart update, named checkpoint and restoration')
         btn('Hình ảnh').click()
         page.locator('.tk-panel-body input[type=file]').set_input_files({'name':'san-pham.png','mimeType':'image/png','buffer':image('#e54424')})
-        expect(page.locator('.tk-panel-body .tk-item').first).to_be_visible()
+        expect(page.locator('.page-stage image').last).to_be_visible()
         def publish(path):
+            page.get_by_label('Công cụ dự án').click()
             btn('Lưu dự án').click()
             btn('Phát mẫu cho nhân viên').click()
             modal=page.get_by_role('dialog')
@@ -210,6 +212,7 @@ for(const [id,el] of Object.entries(before.els)) {
         with zipfile.ZipFile(kitfile) as bundle:
             certificate=bundle.read('certificate/certificate.takidesign')
         fresh.locator('.tk-home input[type=file]').set_input_files({'name':'Chung_nhan.takidesign','mimeType':'application/octet-stream','buffer':certificate})
+        fresh.get_by_label('Công cụ dự án').click()
         fresh.get_by_role('button',name='Lưu dự án',exact=True).click()
         fresh.get_by_role('button',name='Phát mẫu cho nhân viên',exact=True).click()
         dialog=fresh.get_by_role('dialog')

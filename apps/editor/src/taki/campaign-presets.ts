@@ -15,7 +15,7 @@ export const campaigns = {
   enrollment:{
     name:'Tuyển sinh',action:'Đăng ký giữ chỗ',
     labels:{title:'Tên khóa tuyển sinh',brand:'Đơn vị đào tạo',date:'Hạn ghi danh',speaker:'Đối tượng học viên',venue:'Hình thức học',recipient:'Điều kiện ghi danh',contact:'Kênh đăng ký'},
-    example:{title:'Tiếng Anh giao tiếp cho người đi làm',brand:'Học viện Bình Minh',date:'15 tháng 4',speaker:'Dành cho người mới bắt đầu',venue:'Lớp buổi tối tại Hà Nội',recipient:'Đăng ký trước buổi học thử',contact:'Quầy tư vấn tuyển sinh'}
+    example:{title:'AI cho đội Sales',brand:'TAKI Academy',date:'15 tháng 4',speaker:'Dành cho người mới bắt đầu',venue:'Lớp buổi tối tại Hà Nội',recipient:'Đăng ký trước buổi học thử',contact:'taki.vn'}
   },
   livestream:{
     name:'Livestream',action:'Vào xem trực tiếp',
@@ -36,6 +36,27 @@ export const campaigns = {
     name:'Khuyến mãi',action:'Nhận ưu đãi',
     labels:{title:'Tên chương trình ưu đãi',brand:'Thương hiệu',date:'Thời gian áp dụng',speaker:'Mức ưu đãi',venue:'Nơi áp dụng',recipient:'Điều kiện áp dụng',contact:'Địa chỉ nhận ưu đãi'},
     example:{title:'Tuần lễ thành viên',brand:'TAKI Store',date:'05–12/01/2027',speaker:'Giảm 25%',venue:'Toàn bộ cửa hàng',recipient:'Áp dụng cho đơn từ 500.000 đồng',contact:'muasam.example.com'}
+  }
+  ,certificate:{
+    name:'Cấp chứng nhận',action:'Xác thực chứng nhận',
+    labels:{title:'Tên chương trình',brand:'Đơn vị cấp',date:'Ngày cấp',speaker:'Người ký',venue:'Nơi cấp',recipient:'Tên người nhận',contact:'Địa chỉ tra cứu'},
+    example:{title:'AI Business Systems',brand:'TAKI Academy',date:'20/12/2026',speaker:'Ban đào tạo',venue:'Hà Nội',recipient:'Nguyễn Minh Anh',contact:'taki.vn'}
+  },workshop:{
+    name:'Workshop thủ công',action:'Giữ chỗ',
+    labels:{title:'Tên workshop',brand:'Tên xưởng',date:'Thời gian',speaker:'Nghệ nhân',venue:'Địa điểm',recipient:'Đối tượng',contact:'Kênh đăng ký'},
+    example:{title:'Đất & Tay',brand:'Xưởng Gốm',date:'Chiều thứ Bảy',speaker:'Làm gốm thủ công',venue:'Xưởng sáng tạo',recipient:'Người mới bắt đầu',contact:'Quầy đăng ký'}
+  },catalog:{
+    name:'Bộ sưu tập bán lẻ',action:'Xem bộ sưu tập',
+    labels:{title:'Bộ sưu tập',brand:'Nhãn hàng',date:'Ngày lên kệ',speaker:'Thông điệp',venue:'Điểm bán',recipient:'Khách hàng',contact:'Kênh đặt hàng'},
+    example:{title:'Bứt tốc mùa hè',brand:'PACE ATHLETICS',date:'Mùa hè 2027',speaker:'Tự do trên từng bước chạy',venue:'Cửa hàng thể thao',recipient:'Người yêu chạy bộ',contact:'Cửa hàng trực tuyến'}
+  },menu:{
+    name:'Thực đơn theo mùa',action:'Đặt bàn',
+    labels:{title:'Tên thực đơn',brand:'Nhà hàng',date:'Thời gian phục vụ',speaker:'Món nổi bật',venue:'Địa chỉ',recipient:'Ghi chú',contact:'Kênh đặt bàn'},
+    example:{title:'Bếp theo mùa',brand:'Bếp Mộc',date:'Thứ Sáu – Chủ nhật',speaker:'Thực đơn cuối tuần',venue:'Bàn ăn chung',recipient:'Có món chay',contact:'Lễ tân nhà hàng'}
+  },event:{
+    name:'Sự kiện cộng đồng',action:'Đăng ký tham gia',
+    labels:{title:'Tên sự kiện',brand:'Ban tổ chức',date:'Giờ bắt đầu',speaker:'Chủ đề',venue:'Địa điểm',recipient:'Khách tham dự',contact:'Kênh đăng ký'},
+    example:{title:'Ngày kết nối',brand:'Cộng đồng Minh Trí',date:'Sáng Chủ nhật',speaker:'Kết nối doanh nhân',venue:'Không gian sự kiện',recipient:'Thành viên cộng đồng',contact:'Ban tổ chức'}
   }
 } satisfies Record<string,Preset>
 export type CampaignKind=keyof typeof campaigns

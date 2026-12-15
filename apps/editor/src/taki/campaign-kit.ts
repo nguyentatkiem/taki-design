@@ -12,6 +12,7 @@ import {campaigns,type CampaignKind,type CampaignBrief} from './campaign-presets
 export type {CampaignBrief} from './campaign-presets'
 export const kitFormats = [
   {key:'poster',label:'Poster Facebook',w:1080,h:1080},
+  {key:'portrait',label:'Bài dọc',w:1080,h:1350},
   {key:'story',label:'Story',w:1080,h:1920},
   {key:'cover',label:'Ảnh bìa sự kiện',w:1920,h:1005},
   {key:'slides',label:'Slide giới thiệu',w:1600,h:900},
@@ -39,7 +40,7 @@ export async function campaignKit(input:CampaignBrief,tone:string,logo?:Asset,ki
   const kit:KitItem[]=[]
   try {
     for (const format of kitFormats) {
-      if(kind!=='training' && format.key==='certificate') continue
+      if(format.key==='portrait'||(kind!=='training'&&kind!=='certificate'&&format.key==='certificate'))continue
       const doc=new DesignDoc()
       kit.push({doc,format})
       doc.setMeta({title:a.title+' · '+format.label,width:format.w,height:format.h,unit:'px'})
@@ -57,7 +58,7 @@ export async function campaignKit(input:CampaignBrief,tone:string,logo?:Asset,ki
         const id=doc.addPage({name,background:{type:'solid',color:bg}})
         doc.addElements(id,elements)
       }
-      if(kind!=='training') {
+      if(kind!=='training'&&format.key!=='certificate') {
         const preset=campaigns[kind], w=format.w, h=format.h
         const wide=w>h, pad=Math.round(Math.min(w,h)*.065)
         const dark=format.key==='story' || format.key==='cover'

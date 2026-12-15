@@ -59,6 +59,7 @@ writeFileSync(process.argv[1],Buffer.from(await encodePortable(Y.encodeStateAsUp
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(f'http://127.0.0.1:{server.server_port}/#/home')
         page.get_by_label('Tệp cần mở').set_input_files(design)
+        page.get_by_label('Công cụ dự án').click()
         page.get_by_role('button',name='Hàng loạt',exact=True).click()
         page.locator('.batch-input input[type=file]').set_input_files(folder/'hoc-vien.xlsx')
         page.get_by_label('Trang tính').select_option('Học viên')
@@ -167,6 +168,7 @@ writeFileSync(process.argv[1],Buffer.from(await encodePortable(Y.encodeStateAsUp
                     assert [q.data for q in decoded]==[f'https://example.org/hv/{i}'.encode()]
         print('PASS three PDFs, 120+120+60 pages, correct QR at every PDF boundary',flush=True)
         button('Đóng').click()
+        page.get_by_label('Công cụ dự án').click()
         button('Hàng loạt').click()
         page.get_by_label('Trang nguồn').select_option('all')
         button('Dán bảng dữ liệu').click()

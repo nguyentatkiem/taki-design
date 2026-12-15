@@ -484,7 +484,8 @@ export const PageStage = memo(function PageStage({ pageId, zoom }: Props) {
       <div className="page-overlay">
         {page.elementIds.length === 0 && tool === 'select' && page.background.type === 'solid' ? (
           <div className="empty-sheet" style={{ fontSize: Math.max(13, Math.min(16, W * zoom * 0.024)) }}>
-            <span>Kéo ảnh vào trang hoặc nhấn T để thêm chữ.</span>
+            <div className="v4-start" onPointerDown={e=>e.stopPropagation()} onDoubleClick={e=>e.stopPropagation()}>
+            <strong>Bắt đầu thiết kế</strong><div><button onClick={()=>editor.ui.set({panel:'templates'})}>Dùng mẫu</button><button onClick={()=>editor.ui.set({panel:'uploads'})}>Thêm ảnh</button>{location.hash.startsWith('#/d/')&&<button onClick={()=>window.dispatchEvent(new CustomEvent('taki:studio-action',{detail:'brief'}))}>Mô tả bằng AI</button>}</div><small>Thả ảnh vào trang hoặc nhấn T để viết chữ.</small></div>
           </div>
         ) : null}
         {showGrid ? <div className="page-grid" style={{ backgroundSize: `${(W / 12) * zoom}px ${(W / 12) * zoom}px` }} /> : null}

@@ -1,45 +1,87 @@
 import {useEffect,useRef,useState} from 'react'
 import {Modal} from './Modal'
 import {DesignPreview} from './DesignPreview'
-import {campaignKit,exportCampaign,type CampaignBrief,type KitItem} from './campaign-kit'
+import {exportCampaign,type KitItem} from './campaign-kit'
 import {createDesign} from '../io/designs'
 import {preparePhoto} from '../io/upload'
-import type {Asset} from '../doc/types'
-
 import {campaigns,type CampaignKind} from './campaign-presets'
-export default function CampaignKitDialog({initialKind='training',close,open}:{initialKind?:CampaignKind;close:()=>void;open:(id:string)=>void}){
-  const [kind,setKind]=useState<CampaignKind>(initialKind)
-  const [forms,setForms]=useState<Partial<Record<CampaignKind,CampaignBrief>>>({})
-  const {labels,example}=campaigns[kind], form=forms[kind]??example
-  const [kit,setKit]=useState<KitItem[]>([])
-  const pages=kit.reduce((sum,item)=>sum+item.doc.snapshot.pageOrder.length,0)
-  const [tone,setTone]=useState('blue'),[logo,setLogo]=useState<Asset>()
-  const [problem,setProblem]=useState(''),[busy,setBusy]=useState('')
-  const pending=useRef(false)
+import {fresh,affected,renderCampaign,saveCampaign,loadCampaign,listCampaigns,coversLabel,type Campaign,type Shared,type Variant} from './next/campaign'
+
+const additional={sku:'Mã sản phẩm',price:'Giá hiển thị',qr:'Nội dung mã QR'}
+export default function CampaignKitDialog({initialKind='training',initialId,close,open}:{initialKind?:CampaignKind;initialId?:string;close:()=>void;open:(id:string)=>void}){
+  const [draft,setDraft]=useState(()=>fresh(initialKind)),[saved,setSaved]=useState<Campaign>()
+  const [kit,setKit]=useState<KitItem[]>([]),[form,setForm]=useState(true),[variant,setVariant]=useState(''),[local,setLocal]=useState<Variant>({})
+  const [compare,setCompare]=useState(false),[left,setLeft]=useState('poster'),[right,setRight]=useState('story')
+  const [entries,setEntries]=useState<Awaited<ReturnType<typeof listCampaigns>>>([])
+  const [busy,setBusy]=useState(''),[error,setError]=useState(''),lock=useRef(false)
+  useEffect(()=>{listCampaigns().then(setEntries).catch(e=>setError(String(e)))},[])
+  useEffect(()=>{
+    if(!initialId)return
+    let active=true
+    void (async()=>{try{
+      const c=await loadCampaign(initialId);if(!active)return
+      if(!c){setError('Bộ chiến dịch nguồn chưa có trên thiết bị này.');return}
+      const items=await renderCampaign(c)
+      if(!active){items.forEach(i=>i.doc.destroy());return}
+      setDraft(c);setSaved(c);setKit(items);setForm(false)
+    }catch(e){if(active)setError(String(e))}})()
+    return()=>{active=false}
+  },[initialId])
   useEffect(()=>()=>kit.forEach(i=>i.doc.destroy()),[kit])
-  async function act(label:string,fn:()=>Promise<void>){
-    if(pending.current)return
-    pending.current=true;setBusy(label);setProblem('')
-    try{await fn()}catch(e){setProblem(e instanceof Error?e.message:'Không thể hoàn tất. Hãy thử lại.')}
-    finally{pending.current=false;setBusy('')}
+  const labels={...campaigns[draft.kind].labels,...additional}, keys=Object.keys(labels) as (keyof Shared)[]
+  const changed=keys.filter(k=>saved&&saved.brief[k]!==draft.brief[k])
+  async function run(msg:string,fn:()=>Promise<unknown>){
+    if(lock.current)return
+    lock.current=true;setBusy(msg);setError('')
+    try{await fn()}catch(e){setError(e instanceof Error?e.message:String(e))}
+    finally{lock.current=false;setBusy('')}
   }
-  return <Modal wide title="Bộ chiến dịch" onClose={()=>{if(!pending.current)close()}}>
-    {kit.length===0?<form className="tk-form" onSubmit={e=>{e.preventDefault();void act('Đang tạo bộ thiết kế…',async()=>{
-      const values={...form}
-      for(const key of Object.keys(labels) as (keyof CampaignBrief)[]){values[key]=values[key].trim();if(!values[key])throw Error('Hãy nhập '+labels[key].toLocaleLowerCase('vi')+'.')}
-      setKit(await campaignKit(values,tone,logo,kind))
-    })}}>
-      <label>Loại chiến dịch<select value={kind} disabled={!!busy} onChange={e=>setKind(e.target.value as CampaignKind)}>{Object.entries(campaigns).map(([id,preset])=><option key={id} value={id}>{preset.name}</option>)}</select></label>
-      <p>{kind==='training'?'Poster, story, ảnh bìa, ba slide và chứng nhận.':'Poster, story, ảnh bìa và hai slide giới thiệu.'}</p>
-      <div className="kit-fields">{(Object.keys(labels) as (keyof CampaignBrief)[]).map(k=><label key={k}>{labels[k]}<input required maxLength={k==='title'?120:90} value={form[k]} onChange={e=>setForms({...forms,[kind]:{...form,[k]:e.target.value}})}/></label>)}
-        <label>Bảng màu<select value={tone} onChange={e=>setTone(e.target.value)}><option value="blue">Xanh dương</option><option value="green">Xanh lá</option><option value="red">Đỏ rượu</option></select></label>
-        <label>Logo (tùy chọn)<input type="file" accept="image/png,image/jpeg,image/webp" disabled={!!busy} onChange={e=>{const f=e.target.files?.[0];if(f)void act('Đang đọc logo…',async()=>setLogo(await preparePhoto(f)))}}/></label>
-      </div><button className="tk-primary" disabled={!!busy}>Tạo bộ chiến dịch</button>
-    </form>:<div className="tk-form"><p>{kit.length} thiết kế · {pages} trang. Chọn một thiết kế để mở bản sửa hoặc tải cả bộ gồm ảnh PNG và tệp dự án.</p>
-      <div className="kit-grid">{kit.map(({format,doc})=><button key={format.key} disabled={!!busy} onClick={()=>void act('Đang mở thiết kế…',async()=>open(await createDesign({snapshot:doc.toSnapshot(),assets:[...doc.assets.values()]})))}>
-        <DesignPreview doc={doc} page={doc.snapshot.pageOrder[0]} label={format.label}/><strong>{format.label}</strong><small>{format.w} × {format.h} · {doc.snapshot.pageOrder.length} trang</small></button>)}</div>
-      <button className="tk-primary" disabled={!!busy} onClick={()=>void act('Đang kết xuất '+pages+' trang…',async()=>{await exportCampaign(kit,form.title)})}>Tải cả bộ ZIP</button>
-      <button disabled={!!busy} onClick={()=>setKit([])}>Sửa thông tin chung</button></div>}
-    {busy&&<p role="status">{busy}</p>}{problem&&<p role="alert">{problem}</p>}
+  async function show(candidate:Campaign,write:boolean){
+    if(!candidate.brief.title.trim())throw Error('Hãy nhập tiêu đề chiến dịch.')
+    if(candidate.mode==='photo'&&!candidate.photo)throw Error('Hãy chọn ảnh hoặc dùng bố cục hình học.')
+    const s=candidate.safe
+    if(s&&(s.x+s.w>1.00001||s.y+s.h>1.00001||s.w<=0||s.h<=0))throw Error('Vùng nhãn cần nằm trong ảnh gốc.')
+    const items=await renderCampaign(candidate)
+    let result=candidate
+    try{if(write)result=await saveCampaign(candidate)}catch(e){items.forEach(i=>i.doc.destroy());throw e}
+    setSaved(result);setDraft(result);setKit(items);setVariant('');setForm(false)
+    setEntries(await listCampaigns())
+  }
+  function editMedia(key:'photo'|'logo',file?:File){
+    if(file)void run('Đang đọc ảnh…',async()=>{const asset=await preparePhoto(file);setDraft(d=>({...d,[key]:asset,...(key==='photo'?{mode:'photo' as const,safe:undefined}:{})}))})
+  }
+  return <Modal wide title="Bộ chiến dịch" onClose={()=>{if(!lock.current)close()}}>
+    {form?<form className="tk-form" onSubmit={e=>{e.preventDefault();void run('Đang dựng các khổ…',()=>show(draft,true))}}>
+      {!saved&&entries.length>0&&<details><summary>Chiến dịch đã lưu ({entries.length})</summary><div className="v4-journeys">{entries.map(x=><button type="button" key={x.id} onClick={()=>void run('Đang mở…',async()=>{const c=await loadCampaign(x.id);if(!c)throw Error('Không tìm thấy bộ đã chọn.');await show(c,false)})}>{x.name}</button>)}</div></details>}
+      <fieldset disabled={!!busy}><div className="kit-fields"><label>Loại chiến dịch<select disabled={!!saved} value={draft.kind} onChange={e=>setDraft(fresh(e.target.value as CampaignKind))}>{Object.entries(campaigns).map(([id,p])=><option key={id} value={id}>{p.name}</option>)}</select></label>
+      <label>Bảng màu<select value={draft.tone} onChange={e=>setDraft({...draft,tone:e.target.value})}>{Object.entries({brand:'Theo chiến dịch',blue:'Xanh dương',green:'Xanh lá',red:'Đỏ rượu'}).map(([k,x])=><option key={k} value={k}>{x}</option>)}</select></label>
+      {keys.map(k=><label key={k}>{labels[k]}<input required={k==='title'} maxLength={k==='qr'?1024:240} value={draft.brief[k]} onChange={e=>setDraft({...draft,brief:{...draft.brief,[k]:e.target.value}})}/></label>)}
+      <label>Nguồn hình<select value={draft.mode} onChange={e=>setDraft({...draft,mode:e.target.value as Campaign['mode']})}><option value="library">Ảnh có sẵn</option><option value="photo">Ảnh của tôi</option><option value="vector">Bố cục hình học</option></select></label>
+      {draft.mode==='photo'&&<label>Ảnh sản phẩm hoặc nhân vật<input type="file" accept="image/*" onChange={e=>editMedia('photo',e.target.files?.[0])}/></label>}
+      <label>Logo (tùy chọn)<input type="file" accept="image/*" onChange={e=>editMedia('logo',e.target.files?.[0])}/></label></div>
+      {draft.mode==='photo'&&<details><summary>Vùng nhãn cần giữ trong ảnh</summary><label><input type="checkbox" checked={!!draft.safe} onChange={e=>setDraft({...draft,safe:e.target.checked?{x:.25,y:.25,w:.5,h:.5}:undefined})}/>Kiểm tra khi cắt ảnh</label>{draft.safe&&<div className="kit-fields">{(['x','y','w','h'] as const).map((k,i)=><label key={k}>{['Trái','Trên','Rộng','Cao'][i]} (%)<input type="number" min="0" max="100" value={Math.round(draft.safe![k]*100)} onChange={e=>setDraft({...draft,safe:{...draft.safe!,[k]:Number(e.target.value)/100}})}/></label>)}</div>}</details>}
+      {changed.length>0&&<div aria-live="polite"><strong>Những bản sẽ cập nhật</strong>{changed.map(k=><p key={k}>{labels[k]} · {affected(draft,k).map(f=>f.label).join(', ')||'Chưa liên kết với khổ nào'}</p>)}</div>}
+      <button className="tk-primary">{saved?'Áp dụng thay đổi':'Tạo bộ chiến dịch'}</button>{saved&&<button type="button" onClick={()=>{setDraft(saved);setForm(false)}}>Hủy thay đổi</button>}</fieldset>
+    </form>:<div className="tk-form"><h3>{draft.brief.title}</h3><p>{kit.length} thiết kế · {kit.reduce((n,i)=>n+i.doc.snapshot.pageOrder.length,0)} trang · Đã lưu trên máy</p>
+      {draft.mode==='library'&&kit[0]&&!Object.values(kit[0].doc.snapshot.elements).some(el=>el.name==='Ảnh chiến dịch')&&<p role="status">Ảnh thư viện chưa tải được. Các khổ đang dùng hình học thay thế.</p>}
+      <div className="v4-line"><button disabled={!!busy} onClick={()=>setForm(true)}>Sửa thông tin chung</button><button className="tk-primary" disabled={!!busy} onClick={()=>void run('Đang kết xuất các trang…',()=>exportCampaign(kit,draft.brief.title))}>Tải cả bộ ZIP</button></div>
+      <div className="v4-line"><button disabled={!!busy} aria-expanded={compare} onClick={()=>setCompare(!compare)}>{compare?'Đóng so sánh':'So sánh hai khổ'}</button></div>
+      {compare&&<div className="v4-compare">{[left,right].map((key,index)=>{const item=kit.find(i=>i.format.key===key)!
+        return <section key={index}><label>{index?'Khổ bên phải':'Khổ bên trái'}<select value={key} onChange={e=>(index?setRight:setLeft)(e.target.value)}>{kit.map(i=><option key={i.format.key} disabled={i.format.key===(index?left:right)} value={i.format.key}>{i.format.label}</option>)}</select></label><DesignPreview doc={item.doc} page={item.doc.snapshot.pageOrder[0]} label={item.format.label}/></section>
+      })}</div>}
+      <div className="kit-grid v4-variants">{kit.map(({format,doc})=>{
+        const el=Object.values(doc.snapshot.elements).find(e=>e.name==='Ảnh chiến dịch'&&e.type==='image')
+        const cut=el?.type==='image'&&el.crop&&draft.safe&&draft.mode==='photo'&&!coversLabel(el.crop,draft.safe)
+        return <article key={format.key}><DesignPreview doc={doc} page={doc.snapshot.pageOrder[0]} label={format.label}/><strong>{format.label}</strong><small>{format.w} × {format.h} · {doc.snapshot.pageOrder.length} trang</small>
+          {cut&&<p role="alert">Khung ảnh cắt vào vùng nhãn sản phẩm.</p>}{Object.keys(draft.variants[format.key]?.values??{}).length>0&&<small>Có nội dung riêng</small>}
+          <button disabled={!!busy} onClick={()=>{setVariant(format.key);setLocal(draft.variants[format.key]??{})}}>Sửa riêng · {format.label}</button>
+          <button disabled={!!busy} onClick={()=>void run('Đang mở bản sao…',async()=>open(await createDesign({snapshot:doc.toSnapshot(),assets:[...doc.assets.values()]})))}>Mở bản sao · {format.label}</button></article>
+      })}</div>
+      {variant&&<fieldset disabled={!!busy}><legend>Sửa riêng · {kit.find(i=>i.format.key===variant)?.format.label}</legend>
+        <p>Đánh dấu trường muốn thay riêng. Bỏ dấu để nhận lại giá trị chung.</p><div className="kit-fields">{keys.filter(k=>affected({...draft,variants:{}},k).some(f=>f.key===variant)).map(k=><div key={k}><label><input type="checkbox" checked={Object.hasOwn(local.values??{},k)} onChange={e=>{const values={...local.values};if(e.target.checked)values[k]=draft.brief[k];else delete values[k];setLocal({...local,values})}}/>{labels[k]}</label>{Object.hasOwn(local.values??{},k)&&<input aria-label={labels[k]+' riêng'} value={local.values?.[k]??''} onChange={e=>setLocal({...local,values:{...local.values,[k]:e.target.value}})}/>}</div>)}</div>
+        {variant!=='certificate'&&<><label>Điểm lấy nét ảnh (%)<input type="range" min="0" max="100" value={local.focus??50} onChange={e=>setLocal({...local,focus:+e.target.value})}/></label><label>Cỡ tiêu đề (%)<input type="range" min="65" max="125" value={local.titleScale??100} onChange={e=>setLocal({...local,titleScale:+e.target.value})}/></label></>}
+        <button onClick={()=>void run('Đang lưu phiên bản…',()=>show({...draft,variants:{...draft.variants,[variant]:local}},true))}>Lưu bản riêng</button><button onClick={()=>setVariant('')}>Đóng</button></fieldset>}
+    </div>}
+    {busy&&<p role="status">{busy}</p>}{error&&<p role="alert">{error}</p>}
   </Modal>
 }

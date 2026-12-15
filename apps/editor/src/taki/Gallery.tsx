@@ -7,6 +7,7 @@ import {PersonalTemplates} from './PersonalTemplates'
 import {Projects,ProjectCard} from './Projects'
 import {BrandsPanel} from './Brands'
 import {Settings} from './Settings'
+import {QuickCard} from './next/QuickCard'
 import {memo,useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {createDesign,listDesigns,onDesignsChange,type DesignEntry} from '../io/designs'
 import {db,changeSettingList} from '../io/db'
@@ -34,9 +35,12 @@ function go(hash:string, replace=false){
   else location.hash=hash
 }
 const CatalogCard=memo(function CatalogCard({card,favorite,onOpen,onToggle}:{card:Card;favorite:boolean;onOpen:(c:Card)=>void;onToggle:(c:Card)=>void}){
-  return <article className="tk-card" data-key={card.key}><button className="tk-card-main" onClick={()=>onOpen(card)}>
-    <div className="tk-cover"><img src={coverUrl(card)} alt="" loading="lazy" decoding="async"/>
+  const [quick,setQuick]=useState(false)
+  return <article className="tk-card v4-card" data-key={card.key}><button className="tk-card-main" onClick={()=>onOpen(card)}>
+    <div className="tk-cover" style={{aspectRatio:card.w+"/"+card.h}}><img src={coverUrl(card)} alt="" loading="lazy" decoding="async"/>
       {card.pages>1&&<small>{card.pages} trang</small>}</div><strong>{card.name}</strong><span className="card-group">{card.group}</span></button>
+    <button className="v4-peek" aria-label={'Xem nhanh '+card.name} onClick={()=>setQuick(true)}><Icon name="eye" size={15}/> Xem nhanh</button>
+    {quick&&<QuickCard card={card} close={()=>setQuick(false)}/>}
     <button className="tk-heart" aria-label={'Yêu thích '+card.name} aria-pressed={favorite} onClick={()=>onToggle(card)}><Icon name="heart" size={14}/></button></article>
 })
 export function Gallery({hash}:{hash:string}){
@@ -138,10 +142,11 @@ export function Gallery({hash}:{hash:string}){
     <div className="browse-tools"><button aria-label="Phím tắt" title="Phím tắt" onClick={()=>showPanel('keys')}><Icon name="keyboard" size={18}/></button>
       <button aria-label="Thông báo" title="Thông báo" onClick={()=>showPanel('updates')}><Icon name="comment" size={17}/>{updates.some(u=>!read.includes(u.id))&&<i/>}</button></div></header>
     {problem&&!panel&&<p role="alert">{problem}</p>}
-    {home?<><section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 3.0.0</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<div className="hero-actions"><a className="catalog-entry" href="#/templates"><Icon name="nav-templates" size={18}/>Mở kho {catalog.length} mẫu</a><button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showCampaign('training')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div></div>
+    {home?<>{resumed&&<a className="v4-resume" href={'#/d/'+resumed.id}><Icon name="history" size={19}/><span>Tiếp tục thiết kế <strong>{resumed.title}</strong></span><span aria-hidden="true">→</span></a>}<section className="home-hero"><div className="hero-shapes" aria-hidden="true"><i/><i/><i/></div><div className="hero-start"><span>TAKI DESIGN &nbsp; / &nbsp; 4.2.0</span><h1>Hôm nay bạn muốn thiết kế gì?</h1>{search}<div className="hero-actions"><a className="catalog-entry" href="#/templates"><Icon name="nav-templates" size={18}/>Mở kho {catalog.length} mẫu</a><button className="brief-launch" onClick={()=>showPanel('brief')}><Icon name="sparkle" size={18}/>Thiết kế từ mô tả</button> <button className="brief-launch" onClick={()=>showCampaign('training')}><Icon name="layers" size={18}/>Bộ chiến dịch</button></div></div>
         <a href="#/templates?source=vn" className="hero-examples" aria-label="Khám phá 316 mẫu Việt">
           {['class-1','menu-2','offer-1'].map(id=><img key={id} src={'./covers/vn-viet-'+id+'-base.webp'} alt=""/>)}
         </a></section>
+      <section className="v4-journeys" aria-label="Bắt đầu theo công việc">{(['enrollment','launch','livestream','certificate'] as const).map((k,i)=><button key={k} onClick={()=>showCampaign(k)}><Icon name={['layers','grid','play','present'][i]} size={20}/><span>{['Tuyển sinh','Mở bán','Livestream','Cấp chứng nhận'][i]}</span></button>)}</section>
       <div className="format-bar">{presets.map(p=><button key={p.id} disabled={busy} onClick={()=>void open(()=>createDesign({meta:{title:p.label,width:p.w,height:p.h,formatId:p.id}}))}>
         <span><Icon name={p.icon} size={22}/></span>{p.label}</button>)}<button onClick={()=>showPanel('custom')}><span><Icon name="resize" size={21}/></span>Tùy chỉnh</button></div>
       {projects.length>0&&<section className="home-section"><header><h2>Thiết kế gần đây</h2>{resumed&&<a href={'#/d/'+resumed.id}>Tiếp tục sửa · {resumed.title}</a>}<a href="#/projects">Xem dự án →</a></header>

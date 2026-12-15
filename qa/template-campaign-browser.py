@@ -59,7 +59,7 @@ def run():
             expect(stage.locator('image[href^="blob:"]').first).to_be_visible()
             print('PASS · đổi ngôn ngữ, ghi tên tiếng Việt, thay và khôi phục ảnh, mở lại dự án',flush=True)
 
-            expected={'poster':(1080,1080,1),'story':(1080,1920,1),'cover':(1920,1005,1),'slides':(1600,900,2)}
+            expected={'poster':(1080,1080,1),'portrait':(1080,1350,1),'story':(1080,1920,1),'cover':(1920,1005,1),'slides':(1600,900,2)}
             labels={'launch':'Tên sản phẩm','hiring':'Vị trí tuyển dụng','promotion':'Tên chương trình ưu đãi'}
             for kind,label in labels.items():
                 tab.goto(origin+'#/home')
@@ -68,13 +68,13 @@ def run():
                 title='TAKI '+{'launch':'Ánh sáng','hiring':'Biên tập viên','promotion':'Tuần lễ tri ân'}[kind]
                 tab.get_by_label(label,exact=True).fill(title)
                 btn('Tạo bộ chiến dịch').click()
-                expect(tab.locator('.kit-grid img')).to_have_count(4,timeout=30000)
+                expect(tab.locator('.kit-grid img')).to_have_count(5,timeout=30000)
                 with tab.expect_download(timeout=90000) as downloaded:
                     btn('Tải cả bộ ZIP').click()
                 with ZipFile(downloaded.value.path()) as z:
                     assert z.testzip() is None
-                    assert sum(p.endswith('.png') for p in z.namelist())==5
-                    assert sum(p.endswith('.takidesign') for p in z.namelist())==4
+                    assert sum(p.endswith('.png') for p in z.namelist())==6
+                    assert sum(p.endswith('.takidesign') for p in z.namelist())==5
                     for key,(width,height,pages) in expected.items():
                         for i in range(1,pages+1):
                             with Image.open(io.BytesIO(z.read(f'{key}/{i:02}.png'))) as im:
@@ -86,7 +86,7 @@ def run():
                         tab.locator('.tk-home input[type=file]').set_input_files(file)
                         expect(tab.locator('.page-stage')).to_have_count(pages)
                         expect(stage).to_contain_text(re.compile(r'\s*'.join(map(re.escape,title.split()))))
-                print('PASS ·',kind,'· bốn dự án mở lại và năm ảnh PNG đúng khổ',flush=True)
+                print('PASS ·',kind,'· năm dự án mở lại và sáu ảnh PNG đúng khổ',flush=True)
             cards=json.loads((ROOT/'apps/editor/src/taki/catalog.vi.json').read_text())
             priority=json.loads((ROOT/'scripts/catalog/quick-priority.json').read_text())
             for card in (card for card in cards if card['key'] in priority):

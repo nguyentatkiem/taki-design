@@ -1,8 +1,18 @@
-# TAKI DESIGN · Phiên bản nội bộ 3.0.0
+# TAKI DESIGN · Phiên bản nội bộ 4.2.0
 
 Ứng dụng dùng chung một bộ mã cho web và Electron. Kho dùng chung có 961 mẫu từ TAKI Việt Nam, OpenTempl, Canvix và HyCanvas. Mỗi mẫu mở thành bản sao riêng trong IndexedDB. Tệp `.takidesign` đóng gói tài liệu và dữ liệu ảnh. Với web, triển khai tĩnh thư mục `dist/app` qua HTTPS hoặc localhost. Để chạy ngay, mở thư mục Web đã biên dịch trong gói bàn giao.
 
-## Dùng bản 3.0 trên máy cá nhân
+## Làm việc với bản 4.2
+
+![Bản dọc trong trình sửa TAKI Design](docs/screens/editor-4.2.webp)
+
+- **Trang chủ** có lối mở lại dự án và bốn việc thường dùng. Trong kho mẫu, **Xem nhanh** cho lật trang và thử khổ trước khi mở dự án.
+- **Bộ chiến dịch** có 12 loại. Chọn ảnh thư viện, ảnh sản phẩm hoặc hình học. Có thể nhập giá, SKU và QR. Sau khi tạo, các khổ nằm cạnh nhau. **Sửa thông tin chung** cho biết khổ chịu ảnh hưởng. **Sửa riêng** giữ nội dung, điểm lấy nét và cỡ tiêu đề của khổ đó. Đánh dấu vùng nhãn bằng tọa độ phần trăm trên ảnh gốc để nhận cảnh báo khi cắt. Mở lại từ **Chiến dịch đã lưu** trên cùng thiết bị và địa chỉ. Bản mở riêng trong trình sửa và ZIP là bản sao.
+- **Thiết kế từ mô tả** cho phối tiêu đề của một phương án với bố cục của phương án khác. Có thể khóa logo, ngày và giá của bìa. Chế độ tại máy dùng quy tắc dàn trang. Kết nối ChatGPT tùy chọn bổ sung gợi ý nội dung và lý do chọn mẫu.
+- **Xuất thiết kế** có ba mục đích đăng mạng xã hội, gửi bản in và gửi bản sửa. **Công cụ → Đối chiếu tệp đã xuất** đọc lại PNG, từng trang PDF hoặc PNG trong ZIP bằng OCR Việt–Anh và bộ giải mã QR tại máy. Có thể dùng lại bảng dữ liệu ở màn hình hàng loạt. Nối các trường cần kiểm tra và cột tên tệp khi thứ tự ảnh khác thứ tự Excel. PDF nhiều trang dùng tên `ten.pdf#1`. Chọn mỗi dòng tương ứng một trang. OCR không chắc chắn cần người xem lại. Báo cáo CSV giữ số dòng nguồn.
+- **Đo với Canva** dùng cùng 3 đề tuyển sinh, bán đèn HULAKO và chứng nhận. Cho 5 nhân viên làm độc lập, đảo thứ tự hai công cụ, ghi thời gian từ nhận đề tới xuất đúng file. Mục tiêu thử nghiệm là 4/5 người xong trong 5 phút và thời gian trung vị giảm ít nhất 20%. Trộn ẩn tên công cụ khi chấm đầu ra về tính dễ đọc, độ chính xác và bố cục.
+
+## Dùng bản 4.2 trên máy cá nhân
 
 Từ thư mục mã nguồn, chạy các lệnh dưới đây với Node.js theo phiên bản của repo. Trên Mac cũng có thể chạy bản Electron từ mã nguồn sau khi build. Địa chỉ Studio cá nhân là `http://127.0.0.1:5181`. Dùng lại cùng địa chỉ và trình duyệt để mở tiếp dữ liệu đã lưu.
 

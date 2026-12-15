@@ -4,19 +4,19 @@ import {coverUrl} from '../browse'
 import type {Card} from '../catalog'
 import {DesignDoc} from '../../doc/design'
 import {thumbnail} from '../../export/render'
-export function BriefCard({card,title,company,website,detail,format,brand,photo,blankDate}:{card:Card;title:string;company:string;website:string;detail:string;format:string}&BriefAssets){
+export function BriefCard({card,title,company,website,detail,format,brand,photo,blankDate,direction,lockFacts,date,price}:{card:Card;title:string;company:string;website:string;detail:string;format:string}&BriefAssets){
   const [url,setUrl]=useState('')
   useEffect(()=>{
     let live=true,src=''
     const timer=setTimeout(async()=>{
       const doc=new DesignDoc()
-      try{const {snapshot,assets}=await buildBrief(card,title,company,website,detail,format,{brand,photo,blankDate})
+      try{const {snapshot,assets}=await buildBrief(card,title,company,website,detail,format,{brand,photo,blankDate,direction,lockFacts,date,price})
         if(!live)return;doc.load(snapshot,assets)
         const image=await thumbnail(doc,snapshot,snapshot.pageOrder[0],380)
         if(live){src=URL.createObjectURL(image);setUrl(src)}
       }catch{if(live)setUrl('')}finally{doc.destroy()}
     },200)
     return ()=>{live=false;clearTimeout(timer);if(src)URL.revokeObjectURL(src)}
-  },[card,title,company,website,detail,format,brand,photo,blankDate])
+  },[card,title,company,website,detail,format,brand,photo,blankDate,direction,lockFacts,date,price])
   return <img src={url||coverUrl(card)} alt={'Bản nháp '+card.name}/>
 }
